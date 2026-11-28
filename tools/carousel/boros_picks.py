@@ -33,7 +33,7 @@ def rec(n, c, q=1, k=None):
     if len(faces) > 1 and not c.get('image_uris'): r['b'] = faces[1]['image_uris']['normal']
     return r
 
-def build(cmd):
+def build(cmd, out=OUT, kin='Boros', pre='boros'):
     s = slug(cmd.split(' // ')[0]); edh_page = f'https://edhrec.com/commanders/{s}'
     page = get(f'{EDH}/commanders/{s}.json')['container']['json_dict']
     decks = page['card']['num_decks']
@@ -49,7 +49,7 @@ def build(cmd):
     for l in page['cardlists']:
         if l['tag'] in ('newcards', 'highliftcards'): continue
         for v in l['cardviews']:
-            if v['name'] not in inavg and v['name'] not in ('Plains', 'Mountain'): opts[v['name']] = v
+            if v['name'] not in inavg and v['name'] not in ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Wastes'): opts[v['name']] = v
     top = sorted(opts.values(), key=lambda v: -v['num_decks'] / v['potential_decks'])[:MORE]
     found = cards([n for n, _, _ in lst] + [v['name'] for v in top])
     ALL = []
@@ -65,21 +65,21 @@ def build(cmd):
     srcs = (f'<p><b>The list</b> is <a href="https://edhrec.com/average-decks/{s}" target="_blank" rel="noopener">EDHREC\'s average {html.escape(nm)} deck</a>: '
             f'the cards played most across the {decks:,} {html.escape(nm)} decks EDHREC has (pulled {time.strftime("%b %-d %Y")}), 100 cards. '
             f'Same way as the <a href="../brews/camellia-lenn.html">brews</a>, but here the label under each card is its type, not a hand-written role.</p>'
-            f'<p><b>Under each card</b>: EDHREC\'s share of {html.escape(nm)} decks that play it, and synergy (how much more often it is played here than in other Boros decks; near 0% is a generic staple). '
+            f'<p><b>Under each card</b>: EDHREC\'s share of {html.escape(nm)} decks that play it, and synergy (how much more often it is played here than in other {kin} decks; near 0% is a generic staple). '
             f'<a href="{s}-more.html">More options</a> lists the next most-played cards that are not in this list.</p><p><b>Prices</b> are the cheapest paper printing on Scryfall.</p>')
-    cfg = {'slug': f'boros-{s}-deck', 'deck': f'{nm}: average deck', 'set': '', 'cmd': lst[0][0], 'alt': None, 'decks': decks, 'edh': edh_page, 'srcs': srcs,
+    cfg = {'slug': f'{pre}-{s}-deck', 'deck': f'{nm}: average deck', 'set': '', 'cmd': lst[0][0], 'alt': None, 'decks': decks, 'edh': edh_page, 'srcs': srcs,
            'sub': f'100 cards · ${total:,.0f} in singles · from {decks:,} decks on EDHREC'}
     t = open(os.path.join(HERE, 'brew-template.html'), encoding='utf-8').read()
     t = (t.replace('__TITLE__', html.escape(cfg['deck'])).replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
-    open(os.path.join(OUT, f'{s}-deck.html'), 'w', encoding='utf-8', newline='\n').write(t)
+    open(os.path.join(out, f'{s}-deck.html'), 'w', encoding='utf-8', newline='\n').write(t)
     # the options carousel
     MO = []
     for v in top:
         r = rec(v['name'], found[v['name']], 1, [v['name'] and next(l['header'] for l in page['cardlists'] if v in l['cardviews'])])
         r.update(r=len(MO) + 1, x=0, sh=round(100 * v['num_decks'] / v['potential_decks']), sy=round(100 * v['synergy']))
         MO.append(r)
-    cfg2 = {'slug': f'boros-{s}-more', 'deck': f'{nm}: more options', 'set': '', 'cmd': lst[0][0], 'alt': '', 'decks': decks, 'edh': edh_page,
+    cfg2 = {'slug': f'{pre}-{s}-more', 'deck': f'{nm}: more options', 'set': '', 'cmd': lst[0][0], 'alt': '', 'decks': decks, 'edh': edh_page,
             'srcs': (f'<p><b>Source:</b> EDHREC\'s <a href="{edh_page}" target="_blank" rel="noopener">{html.escape(nm)} page</a>, pulled {time.strftime("%b %-d %Y")}: the {MORE} most-played cards '
                      f'(share of {decks:,} decks) that are not in the <a href="{s}-deck.html">average deck</a>. Basic lands left out.</p>'),
             'sub': f'The {MORE} most-played cards not in the average deck · {decks:,} decks on EDHREC'}
@@ -89,9 +89,15 @@ def build(cmd):
     t = t.replace(old, "<b>#${c.r} of " + str(MORE) + "</b> · in ${c.sh}% of decks · synergy ${c.sy>0?'+':''}${c.sy}%")
     t = (t.replace('__TITLE__', html.escape(cfg2['deck'])).replace('/*CFG*/null', json.dumps(cfg2, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(MO), ensure_ascii=False, separators=(',', ':'))))
-    open(os.path.join(OUT, f'{s}-more.html'), 'w', encoding='utf-8', newline='\n').write(t)
+    open(os.path.join(out, f'{s}-more.html'), 'w', encoding='utf-8', newline='\n').write(t)
     print(s, len(ALL), f'${total:.0f}', 'no price', [r['n'] for r in ALL + MO if r['p'] is None], [r['n'] for r in MO][:5])
     return s, nm
 
 if __name__ == '__main__':
-    for c in SELECT: build(c)
+    # python3 boros_picks.py --out <folder> --kin <color word> "<commander>"  builds the same two pages for any commander
+    a = sys.argv[1:]
+    if a and a[0] == '--out':
+        d, kin, cmd = a[1], a[3], a[4]; os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        build(cmd, os.path.join(ROOT, d), kin, d)
+    else:
+        for c in SELECT: build(c)
