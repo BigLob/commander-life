@@ -12,8 +12,8 @@ Combos that ask for a kind of card (Spellbook's templates, such as "Creature wit
 cards that fit it (the template's own Scryfall query, in the deck's colors), so the page can check one is in.
 
 Written per deck:
-  box     the box's cards: n, q, mv, land, basic
-  info    every offered card not in the box: mv, land
+  box     the box's cards: n, q, mv, land, basic, ty (front face's type line)
+  info    every offered card not in the box: mv, land, ty (final.html deals cards by type, then mana value)
   combos  infinite combos only (a Spellbook result named "Infinite ..."): id, cards [{n, z (zones, B battlefield,
           H hand, G graveyard...), c (must be the commander)}], req [{t (template), q, opts [card names]}],
           prods, mana (mana needed beyond casting the pieces, as Spellbook writes it), mv (its mana value), tag
@@ -68,9 +68,9 @@ def run(slug):
     for n in sorted(offered - boxn):
         c = sf.get(n)
         if not c: continue
-        info[n] = {'mv': int(c.get('cmc', 0)), 'land': 'Land' in typeline(c).split(' // ')[0]}
+        info[n] = {'mv': int(c.get('cmc', 0)), 'land': 'Land' in typeline(c).split(' // ')[0], 'ty': typeline(c).split(' // ')[0]}
     boxj = [{'n': front(c['n']), 'q': c.get('q', 1), 'mv': int(c.get('m') or 0), 'land': 'Land' in c['t'].split(' // ')[0],
-             'basic': 'Basic' in c['t']} for c in box]
+             'basic': 'Basic' in c['t'], 'ty': c['t'].split(' // ')[0]} for c in box]
     pool = boxn | set(info)
     # Every pool card once (basics too: some combos name a basic type), the commander as commander.
     main = [{'card': n, 'quantity': 1} for n in sorted(pool) if n != J['cmd']]
