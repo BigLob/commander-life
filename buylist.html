@@ -57,9 +57,10 @@ const slugOf=d=>d.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,'-'
 async function fromLog(){
   try{const t=await (await fetch('buylist.txt',{cache:'no-store'})).text();
     for(const line of t.split('\n')){const p=line.split('|').map(x=>x.trim());if(p.length<6||!/^\d{4}-/.test(p[0]))continue;
+      const q=p[1].replace(/\s*\(.*$/,'').match(/ x(\d+)$/);   // "Opt x2": two copies, priced each
       const st=p[5], m=st.match(/\((card|land)[^)]*?\b(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
       rows.push({n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
-        how:p[3],usd:price?+price[1]:null,url:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'')+'"'),done:/\b(got|bought|have|done)\b/i.test(st)})}
+        how:p[3],usd:price?+price[1]:null,url:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,done:/\b(got|bought|have|done)\b/i.test(st)})}
   }catch(e){note.push("Couldn't read buylist.txt.")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.
 async function fromTable(){
@@ -74,7 +75,7 @@ async function fromTable(){
 function paint(){
   for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
   for(const b of $('ans').children)b.setAttribute('aria-pressed',b.dataset.a===ans);
-  const R=rows.filter(r=>!r.done&&(!ans||r.a===ans)), cost=L=>L.reduce((t,r)=>t+(r.usd||0),0);
+  const R=rows.filter(r=>!r.done&&(!ans||r.a===ans)), cost=L=>L.reduce((t,r)=>t+(r.usd||0)*(r.q||1),0);
   const decks=[...new Set(R.map(r=>r.deck))];
   $('sum').textContent=`${R.length} cards · ${decks.length} deck${decks.length===1?'':'s'}${cost(R)?' · about $'+Math.round(cost(R)):''}`;
   const li=(r,extra)=>`<li><span class="n"><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.n)}</a><span class="k">${E(extra)}</span></span><span class="p">${usd(r.usd)}</span><span class="a ${r.a}">${r.a==='y'?'Yes':'Maybe'}</span></li>`;
