@@ -59,8 +59,9 @@ async function fromLog(){
     for(const line of t.split('\n')){const p=line.split('|').map(x=>x.trim());if(p.length<6||!/^\d{4}-/.test(p[0]))continue;
       const q=p[1].replace(/\s*\(.*$/,'').match(/ x(\d+)$/);   // "Opt x2": two copies, priced each
       const st=p[5], m=st.match(/\((card|land)[^)]*?\b(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
-      rows.push({n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
-        how:p[3],usd:price?+price[1]:null,url:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st)})}
+      const pr=p[2].match(/^([A-Z0-9]+) #(\w+) (foil|nonfoil)(?: \(([^)]*)\))?/);   // an exact printing: show it and link to it
+      rows.push({pr:pr?[pr[1]+' #'+pr[2],pr[3],pr[4]].filter(Boolean).join(' · '):'',n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
+        how:p[3],usd:price?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st)})}
   }catch(e){note.push("Couldn't read buylist.txt.")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.
 async function fromTable(){
@@ -81,7 +82,7 @@ function paint(){
   const li=(r,extra)=>`<li><span class="n"><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.n)}</a><span class="k">${E(extra)}</span>${r.nl?'<span class="a x">Not Commander-legal</span>':''}</span><span class="p">${usd(r.usd)}</span><span class="a ${r.a}">${r.a==='y'?'Yes':'Maybe'}</span></li>`;
   if(view==='deck'){
     $('out').innerHTML=decks.map(d=>{const L=R.filter(r=>r.deck===d).sort((a,b)=>(a.a<b.a?1:a.a>b.a?-1:0)||a.n.localeCompare(b.n));
-      return `<h2 id="${E(L[0].slug)}">${E(d)}<small>${count(L)}${cost(L)?' · '+usd(cost(L)):''}</small></h2><ul>${L.map(r=>li(r,[r.k,r.how].filter(Boolean).join(' · '))).join('')}</ul>`}).join('')||'<p class="note">Nothing on the list.</p>';
+      return `<h2 id="${E(L[0].slug)}">${E(d)}<small>${count(L)}${cost(L)?' · '+usd(cost(L)):''}</small></h2><ul>${L.map(r=>li(r,[r.pr,r.k,r.how].filter(Boolean).join(' · '))).join('')}</ul>`}).join('')||'<p class="note">Nothing on the list.</p>';
   }else{   // one row per card, with every deck that wants it, so a card two decks need is bought twice on purpose
     const m={};for(const r of R)(m[r.n]=m[r.n]||[]).push(r);
     $('out').innerHTML='<ul>'+Object.keys(m).sort().map(n=>{const L=m[n];return li({...L[0],a:L.some(r=>r.a==='y')?'y':'m',usd:L[0].usd},(L.length>1?L.length+' copies: ':'')+L.map(r=>r.deck).join(', '))}).join('')+'</ul>';
