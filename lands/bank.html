@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Land Bank</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Land bank (the user's ask, Dec 1, 2026): one shared set of nonbasic lands per color group, proxied once and borrowed
+   by any deck in those colors, instead of land picks per deck. Each group's lands come one at a time, most played
+   first: swipe right for yes, left for no, or tap ? for maybe. Answers go to the shared table
+   (tables/t7q2xm4k-landbank/<group>/<card>: y, m or n) and buylist.html lists the yeses and maybes.
+   Card pool: lands/bank.json, built by tools/carousel/land_bank.py (Commander-legal, no shock lands, nothing that
+   always enters tapped). Same look and swipe as theme/final.html; nothing is fixed over the card. */
+:root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--yes:#2e7d32;--no:#b3261e;--maybe:#8a6d00;
+--f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--yes:#7bd88f;--no:#ff8a80;--maybe:#e8c54a;color-scheme:dark}}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-display);line-height:1.4}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.page{max-width:620px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.35rem;margin:0 0 2px;text-wrap:balance}
+h2{font-size:1.02rem;margin:18px 0 6px}
+.sub{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin:0 0 12px}
+.sync{font-family:var(--f-mono);font-size:.66rem;color:var(--yes);margin:0 0 8px;min-height:1em}
+.sync.off{color:var(--no)}
+.mana{display:inline-flex;gap:2px;flex:none}
+.mana img{width:20px;height:20px}
+/* Front: the groups */
+.groups{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.grp{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.grp .t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.grp b{font-size:.98rem}
+.grp .d{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-family:var(--f-mono);font-size:.68rem;color:var(--accent)}
+.grp.done .st{color:var(--yes)}
+.pill{background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.88rem;text-decoration:none;display:inline-block}
+.pill.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+/* Swipe view: one column exactly the screen's height; the card takes whatever the rows above and below leave. */
+#rev{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;box-sizing:border-box;
+  padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));overflow:hidden}
+.top{flex:none;display:flex;align-items:center;gap:8px}
+.top h1{flex:1;min-width:0;font-size:1rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghostbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-family:var(--f-mono);font-size:.74rem;flex:none}
+.goals{flex:none;display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.goals span{font-family:var(--f-mono);font-size:.66rem;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--muted)}
+.goals .y{border-color:var(--yes);color:var(--yes)}.goals .m{border-color:var(--maybe);color:var(--maybe)}.goals .n{border-color:var(--no);color:var(--no)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;cursor:grab}
+.pic{position:relative;border-radius:4.75%/3.5%;overflow:hidden;background:var(--surface);box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.pic img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+.stamp{position:absolute;top:9%;padding:4px 12px;border:4px solid;border-radius:10px;font-weight:700;font-size:1.6rem;letter-spacing:.06em;opacity:0;background:rgba(0,0,0,.35);pointer-events:none}
+.stamp.y{left:7%;color:#7bd88f;border-color:#7bd88f;transform:rotate(-14deg)}
+.stamp.n{right:7%;color:#ff8a80;border-color:#ff8a80;transform:rotate(14deg)}
+.info{width:100%;display:flex;flex-direction:column;gap:2px;font-size:.8rem;line-height:1.25}
+.l1{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tag{font-weight:700;color:var(--accent)}
+.chip{font-family:var(--f-mono);font-size:.6rem;border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-style:normal}
+.chip.gc{border-color:var(--no);color:var(--no)}.chip.pv{border-color:var(--yes);color:var(--yes)}.chip.ow{border-color:var(--maybe);color:var(--maybe)}
+.l1 .pr{margin-left:auto;font-family:var(--f-mono);font-size:.74rem;color:var(--accent)}
+.job{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{max-width:420px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:20px}
+.msg b{font-size:1.2rem}
+.msg p{margin:0;font-size:.9rem;color:var(--muted)}
+.acts{flex:none;display:flex;align-items:center;gap:12px;padding:8px 0 max(12px,env(safe-area-inset-bottom,0px))}
+.acts .undo{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:9px 14px;font-family:var(--f-mono);font-size:.82rem}
+.acts .undo:disabled{opacity:.35}
+.acts .sp{flex:1}
+.big{width:58px;height:58px;border-radius:50%;background:transparent;border:2px solid;font-size:1.5rem;font-weight:700;line-height:1;display:grid;place-items:center}
+.big.n{border-color:var(--no);color:var(--no)}.big.y{border-color:var(--yes);color:var(--yes)}.big.m{width:46px;height:46px;font-size:1.2rem;border-color:var(--maybe);color:var(--maybe)}
+.big:disabled{opacity:.3}
+/* The list (any time from List, and the end of a group) */
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rows li{display:flex;align-items:center;gap:6px;font-size:.86rem;border-bottom:1px solid var(--line);padding:6px 0}
+.rows li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.rows .ty{font-family:var(--f-mono);font-size:.64rem;color:var(--muted);font-style:normal}
+.rows button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:.72rem;flex:none}
+.rows button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.where{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin:0 0 8px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;z-index:50}
+.pop.on{display:flex}
+.pop img{max-width:min(92vw,488px);max-height:68vh;border-radius:4.75%/3.5%}
+.pop p{color:#ece8dd;font-size:.86rem;max-width:460px;margin:0;text-align:center}
+.pop a{color:#e8b44a}
+.pop button{background:#e8b44a;color:#14161a;border:0;border-radius:999px;padding:9px 18px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="front" class="page">
+  <h1>Land bank</h1>
+  <p class="sub">One shared set of nonbasic lands per color group, proxied once, borrowed by any deck in those colors. Pick a group, then swipe: right yes, left no, ? maybe. Yeses and maybes go on the <a href="../buylist.html">buy list</a>.</p>
+  <p class="sync" data-sync></p>
+  <ul class="groups" id="groups"></ul>
+  <p class="where" id="src" style="margin-top:14px"></p>
+</main>
+<main id="rev" hidden>
+  <div class="top"><button class="ghostbtn" id="back" type="button">‹ Groups</button><h1 id="rt"></h1><button class="ghostbtn" id="toList" type="button">List</button></div>
+  <div class="goals" id="goals"></div>
+  <div class="stage" id="stage"></div>
+  <div class="acts"><button class="undo" id="undo" type="button">Undo</button><span class="sp"></span><button class="big n" id="bn" type="button" aria-label="No">✕</button><button class="big m" id="bm" type="button" aria-label="Maybe">?</button><button class="big y" id="by" type="button" aria-label="Yes">✓</button></div>
+</main>
+<main id="sum" class="page" hidden></main>
+<div class="pop" id="zoom" role="dialog" aria-modal="true" aria-label="Card"><img alt=""><p></p><button type="button">Close</button></div>
+<script>
+const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=v=>v?'$'+v.toFixed(v<10?2:0):'';
+const WORD={y:'Yes',m:'Maybe',n:'No'};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Answers live on the shared table, one key per card name (%-escaped like the theme pages), so every phone and Claude
+// see them. Each tap is a PATCH through a queue kept on the phone, so taps made offline are sent later.
+const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-landbank';
+const enc=k=>k.replace(/[.$#\[\]\/%]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
+const dec=k=>k.replace(/%([0-9A-F]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+let B=null, A={}, G=null, H=[], busy=false;   // the pool, answers by group then card, the open group, undo history
+function send(path,body){const q=store.get('landbank-queue')||[];q.push([path,body]);store.set('landbank-queue',q);flush()}
+let flushing=null;
+function flush(){if(!flushing)flushing=(async()=>{
+  for(;;){const q=store.get('landbank-queue')||[];if(!q.length)break;const [path,body]=q[0];
+    try{const r=await fetch(DB+'/'+path+'.json',{method:'PATCH',body:JSON.stringify(body)});if(!r.ok)throw 0}catch(e){showSync(false);break}
+    const q2=store.get('landbank-queue')||[];q2.shift();store.set('landbank-queue',q2)}
+  if(!(store.get('landbank-queue')||[]).length)showSync(true)})().finally(()=>{flushing=null});return flushing}
+async function pull(){await flush();
+  try{const r=await fetch(DB+'.json',{cache:'no-store'});if(!r.ok)throw 0;const o=(await r.json())||{};A={};
+    for(const g in o){A[g]={};for(const k in o[g])A[g][dec(k)]=o[g][k]}store.set('landbank-answers',A);showSync(true)}
+  catch(e){A=store.get('landbank-answers')||{};showSync(false)}
+  // Taps still waiting to be sent count already.
+  for(const [path,body] of store.get('landbank-queue')||[]){const a=A[path]=A[path]||{};for(const k in body){if(body[k]===null)delete a[dec(k)];else a[dec(k)]=body[k]}}}
+function showSync(ok){const n=(store.get('landbank-queue')||[]).length, good=ok&&!n;
+  for(const el of document.querySelectorAll('[data-sync]')){el.textContent=good?'✓ Synced to every phone':'Offline: saved here'+(n?`, ${n} to send`:'');el.classList.toggle('off',!good)}}
+const mana=key=>{const s=key==='ANY'?['W','U','B','R','G']:key==='C'?['C']:key==='MULTI'?['W','U','B','R','G']:key.split('');
+  return `<span class="mana">${s.map(x=>`<img src="https://svgs.scryfall.io/card-symbols/${x}.svg" alt="{${x}}">`).join('')}</span>`};
+const ans=(g,n)=>(A[g.key]||{})[n]||'';
+const counts=g=>{const c={y:0,m:0,n:0,left:0};for(const x of g.cards){const v=ans(g,x.n);if(v)c[v]++;else c.left++}return c};
+
+async function front(){
+  $('rev').hidden=true;$('sum').hidden=true;$('front').hidden=false;G=null;
+  if(!B){try{B=await (await fetch('bank.json',{cache:'no-store'})).json()}catch(e){$('groups').innerHTML='<li class="st">Couldn\'t load the land list.</li>';return}}
+  await pull();
+  $('groups').innerHTML=B.groups.map(g=>{const c=counts(g);
+    const st=c.left?`${g.cards.length} lands · ${c.left} left${c.y?` · ${c.y} yes`:''}${c.m?` · ${c.m} maybe`:''}`:`✓ Done · ${c.y} yes${c.m?`, ${c.m} maybe`:''}`;
+    return `<li><button class="grp${c.left?'':' done'}" data-g="${E(g.key)}">${mana(g.key)}<span class="t"><b>${E(g.name)}</b><span class="d">${E(g.decks.join(', '))}</span><span class="st">${st}</span></span></button></li>`}).join('');
+  $('src').textContent=`Lands from Scryfall, ${B.date}: Commander-legal, most played first, no shock lands and nothing that always enters tapped. Each land is in one group, by the colors it makes or fetches.`;
+  scrollTo(0,0)}
+$('groups').addEventListener('click',e=>{const b=e.target.closest('.grp');if(b)open(B.groups.find(g=>g.key===b.dataset.g))});
+function open(g){G=g;H=store.get('landbank-h-'+g.key)||[];$('rt').textContent=g.name;$('front').hidden=true;
+  if(counts(g).left)show();else list()}
+
+// ---- Swiping ----
+const next=()=>G.cards.find(x=>!ans(G,x.n));
+function goals(){const c=counts(G);
+  $('goals').innerHTML=`<span class="y">Yes ${c.y}</span><span class="m">Maybe ${c.m}</span><span class="n">No ${c.n}</span><span>${c.left} left</span>`}
+function show(){
+  $('sum').hidden=true;$('rev').hidden=false;goals();
+  const x=next();$('undo').disabled=!H.length;$('bn').disabled=$('bm').disabled=$('by').disabled=!x;
+  if(!x){list();return}
+  $('stage').innerHTML=card(x);fit()}
+function card(x){
+  // One short chip per fact, so the card keeps its height; tapping the card lists the decks.
+  const chips=[x.gc?'<i class="chip gc">Game Changer</i>':'',
+    x.prev.length?`<i class="chip pv">${x.prev.length>1?`Said yes before ×${x.prev.length}`:'Said yes before'}</i>`:'',
+    x.own.length?`<i class="chip ow">${x.own.length>1?`In ${x.own.length} of our boxes`:'In one of our boxes'}</i>`:'',
+    x.buy.length?'<i class="chip ow">On the buy list</i>':''].join('');
+  return `<div class="sw" id="sw" data-n="${E(x.n)}"><div class="pic" id="pic"><img src="${E(x.img)}" alt="${E(x.n)}" referrerpolicy="no-referrer" draggable="false"><span class="stamp y">YES</span><span class="stamp n">NO</span></div>
+    <div class="info" id="info"><div class="l1"><span class="tag">${E(x.job)}</span>${chips}${x.usd?`<span class="pr">${usd(x.usd)}</span>`:''}</div><div class="job">${E(x.n)}${x.r?` · #${x.r.toLocaleString()} most played on EDHREC`:''}</div></div></div>`}
+// The card's picture takes all the height the stage has left after the two info lines.
+function fit(){const st=$('stage'), pic=$('pic'), info=$('info');if(!pic)return;
+  const h=st.clientHeight-info.offsetHeight-14, w=Math.min(st.clientWidth-8,h*488/680);
+  pic.style.width=Math.max(120,w)+'px';pic.style.height=Math.max(120,w)*680/488+'px';info.style.width=Math.max(Math.max(120,w),Math.min(300,st.clientWidth-8))+'px'}
+addEventListener('resize',()=>{if(!$('rev').hidden)fit()});
+
+let drag=null;
+$('stage').addEventListener('pointerdown',e=>{const c=e.target.closest('.sw');if(!c||busy)return;
+  drag={c,x:e.clientX,t:Date.now(),dx:0,id:e.pointerId};c.setPointerCapture(e.pointerId);c.style.transition='none'});
+$('stage').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.dx=e.clientX-drag.x;
+  const r=Math.max(-1,Math.min(1,drag.dx/120));drag.c.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/18}deg)`;
+  drag.c.querySelector('.stamp.y').style.opacity=Math.max(0,r);drag.c.querySelector('.stamp.n').style.opacity=Math.max(0,-r)});
+function release(e){if(!drag||e.pointerId!==drag.id)return;const {c,dx,t}=drag;drag=null;
+  const v=Math.abs(dx)/Math.max(1,Date.now()-t);
+  if(Math.abs(dx)<6&&Date.now()-t<400){c.style.transform='';zoom(c.dataset.n);return}
+  if(Math.abs(dx)>c.offsetWidth*.3||(Math.abs(dx)>40&&v>.6)){fly(dx>0?'y':'n');return}
+  c.style.transition='transform .2s';c.style.transform='';for(const s of c.querySelectorAll('.stamp'))s.style.opacity=0}
+$('stage').addEventListener('pointerup',release);$('stage').addEventListener('pointercancel',release);
+function fly(v){const c=$('sw');if(!c||busy)return;const n=c.dataset.n;busy=true;c.style.transition='transform .22s ease-in';
+  if(v==='m')c.style.transform='translateY(-120vh)';
+  else{c.querySelector('.stamp.'+v).style.opacity=1;c.style.transform=`translateX(${(v==='y'?1:-1)*innerWidth*1.2}px) rotate(${v==='y'?24:-24}deg)`}
+  setTimeout(()=>{busy=false;set(n,v,true);show()},200)}
+function set(n,v,remember){const a=A[G.key]=A[G.key]||{};
+  if(remember){H.push({n,was:a[n]||null});store.set('landbank-h-'+G.key,H.slice(-200))}
+  if(v)a[n]=v;else delete a[n];store.set('landbank-answers',A);send(G.key,{[enc(n)]:v||null})}
+$('bn').onclick=()=>fly('n');$('bm').onclick=()=>fly('m');$('by').onclick=()=>fly('y');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('zoom').classList.remove('on');return}
+  if($('rev').hidden||$('zoom').classList.contains('on'))return;
+  if(e.key==='ArrowRight')fly('y');else if(e.key==='ArrowLeft')fly('n');else if(e.key==='ArrowUp'||e.key==='?')fly('m')});
+$('undo').onclick=()=>{const h=H.pop();if(!h)return;store.set('landbank-h-'+G.key,H);set(h.n,h.was,false);show()};
+$('back').onclick=()=>front();
+$('toList').onclick=()=>list();
+function zoom(n){const x=G.cards.find(c=>c.n===n);if(!x)return;const Z=$('zoom');Z.querySelector('img').src=x.img;Z.querySelector('img').alt=n;
+  const more=[x.prev.length?'Said yes or maybe to before, for '+x.prev.join(', ')+'.':'',x.own.length?'In our '+x.own.join(', ')+' box'+(x.own.length>1?'es':'')+'.':'',
+    x.buy.length?'Already on the buy list for '+x.buy.join(', ')+'.':''].filter(Boolean).join(' ');
+  Z.querySelector('p').innerHTML=E(`${x.job}${x.usd?' · '+usd(x.usd)+' (cheapest printing)':''}${x.r?` · #${x.r.toLocaleString()} most played on EDHREC`:''}`)+(more?'<br>'+E(more):'')+`<br><a href="${E(x.url)}" target="_blank" rel="noopener">${E(n)} on Scryfall ↗</a>`;
+  Z.classList.add('on')}
+$('zoom').addEventListener('click',e=>{if(!e.target.closest('a'))$('zoom').classList.remove('on')});
+
+// ---- The list: every land in the group by answer, each changeable ----
+function list(){
+  $('rev').hidden=true;$('sum').hidden=false;const c=counts(G), i=B.groups.indexOf(G), nx=B.groups.slice(i+1).find(g=>counts(g).left)||B.groups.find(g=>g!==G&&counts(g).left);
+  const row=x=>{const v=ans(G,x.n);return `<li><span>${E(x.n)}<br><i class="ty">${E(x.job)}${x.usd?' · '+usd(x.usd):''}</i></span>${['y','m','n'].map(k=>`<button data-n="${E(x.n)}" data-v="${k}" aria-pressed="${v===k}">${WORD[k]}</button>`).join('')}</li>`};
+  const sec=(h,k)=>{const L=G.cards.filter(x=>ans(G,x.n)===k);return `<h2>${h} (${L.length})</h2><ul class="rows">${L.map(row).join('')||'<li><span class="ty">none</span></li>'}</ul>`};
+  const cost=G.cards.filter(x=>ans(G,x.n)==='y').reduce((t,x)=>t+(x.usd||0),0);
+  $('sum').innerHTML=`<p><button class="pill ghost" id="back2">‹ Groups</button></p><h1>${mana(G.key)} ${E(G.name)}</h1><p class="sub">For ${E(G.decks.join(', '))}</p>`
+    +(c.left?`<p><button class="pill" id="resume">Back to swiping (${c.left} left)</button></p>`:`<p class="where">✓ Every land answered${cost?` · yeses about $${Math.round(cost)} as real cards`:''}. ${nx?'':'Every group is done.'}</p>${nx?`<p><button class="pill" data-open="${E(nx.key)}">Next: ${E(nx.name)} ›</button></p>`:''}`)
+    +sec('Yes','y')+sec('Maybe','m')+sec('No','n')+(c.left?sec('Not answered',''):'')
+    +`<p style="margin-top:16px"><a class="pill ghost" href="../buylist.html#land-bank-${E(G.key.toLowerCase())}">Buy list ›</a></p>`;
+  scrollTo(0,0)}
+$('sum').addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#back2')){front();return}
+  if(t.closest('#resume')){show();return}
+  const o=t.closest('[data-open]');if(o){open(B.groups.find(g=>g.key===o.dataset.open));return}
+  const b=t.closest('[data-v]');if(b){const v=ans(G,b.dataset.n)===b.dataset.v?null:b.dataset.v;set(b.dataset.n,v,true);list()}});
+front();
+</script>
+</body>
+</html>

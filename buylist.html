@@ -11,7 +11,8 @@
 <style>
 /* The buy list, by deck. Two sources merged: buylist.txt (the hand-kept log in the repo) and every deck finalized in
    theme/review.html (tables/t7q2xm4k-theme/<slug>/fin on the shared table), so a finalize shows up here at once.
-   A card in both for the same deck shows once (the log's line wins: it says proxy or real). Same tokens as the theme pages. */
+   A card in both for the same deck shows once (the log's line wins: it says proxy or real). Since Dec 1, 2026 also the
+   land bank's yeses and maybes (lands/bank.html), one list per color group. Same tokens as the theme pages. */
 :root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--yes:#2e7d32;--maybe:#8a6d00;
 --f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--yes:#7bd88f;--maybe:#e8c54a;color-scheme:dark}}
@@ -73,6 +74,15 @@ async function fromTable(){
       if(rows.some(r=>r.n===n&&(r.slug===d.slug||r.deck===d.name)))continue;   // already in the log for this deck
       rows.push({n,deck:d.name,slug:d.slug,a:x.a,k:(x.k||[]).join(', '),how:'',usd:x.usd||null,url:x.url,fin:F.at})}});
 }
+// The land bank (lands/bank.html): one shared set of lands per color group, every yes and maybe on the shared table
+// (tables/t7q2xm4k-landbank/<group>/<card>), listed under "Land bank: <group>". Card data from lands/bank.json.
+async function fromBank(){
+  try{const [B,T]=await Promise.all([fetch('lands/bank.json',{cache:'no-store'}).then(r=>r.json()),
+      fetch(DB.replace(/-theme$/,'-landbank')+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})]);
+    for(const g of B.groups){const a=(T||{})[g.key]||{};
+      for(const x of g.cards){const v=a[x.n.replace(/[.$#\[\]\/%]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'))];if(v!=='y'&&v!=='m')continue;
+        rows.push({n:x.n,deck:'Land bank: '+g.name,slug:'land-bank-'+g.key.toLowerCase(),a:v,k:'Land · '+x.job,how:'proxy',usd:x.usd||null,url:x.url})}}
+  }catch(e){note.push("Couldn't read the land bank.")}}
 function paint(){
   for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
   for(const b of $('ans').children)b.setAttribute('aria-pressed',b.dataset.a===ans);
@@ -87,12 +97,12 @@ function paint(){
     const m={};for(const r of R)(m[r.n]=m[r.n]||[]).push(r);
     $('out').innerHTML='<ul>'+Object.keys(m).sort().map(n=>{const L=m[n];return li({...L[0],a:L.some(r=>r.a==='y')?'y':'m',usd:L[0].usd},(L.length>1?L.length+' copies: ':'')+L.map(r=>r.deck).join(', '))}).join('')+'</ul>';
   }
-  $('foot').innerHTML=note.map(E).join(' ')+' From <a href="https://github.com/BigLob/commander-life/blob/main/buylist.txt">buylist.txt</a> and decks finalized in <a href="theme/review.html">Approve theme picks</a>.';
+  $('foot').innerHTML=note.map(E).join(' ')+' From <a href="https://github.com/BigLob/commander-life/blob/main/buylist.txt">buylist.txt</a>, decks finalized in <a href="theme/review.html">Approve theme picks</a> and the <a href="lands/bank.html">land bank</a>.';
   if(location.hash&&view==='deck'){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
 }
 $('view').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;paint()}};
 $('ans').onclick=e=>{const b=e.target.closest('button');if(b){ans=b.dataset.a;paint()}};
-Promise.all([fromLog()]).then(fromTable).then(paint);
+Promise.all([fromLog()]).then(fromTable).then(fromBank).then(paint);
 </script>
 </body>
 </html>
