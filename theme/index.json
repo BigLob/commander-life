@@ -76,7 +76,7 @@
 "name": "We Are the Borg",
 "cmd": "The Borg Queen",
 "img": "https://cards.scryfall.io/normal/front/8/e/8ed939ba-bf8d-4a68-ae9f-f8ca4eb301ab.jpg?1792507909",
-"direction": null,
+"direction": "Artifact creature army",
 "ready": false
 },
 {
@@ -84,7 +84,7 @@
 "name": "Federation Fleet",
 "cmd": "Jean-Luc Picard, Luminary",
 "img": "https://cards.scryfall.io/normal/front/9/0/901eaed9-dbea-4a31-87b0-e17e9bcabfed.jpg?1792507924",
-"direction": null,
+"direction": "Historic value",
 "ready": false
 },
 {
@@ -92,7 +92,7 @@
 "name": "Landing Party",
 "cmd": "Commander Spock",
 "img": "https://cards.scryfall.io/normal/front/c/f/cf114392-a38d-4117-aa41-911d6dc1051b.jpg?1792551005",
-"direction": null,
+"direction": "Lands matter with ramp",
 "ready": false
 },
 {
@@ -100,7 +100,7 @@
 "name": "Klingon Fury",
 "cmd": "Worf, Defiant Commander",
 "img": "https://cards.scryfall.io/normal/front/d/a/da030114-a4ee-46d7-a6fd-6c0d8e779bcf.jpg?1792507927",
-"direction": null,
+"direction": "Klingon and Warrior aggro, attack every opponent",
 "ready": false
 },
 {
@@ -116,7 +116,7 @@
 "name": "Revival Trance (Celes)",
 "cmd": "Celes, Rune Knight",
 "img": "https://cards.scryfall.io/normal/front/3/0/30584c53-533b-4dc7-b07c-8600164a99b3.jpg?1783906375",
-"direction": null,
+"direction": "Big reanimator with +1/+1 counters",
 "ready": false
 },
 {

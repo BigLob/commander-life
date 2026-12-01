@@ -24,7 +24,7 @@ import manacost
 import glob, json, os, re, sys, time, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
-from theme_picks import THEMES, get, oracle, typeline, front
+from theme_picks import THEMES, get, oracle, typeline, front, passes
 
 CACHE = os.environ.get('THEME_EXTRAS_CACHE', '/tmp/theme-extras')
 _types = None
@@ -167,11 +167,11 @@ def run(slug):
         for c in l['cardviews']:
             if c.get('potential_decks'): ed[front(c['name'])] = c['num_decks'] / c['potential_decks']
     edn = cp['container']['json_dict'].get('card', {}).get('num_decks', 0)
-    theme_text = ' '.join((ot or '') + ' ' + (tt or '') for _, _, ot, tt in T['tests']).lower() + ' ' + T['direction'].lower()
+    theme_text = ' '.join((ot or '') + ' ' + (tt or '') for _, _, ot, tt, *_ in T['tests']).lower() + ' ' + T['direction'].lower()
     def role(c):
         o, t = oracle(c).lower(), typeline(c)
-        for r, label, ot, tt in T['tests']:
-            if (ot is None or re.search(ot, o)) and (tt is None or re.search(tt, t)): return label
+        for test in T['tests']:
+            if passes(test, c, o, t): return test[1] if test[0] != 'off' else None   # an 'off' test (Celes's persist) fits nothing
         return None
     picked = {x['n'] for x in J['adds'] if x.get('top')}
     base = f'id<={T["id"]} legal:commander game:paper'
