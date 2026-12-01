@@ -33,7 +33,7 @@ li .n a{color:var(--fg);text-decoration:none;font-weight:700}
 li .k{display:block;font-family:var(--f-mono);font-size:.64rem;color:var(--muted)}
 li .p{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
 .a{font-family:var(--f-mono);font-size:.62rem;border:1px solid currentColor;border-radius:999px;padding:1px 6px;white-space:nowrap}
-.a.y{color:var(--yes)}.a.m{color:var(--maybe)}
+.a.y{color:var(--yes)}.a.m{color:var(--maybe)}.a.x{color:#d64545}
 .note{font-size:.84rem;color:var(--muted)}
 </style>
 </head>
@@ -60,7 +60,7 @@ async function fromLog(){
       const q=p[1].replace(/\s*\(.*$/,'').match(/ x(\d+)$/);   // "Opt x2": two copies, priced each
       const st=p[5], m=st.match(/\((card|land)[^)]*?\b(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
       rows.push({n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
-        how:p[3],usd:price?+price[1]:null,url:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,done:/\b(got|bought|have|done)\b/i.test(st)})}
+        how:p[3],usd:price?+price[1]:null,url:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st)})}
   }catch(e){note.push("Couldn't read buylist.txt.")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.
 async function fromTable(){
@@ -78,7 +78,7 @@ function paint(){
   const R=rows.filter(r=>!r.done&&(!ans||r.a===ans)), cost=L=>L.reduce((t,r)=>t+(r.usd||0)*(r.q||1),0);
   const decks=[...new Set(R.map(r=>r.deck))];
   $('sum').textContent=`${R.length} cards · ${decks.length} deck${decks.length===1?'':'s'}${cost(R)?' · about $'+Math.round(cost(R)):''}`;
-  const li=(r,extra)=>`<li><span class="n"><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.n)}</a><span class="k">${E(extra)}</span></span><span class="p">${usd(r.usd)}</span><span class="a ${r.a}">${r.a==='y'?'Yes':'Maybe'}</span></li>`;
+  const li=(r,extra)=>`<li><span class="n"><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.n)}</a><span class="k">${E(extra)}</span>${r.nl?'<span class="a x">Not Commander-legal</span>':''}</span><span class="p">${usd(r.usd)}</span><span class="a ${r.a}">${r.a==='y'?'Yes':'Maybe'}</span></li>`;
   if(view==='deck'){
     $('out').innerHTML=decks.map(d=>{const L=R.filter(r=>r.deck===d).sort((a,b)=>(a.a<b.a?1:a.a>b.a?-1:0)||a.n.localeCompare(b.n));
       return `<h2 id="${E(L[0].slug)}">${E(d)}<small>${L.length} · ${usd(cost(L))||'no price'}</small></h2><ul>${L.map(r=>li(r,[r.k,r.how].filter(Boolean).join(' · '))).join('')}</ul>`}).join('')||'<p class="note">Nothing on the list.</p>';
