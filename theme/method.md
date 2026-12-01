@@ -75,7 +75,7 @@ with shares on different scales and then tuned it against our own picks.
 first the box's own (`pws_in`, shown without buttons, the commander marked), then up to 15 suggestions (`pws`, keys
 `p:` on the table), ranked like the adds: the mean of the share of Archidekt decks built this way that play the card
 and its EDHREC theme share; a planeswalker neither has seen is left out. Each says which theme test it passes. The Dec 1
-run used a sample, the 1,000 most recently updated Archidekt decks per commander
+run used a sample, the 3,000 most recently updated Archidekt decks per commander (about 900 to 1,800 usable after the size and duplicate filters)
 (`ARCHIDEKT_ORDERS=-updatedAt python3 tools/carousel/archidekt.py ...`). A yes goes to the buy list as a
 Planeswalker and into Final review's add pile.
 

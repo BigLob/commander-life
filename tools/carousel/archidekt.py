@@ -9,7 +9,7 @@ categories that count toward the deck are kept (not Maybeboard, Sideboard or a "
 {id, name, bracket, updated, cards: [names]}. Re-running resumes: decks already in <out.json> are not fetched again.
 Theorycrafted decks are kept (most upgrade lists are); a deck must have 90 to 110 cards to be used later.
 
-ARCHIDEKT_ORDERS=-updatedAt takes only the 1,000 most recently updated decks (theme_pws.py's sample, Dec 1, 2026),
+ARCHIDEKT_ORDERS=-updatedAt takes only the most recently updated decks (one ordering, up to 3,000 on Dec 1, 2026; theme_pws.py's sample, Dec 1, 2026),
 a few minutes per commander instead of twenty."""
 import json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor

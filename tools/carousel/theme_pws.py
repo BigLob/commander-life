@@ -11,7 +11,7 @@ which theme test it passes, if any.
 
 theme_picks.py calls run() with its full Archidekt download. Run by hand, a smaller sample does:
     ARCHIDEKT_ORDERS=-updatedAt python3 tools/carousel/archidekt.py "<commander>" /tmp/theme-pw/<slug>-decks.json
-(the 1,000 most recently updated decks; that is what the Dec 1, 2026 run used).
+(the most recently updated decks, up to 3,000 per search on Dec 1, 2026; that is what that run used).
 
 Writes pws (suggestions), pws_in (the box's own, shown without buttons), box_pws (their names), pw_n and pw_nd into
 theme/<slug>.json, and the section between <!--pws--> and <!--/pws--> on theme/<slug>.html (put there if missing,
