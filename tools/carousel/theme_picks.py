@@ -264,6 +264,126 @@ THEMES = {
    'br-em': ('EDHREC, Bracketeering: Eternal Might', 'https://edhrec.com/articles/bracketeering-eternal-might'),
   },
  },
+ # The four Star Trek decks and Celes, directions picked by the user Dec 1, 2026 (from EDHREC's theme counts for
+ # each commander, 2.5 weeks after the Star Trek release, and the commanders' own text). Tests await the user's sign-off.
+ 'borg': {
+  'cmd': 'The Borg Queen', 'id': 'wub', 'direction': 'Artifact creature army',
+  'edhrec_theme': 'artifacts', 'roles': {'engine': 'Artifact creature payoffs and anthems', 'piece': 'Artifact creatures and assimilation', 'support': 'Stealing creatures and artifact support'},
+  'why': 'The Borg Queen gives our artifact creatures +2/+2, and every creature she assimilates from an opponent\'s '
+         'library becomes one; Locutus gives them lifelink-backed Borg tokens on hits. So the deck wants artifact '
+         'creatures, cards that pump or pay off artifacts, and more ways to take creatures and make them ours.',
+  'tests': [
+   ('engine', 'Pumps artifact creatures', r'artifact creatures? you control (?:get|gets|have|has|gain)|other artifact creatures?[^.]{0,20} get \+|each artifact creature you control', None),
+   ('engine', 'Pays off artifacts entering or being cast', r'whenever (?:you cast an? (?:artifact|historic)|an? (?:other |nontoken )?artifact(?: creature)?[^.]{0,30}enters|one or more (?:other )?(?:nontoken )?artifact)', None),
+   ('engine', 'Scales with artifacts you control', r'(?:for each|number of) artifacts?(?: creatures?)? you control', None),
+   ('engine', 'Makes artifacts cheaper', r'artifact (?:creature )?spells? (?:you cast )?costs?', None),
+   ('piece', 'Assimilates or steals a creature for good', r'\bassimilate|gain control of target creature(?! until)|put (?:it|that card|that creature|one of them)[^.]{0,30}onto the battlefield under your control', None),
+   ('piece', 'Artifact creature', None, r'Artifact Creature'),
+   ('piece', 'Makes artifact creature tokens', r'create[^.]{0,60}artifact creature tokens?', None),
+   ('piece', 'Turns creatures into artifacts', r'(?:is|are|becomes?) an? artifact(?:s)? in addition', None),
+   ('support', 'Steals or copies creatures', r'gain control of|(?:opponent\'s|a|any|their) (?:graveyard|library)[^.]{0,60}onto the battlefield under your control|create a token that\'s a copy of[^.]{0,30}creature', None),
+   ('support', 'Gets artifacts back or finds them', r'artifact (?:creature )?cards? (?:from|in) your (?:graveyard|library)|search your library for an? artifact', None),
+  ],
+  'sources': {
+   'edh-borg': ('EDHREC precon guide', 'https://edhrec.com/guides/we-are-the-borg-star-trek-precon-guide'),
+   'ds-borg': ('Draftsim upgrade guide', 'https://draftsim.com/mtg-we-are-the-borg-upgrade-guide/'),
+   'ns-borg': ('Nerd\'s Snack, 10 adds and 10 cuts', 'https://nerdsnack.com/we-are-the-borg-commander-deck-upgrade-guide/'),
+  },
+ },
+ 'federation-fleet': {
+  'cmd': 'Jean-Luc Picard, Luminary', 'id': 'wur', 'direction': 'Historic value',
+  'edhrec_theme': 'historic', 'roles': {'engine': 'Historic and second-draw payoffs', 'piece': 'Historic permanents worth 3 or more', 'support': 'Card draw and cheaper historic'},
+  'why': 'Picard draws a card whenever another artifact, legend or Saga worth 3 mana or more enters, and drawing our '
+         'second card each turn grows a creature and charges a Spacecraft. So the deck wants historic permanents at '
+         '3 or more, cards that pay off historic spells, and steady draw to reach the second card every turn.',
+  'tests': [
+   ('engine', 'Pays off historic spells or permanents', r'\bhistoric\b', None),
+   ('engine', 'Pays off legends', r'whenever you cast a legendary|legendary (?:spells?|creatures?|permanents?) you (?:cast|control)[^.]{0,30}(?:costs?|gets?|have|has)|for each legendary', None),
+   ('engine', 'Pays off drawing a second card', r'seek out|whenever you draw your second card', None),
+   ('piece', 'Spacecraft (Picard charges it)', None, r'Spacecraft'),
+   ('piece', 'Legendary permanent, mana value 3+', None, r'Legendary(?! (?:Sorcery|Instant))', {'mv': 3}),
+   ('piece', 'Artifact, mana value 3+', None, r'Artifact', {'mv': 3}),
+   ('piece', 'Saga, mana value 3+', None, r'Saga', {'mv': 3}),
+   ('support', 'Makes historic spells cheaper', r'(?:legendary|artifact|historic) (?:creature )?spells? (?:you cast )?costs?', None),
+   ('support', 'Repeatable card draw (a second card each turn)', r'(?m)(?:whenever|at the beginning of)(?![^.]*\bopponent draws)[^.]*?(?:, | and )(?:you may |you |each player |that player |its controller )?draws? (?:a|an|one|two|three|x|that many|cards?|additional)|draws? an additional card|^(?:(?!sacrifice|discard this)[^:\n])*\}(?:(?!sacrifice|discard this)[^:\n])*: [^.\n]{0,60}\bdraws?\b', None),
+  ],
+  'sources': {
+   'edh-ff2': ('EDHREC precon guide', 'https://edhrec.com/guides/federation-fleet-star-trek-precon-guide'),
+   'ds-fed': ('Draftsim upgrade guide', 'https://draftsim.com/mtg-federation-fleet-upgrade-guide/'),
+   'ns-fed': ('Nerd\'s Snack, 10 adds and 10 cuts', 'https://nerdsnack.com/federation-fleet-commander-deck-upgrade-guide/'),
+   'gt-fed': ('Game Tyrant upgrade guide', 'https://gametyrant.com/news/federation-fleet-upgrade-guide'),
+  },
+ },
+ 'landing-party': {
+  'cmd': 'Commander Spock', 'id': 'gwu', 'direction': 'Lands matter with ramp',
+  'edhrec_theme': 'lands-matter', 'roles': {'engine': 'Landfall and land payoffs', 'piece': 'Ramp and Spock re-triggers', 'support': 'Different lands and land support'},
+  'why': 'Spock reveals the top card whenever he enters or attacks and casts it free if its mana value is at most the '
+         'number of differently named lands we control. So the deck wants lots of lands out (ramp that puts lands on '
+         'the battlefield, extra land drops), a different name on each land, landfall payoffs, and ways to make him '
+         'enter again.',
+  'tests': [
+   ('engine', 'Landfall', r'\blandfall\b|whenever (?:a|one or more) (?:other )?lands? (?:you control )?enters?', None),
+   ('engine', 'Plays extra lands or plays them from elsewhere', r'play (?:an|two|any number of) additional lands?|you may play lands? (?:from|on)', None),
+   ('engine', 'Scales with lands you control', r'(?:for each|number of|equal to the number of) (?:basic |differently named )?lands? you control|differently named lands', None),
+   ('engine', 'Plays from the top of the library', r'(?:play|cast)[^.]{0,30}(?:the top card of your library|from the top of your library)|reveal the top card of your library[^.]*(?:cast it|without paying)', None),
+   ('piece', 'Puts lands onto the battlefield (ramp)', r'(?:put|puts) (?:up to \w+ |any number of |a |an |x |two |those |that |them |it )?[^.]{0,40}lands? cards?[^.]{0,40}onto the battlefield|search your library for[^.]{0,50}lands? cards?[^.]{0,80}onto the battlefield', None),
+   ('piece', 'Makes Spock enter again (blink, extra triggers)', r'exile (?:another |up to (?:one|two) |target |any number of )?(?:other )?(?:target )?(?:creatures?|nonland permanents?|permanents?)[^.]{0,40}(?:, then return|\. return)[^.]{0,30}(?:it|them|that card|those cards) to the battlefield|triggers? an additional time', None),
+   ('support', 'Nonbasic land (one more name for Spock)', None, r'\bLand\b'),
+   ('support', 'Gets lands into hand or back', r'(?:search your library for|return)[^.]{0,50}lands? cards?[^.]{0,60}(?:into|to) your hand', None),
+  ],
+  'sources': {
+   'edh-lp': ('EDHREC precon guide', 'https://edhrec.com/guides/landing-party-star-trek-precon-guide'),
+   'ds-lp': ('Draftsim upgrade guide', 'https://draftsim.com/mtg-landing-party-upgrade-guide/'),
+   'ns-lp': ('Nerd\'s Snack, 10 adds and 10 cuts', 'https://nerdsnack.com/landing-party-commander-deck-upgrade-guide/'),
+  },
+ },
+ 'klingon-fury': {
+  'cmd': 'Worf, Defiant Commander', 'id': 'wbr', 'direction': 'Klingon and Warrior aggro, attack every opponent',
+  'edhrec_theme': 'warriors', 'roles': {'engine': 'Attack and battlefront payoffs', 'piece': 'Klingons and Warriors', 'support': 'Haste, bodies and card advantage'},
+  'why': 'Worf exiles one card to play for each opponent we attacked, every time we attack, and comes with a hasty '
+         'Klingon Warrior. So the deck wants Klingons and Warriors, payoffs for attacking (above all for attacking '
+         'several opponents, the battlefront cards), haste, and anthems so swinging at all three is safe.',
+  'tests': [
+   ('engine', 'Pays off attacking several opponents (battlefront)', r'battlefront|opponents? you attacked|each (?:opponent|player) you attacked|attacking (?:two|more than one|each) (?:opponents|players)|attacks? each opponent', None),
+   ('engine', 'Pays off Klingons or Warriors', r'\b(?:klingons?|warriors?)\b[^.]{0,40}you control|other (?:klingon|warrior)s?|(?:klingon|warrior) spells?|for each (?:klingon|warrior)', None),
+   ('engine', 'Whenever you attack', r'whenever you attack', None),
+   ('engine', 'Extra combats', r'additional combat phase', None),
+   ('piece', 'Klingon or Warrior', None, r'\b(?:Klingon|Warrior)\b'),
+   ('piece', 'Changeling (every creature type)', r'\bchangeling\b', None),
+   ('piece', 'Makes Klingon or Warrior tokens', r'create[^.]{0,60}\b(?:warrior|klingon)\b', None),
+   ('support', 'Gives haste', r'(?:creatures you control|other creatures|creature tokens you control|target creature|equipped creature|enchanted creature)[^.]{0,30}(?:have|gain|gains|has) haste', None),
+   ('support', 'Exiles cards to play (like Worf)', r'exile the top[^.]*\.(?:[^.]*\.)?[^.]*you may (?:play|cast)', None),
+   ('support', 'Pumps your team (anthems)', r'(?:attacking )?creatures you control get \+|attacking creatures (?:you control )?get \+', None),
+  ],
+  'sources': {
+   'edh-kf': ('EDHREC precon guide', 'https://edhrec.com/guides/klingon-fury-star-trek-precon-guide'),
+   'ds-kf': ('Draftsim upgrade guide', 'https://draftsim.com/mtg-klingon-fury-upgrade-guide/'),
+   'ns-kf': ('Nerd\'s Snack, 10 adds and 10 cuts', 'https://nerdsnack.com/klingon-fury-commander-deck-upgrade-guide/'),
+   'ck-kf': ('Card Kingdom upgrade guide', 'https://blog.cardkingdom.com/star-trek-klingon-fury-commander-deck-upgrade-guide/'),
+  },
+ },
+ 'revival-trance-celes': {
+  'cmd': 'Celes, Rune Knight', 'id': 'wbr', 'precon': 'revival-trance', 'direction': 'Big reanimator with +1/+1 counters',
+  'edhrec_theme': 'reanimator', 'roles': {'engine': 'Reanimation and counter payoffs', 'piece': 'Big reanimation targets', 'support': 'Discard, self-mill and blink'},
+  'why': 'Celes wheels as she enters (discard any number, draw that many plus one) and puts a +1/+1 counter on each of '
+         'our creatures whenever a creature comes back from the graveyard. Terra\'s build is small creatures; this one '
+         'is the opposite: discard or mill big creatures, bring them back, and grow the team each time. Persist loops '
+         'are combo, not this direction, so persist cards count as off-theme.',
+  'tests': [
+   ('off', 'Persist (loops with Celes; combo, not this direction)', r'\bpersist\b', None),
+   ('engine', 'Returns creatures from a graveyard to the battlefield', r'(?:return|put)[^.]{0,100}(?:creature|permanent) cards?[^.]{0,80}(?:from|in) (?:your|a|an opponent\'s|all|any|each|their) graveyards?[^.]{0,40}(?:to|onto) the battlefield', None),
+   ('engine', 'Pays off creatures entering from a graveyard', r'(?:enters?|entered) from (?:a|your) graveyard|cast from (?:a|your) graveyard', None),
+   ('engine', 'Pays off or spreads +1/+1 counters', r'with (?:a|one or more) \+1/\+1 counters? on (?:it|them)|for each \+1/\+1 counter|(?:double|twice that many)[^.]{0,40}\+1/\+1 counters|(?:one or more|a) \+1/\+1 counters? (?:is|are) put|\+1/\+1 counters? on each (?:other )?creature you control', None),
+   ('piece', 'Big creature (power 5 or more)', None, r'Creature', {'power': 5}),
+   ('support', 'Puts cards in the graveyard (discard, mill, entomb)', r'(?:^|[^a-z])discard (?:a|one|two|three|x|any number of|up to \w+|your hand)|\bmills?\b|\bsurveil\b|\bcycling\b|search your library for[^.]*into your graveyard', None),
+   ('support', 'Blinks creatures (Celes wheels again)', r'exile (?:another |up to (?:one|two) |target |any number of )?(?:other )?(?:target )?(?:creatures?|nonland permanents?|permanents?)[^.]{0,40}(?:, then return|\. return)[^.]{0,30}(?:it|them|that card|those cards) to the battlefield', None),
+  ],
+  'sources': {
+   'ck-celes': ('Card Kingdom, Celes reanimator without persist combos', 'https://blog.cardkingdom.com/how-to-build-celes-reanimator-without-persist-combos/'),
+   'edh-celes': ('EDHREC Celes deck tech', 'https://edhrec.com/articles/celes-rune-knight-commander-deck-tech'),
+   'ds-rt': ('Draftsim Revival Trance guide (swaps to Celes)', 'https://draftsim.com/revival-trance-upgrade-guide/'),
+  },
+ },
 }
 # Commander Spellbook's estimate-bracket tags. They only read combos, Game Changers, land denial and extra turns.
 TAG = {'E': 'Exhibition (no combos)', 'C': 'Core', 'O': 'Oddball', 'P': 'Powerful', 'S': 'Spicy', 'R': 'Ruthless'}
@@ -302,6 +422,18 @@ def slow_land(c):
     return any(re.search(r'\benters tapped\b', x) and not re.search(r'\bunless\b|\bif\b|^\s*(?:If|As)\b', x)
                for x in re.split(r'(?<=\.)\s+|\n', t))
 def typeline(c): return c.get('type_line') or ' // '.join(f['type_line'] for f in c['card_faces'])
+def passes(test, c, o, t):
+    """Whether card c (o: its lowercased rules text, t: its type line) passes a theme test. A test may carry a fifth
+    element, a dict of number checks the regexes can't make: 'mv' (mana value at least this, for Picard's draw) and
+    'power' (front face's power at least this, for Celes's big reanimation targets; '*' fails)."""
+    _, _, ot, tt, *more = test
+    if not ((ot is None or re.search(ot, o)) and (tt is None or re.search(tt, t))): return False
+    need = more[0] if more else {}
+    if 'mv' in need and (c.get('cmc') or 0) < need['mv']: return False
+    if 'power' in need:
+        m = re.fullmatch(r'\d+', (c.get('card_faces') or [c])[0].get('power') or c.get('power') or '')
+        if not m or int(m.group()) < need['power']: return False
+    return True
 def front(n): return n.split(' // ')[0]
 
 def article_text(page):
@@ -344,9 +476,8 @@ def main():
         if T.get('max_power') is not None and 'Creature' in f.get('type_line', t).split(' // ')[0]:
             m = re.match(r'\d+', f.get('power') or c.get('power') or '0')
             if m and int(m.group()) > T['max_power']: return 'off', f'Power over {T["max_power"]} (the commander can\'t return it)'
-        for r, label, ot, tt in T['tests']:
-            if (ot is None or re.search(ot, o)) and (tt is None or re.search(tt, t)):
-                return r, label
+        for test in T['tests']:
+            if passes(test, c, o, t): return test[0], test[1]
         return 'off', 'Off-theme'
 
     # EDHREC: the commander's theme page (share of theme decks) and the precon page (cut shares).
@@ -615,6 +746,8 @@ DIRECTIONS = {
  'token-triumph': 'Token doublers', 'lorehold-spirit': 'Discard engine',
  'revival-trance': 'Toolbox reanimator',
  'squirreled-away': 'All Squirrels with Chatterfang',
+ 'borg': 'Artifact creature army', 'federation-fleet': 'Historic value', 'landing-party': 'Lands matter with ramp',
+ 'klingon-fury': 'Klingon and Warrior aggro, attack every opponent', 'revival-trance-celes': 'Big reanimator with +1/+1 counters',
 }
 
 # The user's queue (Nov 17, 2026): Silverquill, the five Starters, the rest, Revival Trance (Terra and Celes) last.
