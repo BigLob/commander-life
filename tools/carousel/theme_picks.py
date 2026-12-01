@@ -267,7 +267,7 @@ THEMES = {
  # The four Star Trek decks and Celes, directions picked by the user Dec 1, 2026 (from EDHREC's theme counts for
  # each commander, 2.5 weeks after the Star Trek release, and the commanders' own text). Tests await the user's sign-off.
  'borg': {
-  'cmd': 'The Borg Queen', 'id': 'wub', 'direction': 'Artifact creature army',
+  'cmd': 'The Borg Queen', 'edhrec_precon': 'we-are-the-borg', 'id': 'wub', 'direction': 'Artifact creature army',
   'edhrec_theme': 'artifacts', 'roles': {'engine': 'Artifact creature payoffs and anthems', 'piece': 'Artifact creatures and assimilation', 'support': 'Stealing creatures and artifact support'},
   'why': 'The Borg Queen gives our artifact creatures +2/+2, and every creature she assimilates from an opponent\'s '
          'library becomes one; Locutus gives them lifelink-backed Borg tokens on hits. So the deck wants artifact '
@@ -371,7 +371,7 @@ THEMES = {
          'are combo, not this direction, so persist cards count as off-theme.',
   'tests': [
    ('off', 'Persist (loops with Celes; combo, not this direction)', r'\bpersist\b', None),
-   ('engine', 'Returns creatures from a graveyard to the battlefield', r'(?:return|put)[^.]{0,100}(?:creature|permanent) cards?[^.]{0,80}(?:from|in) (?:your|a|an opponent\'s|all|any|each|their) graveyards?[^.]{0,40}(?:to|onto) the battlefield', None),
+   ('engine', 'Returns creatures from a graveyard to the battlefield', r'(?:return|put)[^.]{0,100}(?:creature|permanent) cards?[^.]{0,80}(?:from|in) (?:your|a|an opponent\'s|all|any|each|their) graveyards?[^.]{0,40}(?:to|onto) the battlefield|return enchanted creature card to the battlefield', None),
    ('engine', 'Pays off creatures entering from a graveyard', r'(?:enters?|entered) from (?:a|your) graveyard|cast from (?:a|your) graveyard', None),
    ('engine', 'Pays off or spreads +1/+1 counters', r'with (?:a|one or more) \+1/\+1 counters? on (?:it|them)|for each \+1/\+1 counter|(?:double|twice that many)[^.]{0,40}\+1/\+1 counters|(?:one or more|a) \+1/\+1 counters? (?:is|are) put|\+1/\+1 counters? on each (?:other )?creature you control', None),
    ('piece', 'Big creature (power 5 or more)', None, r'Creature', {'power': 5}),
@@ -390,7 +390,8 @@ TAG = {'E': 'Exhibition (no combos)', 'C': 'Core', 'O': 'Oddball', 'P': 'Powerfu
 ROLE_NAME = {'engine': 'Engines and payoffs', 'piece': 'Theme pieces', 'support': 'Support', 'off': 'Off-theme'}
 
 def get(url, data=None, raw=False):
-    for i in range(4):
+    # Scryfall answers 429 when two builds run at once, so wait longer each time (up to about 3 minutes in all).
+    for i in range(8):
         try:
             req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
                                          headers={**UA, 'Accept': 'text/html,*/*' if raw else 'application/json', **({'Content-Type': 'application/json'} if data else {})})
@@ -398,8 +399,8 @@ def get(url, data=None, raw=False):
                 b = r.read()
                 return b.decode('utf-8', 'ignore') if raw else json.loads(b)
         except Exception:
-            if i == 3: raise
-            time.sleep(2 * (i + 1))
+            if i == 7: raise
+            time.sleep(5 * (i + 1))
 
 def cached(path, fetch):
     if not os.path.exists(path):
@@ -467,6 +468,10 @@ def main():
             d = get(url); out += d['data']; url = d.get('next_page'); time.sleep(0.12)
         return out
     cards = {front(c['name']): c for c in cached(P('cards.json'), sf)}
+    # The pool already has every mana cost, so seed manacost with it: asking Scryfall card by card for each tile
+    # got the builds rate-limited (Dec 1, 2026).
+    for c in cards.values():
+        manacost._MEM.setdefault(c['name'], manacost.mana(c)); manacost._MEM.setdefault(front(c['name']), manacost.mana(c))
 
     def role(c):
         o, t = oracle(c).lower(), typeline(c)
@@ -482,7 +487,7 @@ def main():
 
     # EDHREC: the commander's theme page (share of theme decks) and the precon page (cut shares).
     th = cached(P('edhrec-theme.json'), lambda: get(f'https://json.edhrec.com/pages/commanders/{cslug}/{T["edhrec_theme"]}.json'))
-    pre = cached(P('edhrec-precon.json'), lambda: get(f'https://json.edhrec.com/pages/precon/{T.get("precon", slug)}.json'))
+    pre = cached(P('edhrec-precon.json'), lambda: get(f'https://json.edhrec.com/pages/precon/{T.get("edhrec_precon", T.get("precon", slug))}.json'))
     ed = {}
     for l in th['container']['json_dict']['cardlists']:
         for c in l['cardviews']:

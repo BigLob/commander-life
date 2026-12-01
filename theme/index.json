@@ -69,7 +69,7 @@
 "cmd": "Quintorius, History Chaser",
 "img": "https://cards.scryfall.io/normal/front/0/7/0742f19d-179c-43c4-ab95-4160c56b4384.jpg?1783903867",
 "direction": "Discard engine",
-"ready": false
+"ready": true
 },
 {
 "slug": "borg",
@@ -77,7 +77,7 @@
 "cmd": "The Borg Queen",
 "img": "https://cards.scryfall.io/normal/front/8/e/8ed939ba-bf8d-4a68-ae9f-f8ca4eb301ab.jpg?1792507909",
 "direction": "Artifact creature army",
-"ready": false
+"ready": true
 },
 {
 "slug": "federation-fleet",
@@ -85,7 +85,7 @@
 "cmd": "Jean-Luc Picard, Luminary",
 "img": "https://cards.scryfall.io/normal/front/9/0/901eaed9-dbea-4a31-87b0-e17e9bcabfed.jpg?1792507924",
 "direction": "Historic value",
-"ready": false
+"ready": true
 },
 {
 "slug": "landing-party",
@@ -93,7 +93,7 @@
 "cmd": "Commander Spock",
 "img": "https://cards.scryfall.io/normal/front/c/f/cf114392-a38d-4117-aa41-911d6dc1051b.jpg?1792551005",
 "direction": "Lands matter with ramp",
-"ready": false
+"ready": true
 },
 {
 "slug": "klingon-fury",
@@ -101,7 +101,7 @@
 "cmd": "Worf, Defiant Commander",
 "img": "https://cards.scryfall.io/normal/front/d/a/da030114-a4ee-46d7-a6fd-6c0d8e779bcf.jpg?1792507927",
 "direction": "Klingon and Warrior aggro, attack every opponent",
-"ready": false
+"ready": true
 },
 {
 "slug": "revival-trance",
@@ -117,7 +117,7 @@
 "cmd": "Celes, Rune Knight",
 "img": "https://cards.scryfall.io/normal/front/3/0/30584c53-533b-4dc7-b07c-8600164a99b3.jpg?1783906375",
 "direction": "Big reanimator with +1/+1 counters",
-"ready": false
+"ready": true
 },
 {
 "slug": "squirreled-away",

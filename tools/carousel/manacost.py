@@ -23,14 +23,15 @@ def _post(ids):
                                  data=json.dumps({'identifiers': ids}).encode(),
                                  headers={'User-Agent': 'commander-life/1.0', 'Accept': 'application/json',
                                           'Content-Type': 'application/json'})
-    for i in range(4):
+    # Back off longer each time: Scryfall answers 429 for a while once it's been asked too fast.
+    for i in range(8):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
         except Exception:
-            if i == 3:
+            if i == 7:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(5 * (i + 1))
 
 
 def lookup(names):
