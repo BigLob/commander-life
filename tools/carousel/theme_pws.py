@@ -21,7 +21,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
 import manacost
-from theme_picks import THEMES, get, oracle, typeline, front
+from theme_picks import THEMES, get, oracle, typeline, front, passes
 from theme_extras import cached, search
 
 PW_N = 15
@@ -42,8 +42,8 @@ def run(slug, decks_path):
         if T.get('max_power') is not None and 'Creature' in f.get('type_line', t).split(' // ')[0]:
             m = re.match(r'\d+', f.get('power') or c.get('power') or '0')
             if m and int(m.group()) > T['max_power']: return 'off', None
-        for r, label, ot, tt in T['tests']:
-            if (ot is None or re.search(ot, o)) and (tt is None or re.search(tt, t)): return r, label
+        for test in T['tests']:
+            if passes(test, c, o, t): return (test[0], test[1]) if test[0] != 'off' else ('off', None)
         return 'off', None
 
     # Archidekt decks with the commander, 98 to 102 cards, duplicates dropped; "built this way" is the top third by
