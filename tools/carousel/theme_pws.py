@@ -100,7 +100,7 @@ def patch_page(path, T, have, sugg, n, nd):
             cap = f'<span class="r">{"Commander" if x["cmd"] else "In the box"} · {E(x["job"])}</span>' + (f'<span class="m">{E(fit)}</span>' if fit else '')
             z = f'{x["n"]}: already in the deck. {x["job"]}.' + (f' {fit}.' if fit else '')
         else:
-            cap = (f'<span class="r">{E(x["job"])}</span><span class="m">Built this way {pct(x["a"])} · EDHREC theme {pct(x["b"])}</span>'
+            cap = (f'<span class="r">{E(x["job"])}</span><span class="m">Built this way {E(pct(x["a"]))} · EDHREC theme {E(pct(x["b"]))}</span>'
                    + (f'<span class="m">{E(fit)}</span>' if fit else '') + ('<span class="gc">Game Changer</span>' if x['gc'] else ''))
             z = (f'{x["n"]}: {x["job"]}. Played by {pct(x["a"])} of the {nd} Archidekt decks built this way, {pct(x["b"])} of EDHREC\'s '
                  f'{T["edhrec_theme"]} decks for {T["cmd"].split(",")[0]}.' + (f' {fit}.' if fit else ''))
