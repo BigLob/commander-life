@@ -93,7 +93,7 @@ h2{font-size:1.02rem;margin:18px 0 6px}
 <body>
 <main id="front" class="page">
   <h1>Land bank</h1>
-  <p class="sub">One shared set of nonbasic lands per color group, proxied once, borrowed by any deck in those colors. Pick a group, then swipe: right yes, left no, ? maybe. Yeses and maybes go on the <a href="../buylist.html">buy list</a>.</p>
+  <p class="sub">One shared set of nonbasic lands per color group, proxied once, borrowed by any deck in those colors. Pick a group, then swipe: right yes, left no, ? maybe. All 211 are on the <a href="../buylist.html">buy list</a>, 2 copies each (Dec 1, 2026); swipe to mark the ones you like.</p>
   <p class="sync" data-sync></p>
   <ul class="groups" id="groups"></ul>
   <p class="where" id="src" style="margin-top:14px"></p>
@@ -215,7 +215,7 @@ function list(){
   $('sum').innerHTML=`<p><button class="pill ghost" id="back2">‹ Groups</button></p><h1>${mana(G.key)} ${E(G.name)}</h1><p class="sub">For ${E(G.decks.join(', '))}</p>`
     +(c.left?`<p><button class="pill" id="resume">Back to swiping (${c.left} left)</button></p>`:`<p class="where">✓ Every land answered${cost?` · yeses about $${Math.round(cost)} as real cards`:''}. ${nx?'':'Every group is done.'}</p>${nx?`<p><button class="pill" data-open="${E(nx.key)}">Next: ${E(nx.name)} ›</button></p>`:''}`)
     +sec('Yes','y')+sec('Maybe','m')+sec('No','n')+(c.left?sec('Not answered',''):'')
-    +`<p style="margin-top:16px"><a class="pill ghost" href="../buylist.html#land-bank-${E(G.key.toLowerCase())}">Buy list ›</a></p>`;
+    +`<p style="margin-top:16px"><a class="pill ghost" href="../buylist.html#${E(('land bank: '+G.name).toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))}">Buy list ›</a></p>`;
   scrollTo(0,0)}
 $('sum').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#back2')){front();return}

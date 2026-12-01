@@ -81,7 +81,8 @@ async function fromBank(){
       fetch(DB.replace(/-theme$/,'-landbank')+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})]);
     for(const g of B.groups){const a=(T||{})[g.key]||{};
       for(const x of g.cards){const v=a[x.n.replace(/[.$#\[\]\/%]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'))];if(v!=='y'&&v!=='m')continue;
-        rows.push({n:x.n,deck:'Land bank: '+g.name,slug:'land-bank-'+g.key.toLowerCase(),a:v,k:'Land · '+x.job,how:'proxy',usd:x.usd||null,url:x.url})}}
+        const deck='Land bank: '+g.name;if(rows.some(r=>r.n.replace(/ x\d+$/,'')===x.n&&r.deck===deck))continue;   // buylist.txt has it already (2 each since Dec 1)
+        rows.push({n:x.n,deck,slug:slugOf(deck),a:v,k:'Land · '+x.job,how:'proxy',usd:x.usd||null,url:x.url})}}
   }catch(e){note.push("Couldn't read the land bank.")}}
 function paint(){
   for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
