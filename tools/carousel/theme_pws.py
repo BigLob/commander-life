@@ -93,7 +93,7 @@ def run(slug, decks_path):
 def patch_page(path, T, have, sugg, n, nd):
     """The Planeswalkers section on theme/<slug>.html, and the cuts taken off it (they get their own carousel later)."""
     E = lambda s: html.escape(str(s), quote=True)
-    pct = lambda v: f'{round(v * 100)}%'
+    pct = lambda v: '<1%' if 0 < v < 0.005 else f'{round(v * 100)}%'
     def tile(x):
         fit = f'Fits: {x["theme"]}' if x['theme'] else ''
         if x['in']:

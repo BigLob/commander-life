@@ -119,7 +119,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Card"><img alt=""><p></p><button type="button">Close</button></div>
 <script>
 const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=v=>Math.round(v*100)+'%';
+const pct=v=>v>0&&v<.005?'<1%':Math.round(v*100)+'%';
 // Phases: adds (15), then planeswalkers (Dec 1, 2026, the user's ask: the box's own shown first, then the most played in
 // decks built this way, from theme_pws.py). The cuts left this page on Dec 1, 2026 (the user: they get their own carousel
 // later); their old c: answers stay on the table and final.html still reads them. The lands phase is off since Nov 30, 2026:
