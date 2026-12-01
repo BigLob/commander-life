@@ -1,7 +1,7 @@
 """Build xenagos-to-buy.html: a carousel of only the Xenagos deck cards we don't have yet.
 
 The 50 spells bought from TCGplayer on Oct 28, 2026 all arrived (checked Nov 10), so what's left is
-the 16 spells below and the 34 lands. Card names come from xenagos.html's deck list; card data and
+the 17 spells below and the 34 lands. Card names come from xenagos.html's deck list; card data and
 image links from Scryfall. Price is the cheapest paper printing, since these are to buy.
 Run from the repo root:  python3 tools/carousel/xenagos_buy.py
 """
@@ -15,7 +15,7 @@ from make import scryfall, record, cheapest  # same card records as the precon c
 SPELLS = ['Emrakul, the Promised End', 'Aggravated Assault', 'Lurking Predators', 'World at War',
           'Wurmcoil Engine', 'Savage Beating', 'Horn of Greed', 'Timesifter', 'Collective Voyage',
           'Malignus', 'Temple Bell', 'Lotus Cobra', 'Strionic Resonator', 'Overabundance',
-          'New Frontiers', 'Mass Hysteria']
+          'New Frontiers', 'Mass Hysteria', 'Raph & Mikey, Troublemakers']
 LANDS = ['Command Tower', 'Exotic Orchard', 'Cinder Glade', 'Rugged Highlands', 'Gruul Turf',
          'Evolving Wilds', 'Terramorphic Expanse', 'Ash Barrens', 'Myriad Landscape', 'Kessig Wolf Run',
          "Rogue's Passage", 'Havenwood Battleground', 'Mosswort Bridge', 'Crystal Vein',
