@@ -9,8 +9,9 @@
 <script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column. The 15 adds grouped by role, the next options per role folded, the 15 cuts and more cuts,
-   then the bracket check and sources. Same tokens and card tiles as decks/angles.html; tap a card to zoom it. */
+/* Layout: one column. The 15 adds grouped by role, the next options per role folded, the planeswalkers (in the box,
+   then the most played; theme_pws.py fills the pws markers), then the bracket check and sources. The cuts left this
+   page on Dec 1, 2026 (the user's ask: they get their own carousel later; theme/<slug>.json still has them). Same tokens and card tiles as decks/angles.html; tap a card to zoom it. */
 :root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--bad:#b3261e;
 --f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--bad:#ff8a80;color-scheme:dark}}
@@ -63,9 +64,7 @@ __PICKS__
 <h2>More options</h2>
 <p class="check">The next best cards for each job, in the same order, so you can swap any pick.</p>
 __MORE__
-<h2>The 15 out</h2>
-__CUTS__
-<details><summary>More cut options</summary>__MORECUTS__</details>
+<!--pws--><!--/pws-->
 <h2>Land version: 10 nonbasic lands</h2>
 <p class="check">Lands aren't in the 15 for 15. These 10 replace 10 basics (__BASICS__); on-theme lands come first, then the lands decks built this way play most.</p>
 __LANDS__
@@ -79,7 +78,6 @@ __LANDS__
 <li>Rank: the mean of the two shares, plus 3 points for each written guide that adds the card. Power and price don't count.</li>
 <li>Off-theme cards (removal, ramp, staples) get in only if decks built this way play them as much as the 15th on-theme pick and at least two guides add them.</li>
 <li>Up to 3 Game Changers in the whole deck. Commander Spellbook checks the finished deck; a card that makes an early two-card infinite, mass land denial or extra turns is dropped.</li>
-<li>Cuts: box spells that aren't on theme, ranked by how often decks built this way leave them out and EDHREC's cut share.</li>
 <li>Lands: kept out of the 15 for 15. The land version swaps 10 basics for 10 nonbasic lands, on-theme lands (those passing a theme test that decks built this way or a source use) first, then the most played.</li>
 <li>Full rules: <a href="https://github.com/BigLob/commander-life/blob/main/theme/method.md">theme/method.md</a>.</li>
 </ul>

@@ -52,7 +52,9 @@ with shares on different scales and then tuned it against our own picks.
      allowed (Bracket 3).
 7. **Cuts**: box spells that aren't engine or piece cards (and never the commander), ranked by the mean of (share of
    decks built this way that leave the card out) and EDHREC's cut share. Lands are never in the 15 for 15 (the
-   user's call, Nov 17, 2026).
+   user's call, Nov 17, 2026). **Since Dec 1, 2026 the cuts are off `theme/<slug>.html` and `theme/review.html`** (the
+   user: they get their own carousel later). They're still worked out and kept in `theme/<slug>.json` (`cuts`), and
+   `theme/final.html` still reads them and the old `c:` answers.
 7b. **Land version**: 10 nonbasic lands in for 10 basics (split by the box's basic counts). On-theme lands (passing a
    theme test, and played by 3%+ of decks built this way or added by a source) come first by score, then the rest by
    score; 10 more are shown. Game Changers still count toward the 3, and the bracket check runs with them in.
@@ -65,6 +67,17 @@ with shares on different scales and then tuned it against our own picks.
    the user can swap any pick by hand.
 9. **Approval**: `theme/review.html` shows the adds, cuts and lands two at a time for a yes, maybe or no, gathers the
    maybes on one tab, and copies the result for Claude, who saves it as `theme/<slug>-review.json`.
+
+## Planeswalkers tab (Dec 1, 2026)
+
+`tools/carousel/theme_pws.py <slug> <decks.json>` (also run by `theme_picks.py`) writes the planeswalkers into
+`theme/<slug>.json` and a section on `theme/<slug>.html` (between `<!--pws-->` markers, where the cuts were):
+first the box's own (`pws_in`, shown without buttons, the commander marked), then up to 15 suggestions (`pws`, keys
+`p:` on the table), ranked like the adds: the mean of the share of Archidekt decks built this way that play the card
+and its EDHREC theme share; a planeswalker neither has seen is left out. Each says which theme test it passes. The Dec 1
+run used a sample, the 1,000 most recently updated Archidekt decks per commander
+(`ARCHIDEKT_ORDERS=-updatedAt python3 tools/carousel/archidekt.py ...`). A yes goes to the buy list as a
+Planeswalker and into Final review's add pile.
 
 ## Tutors, Game Changers and Wincons tabs (Nov 21, 2026)
 

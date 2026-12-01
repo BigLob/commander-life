@@ -556,7 +556,7 @@ def main():
     usd = sum(x['usd'] or 0 for x in pick)
     tpl = open(os.path.join(HERE, 'theme-picks-template.html'), encoding='utf-8').read()
     rep = {
-     '__TITLE__': E(f'{T["direction"]}: 15 in, 15 out'),
+     '__TITLE__': E(f'{T["direction"]}: 15 in'),
      '__DECK__': E(T['cmd'] + ' · ' + slug.replace('-', ' ').title()),
      '__WHY__': E(T['why']),
      '__SUMMARY__': E(f'{len(dirn)} of {len(decks)} Archidekt {T["cmd"].split(",")[0]} decks count as built this way '
@@ -598,6 +598,7 @@ def main():
     write_index()
     import theme_extras; theme_extras.run(slug)   # the Tutors, Game Changers and Wincons tabs
     import theme_combos; theme_combos.run(slug)   # theme/final.html's combo and benchmark data
+    import theme_pws; theme_pws.run(slug, P('decks.json'))   # the Planeswalkers tab and page section (Dec 1, 2026)
     print(f'{len(decks)} decks, {len(dirn)} built this way (>= {cut_at} on-theme); box GCs {box_gc}, final {gcs}; bracket {est.get("bracketTag")}')
     for x in pick: print(f'  + {x["n"]:<38} {x["role"]:<8} a={pct(x["a"]):>4} b={pct(x["b"]):>4} src={len(x["src"])} lift={x["lift"]:.1f}{" GC" if x["gc"] else ""}')
     for x in cuts: print(f'  - {x["n"]:<38} out={pct(x["out"]):>4} ed={pct(x["ed"]):>4}')

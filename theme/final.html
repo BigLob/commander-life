@@ -194,7 +194,8 @@ const byTypeCost=(a,b)=>rank(a.n)-rank(b.n)||(inf(a.n).mv||0)-(inf(b.n).mv||0)||
 function base(){
   if(D._piles)return D._piles;
   const T=new Set((D.tutors||[]).map(x=>x.n)), by=new Map();
-  for(const [k,p] of [['adds','a:'],['wins','w:'],['tutors','t:'],['gcs','g:']])for(const x of D[k]||[]){
+  // Planeswalker yeses from review.html's Planeswalkers tab (Dec 1, 2026) go in the add pile like wincons.
+  for(const [k,p] of [['adds','a:'],['wins','w:'],['pws','p:'],['tutors','t:'],['gcs','g:']])for(const x of D[k]||[]){
     if(BX()[x.n]||inf(x.n).land||x.land)continue;
     const o=by.get(x.n)||{n:x.n,x,a:'',no:false,ord:by.size};const v=R1[p+x.n];
     if(v==='y'||(v==='m'&&o.a!=='y'))o.a=v;else if(v==='n')o.no=true;
@@ -239,7 +240,7 @@ function state(){
   const streamOut=cutK.slice().sort(byTypeCost);
   return {K,combo,combos,pieces,cutK,tgt,done,inDone,outDone,goingIn,streamIn,streamOut,names,cuts,piles}}
 // A card that only turns up as a combo piece: its card data from the pool if offered, else Scryfall's page.
-function offer(n){for(const k of ['adds','wins','tutors','gcs','cuts','lands'])for(const x of D[k]||[])if(x.n===n)return x;
+function offer(n){for(const k of ['adds','wins','pws','tutors','gcs','cuts','lands'])for(const x of D[k]||[])if(x.n===n)return x;
   return {n,img:'https://api.scryfall.com/cards/named?format=image&version=normal&exact='+encodeURIComponent(n),url:'https://scryfall.com/search?q=!%22'+encodeURIComponent(n)+'%22',job:''}}
 
 // Earliest turn a combo could go off (from the old final review): a goldfish with every piece in hand, one land a

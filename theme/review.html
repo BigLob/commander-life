@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Approve the theme picks, every card in a section in one scroll, two per row. Front: which deck next. Then the adds (the 15, then the options), the
-   cuts (the 15, then more), the land version (10 nonbasics for 10 basics), the maybes in one grid, and a summary to
+   planeswalkers (the box's, then the most played in theme decks), tutors, Game Changers, wincons, the maybes in one grid, and a summary to
    copy back to Claude. Decisions are saved to the shared table (Firebase tables/t7q2xm4k-theme), so every phone
    sees them; a deck with no answers anywhere that Claude has locked in (theme/<slug>-review.json) starts from that.
    Controls sit bottom-left (the user is left-handed). Same tokens as the theme pages. */
@@ -112,7 +112,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
   <p class="sub" id="rs"></p>
   <div class="tally" id="tally"></div>
   <p class="sync" data-sync></p>
-  <div class="tabs" id="tabs"><button data-p="adds">Adds</button><button data-p="cuts">Cuts</button><button data-p="tutors">Tutors</button><button data-p="gcs" aria-label="Game Changers">GCs</button><button data-p="wins">Wincons</button><button data-p="maybes">Maybes</button><button data-p="sum">Done</button></div>
+  <div class="tabs" id="tabs"><button data-p="adds">Adds</button><button data-p="pws" aria-label="Planeswalkers">PWs</button><button data-p="tutors">Tutors</button><button data-p="gcs" aria-label="Game Changers">GCs</button><button data-p="wins">Wincons</button><button data-p="maybes">Maybes</button><button data-p="sum">Done</button></div>
   <div id="stage"></div>
 </main>
 <div class="foot" id="foot" hidden><button id="back" type="button">‹ Decks</button><button id="undo" type="button">Undo</button></div>
@@ -120,15 +120,18 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 <script>
 const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>Math.round(v*100)+'%';
-// Phases: adds (15), cuts (15) (the lands phase is off since Nov 30, 2026: the user dropped land swaps, and
-// theme/lands.md keeps the old land answers; PH.lands stays so old answers still read), then three lists with no target count (Nov 21,
+// Phases: adds (15), then planeswalkers (Dec 1, 2026, the user's ask: the box's own shown first, then the most played in
+// decks built this way, from theme_pws.py). The cuts left this page on Dec 1, 2026 (the user: they get their own carousel
+// later); their old c: answers stay on the table and final.html still reads them. The lands phase is off since Nov 30, 2026:
+// the user dropped land swaps, and theme/lands.md keeps the old land answers; PH.lands stays so old answers still read. Then three lists with no target count (Nov 21,
 // 2026): every tutor, Game Changer and alternate wincon in the deck's colors that isn't in the box (theme_extras.py),
 // most played with the commander first; then maybes (everything marked maybe) and the summary. x marks the extras.
-const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'cuts'},cuts:{p:'c:',k:'cuts',goal:15,word:'cut',next:'tutors'},lands:{p:'l:',k:'lands',goal:10,word:'land',next:'tutors'},
+const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'lands',goal:10,word:'land',next:'tutors'},
+  pws:{p:'p:',k:'pws',word:'planeswalker',next:'tutors',x:1,h:'Planeswalkers',what:'the planeswalkers most played in decks built this way'},
   tutors:{p:'t:',k:'tutors',word:'tutor',next:'gcs',x:1,h:'Tutors',what:'every tutor for a nonland card'},
   gcs:{p:'g:',k:'gcs',word:'Game Changer',next:'wins',x:1,h:'Game Changers',what:'every Game Changer'},
   wins:{p:'w:',k:'wins',word:'wincon',next:'maybes',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'}};
-let decks=[], D=null, S=null, phase='adds', pos={adds:0,cuts:0,lands:0,tutors:0,gcs:0,wins:0}, snap=[];
+let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0}, snap=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=s=>'theme-review-'+s;
 // Answers live on the shared table (Firebase, under tables/ like Commander Life), so they follow the user to any phone
@@ -173,9 +176,9 @@ const scroll=()=>!!D&&!PAGED.has(D.slug);
 // answers lock until it is reopened. fin lives beside d, so every phone sees it; the phone that finalized keeps a copy
 // until the queue sends it.
 const finOf=slug=>(remote&&remote[slug]&&remote[slug].fin)||store.get('theme-fin-'+slug)||null;
-const KIND={a:'Add',l:'Land',t:'Tutor',g:'Game Changer',w:'Wincon'};
+const KIND={a:'Add',l:'Land',p:'Planeswalker',t:'Tutor',g:'Game Changer',w:'Wincon'};
 function buyList(){const m={};
-  for(const p of ['adds','tutors','gcs','wins'])for(const x of list(p)){const v=S.d[PH[p].p+x.n];if(v!=='y'&&v!=='m')continue;
+  for(const p of ['adds','pws','tutors','gcs','wins'])for(const x of list(p)){const v=S.d[PH[p].p+x.n];if(v!=='y'&&v!=='m')continue;
     const o=m[x.n]||(m[x.n]={n:x.n,k:[],a:'m',usd:x.usd||null,url:x.url,img:x.img});o.k.push(KIND[PH[p].p[0]]);if(v==='y')o.a='y'}
   return Object.values(m).sort((a,b)=>(a.a===b.a?0:a.a==='y'?-1:1)||a.n.localeCompare(b.n))}
 const item=k=>{for(const p in PH){if(k.startsWith(PH[p].p)){return list(p).find(x=>PH[p].p+x.n===k)}}};
@@ -188,7 +191,7 @@ async function front(){
   $('decks').innerHTML=decks.map((d,i)=>{
     const s=answers(d.slug), c=s?count(s):null;
     const f=finOf(d.slug);
-    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?`In ${c.a.y}/15 · out ${c.c.y}/15${c.t.y+c.g.y+c.w.y?` · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
+    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
     return `<li><button class="deck${d.ready?'':' off'}" data-i="${i}"><img src="${E(d.img.replace('/normal/','/small/'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="t"><b>${E(d.name)}</b><span class="d">${E(d.cmd)}${d.direction?' · '+E(d.direction):''}</span><span class="st">${st}</span></span></button><div class="ask" id="ask${i}" hidden></div></li>`}).join('');
   scrollTo(0,0);
 }
@@ -210,7 +213,7 @@ async function open(d){
   if(!S){S={d:{},h:[]};   // no answers anywhere yet: start from the list Claude locked in, if there is one
     try{const r=await fetch(d.slug+'-review.json',{cache:'no-store'});if(r.ok){const L=await r.json();
       for(const [k,p,v] of [['in','a:','y'],['out','c:','y'],['lands','l:','y'],['maybe_in','a:','m'],['maybe_out','c:','m'],['maybe_lands','l:','m']])for(const n of L[k]||[])S.d[p+n]=v;
-      for(const p of ['adds','cuts','lands'])for(const x of list(p))if(!S.d[PH[p].p+x.n])S.d[PH[p].p+x.n]='n';   // the extras stay open
+      for(const p of ['adds','lands'])for(const x of list(p))if(!S.d[PH[p].p+x.n])S.d[PH[p].p+x.n]='n';   // the extras stay open
       const up={};for(const k in S.d)up[enc(k)]=S.d[k];send(d.slug+'/d',up)}}catch(e){}}
   D.name=d.name;const t=Object.keys(PH).reduce((n,p)=>n+list(p).length,0);
   if(!remote||!remote[d.slug]||remote[d.slug].t!==t)send(d.slug,{t});   // so a new phone's deck list can say how many are left
@@ -222,15 +225,16 @@ async function open(d){
   $('front').hidden=true;$('rev').hidden=false;$('foot').hidden=false;
 }
 function openFrom(p,from){const L=list(p);for(let i=from;i<L.length;i++)if(!S.d[PH[p].p+L[i].n])return i-i%2;return L.length}
-function count(s){const c={total:0};for(const p in PH)c[PH[p].p[0]]={y:0,m:0};for(const k in s.d){c.total++;const g=c[k[0]];if(g&&g[s.d[k]]!=null)g[s.d[k]]++}
+// Only answers on this page's lists count (old cut answers, c:, stay on the table but aren't shown here).
+function count(s){const c={total:0};for(const p in PH)c[PH[p].p[0]]={y:0,m:0};for(const k in s.d){const g=k[1]===':'&&c[k[0]];if(!g)continue;c.total++;if(g[s.d[k]]!=null)g[s.d[k]]++}
   c.m=Object.values(PH).reduce((n,P)=>n+(P.p==='l:'?0:c[P.p[0]].m),0);c.left=Math.max(0,(s.t||0)-c.total);return c}
 // Game Changers in the deck as answered so far: the box's, plus every yes (adds, lands, tutors, the GC tab) that is one.
-function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'altg'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}return n}
+function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptg'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}return n}
 function save(){S.p=phase;store.set(key(D.slug),S)}
-function go(p){if(p==='lands')p='tutors';phase=p;if(p==='maybes')snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k));save();render();scrollTo(0,0)}
+function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';phase=p;if(p==='maybes')snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k));save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
-  $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span class="${c.c.y>=15?'full':''}">Out ${c.c.y}/15</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
+  $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
 function render(){
   const c=count(S);tally(c);
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===phase);
@@ -240,7 +244,7 @@ function render(){
   if(F)setTimeout(()=>$('stage').insertAdjacentHTML('afterbegin',`<p class="where">✓ Finalized: answers locked. Reopen it on Done to change them.</p>`));
   if(phase==='maybes')return maybes();
   const P=PH[phase], L=list(phase), i=pos[phase];
-  const nextLabel={cuts:'On to the cuts',lands:'On to the lands',tutors:'On to the tutors',gcs:'On to the Game Changers',wins:'On to the wincons',maybes:'Go over the maybes'}[P.next];
+  const nextLabel={pws:'On to the planeswalkers',lands:'On to the lands',tutors:'On to the tutors',gcs:'On to the Game Changers',wins:'On to the wincons',maybes:'Go over the maybes'}[P.next];
   if(scroll())return all(P,L,nextLabel);
   if(i>=L.length){$('stage').innerHTML=`<p class="empty">That's every ${P.word}.</p><p style="text-align:center"><button class="pill" data-go="${P.next}">${nextLabel}</button></p>`;return}
   if(P.x)return extra(P,L,i,nextLabel);
@@ -266,11 +270,22 @@ function all(P,L,nextLabel){
   const head=(phase==='lands'?`<p class="where">Each replaces a basic (${E(D.basics||'')}).</p>`:'')
     +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in the box, most played with ${E(D.cmd.split(',')[0])} first.${box.length?' In the box: '+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
     +`<p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
+  if(P.k==='pws')return walkers(P,L,nextLabel);
   const top=P.x?[]:L.filter(x=>x.top), rest=P.x?L:L.filter(x=>!x.top);
   const lab=phase==='lands'?'The 10 picked':'The 15 picked';
   const body=L.length?`<div class="pair all">${top.length?`<p class="grp">${lab}</p>`:''}${top.map(x=>tile(x,P.p)).join('')}${top.length&&rest.length?`<p class="grp">More options (${rest.length})</p>`:''}${rest.map(x=>tile(x,P.p)).join('')}</div>`
     :`<p class="empty">None in these colors.</p>`;
   $('stage').innerHTML=head+body+`<p style="text-align:center;margin-top:18px"><button class="pill" data-go="${P.next}">${nextLabel} ›</button></p>`;
+}
+// Planeswalkers (Dec 1, 2026): the ones already in the deck first (no buttons, they're in), then the most played in decks
+// built this way, ranked like the adds (mean of the Archidekt and EDHREC theme shares; theme_pws.py).
+function walkers(P,L,nextLabel){
+  const have=D.pws_in||[], n=L.filter(x=>S.d[P.p+x.n]).length;
+  const head=`<p class="where">Already in the deck first, then the planeswalkers most played in the ${(D.pw_nd||0).toLocaleString()} Archidekt ${E(D.cmd.split(',')[0])} decks built this way and EDHREC's theme decks.</p>`
+    +`<p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
+  $('stage').innerHTML=head+`<div class="pair all"><p class="grp">Already in the deck (${have.length})</p>${have.length?have.map(x=>tile(x,'p:',true)).join(''):'<p class="where" style="grid-column:1/-1">None in the box.</p>'}`
+    +`<p class="grp">Most played in theme decks (${L.length})</p>${L.length?L.map(x=>tile(x,'p:')).join(''):'<p class="where" style="grid-column:1/-1">No planeswalker turns up in decks built this way.</p>'}</div>`
+    +`<p style="text-align:center;margin-top:18px"><button class="pill" data-go="${P.next}">${nextLabel} ›</button></p>`;
 }
 // Scroll view: after an answer, repaint that card's buttons and the counts, nothing else.
 function paintTile(k){const v=S.d[k]||'';
@@ -281,26 +296,28 @@ function paintTile(k){const v=S.d[k]||'';
 // Maybes: every card marked maybe when the tab opened, two to a row, so they can be settled in one place.
 function maybes(){
   if(!snap.length){$('stage').innerHTML=`<p class="empty">No maybes.</p><p style="text-align:center"><button class="pill" data-go="sum">See the summary</button></p>`;return}
-  const grp=[['Maybe in','a:'],['Maybe out','c:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:']];
+  const grp=[['Maybe in','a:'],['Maybe planeswalkers','p:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:']];
   $('stage').innerHTML=grp.map(([h,p])=>{const ks=snap.filter(k=>k.startsWith(p));return ks.length?`<h2>${h} (${ks.length})</h2><div class="pair">${ks.map(k=>tile(item(k),p)).join('')}</div>`:''}).join('')
     +`<p style="text-align:center;margin-top:16px"><button class="pill" data-go="sum">See the summary</button></p>`;
 }
 // Mana cost as Scryfall's symbols, right-aligned on the name line (the user's ask, Nov 24, 2026).
 function manaCost(s){return s?'<span class="mc" title="'+s+'">'+s.split(' // ').map(h=>(h.match(/\{[^}]+\}/g)||[]).map(t=>'<img src="https://svgs.scryfall.io/card-symbols/'+t.slice(1,-1).replace(/\//g,'')+'.svg" alt="'+t+'" draggable="false">').join('')).join('<b>//</b>')+'</span>':''}
-function tile(x,P){
-  const v=S.d[P+x.n]||'', add=P!=='c:', ex='tgw'.includes(P[0]);
+function tile(x,P,have){
+  const v=have?'':S.d[P+x.n]||'', add=P!=='c:', ex='tgw'.includes(P[0]), pw=P==='p:';
   // One line of what it does, one of numbers: play share (theme decks, or all of the commander's for the extras), guides, price.
   // Price sits right-aligned on the name line (the user's ask, Nov 24, 2026).
   const $p=x.usd?'$'+x.usd.toFixed(x.usd<10?2:0):'';
-  const info=ex?`<span class="job">${E(x.job)}</span><span class="num">${x.e?pct(x.e):'<5%'} of ${E(D.cmd.split(',')[0])} decks</span>`
+  const info=pw?`<span class="job">${E(x.job)}</span>`+(have?'':`<span class="num">${pct(x.a)} of theme decks · EDHREC ${pct(x.b)}</span>`)
+    :ex?`<span class="job">${E(x.job)}</span><span class="num">${x.e?pct(x.e):'<5%'} of ${E(D.cmd.split(',')[0])} decks</span>`
     :add?`<span class="job">${E(x.job)}</span><span class="num">${pct(x.a)} of theme decks${x.src.length?' · '+x.src.length+' guide'+(x.src.length>1?'s':''):''}</span>`
     :`<span class="job">Cut by ${pct(x.out)} of theme decks</span>`;
   // Chips: where the card already stands, what in the deck it ties to (the theme test it passes), and GC.
-  const chips=(ex?[x.pick?'<i class="top">In the 15</i>':'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc&&P!=='g:'?'<i class="gc">GC</i>':'']
+  const chips=(pw?[have?`<i class="top">${x.cmd?'Commander':'In the deck'}</i>`:'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc?'<i class="gc">GC</i>':'']
+    :ex?[x.pick?'<i class="top">In the 15</i>':'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc&&P!=='g:'?'<i class="gc">GC</i>':'']
     :[x.top?`<i class="top">${P==='l:'?'In the 10':'In the 15'}</i>`:'',P==='l:'&&x.theme?'<i class="top">On theme</i>':'',x.gc?'<i class="gc">GC</i>':'']).join('');
-  return `<div class="card ${v}" data-k="${E(P+x.n)}"><button class="zb" type="button" aria-label="Zoom ${E(x.n)}"><img src="${E(x.img)}" alt="${E(x.n)}" referrerpolicy="no-referrer"${scroll()?' loading="lazy"':''}></button>
+  return `<div class="card ${v}"${have?` data-have="${E(x.n)}"`:` data-k="${E(P+x.n)}"`}><button class="zb" type="button" aria-label="Zoom ${E(x.n)}"><img src="${E(x.img)}" alt="${E(x.n)}" referrerpolicy="no-referrer"${scroll()?' loading="lazy"':''}></button>
     <span class="nl"><span class="nm">${E(x.n)}</span><span class="rt">${manaCost(x.mc)}${$p?`<span class="pr">${$p}</span>`:''}</span></span>${info}${chips?`<span class="chips">${chips}</span>`:''}
-    <div class="yn">${btn('y','Yes',v)}${btn('m','Maybe',v)}${btn('n','No',v)}</div></div>`;
+    ${have?'':`<div class="yn">${btn('y','Yes',v)}${btn('m','Maybe',v)}${btn('n','No',v)}</div>`}</div>`;
 }
 const btn=(c,l,v)=>`<button class="${c}" data-v="${c}" aria-pressed="${v===c}">${l}</button>`;
 
@@ -315,7 +332,8 @@ function decide(k,v){
   if(done){const pr=$('pair');if(pr)pr.classList.add('fade');setTimeout(()=>{pos[phase]=Math.max(pos[phase],openFrom(phase,i+2));render();scrollTo(0,0)},260)}
 }
 $('undo').onclick=()=>{if(finOf(D.slug))return;const h=S.h.pop();if(!h)return;const [k,prev]=h;if(prev)S.d[k]=prev;else delete S.d[k];send(D.slug+'/d',{[enc(k)]:prev||null});
-  const p=Object.keys(PH).find(p=>k.startsWith(PH[p].p)),ix=list(p).findIndex(x=>PH[p].p+x.n===k), was=phase;
+  const p=Object.keys(PH).find(p=>k.startsWith(PH[p].p));if(!p){save();render();return}
+  const ix=list(p).findIndex(x=>PH[p].p+x.n===k), was=phase;
   if(PH[phase]){phase=p;pos[p]=ix-ix%2}save();
   if(scroll()&&PH[phase]&&was===p&&document.querySelector('#stage .card')){paintTile(k);return}
   render();
@@ -325,33 +343,33 @@ $('back').onclick=()=>{if(D)save();D=null;front()};
 function summary(c){
   const row=(x,P)=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
   const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v);
-  const ai=grp('adds','y'),co=grp('cuts','y'),li=grp('lands','y'),am=grp('adds','m'),cm=grp('cuts','m'),lm=grp('lands','m');
+  const ai=grp('adds','y'),am=grp('adds','m'),pi=grp('pws','y'),pm=grp('pws','m');
   const ti=grp('tutors','y'),gi=grp('gcs','y'),wi=grp('wins','y'),tm=grp('tutors','m'),gm=grp('gcs','m'),wm=grp('wins','m'),gset=gcIn();
   const unseen=p=>list(p).filter(x=>x.top&&!S.d[PH[p].p+x.n]).length;
   const msgs=[];
-  if(c.a.y!==c.c.y)msgs.push(`${c.a.y} in, ${c.c.y} out: should match.`);
-  if(unseen('adds')||unseen('cuts'))msgs.push(`Unseen: ${unseen('adds')} adds, ${unseen('cuts')} cuts.`);
+  if(unseen('adds'))msgs.push(`Unseen: ${unseen('adds')} of the 15 adds.`);
   if(gset.size>3)msgs.push(`${gset.size} GCs (${[...gset].join(', ')}): Bracket 3 allows 3.`);
-  if(c.t.y+c.g.y+c.w.y)msgs.push(`Each yes on a tutor, GC or wincon needs its own cut.`);
+  if(c.p.y+c.t.y+c.g.y+c.w.y)msgs.push(`Each yes on a planeswalker, tutor, GC or wincon needs its own cut.`);
   if(c.m)msgs.push(`${c.m} maybe${c.m>1?'s':''} open.`);
   const L=a=>a.map(x=>x.n).join('; ');
-  const text=`Theme picks reviewed: ${D.name} (${D.direction})\nIN (${ai.length}): ${L(ai)||'none'}\nOUT (${co.length}): ${L(co)||'none'}`
+  const text=`Theme picks reviewed: ${D.name} (${D.direction})\nIN (${ai.length}): ${L(ai)||'none'}\nPLANESWALKERS (${pi.length}): ${L(pi)||'none'}`
     +`\nTUTORS (${ti.length}): ${L(ti)||'none'}\nGAME CHANGERS (${gi.length}): ${L(gi)||'none'}\nWINCONS (${wi.length}): ${L(wi)||'none'}`
-    +(am.length?`\nMAYBE IN (${am.length}): ${L(am)}`:'')+(cm.length?`\nMAYBE OUT (${cm.length}): ${L(cm)}`:'')
+    +(am.length?`\nMAYBE IN (${am.length}): ${L(am)}`:'')+(pm.length?`\nMAYBE PLANESWALKERS (${pm.length}): ${L(pm)}`:'')
     +(tm.length?`\nMAYBE TUTORS (${tm.length}): ${L(tm)}`:'')+(gm.length?`\nMAYBE GAME CHANGERS (${gm.length}): ${L(gm)}`:'')+(wm.length?`\nMAYBE WINCONS (${wm.length}): ${L(wm)}`:'');
-  const F=finOf(D.slug), buy=buyList(), by=t=>buy.filter(x=>x.k.includes(t)).length, left=unseen('adds')+unseen('cuts');
+  const F=finOf(D.slug), buy=buyList(), by=t=>buy.filter(x=>x.k.includes(t)).length, left=unseen('adds');
   const cost=buy.reduce((t,x)=>t+(x.usd||0),0), ny=buy.filter(x=>x.a==='y').length;
   const finBox=F?`<div class="fin done"><h2>✓ Finalized ${E(new Date(F.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</h2><p>${Object.keys(F.cards||{}).length} cards on the buy list for ${E(D.name)}. Answers are locked.</p><p><a class="pill" href="../buylist.html#${E(D.slug)}" style="text-decoration:none;display:inline-block">Buy list ›</a> <button class="pill ghost" id="reopen">Reopen</button></p></div>`
     :`<div class="fin"><h2>Next: Final review</h2><p>${left?`Answer the rest of the picks first (${left} left), then bring`:'Bring'} the shortlist down in Final review, one card at a time: 15 adds, 2 tutors, 1 Game Changer and 1 infinite combo, and the cuts to match. Finalize is there.</p><p><a class="pill" href="final.html" style="text-decoration:none;display:inline-block">Final review ›</a></p></div>`;
-  $('stage').innerHTML=finBox+(msgs.length?msgs.map(m=>`<p class="warn">${E(m)}</p>`).join(''):`<p class="ok">${c.a.y} in, ${c.c.y} out, ${c.t.y} tutors, ${c.g.y} Game Changers, ${c.w.y} wincons. All settled.</p>`)
+  $('stage').innerHTML=finBox+(msgs.length?msgs.map(m=>`<p class="warn">${E(m)}</p>`).join(''):`<p class="ok">${c.a.y} in, ${c.p.y} planeswalkers, ${c.t.y} tutors, ${c.g.y} Game Changers, ${c.w.y} wincons. All settled.</p>`)
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`
-    +[['In',ai,'a:'],['Out',co,'c:'],['Tutors',ti,'t:'],['Game Changers',gi,'g:'],['Wincons',wi,'w:'],['Maybe in',am,'a:'],['Maybe out',cm,'c:'],['Maybe tutors',tm,'t:'],['Maybe Game Changers',gm,'g:'],['Maybe wincons',wm,'w:']].filter(g=>g[1].length||!g[0].startsWith('Maybe'))
+    +[['In',ai,'a:'],['Planeswalkers',pi,'p:'],['Tutors',ti,'t:'],['Game Changers',gi,'g:'],['Wincons',wi,'w:'],['Maybe in',am,'a:'],['Maybe planeswalkers',pm,'p:'],['Maybe tutors',tm,'t:'],['Maybe Game Changers',gm,'g:'],['Maybe wincons',wm,'w:']].filter(g=>g[1].length||!g[0].startsWith('Maybe'))
       .map(([h,Ls,P])=>`<h2>${h} (${Ls.length})</h2><ul class="rows">${Ls.map(x=>row(x,P)).join('')||'<li><span class="st">none yet</span></li>'}</ul>`).join('')
     +`<h2>Start over</h2><p><button class="pill ghost" id="reset">Clear this deck's answers</button></p>`;
 }
 document.addEventListener('click',e=>{
   if($('rev').hidden)return;
-  const z=e.target.closest('.zb');if(z){const k=z.closest('[data-k]').dataset.k;zoom(item(k),k[0]);return}
+  const z=e.target.closest('.zb');if(z){const h=z.closest('[data-have]');if(h){zoom((D.pws_in||[]).find(x=>x.n===h.dataset.have),'h');return}
+    const k=z.closest('[data-k]').dataset.k;zoom(item(k),k[0]);return}
   const v=e.target.closest('[data-v]');if(v){decide(v.closest('[data-k]').dataset.k,v.dataset.v);return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const t=e.target.closest('#tabs button');if(t){go(t.dataset.p);return}
@@ -359,7 +377,7 @@ document.addEventListener('click',e=>{
   const fz=e.target.closest('#finalize');
   if(fz){if(!fz.dataset.sure){fz.dataset.sure=1;fz.textContent='Tap again to finalize';return}
     const cards={};for(const x of buyList())cards[enc(x.n)]=x;
-    const F={at:Date.now(),deck:D.name,cmd:D.cmd,direction:D.direction,cards,out:list('cuts').filter(x=>S.d['c:'+x.n]==='y').map(x=>x.n)};
+    const F={at:Date.now(),deck:D.name,cmd:D.cmd,direction:D.direction,cards,out:(D.cuts||[]).filter(x=>S.d['c:'+x.n]==='y').map(x=>x.n)};
     store.set('theme-fin-'+D.slug,F);if(remote)(remote[D.slug]=remote[D.slug]||{}).fin=F;send(D.slug,{fin:F});render();return}
   const ro=e.target.closest('#reopen');
   if(ro){if(!ro.dataset.sure){ro.dataset.sure=1;ro.textContent='Tap again: takes it off the buy list';return}
@@ -370,7 +388,9 @@ function zoom(x,p){const Z=$('zoom');Z.querySelector('img').src=x.img;Z.querySel
   const add='a' in x;
   // The zoom holds the detail the tiles leave out: both shares, which guides add it, and what the card ties to.
   const cmd=D.cmd.split(',')[0];
-  Z.querySelector('p').innerHTML=E('tgw'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
+  Z.querySelector('p').innerHTML=E(p==='h'?`${x.job}. ${x.cmd?'The commander.':'Already in the deck.'}`+(x.theme?` Fits the theme: ${x.theme}.`:'')
+    :p==='p'?`${x.job}. ${pct(x.a)} of ${(D.pw_nd||0).toLocaleString()} Archidekt ${cmd} decks built this way, ${pct(x.b)} of EDHREC's theme decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
+    :'tgw'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
     :add?`${x.job}. ${pct(x.a)} of ${D.nd.toLocaleString()} Archidekt theme decks, ${pct(x.b)} of EDHREC's ${D.edn.toLocaleString()}. `+(x.src.length?'Guides: '+x.src.join(', ')+'.':'No guide adds it.')
     :`Cut by ${pct(x.out)} of ${D.nd.toLocaleString()} Archidekt theme decks; EDHREC cut ${pct(x.ed)}.`)+`<br><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.n)} on Scryfall (text, prices) ↗</a>`;
   Z.classList.add('on')}

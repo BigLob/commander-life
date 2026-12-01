@@ -7,7 +7,10 @@ Archidekt's search (/api/decks/v3/?commanderName=...) stops at 1,000 results per
 four ways (by update and creation date, each both ways) and the ids merged; decks without the commander are dropped later. Each deck is then read from /api/decks/<id>/. Only cards in
 categories that count toward the deck are kept (not Maybeboard, Sideboard or a "Cuts" pile). Output: a list of
 {id, name, bracket, updated, cards: [names]}. Re-running resumes: decks already in <out.json> are not fetched again.
-Theorycrafted decks are kept (most upgrade lists are); a deck must have 90 to 110 cards to be used later."""
+Theorycrafted decks are kept (most upgrade lists are); a deck must have 90 to 110 cards to be used later.
+
+ARCHIDEKT_ORDERS=-updatedAt takes only the 1,000 most recently updated decks (theme_pws.py's sample, Dec 1, 2026),
+a few minutes per commander instead of twenty."""
 import json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -26,7 +29,7 @@ def get(url, tries=6):
 
 def ids():
     found = {}
-    for order in ('-updatedAt', 'updatedAt', '-createdAt', 'createdAt'):
+    for order in (os.environ.get('ARCHIDEKT_ORDERS') or '-updatedAt,updatedAt,-createdAt,createdAt').split(','):
         page = 1
         while True:
             q = urllib.parse.urlencode({'commanderName': CMD, 'page': page, 'orderBy': order, 'deckFormat': 3})
