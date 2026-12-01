@@ -132,9 +132,9 @@ const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'
   tutors:{p:'t:',k:'tutors',word:'tutor',next:'gcs',x:1,h:'Tutors',what:'every tutor for a nonland card'},
   gcs:{p:'g:',k:'gcs',word:'Game Changer',next:'wins',x:1,h:'Game Changers',what:'every Game Changer'},
   wins:{p:'w:',k:'wins',word:'wincon',next:'maybes',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'},
-  // An average-deck entry (Sheoldred, Dec 1, 2026; theme_avg.py) has only these two, then maybes and the summary.
-  avg:{p:'v:',k:'avg',word:'card',next:'more'},more:{p:'o:',k:'more',word:'option',next:'maybes'}};
-const tabsFor=()=>D&&D.avg?['avg','more','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
+  // An average-deck entry (Sheoldred, Dec 1, 2026; theme_avg.py) has these two in place of the adds, then the same tabs.
+  avg:{p:'v:',k:'avg',word:'card',next:'more'},more:{p:'o:',k:'more',word:'option',next:'pws'}};
+const tabsFor=()=>D&&D.avg?['avg','more','pws','tutors','gcs','wins','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
 let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0,avg:0,more:0}, snap=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=s=>'theme-review-'+s;
@@ -195,7 +195,7 @@ async function front(){
   $('decks').innerHTML=decks.map((d,i)=>{
     const s=answers(d.slug), c=s?count(s):null;
     const f=finOf(d.slug);
-    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`Average deck ${c.v.y} yes · options ${c.o.y} yes · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
+    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`Average deck ${c.v.y} yes · options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
     return `<li><button class="deck${d.ready?'':' off'}" data-i="${i}"><img src="${E(d.img.replace('/normal/','/small/'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="t"><b>${E(d.name)}</b><span class="d">${E(d.cmd)}${d.direction?' · '+E(d.direction):''}</span><span class="st">${st}</span></span></button><div class="ask" id="ask${i}" hidden></div></li>`}).join('');
   scrollTo(0,0);
 }
@@ -234,12 +234,12 @@ function openFrom(p,from){const L=list(p);for(let i=from;i<L.length;i++)if(!S.d[
 function count(s){const c={total:0};for(const p in PH)c[PH[p].p[0]]={y:0,m:0};for(const k in s.d){const g=k[1]===':'&&c[k[0]];if(!g)continue;c.total++;if(g[s.d[k]]!=null)g[s.d[k]]++}
   c.m=Object.values(PH).reduce((n,P)=>n+(P.p==='l:'?0:c[P.p[0]].m),0);c.left=Math.max(0,(s.t||0)-c.total);return c}
 // Game Changers in the deck as answered so far: the box's, plus every yes (adds, lands, tutors, the GC tab) that is one.
-function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptgvo'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}return n}
+function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptgvo'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}if(D.avg)for(const x of D.avg)if(S.d['v:'+x.n]==='n')n.delete(x.n);return n}
 function save(){S.p=phase;store.set(key(D.slug),S)}
 function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes')snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k));save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
-  if(D.avg){$('tally').innerHTML=`<span>Average deck ${c.v.y} yes</span><span>Options ${c.o.y} yes</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Maybe ${c.m}</span>`;return}
+  if(D.avg){$('tally').innerHTML=`<span>Average deck ${c.v.y} yes</span><span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
   $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
 function render(){
   const c=count(S);tally(c);
@@ -274,9 +274,9 @@ function extra(P,L,i,nextLabel){
 function all(P,L,nextLabel){
   const box=P.x?D['box_'+P.k]||[]:[], g=gcIn(), n=L.filter(x=>S.d[P.p+x.n]).length;
   const head=(phase==='lands'?`<p class="where">Each replaces a basic (${E(D.basics||'')}).</p>`:'')
-    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in the box, most played with ${E(D.cmd.split(',')[0])} first.${box.length?' In the box: '+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
+    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in the ${D.avg?'average deck':'box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?' In the average deck: ':' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
     +`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`;
-  if(D.avg)return averaged(L,nextLabel,head);
+  if(D.avg&&!P.x)return averaged(L,nextLabel,`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`);
   if(P.k==='pws')return walkers(P,L,nextLabel);
   const top=P.x?[]:L.filter(x=>x.top), rest=P.x?L:L.filter(x=>!x.top);
   const lab=phase==='lands'?'The 10 picked':'The 15 picked';
@@ -296,10 +296,11 @@ function averaged(L,nextLabel,head){
 // built this way, ranked like the adds (mean of the Archidekt and EDHREC theme shares; theme_pws.py).
 function walkers(P,L,nextLabel){
   const have=D.pws_in||[], n=L.filter(x=>S.d[P.p+x.n]).length;
-  const head=`<p class="where">Already in the deck first, then the planeswalkers most played in the ${(D.pw_nd||0).toLocaleString()} Archidekt ${E(D.cmd.split(',')[0])} decks built this way and EDHREC's theme decks.</p>`
+  let head=`<p class="where">Already in the deck first, then the planeswalkers most played in the ${(D.pw_nd||0).toLocaleString()} Archidekt ${E(D.cmd.split(',')[0])} decks built this way and EDHREC's theme decks.</p>`
     +`<p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
-  $('stage').innerHTML=head+`<div class="pair all"><p class="grp">Already in the deck (${have.length})</p>${have.length?have.map(x=>tile(x,'p:',true)).join(''):'<p class="where" style="grid-column:1/-1">None in the box.</p>'}`
-    +`<p class="grp">Most played in theme decks (${L.length})</p>${L.length?L.map(x=>tile(x,'p:')).join(''):'<p class="where" style="grid-column:1/-1">No planeswalker turns up in decks built this way.</p>'}</div>`
+  if(D.avg)head=`<p class="where">Already in the average deck first, then the planeswalkers most played in ${E(D.cmd.split(',')[0])} decks on EDHREC.</p><p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
+  $('stage').innerHTML=head+`<div class="pair all"><p class="grp">Already in the deck (${have.length})</p>${have.length?have.map(x=>tile(x,'p:',true)).join(''):`<p class="where" style="grid-column:1/-1">None in the ${D.avg?'average deck':'box'}.</p>`}`
+    +`<p class="grp">Most played in ${D.avg?'its':'theme'} decks (${L.length})</p>${L.length?L.map(x=>tile(x,'p:')).join(''):'<p class="where" style="grid-column:1/-1">No planeswalker turns up in decks built this way.</p>'}</div>`
     +`<p style="text-align:center;margin-top:18px"><button class="pill" data-go="${P.next}">${nextLabel} ›</button></p>`;
 }
 // Scroll view: after an answer, repaint that card's buttons and the counts, nothing else.
@@ -322,7 +323,8 @@ function tile(x,P,have){
   // One line of what it does, one of numbers: play share (theme decks, or all of the commander's for the extras), guides, price.
   // Price sits right-aligned on the name line (the user's ask, Nov 24, 2026).
   const $p=x.usd?'$'+x.usd.toFixed(x.usd<10?2:0):'';
-  const info=av?`<span class="job">${E(x.job)}${x.q>1?' ×'+x.q:''}</span>`+(x.e!=null&&!x.have?`<span class="num">${pct(x.e)} of decks · synergy ${x.sy>0?'+':''}${Math.round(x.sy*100)}%</span>`:'')
+  const info=pw&&D.avg?`<span class="job">${E(x.job)}</span>`+(have?'':`<span class="num">${pct(x.e)} of ${E(D.cmd.split(',')[0])} decks</span>`)
+    :av?`<span class="job">${E(x.job)}${x.q>1?' ×'+x.q:''}</span>`+(x.e!=null&&!x.have?`<span class="num">${pct(x.e)} of decks · synergy ${x.sy>0?'+':''}${Math.round(x.sy*100)}%</span>`:'')
     :pw?`<span class="job">${E(x.job)}</span>`+(have?'':`<span class="num">${pct(x.a)} of theme decks · EDHREC ${pct(x.b)}</span>`)
     :ex?`<span class="job">${E(x.job)}</span><span class="num">${x.e?pct(x.e):'<5%'} of ${E(D.cmd.split(',')[0])} decks</span>`
     :add?`<span class="job">${E(x.job)}</span><span class="num">${pct(x.a)} of theme decks${x.src.length?' · '+x.src.length+' guide'+(x.src.length>1?'s':''):''}</span>`
@@ -330,7 +332,7 @@ function tile(x,P,have){
   // Chips: where the card already stands, what in the deck it ties to (the theme test it passes), and GC.
   const chips=(av?[have?`<i class="top">${x.job==='Commander'?'Commander':'In the deck'}</i>`:'',x.gc?'<i class="gc">GC</i>':'',x.legal?'':'<i class="gc">Not Commander-legal</i>']
     :pw?[have?`<i class="top">${x.cmd?'Commander':'In the deck'}</i>`:'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc?'<i class="gc">GC</i>':'']
-    :ex?[x.pick?'<i class="top">In the 15</i>':'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc&&P!=='g:'?'<i class="gc">GC</i>':'']
+    :ex?[x.pick?`<i class="top">${D.avg?'In More options':'In the 15'}</i>`:'',x.theme?`<i class="top">Fits: ${E(x.theme)}</i>`:'',x.gc&&P!=='g:'?'<i class="gc">GC</i>':'']
     :[x.top?`<i class="top">${P==='l:'?'In the 10':'In the 15'}</i>`:'',P==='l:'&&x.theme?'<i class="top">On theme</i>':'',x.gc?'<i class="gc">GC</i>':'']).join('');
   return `<div class="card ${v}"${have?` data-have="${E(x.n)}"`:` data-k="${E(P+x.n)}"`}><button class="zb" type="button" aria-label="Zoom ${E(x.n)}"><img src="${E(x.img)}" alt="${E(x.n)}" referrerpolicy="no-referrer"${scroll()?' loading="lazy"':''}></button>
     <span class="nl"><span class="nm">${E(x.n)}</span><span class="rt">${manaCost(x.mc)}${$p?`<span class="pr">${$p}</span>`:''}</span></span>${info}${chips?`<span class="chips">${chips}</span>`:''}
@@ -385,10 +387,11 @@ function summary(c){
     +`<h2>Start over</h2><p><button class="pill ghost" id="reset">Clear this deck's answers</button></p>`;
 }
 function avgSummary(c){
-  const row=x=>{const P=D.avg.includes(x)?'v:':'o:';return `<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`};
-  const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v), g=gcIn();
-  const sets=[['Average deck: yes',grp('avg','y')],['More options: yes',grp('more','y')],['Average deck: no',grp('avg','n')],['Maybe',[...grp('avg','m'),...grp('more','m')]]];
-  const text=`Reviewed: ${D.name} (${D.direction})`+sets.map(([h,L])=>`\n${h.toUpperCase()} (${L.length}): ${L.map(x=>x.n).join('; ')||'none'}`).join('');
+  const row=([x,P])=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
+  const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v).map(x=>[x,PH[p].p]), g=gcIn();
+  const sets=[['Average deck: yes',grp('avg','y')],['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
+    ['Average deck: no',grp('avg','n')],['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
+  const text=`Reviewed: ${D.name} (${D.direction})`+sets.map(([h,L])=>`\n${h.toUpperCase()} (${L.length}): ${L.map(([x])=>x.n).join('; ')||'none'}`).join('');
   $('stage').innerHTML=(g.size>3?`<p class="warn">${g.size} GCs (${E([...g].join(', '))}): Bracket 3 allows 3.</p>`:'')
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`
     +sets.map(([h,L])=>`<h2>${h} (${L.length})</h2><ul class="rows">${L.map(row).join('')||'<li><span class="st">none yet</span></li>'}</ul>`).join('')
@@ -417,6 +420,7 @@ function zoom(x,p){const Z=$('zoom');Z.querySelector('img').src=x.img;Z.querySel
   // The zoom holds the detail the tiles leave out: both shares, which guides add it, and what the card ties to.
   const cmd=D.cmd.split(',')[0];
   Z.querySelector('p').innerHTML=E('vo'.includes(p)?`${x.job}.`+(x.e!=null?` ${pct(x.e)} of ${D.decks.toLocaleString()} ${cmd} decks.`:'')+(x.gc?' Game Changer.':''):p==='h'?`${x.job}. ${x.cmd?'The commander.':'Already in the deck.'}`+(x.theme?` Fits the theme: ${x.theme}.`:'')
+    :p==='p'&&D.avg?`${x.job}. ${pct(x.e)} of EDHREC's ${D.cedn.toLocaleString()} ${cmd} decks.`+(x.gc?' Game Changer.':'')
     :p==='p'?`${x.job}. ${pct(x.a)} of ${(D.pw_nd||0).toLocaleString()} Archidekt ${cmd} decks built this way, ${pct(x.b)} of EDHREC's theme decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
     :'tgw'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
     :add?`${x.job}. ${pct(x.a)} of ${D.nd.toLocaleString()} Archidekt theme decks, ${pct(x.b)} of EDHREC's ${D.edn.toLocaleString()}. `+(x.src.length?'Guides: '+x.src.join(', ')+'.':'No guide adds it.')
