@@ -126,5 +126,14 @@
 "img": "https://cards.scryfall.io/normal/front/1/7/1785cf85-1ac0-4246-9b89-1a8221a8e1b2.jpg?1783926835",
 "direction": "All Squirrels with Chatterfang",
 "ready": true
+},
+{
+"slug": "sheoldred",
+"name": "Sheoldred",
+"cmd": "Sheoldred, the Apocalypse",
+"img": "https://cards.scryfall.io/normal/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
+"direction": "Average deck and more options",
+"ready": true,
+"avg": true
 }
 ]

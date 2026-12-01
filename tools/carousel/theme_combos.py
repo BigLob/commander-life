@@ -95,5 +95,6 @@ def run(slug):
 if __name__ == '__main__':
     slugs = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'theme', '*.json'))
                                    if re.fullmatch(r'[a-z-]+', os.path.basename(p)[:-5]) and os.path.basename(p) != 'index.json'
-                                   and not p.endswith(('-review.json', '-combos.json')))
+                                   and not p.endswith(('-review.json', '-combos.json'))
+                                   and os.path.basename(p)[:-5] != 'sheoldred')   # an average-deck entry, no theme picks
     for s in slugs: run(s)

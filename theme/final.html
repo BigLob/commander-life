@@ -164,7 +164,7 @@ async function front(){
   $('rev').hidden=true;$('sum').hidden=true;$('front').hidden=false;
   if(!decks.length){try{decks=await (await fetch('index.json',{cache:'no-store'})).json()}catch(e){$('decks').innerHTML='<li class="st">Couldn\'t load the deck list.</li>';return}}
   await pull();
-  $('decks').innerHTML=decks.filter(d=>d.ready).map(d=>{
+  $('decks').innerHTML=decks.filter(d=>d.ready&&!d.avg).map(d=>{
     const r1=r1Of(d.slug), n=Object.keys(r1).filter(k=>'atgwc'.includes(k[0])&&(r1[k]==='y'||r1[k]==='m')).length, f=finOf(d.slug), x=Object.keys(stateOf(d.slug).x).length;
     const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`
       :n?`${n} cards on the shortlist${x?` · ${x} dropped`:''}`:'Nothing on the shortlist yet: start in Approve theme picks';

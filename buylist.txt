@@ -45,25 +45,6 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-11-20 | Verdant Catacombs (Commander-legal) | any printing, about $29.79 | proxy | Squirreled Away (Chatterfang) | to get (land, yes)
 2026-11-20 | Yavimaya, Cradle of Growth (Commander-legal) | any printing, about $13.63 | proxy | Squirreled Away (Chatterfang) | to get (land, yes)
 
-# Colorless staples: 5 copies each of the favorites picked on staples/ on 2026-11-20 (read from the shared table)
-2026-11-20 | Swiftfoot Boots x5 (colorless, Commander-legal) | any printing, about $1.59 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Lightning Greaves x5 (colorless, Commander-legal) | any printing, about $3.29 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Rogue's Passage x5 (colorless, Commander-legal) | any printing, about $0.31 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Herald's Horn x5 (colorless, Commander-legal) | any printing, about $1.49 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Cavern of Souls x5 (colorless, Commander-legal) | any printing, about $47.59 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Foundry Inspector x5 (colorless, Commander-legal) | any printing, about $0.37 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Secluded Courtyard x5 (colorless, Commander-legal) | any printing, about $0.34 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Mystic Forge x5 (colorless, Commander-legal) | any printing, about $3.54 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Unwinding Clock x5 (colorless, Commander-legal) | any printing, about $5.14 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Panharmonicon x5 (colorless, Commander-legal) | any printing, about $6.32 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Urza's Incubator x5 (colorless, Commander-legal) | any printing, about $21.36 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Inventors' Fair x5 (colorless, Commander-legal) | any printing, about $14.32 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Karn's Bastion x5 (colorless, Commander-legal) | any printing, about $3.52 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Myriad Landscape x5 (colorless, Commander-legal) | any printing, about $0.31 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Crucible of Worlds x5 (colorless, Commander-legal) | any printing, about $26.26 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Jhoira's Familiar x5 (colorless, Commander-legal) | any printing, about $2.42 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | Nykthos, Shrine to Nyx x5 (colorless, Commander-legal) | any printing, about $48.07 each | proxy | any deck (colorless staple) | to get
-2026-11-20 | The Grey Havens x5 (colorless, Commander-legal) | any printing, about $0.32 each | proxy | any deck (colorless staple) | to get
 
 # Secret Lair Dandân Deck (Wizards' decklist, Mar 15, 2026; 80 cards for a two-player shared-library format)
 2026-11-23 | Secret Lair Dandân Deck (80 cards, $99.99 at MagicSecretLair.com; may be sold out) | exact printings, all set SLD: borderless foils: Dandân x5 #2138 and x5 #2139, Island x5 each #2144 #2145 #2146 #2147, Memory Lapse x8 #2142, Accumulated Knowledge x4 #2140, Magical Hack x2 #2141, Mystic Sanctuary x2 #2143; retro-frame nonfoils x2 each: Brainstorm #2148, Capture of Jingzhou #2149, Chart a Course #2150, Control Magic #2151, Crystal Spray #2152, Day's Undoing #2153, Mental Note #2154, Metamorphose #2155, Predict #2156, Telling Time #2157, Unsubstantiate #2158, Halimar Depths #2159, Haunted Fengraf #2160, Lonely Sandbar #2161, Remote Isle #2162, The Surgical Bay #2163, Svyelunite Temple #2164 | real or proxy | Dandân (two-player format) | to get
