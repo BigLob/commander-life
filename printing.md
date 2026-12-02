@@ -1,0 +1,104 @@
+# Printing proxies: buy, proxy at a shop, or print at home
+
+Reference for the proxy-printing decision, started Dec 2, 2026. Numbers are as of that day; rerun
+`python tools/buy_or_proxy.py [cutoff] [file]` for current counts (defaults: $0.50, `buylist.txt`; pass
+`buylist-cubes.txt` for the cubes).
+
+## The print shop quote
+
+Legacy Print Group (Richardson, TX), estimate **#22446**, Dec 2, 2026. COD, prices before sales tax
+(8.25% in Richardson). Cards 2.5 × 3.5 in, color on the front only (blank backs).
+
+| Order (as quoted: "set of 500 originals") | 14 pt C1S cardstock | 100# Gloss Book |
+|---|---|---|
+| 1 set (500 cards) | $168.28 (36.5¢ a card with tax) | $155.86 (33.8¢) |
+| 2 sets (1,000) | $201.16 (21.8¢) | $184.63 (20.0¢) |
+| 3 sets (1,500) | $226.32 (16.3¢) | $206.60 (14.9¢) |
+
+- An "original" is one distinct image. The 1/2/3 rows are almost surely 1, 2 or 3 copies of every image; the
+  quote doesn't say so outright.
+- 14 pt C1S is stiff card stock (a real Magic card is about 12 pt), coated on the printed face. Works as a card on
+  its own. 100# Gloss Book is thin magazine-like paper, only for sleeving in front of a real card. The cardstock
+  costs only $12 to $20 more, so it's the pick.
+- Each extra set is cheap (about 5 to 7¢ a card), so most of the cost looks like setup and file handling.
+- The sales rep quoted 500 *unique* cards, which isn't what we need (see "What to ask the shop").
+
+## Buy or proxy: the cutoff
+
+Buy a card when it costs less than a proxy; proxy it when it costs more. On paper that line is the shop's
+33 to 36¢, but real cards are worth a little more (real back, feel, resale), and cheap singles carry shipping
+(about $1 per seller under $5; use TCGplayer's optimizer with Direct, or Card Kingdom).
+
+Dec 2 run on the priced decks-and-singles plus cube lines: buying everything up to $1 cost about the same as
+proxying it ($221 vs $232 for 702 copies); from $1 to $2 buying cost over four times as much. The user then
+asked for the **$0.50** line on decks and singles.
+
+**Decks and singles at $0.50** (`buylist.txt`, recounted after the land bank cut, Dec 2, 2026):
+- Buy: 120 copies (63 cards), about $32 before shipping and tax.
+- Proxy: **510 copies from 202 images** (60 copies of 41 images have no price: tokens, sell-list cards).
+  Copies per image: 69 × 1, 109 × 2 (land bank), 2 × 4, 1 × 5, 21 × 10 (shocks, original duals, Sol Ring).
+- At the shop's 36.5¢ that's about $186 to proxy.
+
+**Cubes at $0.50** (`buylist-cubes.txt`): cube lists aren't priced (the user's call), so the cutoff only sorts the
+few old priced lines: 443 copies to buy (about $106), 2,775 copies from 2,016 images left, 2,292 of them unpriced.
+
+The art to print for each card is in `buylist-print.txt` (`tools/buylist_print.py`); cards to buy as real cards,
+not proxies, are in `buylist-real.txt`.
+
+## Home printer instead
+
+A printer is a fixed cost, then each card is cheap. Break-even cards = printer and supplies ÷ savings per card.
+
+**Home cost per card** (estimates from typical supply prices, not quotes; Letter, 9 cards a sheet):
+
+| Item | Per sheet | Per card |
+|---|---|---|
+| Ink, ink-tank printer (Epson EcoTank, Canon MegaTank; a bottle set is $60 to $80, card art is near full coverage, 4 to 5× a normal page) | 5 to 12¢ | 0.5 to 1.5¢ |
+| 110 lb cardstock (about $20 for 250 sheets) | about 8¢ | about 1¢ |
+| or matte photo paper ($15 to $25 for 100) | 15 to 25¢ | 2 to 3¢ |
+| **Total** | 15 to 35¢ | **about 2 to 4¢** |
+
+- A cartridge printer runs about 10× the ink (5 to 15¢ a card), close to the shop: only an ink-tank printer makes sense.
+- Paper trimmer and corner rounder: a one-time $30 to $60, counted with the printer.
+- Sleeves (5 to 10¢ a card) cost more than the printing either way; a bulk card behind a paper proxy is free.
+
+**Break-even at about 3¢ home vs 36¢ shop (33¢ saved a card):**
+
+| Printer and supplies | Break-even |
+|---|---|
+| $300 | about 1,000 cards |
+| $500 | about 1,650 cards |
+| $700 | about 2,300 cards |
+
+If the shop gives its 2- or 3-set rate (16 to 22¢) on a big order, these roughly double.
+
+**So:** decks and singles alone (about 510 proxies) favor the shop. The cubes (up to about 2,800 more) are what
+would make a printer pay. Other things: hand-cutting 3,000 cards is about 330 sheets, 6 to 12 hours with a
+trimmer (the shop cuts); home printers mostly can't feed 14 pt stock, so home proxies are usually paper sleeved
+over a bulk card; a printer also prints one-offs, new cube cards, tokens and the sheets we've already built
+(Sisko proxies, Xenagos tokens). See "Printing card sheets" in CLAUDE.md for the double-sided and margin rules.
+
+## What to ask the shop
+
+What we want: **one copy of each page of a print-ready PDF**, where the PDF already holds every copy, so
+the shop never tracks which image needs how many. Message drafted Dec 2, 2026 (update the counts first):
+
+> Hi, to clarify estimate 22446: I don't need 500 unique cards. I need **510 cards in total from 202 different
+> images**; some images need 1 copy, some 2, a few 10. I'll send one print-ready PDF with every copy already laid
+> out (510 pages, one card per page, 2.5 × 3.5 in with bleed), so it's one of each page.
+>
+> Same stock as the quote: 14 pt C1S, color on the front, blank back, cut to 2.5 × 3.5.
+>
+> Could you quote that? And:
+> 1. Can you round the corners, and what does it add?
+> 2. What bleed and file format do you want?
+> 3. What would 1,500 and 3,000 cards cost, in case we add more later?
+
+Question 3 settles the printer question: if the shop's price per card stays near 36¢ at 3,000, a printer wins for
+the cubes; if it falls toward 15¢, the shop wins at any size.
+
+## Open
+
+- The shop's answers to the three questions above.
+- The print-ready PDF (one card per page at the shop's bleed, art from `buylist-print.txt`), once they say the bleed.
+- Whether the cubes get proxied at all, and at what price line once they have prices.

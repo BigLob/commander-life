@@ -56,6 +56,11 @@ Foundations beginner decks, precon win rates). When the user asks whether a pric
 there, and update it when newer prices turn up. Its "Decks we own" table is the group's precon
 collection (owned and preordered). Keep it current when the user mentions buying a deck.
 
+**Printing proxies:** `printing.md` holds the buy-or-proxy decision: the print shop's quote (Legacy Print Group
+#22446), the price cutoff (the user's $0.50 line), home printer costs per card and break-even, and the message to
+the shop. `python tools/buy_or_proxy.py [cutoff] [file]` recounts what to buy and what to proxy. Read it when
+printing, proxies or the shop come up, and update it when a new quote or decision arrives.
+
 **claude.ai artifact links can't sync.** Artifact pages block connections to Firebase, so they always
 show "Offline, this phone only". The Commander Life artifact (claude.ai/artifact/LzFGUh29B93Zb2sjM7uEGU)
 and the old Archenemy Table artifact (claude.ai/artifact/RuiCBfVWbVowusRFS4D5zc) are previews only.
