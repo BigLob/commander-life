@@ -2,7 +2,7 @@
 "slug": "sheoldred",
 "name": "Sheoldred",
 "cmd": "Sheoldred, the Apocalypse",
-"direction": "Your deck (98) and options to fill it",
+"direction": "Your deck (97) and options to fill it",
 "decks": 12496,
 "page": "../sheoldred/sheoldred-the-apocalypse-deck.html",
 "avg": [
@@ -161,6 +161,20 @@
 "have": true
 },
 {
+"n": "Orcish Bowmasters",
+"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
+"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
+"mc": "{1}{B}",
+"usd": 37.39,
+"gc": true,
+"legal": true,
+"job": "Creature",
+"q": 1,
+"e": 0.501,
+"sy": 0.375,
+"have": true
+},
+{
 "n": "Enduring Tenacity",
 "img": "https://cards.scryfall.io/normal/front/d/5/d5756d4b-3068-412c-8643-880d3459151e.jpg?1783909481",
 "url": "https://scryfall.com/card/dsk/95/enduring-tenacity",
@@ -214,20 +228,6 @@
 "q": 1,
 "e": 0.406,
 "sy": 0.304,
-"have": true
-},
-{
-"n": "Bloodthirsty Conqueror",
-"img": "https://cards.scryfall.io/normal/front/c/e/ce860ed4-a5bd-4347-9eab-dd716ea84db1.jpg?1783909112",
-"url": "https://scryfall.com/card/fdn/58/bloodthirsty-conqueror",
-"mc": "{3}{B}{B}",
-"usd": 36.72,
-"gc": false,
-"legal": true,
-"job": "Creature",
-"q": 1,
-"e": 0.4,
-"sy": 0.307,
 "have": true
 },
 {
@@ -819,20 +819,6 @@
 "have": true
 },
 {
-"n": "Exquisite Blood",
-"img": "https://cards.scryfall.io/normal/front/0/e/0e8ccfa7-4178-476a-a155-0ca1c98556c9.jpg?1783913874",
-"url": "https://scryfall.com/card/lcc/195/exquisite-blood",
-"mc": "{4}{B}",
-"usd": 40.68,
-"gc": false,
-"legal": true,
-"job": "Enchantment",
-"q": 1,
-"e": 0.541,
-"sy": 0.415,
-"have": true
-},
-{
 "n": "Black Market Connections",
 "img": "https://cards.scryfall.io/normal/front/9/d/9d9ca869-e68a-4f53-9f52-85c714dac6f3.jpg?1783903238",
 "url": "https://scryfall.com/card/msc/155/black-market-connections",
@@ -1031,16 +1017,28 @@
 ],
 "more": [
 {
-"n": "Orcish Bowmasters",
-"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
-"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
-"mc": "{1}{B}",
-"usd": 38.24,
-"gc": true,
+"n": "Exquisite Blood",
+"img": "https://cards.scryfall.io/normal/front/0/e/0e8ccfa7-4178-476a-a155-0ca1c98556c9.jpg?1783913874",
+"url": "https://scryfall.com/card/lcc/195/exquisite-blood",
+"mc": "{4}{B}",
+"usd": 43.15,
+"gc": false,
+"legal": true,
+"job": "Enchantments",
+"e": 0.541,
+"sy": 0.414
+},
+{
+"n": "Bloodthirsty Conqueror",
+"img": "https://cards.scryfall.io/normal/front/c/e/ce860ed4-a5bd-4347-9eab-dd716ea84db1.jpg?1783909112",
+"url": "https://scryfall.com/card/fdn/58/bloodthirsty-conqueror",
+"mc": "{3}{B}{B}",
+"usd": 40.82,
+"gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.502,
-"sy": 0.376
+"e": 0.401,
+"sy": 0.307
 },
 {
 "n": "The One Ring",
@@ -1737,22 +1735,10 @@
 "job": "Creatures",
 "e": 0.143,
 "sy": -0.056
-},
-{
-"n": "Nirkana Revenant",
-"img": "https://cards.scryfall.io/normal/front/9/6/96da0a4c-2865-4383-875a-9f5d6503baee.jpg?1783924955",
-"url": "https://scryfall.com/card/voc/134/nirkana-revenant",
-"mc": "{4}{B}{B}",
-"usd": 6.51,
-"gc": false,
-"legal": true,
-"job": "Creatures",
-"e": 0.141,
-"sy": 0.043
 }
 ],
 "set": true,
-"size": 98,
+"size": 97,
 "pws": [
 {
 "n": "Ob Nixilis Reignited",
@@ -2853,19 +2839,6 @@
 ],
 "gcs": [
 {
-"n": "Orcish Bowmasters",
-"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
-"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
-"job": "Removal",
-"e": 0.502,
-"gc": true,
-"usd": 38.24,
-"theme": null,
-"pick": true,
-"cmd": false,
-"mc": "{1}{B}"
-},
-{
 "n": "The One Ring",
 "img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
 "url": "https://scryfall.com/card/ltr/246/the-one-ring",
@@ -3101,6 +3074,32 @@
 }
 ],
 "wins": [
+{
+"n": "Exquisite Blood",
+"img": "https://cards.scryfall.io/normal/front/0/e/0e8ccfa7-4178-476a-a155-0ca1c98556c9.jpg?1783913874",
+"url": "https://scryfall.com/card/lcc/195/exquisite-blood",
+"job": "Finisher: Life-loss engine",
+"e": 0.541,
+"gc": false,
+"usd": 43.15,
+"theme": null,
+"pick": true,
+"cmd": false,
+"mc": "{4}{B}"
+},
+{
+"n": "Bloodthirsty Conqueror",
+"img": "https://cards.scryfall.io/normal/front/c/e/ce860ed4-a5bd-4347-9eab-dd716ea84db1.jpg?1783909112",
+"url": "https://scryfall.com/card/fdn/58/bloodthirsty-conqueror",
+"job": "Finisher: Life-loss engine",
+"e": 0.401,
+"gc": false,
+"usd": 40.82,
+"theme": null,
+"pick": true,
+"cmd": false,
+"mc": "{3}{B}{B}"
+},
 {
 "n": "Starscape Cleric",
 "img": "https://cards.scryfall.io/normal/front/5/3/53a938a7-0154-4350-87cb-00da24ec3824.jpg?1783910828",
@@ -3802,32 +3801,6 @@
 "pick": false,
 "cmd": false,
 "mc": "{4}{B}"
-},
-{
-"n": "Baneful Omen",
-"img": "https://cards.scryfall.io/normal/front/2/b/2bff6e03-b6af-4f54-b365-9a6db2dbb595.jpg?1783941989",
-"url": "https://scryfall.com/card/roe/96/baneful-omen",
-"job": "Finisher: Drain each opponent",
-"e": 0,
-"gc": false,
-"usd": 1.78,
-"theme": null,
-"pick": false,
-"cmd": false,
-"mc": "{4}{B}{B}{B}"
-},
-{
-"n": "Hostile Hostel",
-"img": "https://cards.scryfall.io/normal/front/a/c/ac83c27f-55d6-4e5a-93a4-febb0c183289.jpg?1783925549",
-"url": "https://scryfall.com/card/mid/264/hostile-hostel-creeping-inn",
-"job": "Finisher: Drain each opponent",
-"e": 0,
-"gc": false,
-"usd": 0.81,
-"theme": null,
-"pick": false,
-"cmd": false,
-"mc": ""
 }
 ],
 "box_tutors": [
@@ -3837,12 +3810,11 @@
 "box_gcs": [
 "Bolas's Citadel",
 "Demonic Tutor",
+"Orcish Bowmasters",
 "Vampiric Tutor"
 ],
 "box_wins": [
-"Bloodthirsty Conqueror",
 "Enduring Tenacity",
-"Exquisite Blood",
 "Exsanguinate",
 "Gray Merchant of Asphodel",
 "Marauding Blight-Priest",

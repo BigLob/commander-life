@@ -1,5 +1,6 @@
 # Sheoldred, the Apocalypse (Khan, Engineered Evil): the deck the user set on Archidekt, Dec 2, 2026.
-# EDHREC's average deck minus Orcish Bowmasters and The One Ring: 98 cards, two slots open. theme_avg.py reads it.
+# EDHREC's average deck minus The One Ring, Exquisite Blood and Bloodthirsty Conqueror (cut Dec 2, 2026: the two
+# halves of the deck's eight two-card lifegain/drain infinites): 97 cards, three slots open. theme_avg.py reads it.
 # Real card names; on Archidekt two are reskins: Alhammarret's Archive is Orb of the Emissary (Star Trek, TRC) and
 # Bloodchief Ascension is Bloodbender's Rise (Avatar, TLE).
 1 Sheoldred, the Apocalypse
@@ -13,11 +14,11 @@
 1 Master of the Feast
 1 Psychosis Crawler
 1 K'rrik, Son of Yawgmoth
+1 Orcish Bowmasters
 1 Enduring Tenacity
 1 Vilis, Broker of Blood
 1 Rankle, Master of Pranks
 1 Bloodletter of Aclazotz
-1 Bloodthirsty Conqueror
 1 Erebos, God of the Dead
 1 Dread Presence
 1 Witch of the Moors
@@ -60,7 +61,6 @@
 1 Phyrexian Arena
 1 Underworld Dreams
 1 Sanguine Bond
-1 Exquisite Blood
 1 Black Market Connections
 1 Greed
 1 Bloodchief Ascension
