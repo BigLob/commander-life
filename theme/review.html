@@ -221,7 +221,7 @@ async function open(d){
       const up={};for(const k in S.d)up[enc(k)]=S.d[k];send(d.slug+'/d',up)}}catch(e){}}
   D.name=d.name;const t=Object.keys(PH).reduce((n,p)=>n+list(p).filter(x=>!(D.avg&&x.have)).length,0);
   if(!remote||!remote[d.slug]||remote[d.slug].t!==t)send(d.slug,{t});   // so a new phone's deck list can say how many are left
-  S.t=t;
+  S.t=t;spread();
   $('rt').textContent=d.name+': '+D.direction;
   $('rs').innerHTML=`${E(D.cmd)} · <a href="${E(D.page||D.slug+'.html')}">full page and sources ›</a>`;
   for(const p in PH)pos[p]=openFrom(p,0);
@@ -236,7 +236,7 @@ function count(s){const c={total:0};for(const p in PH)c[PH[p].p[0]]={y:0,m:0};fo
 // Game Changers in the deck as answered so far: the box's, plus every yes (adds, lands, tutors, the GC tab) that is one.
 function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptgvo'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}if(D.avg)for(const x of D.avg)if(S.d['v:'+x.n]==='n')n.delete(x.n);return n}
 function save(){S.p=phase;store.set(key(D.slug),S)}
-function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes')snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k));save();render();scrollTo(0,0)}
+function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes'){const seen=new Set();snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k)&&!seen.has(k.slice(2))&&seen.add(k.slice(2)))}save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
   if(D.avg){$('tally').innerHTML=`<span>Average deck ${c.v.y} yes</span><span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
@@ -340,21 +340,39 @@ function tile(x,P,have){
 }
 const btn=(c,l,v)=>`<button class="${c}" data-v="${c}" aria-pressed="${v===c}">${l}</button>`;
 
+// One answer per card (the user's ask, Dec 2, 2026): a card can sit in several tabs (an add that's also a wincon or a
+// tutor), and a yes, maybe or no in one tab is that card's answer everywhere in the deck. LINK holds the tabs where yes
+// means "I want it in the deck"; cuts (c:) mean the opposite and old land swaps (l:) are retired, so they stay apart.
+const LINK='aptgwvo';
+function twins(k){const P=k.slice(0,2),n=k.slice(2);if(!LINK.includes(P[0]))return [k];
+  const ks=[k];for(const p in PH){const Q=PH[p].p;if(Q!==P&&LINK.includes(Q[0])&&list(p).some(x=>x.n===n))ks.push(Q+n)}return ks}
+// Answers made before this: a card answered in one tab only takes that answer in its other tabs too. A card already
+// answered two different ways is left alone; the next tap on either settles both.
+function spread(){if(finOf(D.slug))return;const up={};
+  for(const k in S.d){const ks=twins(k);if(ks.length<2)continue;const vs=new Set(ks.map(x=>S.d[x]).filter(Boolean));
+    if(vs.size!==1)continue;const v=[...vs][0];for(const x of ks)if(!S.d[x]){S.d[x]=v;up[enc(x)]=v}}
+  if(Object.keys(up).length){save();send(D.slug+'/d',up)}}
 function decide(k,v){
   if(finOf(D.slug))return;   // finalized: reopen it on Done first
-  S.h.push([k,S.d[k]||null]);S.d[k]=v;save();send(D.slug+'/d',{[enc(k)]:v});
-  if(scroll()&&PH[phase]){paintTile(k);return}
+  // Every copy of the card changes together, as one step for Undo (its entries share the batch stamp b).
+  const ks=twins(k),b=Date.now(),up={};for(const x of ks){S.h.push([x,S.d[x]||null,b]);S.d[x]=v;up[enc(x)]=v}
+  save();send(D.slug+'/d',up);
+  if(scroll()&&PH[phase]){ks.forEach(paintTile);return}
   if(!PH[phase]){render();return}
   const P=PH[phase],L=list(phase),i=pos[phase];
   const done=L.slice(i,i+2).every(x=>S.d[P.p+x.n]);
   render();
   if(done){const pr=$('pair');if(pr)pr.classList.add('fade');setTimeout(()=>{pos[phase]=Math.max(pos[phase],openFrom(phase,i+2));render();scrollTo(0,0)},260)}
 }
-$('undo').onclick=()=>{if(finOf(D.slug))return;const h=S.h.pop();if(!h)return;const [k,prev]=h;if(prev)S.d[k]=prev;else delete S.d[k];send(D.slug+'/d',{[enc(k)]:prev||null});
+$('undo').onclick=()=>{if(finOf(D.slug))return;let h=S.h.pop();if(!h)return;
+  // A tap that changed several tabs' copies of a card comes back as one step; k ends as the card that was tapped.
+  const back=[h];while(h[2]&&S.h.length&&S.h[S.h.length-1][2]===h[2])back.push(h=S.h.pop());
+  const up={};for(const [x,prev] of back){if(prev)S.d[x]=prev;else delete S.d[x];up[enc(x)]=prev||null}send(D.slug+'/d',up);
+  const k=h[0];
   const p=Object.keys(PH).find(p=>k.startsWith(PH[p].p));if(!p){save();render();return}
   const ix=list(p).findIndex(x=>PH[p].p+x.n===k), was=phase;
   if(PH[phase]){phase=p;pos[p]=ix-ix%2}save();
-  if(scroll()&&PH[phase]&&was===p&&document.querySelector('#stage .card')){paintTile(k);return}
+  if(scroll()&&PH[phase]&&was===p&&document.querySelector('#stage .card')){back.forEach(([x])=>paintTile(x));return}
   render();
   if(scroll()&&PH[phase]){const el=[...document.querySelectorAll('#stage .card[data-k]')].find(el=>el.dataset.k===k);if(el)el.scrollIntoView({block:'center'})}};
 $('back').onclick=()=>{if(D)save();D=null;front()};
