@@ -10,7 +10,6 @@ How each printing is picked (the user's rules, Dec 2, 2026):
 - Everything else takes traditional art: a normal black- or white-bordered printing, no borderless,
   showcase, extended-art, full-art, etched, Secret Lair, promo or Universes Beyond crossover versions,
   modern frame first, newest first (best scans). Foil doesn't matter: the printer can't do foil.
-- Eriette's line once asked for foil or alt art; the user's later rule (traditional art) wins.
 - The Secret Lair Dandân deck is listed card by card at its own SLD printings (DANDAN below), and the
   Xenagos tokens at the printings xenagos-tokens.pdf uses (TOKENS, Scryfall ids).
 Lines marked got/bought/have/done are skipped. Run from the repo root:  python tools/buylist_print.py
@@ -120,8 +119,6 @@ def main():
         m = re.search(r'\s+x(\d+)\b', name)
         name = re.sub(r'\s+x\d+\b.*$', '', name).strip()
         fixed = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
-        if fixed and re.search(r'foil / alt art', p[2]):
-            fixed = None  # Eriette: traditional art now
         want.append((name, int(m.group(1)) if m else 1, fixed and (fixed.group(1).lower(), fixed.group(2)),
                      bool(TREK_DECK.search(p[4]))))
     want += [(n, c, ('sld', num), False) for n, c, num in DANDAN]

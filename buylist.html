@@ -14,7 +14,8 @@
    A card in both for the same deck shows once (the log's line wins: it says proxy or real). Since Dec 1, 2026 also the
    land bank's yeses and maybes (lands/bank.html), one list per color group. Same tokens as the theme pages.
    Since Dec 2, 2026 the cube lists live in buylist-cubes.txt (the user's ask: a cube buy list apart from the decks,
-   precons and singles); the switch at the top shows one list or the other, and ?list=cubes opens the cube one. */
+   precons and singles); the switch at the top shows one list or the other, and ?list=cubes opens the cube one.
+   buylist-real.txt (Dec 2, 2026) holds cards to buy as real cards, not proxies: the Real buys switch, ?list=real. */
 :root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--yes:#2e7d32;--maybe:#8a6d00;
 --f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--yes:#7bd88f;--maybe:#e8c54a;color-scheme:dark}}
@@ -43,7 +44,7 @@ li .p{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);white-space:
 <body>
 <h1>Buy list</h1>
 <p class="sub" id="sum">Loading…</p>
-<div class="seg" id="list"><button data-l="main" aria-pressed="true">Decks and singles</button><button data-l="cubes" aria-pressed="false">Cubes</button></div>
+<div class="seg" id="list"><button data-l="main" aria-pressed="true">Decks and singles</button><button data-l="cubes" aria-pressed="false">Cubes</button><button data-l="real" aria-pressed="false">Real buys</button></div>
 <div class="seg" id="view"><button data-v="deck" aria-pressed="true">By deck</button><button data-v="card" aria-pressed="false">All cards</button></div>
 <div class="seg" id="ans"><button data-a="" aria-pressed="true">Yes and maybe</button><button data-a="y" aria-pressed="false">Yes</button><button data-a="m" aria-pressed="false">Maybe</button></div>
 <div id="out"></div>
@@ -53,19 +54,19 @@ const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({
 const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-theme';
 const dec=k=>k.replace(/%([0-9A-F]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
 const usd=v=>v?'$'+(v<10?v.toFixed(2):Math.round(v)):'';
-let rows=[], view='deck', ans='', note=[], list=new URLSearchParams(location.search).get('list')==='cubes'?'cubes':'main';
+let rows=[], view='deck', ans='', note=[], list=['cubes','real'].find(l=>l===new URLSearchParams(location.search).get('list'))||'main';
 const slugOf=d=>d.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 // buylist.txt: "date | card | version | how | for deck | status". The card cell can carry "(WB, Commander-legal)" and
 // the status "(card, yes)" or "(land, maybe)".
-async function fromLog(file,cube){
+async function fromLog(file,src){const cube=src==='cubes';
   try{const t=await (await fetch(file,{cache:'no-store'})).text();
     for(const line of t.split('\n')){const p=line.split('|').map(x=>x.trim());if(p.length<6||!/^\d{4}-/.test(p[0]))continue;
       const q=p[1].replace(/\s*\(.*$/,'').match(/ x(\d+)$/);   // "Opt x2": two copies, priced each
       const st=p[5], m=st.match(/\((card|land)[^)]*?\b(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
       const pr=p[2].match(/^([A-Z0-9]+) #(\w+) (foil|nonfoil)(?: \(([^)]*)\))?/);   // an exact printing: show it and link to it
       rows.push({pr:pr?[pr[1]+' #'+pr[2],pr[3],pr[4]].filter(Boolean).join(' · '):'',n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
-        how:p[3],usd:price&&!cube?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st),cube})}
+        how:p[3],usd:price&&!cube?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st),cube,src})}
   }catch(e){note.push("Couldn't read "+file+".")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.
 async function fromTable(){
@@ -91,7 +92,7 @@ function paint(){
   for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.l===list);
   for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===view);
   for(const b of $('ans').children)b.setAttribute('aria-pressed',b.dataset.a===ans);
-  const R=rows.filter(r=>!r.done&&!r.cube===(list==='main')&&(!ans||r.a===ans)), cost=L=>L.reduce((t,r)=>t+(r.usd||0)*(r.q||1),0);
+  const R=rows.filter(r=>!r.done&&(r.src||'main')===list&&(!ans||r.a===ans)), cost=L=>L.reduce((t,r)=>t+(r.usd||0)*(r.q||1),0);
   const count=L=>L.reduce((t,r)=>t+(r.q||1),0), decks=[...new Set(R.map(r=>r.deck))];
   $('sum').textContent=`${count(R)} cards · ${decks.length} list${decks.length===1?'':'s'}${cost(R)?' · about $'+Math.round(cost(R))+(R.some(r=>!r.usd)?' for the priced ones':''):''}`;
   const li=(r,extra)=>`<li><span class="n"><a href="${E(r.url)}" target="_blank" rel="noopener">${E(r.n)}</a><span class="k">${E(extra)}</span>${r.nl?'<span class="a x">Not Commander-legal</span>':''}</span><span class="p">${usd(r.usd)}</span><span class="a ${r.a}">${r.a==='y'?'Yes':'Maybe'}</span></li>`;
@@ -103,14 +104,15 @@ function paint(){
     $('out').innerHTML='<ul>'+Object.keys(m).sort().map(n=>{const L=m[n];return li({...L[0],a:L.some(r=>r.a==='y')?'y':'m',usd:L[0].usd},(L.length>1?L.length+' copies: ':'')+L.map(r=>r.deck).join(', '))}).join('')+'</ul>';
   }
   $('foot').innerHTML=note.map(E).join(' ')+(list==='cubes'?' From <a href="https://github.com/BigLob/commander-life/blob/main/buylist-cubes.txt">buylist-cubes.txt</a>. Cube lists aren\'t priced.'
+    :list==='real'?' From <a href="https://github.com/BigLob/commander-life/blob/main/buylist-real.txt">buylist-real.txt</a>: cards to buy as real cards, not proxies.'
     :' From <a href="https://github.com/BigLob/commander-life/blob/main/buylist.txt">buylist.txt</a>, decks finalized in <a href="theme/review.html">Approve theme picks</a> and the <a href="lands/bank.html">land bank</a>.');
   if(location.hash&&view==='deck'){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
 }
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;list=b.dataset.l;
-  history.replaceState(null,'',location.pathname+(list==='cubes'?'?list=cubes':''));scrollTo(0,0);paint()};
+  history.replaceState(null,'',location.pathname+(list==='main'?'':'?list='+list));scrollTo(0,0);paint()};
 $('view').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;paint()}};
 $('ans').onclick=e=>{const b=e.target.closest('button');if(b){ans=b.dataset.a;paint()}};
-Promise.all([fromLog('buylist.txt',false),fromLog('buylist-cubes.txt',true)]).then(fromTable).then(fromBank).then(paint);
+Promise.all([fromLog('buylist.txt','main'),fromLog('buylist-cubes.txt','cubes'),fromLog('buylist-real.txt','real')]).then(fromTable).then(fromBank).then(paint);
 </script>
 </body>
 </html>

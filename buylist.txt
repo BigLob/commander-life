@@ -1,7 +1,6 @@
-BUYLIST: running log of cards to get for our decks, precons and singles, by proxy or real. Newest at the bottom. The cube lists are in buylist-cubes.txt.
+BUYLIST: running log of cards to get for our decks, precons and singles, by proxy or real. Newest at the bottom. The cube lists are in buylist-cubes.txt, real-card buys in buylist-real.txt.
 Format: date | card | version wanted | how (proxy/real) | for deck | status
 
-2026-11-17 | Eriette of the Charmed Apple (WB, Commander-legal) | traditional art (the user, Dec 2, 2026: the printer can't do foil, so the foil/alt-art ask is dropped); buylist-print.txt picks SOC #307 | proxy or real | Silverquill Influence | to get
 2026-11-18 | Master Transmuter (U, Commander-legal) | any printing | proxy or real | We Are the Borg (Star Trek) | to get
 2026-11-18 | Silver Myr (U, Commander-legal) | any printing | proxy or real | We Are the Borg (Star Trek) | to get
 

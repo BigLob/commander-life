@@ -278,7 +278,6 @@
 1 Bloodline Recollector // Ancestral Craving (FRA) 49
 1 Overwrite the Multiverse (FRA) 445
 1 Samut, Hazoret's Champion (FRA) 311
-1 Eriette of the Charmed Apple (SOC) 307
 1 Master Transmuter (FDC) 67
 1 Silver Myr (FDC) 284
 1 Ashnod's Altar (CMM) 368

@@ -1,0 +1,4 @@
+REAL BUYS: cards to buy as real cards (not proxies), split off buylist.txt on Dec 2, 2026 (the user's ask). Newest at the bottom.
+Format: date | card | version wanted | how | for deck | status
+
+2026-12-02 | Eriette of the Charmed Apple (WB, Commander-legal) | WOE #202 foil (traditional art), about $6.62 | real | Silverquill Influence | to get (card, yes)
