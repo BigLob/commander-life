@@ -148,5 +148,15 @@
   "total": 100,
   "price": 126.69,
   "img": "https://cards.scryfall.io/normal/front/1/2/1269ca79-907e-4932-9e77-a9a5d2929060.jpg?1783910738"
+ },
+ "multiverse-reforged": {
+  "slug": "multiverse-reforged",
+  "name": "Multiverse Reforged",
+  "product": "Reality Fracture Commander (2026)",
+  "cmd": "Jace, Multiverse Architect",
+  "alt": "Nissa, Leyline Tamer",
+  "total": 100,
+  "price": 83.47,
+  "img": "https://cards.scryfall.io/normal/front/5/5/55cd03d9-2535-4cf3-a8b2-1418e1190f4a.jpg?1789644316"
  }
 }

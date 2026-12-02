@@ -14,6 +14,8 @@ ST = 'https://magic.wizards.com/en/news/announcements/star-trek-commander-deckli
 
 # slug, deck name, product, commander, alt commander, source (MTGJSON file or Wizards deck title)
 DECKS = [
+    # Not owned (Dec 2, 2026): built at the user's ask so it can be reviewed before buying.
+    ('multiverse-reforged', 'Multiverse Reforged', 'Reality Fracture Commander (2026)', 'Jace, Multiverse Architect', 'Nissa, Leyline Tamer', ('mtgjson', 'MultiverseReforged_FRC')),
     ('borg', 'We Are the Borg', 'Star Trek Commander (2026)', 'The Borg Queen', 'Locutus of Borg', ('wotc', 'We Are the Borg', 'trc')),
     ('federation-fleet', 'Federation Fleet', 'Star Trek Commander (2026)', 'Jean-Luc Picard, Luminary', 'Captain Janeway, Endgame', ('wotc', 'Federation Fleet', 'trc')),
     ('landing-party', 'Landing Party', 'Star Trek Commander (2026)', 'Commander Spock', 'Captain Kirk, Boldly Going', ('wotc', 'Landing Party', 'trc')),
@@ -113,18 +115,18 @@ def build(slug, name, product, cmd, alt, src):
     total = sum(r['q'] for r in ALL)
     rank = lambda r: 0 if r['n'] == cmd else 1 if r['n'] == alt else 3 if 'Basic Land' in r['t'] else 2 if 'Land' in r['t'] else 1.5
     ALL.sort(key=lambda r: (rank(r), -r['m'], -(r['p'] or 0)))
-    t = open(os.path.join(HERE, 'template.html')).read()
+    t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     cfg = {'slug': slug, 'deck': name, 'set': product, 'cmd': cmd, 'alt': alt}
     t = (t.replace('__TITLE__', html.escape(name)).replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
     os.makedirs(OUT, exist_ok=True)
-    open(os.path.join(OUT, slug + '.html'), 'w').write(t)
+    open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8').write(t)   # explicit: Windows defaults to cp1252
     missing = [r['n'] for r in ALL if r['p'] is None]
     print(f'{slug}: {total} cards, {len(ALL)} unique, ${sum((r["p"] or 0) * r["q"] for r in ALL):.2f}, no price: {len(missing)}', flush=True)
     return {'slug': slug, 'name': name, 'product': product, 'cmd': cmd, 'alt': alt, 'total': total,
             'price': round(sum((r['p'] or 0) * r['q'] for r in ALL), 2), 'img': next(r['i'] for r in ALL if r['n'] == cmd)}
 
-PREORDER = {'Star Trek Commander (2026)': 'Preordered, out Nov 13'}
+PREORDER = {'Star Trek Commander (2026)': 'Preordered, out Nov 13', 'Reality Fracture Commander (2026)': 'Not owned'}
 # Decks that have a page but aren't on the Our precons index (the user's call: Squirreled Away lives in the theme approver only).
 NOT_LISTED = {'squirreled-away'}
 
@@ -138,15 +140,15 @@ def index(meta):
         cards = ''.join(f'''<a class="deck" href="{d['slug']}.html"><img src="{d['img']}" alt="{html.escape(d['cmd'])}" loading="lazy" referrerpolicy="no-referrer"><span class="nm">{html.escape(d['name'])}</span><small>{html.escape(d['cmd'])}{' · alt ' + html.escape(d['alt'].split(',')[0]) if d['alt'] else ''}</small><small class="pr">${d['price']:.2f} in singles</small></a>''' for d in ds)
         tag = f'<span class="tag">{PREORDER[product]}</span>' if product in PREORDER else ''
         sec.append(f'<section><h2>{html.escape(product)}{tag}</h2><div class="grid">{cards}</div></section>')
-    page = open(os.path.join(HERE, 'index-template.html')).read().replace('<!--DECKS-->', ''.join(sec))
-    open(os.path.join(OUT, 'index.html'), 'w').write(page)
+    page = open(os.path.join(HERE, 'index-template.html'), encoding='utf-8').read().replace('<!--DECKS-->', ''.join(sec))
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 
 if __name__ == '__main__':
     want = sys.argv[1:]
     meta_path = os.path.join(OUT, 'decks.json')
-    meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
     for d in DECKS:
         if not want or d[0] in want:
             meta[d[0]] = build(*d)
-    json.dump(meta, open(meta_path, 'w'), indent=1, ensure_ascii=False)
+    json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     index(meta)
