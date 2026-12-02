@@ -71,6 +71,13 @@ multi-page print layout must line up front to back:
   other. Page 1 and 2 are one sheet, 3 and 4 the next. `tokens_bw.py` does it with a `.pg.m` class on even pages
   (v1.76; before that the b/w token pages put the column on the right of every page and the backs missed).
 - Check it before sending: render the PDF's pages 1 and 2 side by side and confirm the outlines mirror.
+- **Which art to print** (the user's rules, Dec 2, 2026): the printer can't do foil, so a foil printing's art is fine.
+  Where a card has several arts, take traditional art (a normal-bordered printing, not borderless, showcase,
+  extended art, Secret Lair or a Universes Beyond crossover); for a card going into a Star Trek precon, take its
+  Star Trek printing where one exists. `buylist-print.txt` (built by `python tools/buylist_print.py` from
+  `buylist.txt`; set `BUYLIST_PRINTS_CACHE=<file>` to keep Scryfall's printings between runs) holds the chosen
+  printing for every card on the decks-and-singles buy list, the Dandân deck and the Xenagos tokens: pull proxy
+  art from it, and rerun it after `buylist.txt` changes.
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 
 ## Deploying
