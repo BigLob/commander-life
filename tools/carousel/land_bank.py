@@ -23,6 +23,9 @@ import lands as L
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 THEME_DB = 'https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-theme.json'
+# Kinds the user cut from the bank (Dec 2, 2026): fetch lands (Fabled Passage too), fast lands, pathways, filter, battle
+# and pain lands. Dropped after the TOP cut, so nothing moves up to take their place.
+CUT_JOBS = {'Fetch land', 'Budget fetch', 'Fast land', 'Pathway', 'Filter land', 'Battle land', 'Pain land'}
 TOP = {'pair': 12, 'mono': 8, 'multi': 8, 'any': 12, 'none': 16}
 PAIRS = {'WU': 'Azorius', 'UB': 'Dimir', 'BR': 'Rakdos', 'RG': 'Gruul', 'WG': 'Selesnya',
          'WB': 'Orzhov', 'UR': 'Izzet', 'BG': 'Golgari', 'WR': 'Boros', 'UG': 'Simic'}
@@ -151,6 +154,7 @@ def main():
     for g in sorted(groups.values(), key=lambda g: (kinds.index(g['kind']), list(PAIRS).index(g['key']) if g['kind'] == 'pair' else 'WUBRG'.find(g['key']))):
         if not g['decks']: continue
         g['cards'] = [x for i, x in enumerate(g['cards']) if i < TOP[g['kind']] or x['prev']]
+        g['cards'] = [x for x in g['cards'] if x['job'] not in CUT_JOBS]
         out.append(g)
     json.dump({'date': datetime.date.today().isoformat(), 'groups': out},
               open(os.path.join(ROOT, 'lands', 'bank.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

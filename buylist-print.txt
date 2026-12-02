@@ -42,7 +42,6 @@
 3 Treasure Vault (DRC) 180
 3 Undergrowth Stadium (CMM) 435
 3 Urborg, Tomb of Yawgmoth (TSR) 287
-3 Verdant Catacombs (MH2) 260
 3 Yavimaya, Cradle of Growth (M3C) 409
 2 Magical Hack (SLD) 2141
 2 Mystic Sanctuary (SLD) 2143
@@ -63,114 +62,72 @@
 2 Remote Isle (SLD) 2162
 2 The Surgical Bay (SLD) 2163
 2 Svyelunite Temple (SLD) 2164
-2 Flooded Strand (MH3) 220
 2 Glacial Fortress (FRC) 73
-2 Prairie Stream (FRC) 79
-2 Adarkar Wastes (EOC) 147
 2 Sea of Clouds (CLB) 360
 2 Deserted Beach (FRA) 176
 2 Port Town (M3C) 364
 2 Skycloud Expanse (EOC) 181
 2 Floodfarm Verge (DSK) 259
-2 Mystic Gate (FRC) 76
-2 Seachrome Coast (BLC) 328
-2 Polluted Delta (MH3) 224
-2 Sunken Hollow (DRC) 174
 2 Drowned Catacomb (FRC) 69
-2 Underground River (FRC) 87
 2 Morphic Pool (CLB) 357
 2 Shipwreck Marsh (FRA) 189
 2 Choked Estuary (MKC) 254
 2 Darkwater Catacombs (OTC) 282
 2 Tainted Isle (DSC) 303
 2 Gloomlake Verge (DSK) 260
-2 Clearwater Pathway // Murkwater Pathway (ZNR) 260
 2 Nephalia Drownyard (LCC) 344
-2 Bloodstained Mire (MH3) 216
 2 Dragonskull Summit (ECC) 147
-2 Smoldering Marsh (ECC) 168
-2 Sulfurous Springs (FRC) 85
 2 Luxury Suite (CLB) 355
 2 Haunted Ridge (FRA) 180
 2 Foreboding Ruins (DSC) 277
 2 Shadowblood Ridge (DSC) 296
 2 Blazemire Verge (DSK) 256
 2 Tainted Peak (DSC) 304
-2 Graven Cairns (DSC) 280
-2 Wooded Foothills (MH3) 236
-2 Cinder Glade (ECC) 146
 2 Rootbound Crag (ECC) 163
 2 Spire Garden (CLB) 361
-2 Karplusan Forest (EOC) 164
 2 Rockfall Vale (FRA) 186
 2 Game Trail (BLC) 306
 2 Kessig Wolf Run (M3C) 352
 2 Mossfire Valley (BLC) 316
 2 Thornspire Verge (DSK) 270
-2 Cragcrown Pathway // Timbercrown Pathway (ZNR) 261
-2 Windswept Heath (MH3) 235
-2 Canopy Vista (BLC) 296
 2 Sunpetal Grove (BLC) 335
 2 Bountiful Promenade (CLB) 348
-2 Brushland (BLC) 295
 2 Overgrown Farmland (FRA) 185
 2 Fortified Village (MKC) 262
 2 Sungrass Prairie (BLC) 334
 2 Hushwood Verge (DSK) 261
 2 Gavony Township (MOC) 406
-2 Branchloft Pathway // Boulderloft Pathway (ZNR) 258
-2 Marsh Flats (MH2) 248
 2 Isolated Chapel (FRC) 74
-2 Caves of Koilos (FRC) 66
 2 Vault of Champions (CMM) 436
 2 Shattered Sanctum (SOS) 260
-2 Fetid Heath (FRC) 72
 2 Shineshadow Snarl (SOC) 403
 2 Tainted Field (DSC) 302
 2 Vault of the Archangel (OTC) 339
 2 Bleachbone Verge (DFT) 250
-2 Brightclimb Pathway // Grimclimb Pathway (ZNR) 259
-2 Concealed Courtyard (OTJ) 268
-2 Scalding Tarn (MH2) 254
 2 Sulfur Falls (FRC) 84
-2 Shivan Reef (FRC) 83
 2 Training Center (CMM) 434
 2 Stormcarved Coast (SOS) 263
-2 Cascade Bluffs (SOC) 364
 2 Frostboil Snarl (SOC) 374
 2 Ferrous Lake (SOC) 370
 2 Riverpyre Verge (DFT) 260
-2 Riverglide Pathway // Lavaglide Pathway (ZNR) 264
 2 Fiery Islet (MH1) 238
 2 Woodland Cemetery (SOC) 424
-2 Llanowar Wastes (SOC) 383
-2 Twilight Mire (SOC) 418
 2 Tainted Wood (DSC) 305
 2 Necroblossom Snarl (SOC) 389
-2 Vernal Fen (SOC) 419
 2 Viridescent Bog (SOC) 421
 2 Revitalizing Repast // Old-Growth Grove (MH3) 256
-2 Arid Mesa (MH2) 244
 2 Clifftop Retreat (FRC) 67
-2 Battlefield Forge (FRC) 65
 2 Spectator Seating (CMM) 427
 2 Sundown Pass (SOS) 264
-2 Rugged Prairie (SOC) 401
 2 Furycalm Snarl (SOC) 375
 2 Sunscorched Divide (SOC) 410
-2 Radiant Summit (FRC) 80
-2 Needleverge Pathway // Pillarverge Pathway (ZNR) 263
-2 Misty Rainforest (MH2) 250
 2 Hinterland Harbor (SOC) 381
-2 Yavimaya Coast (SOC) 425
 2 Rejuvenating Springs (CMM) 424
 2 Dreamroot Cascade (SOS) 254
-2 Flooded Grove (SOC) 373
 2 Vineglimmer Snarl (SOC) 420
 2 Overflowing Basin (SOC) 392
 2 Willowrush Verge (DFT) 270
 2 Alchemist's Refuge (SOC) 360
-2 Sodden Verdure (SOC) 406
 2 Witch Enchanter // Witch-Blessed Meadow (MH3) 239
 2 Eiganjo, Seat of the Empire (NEO) 268
 2 Minas Tirith (LTR) 256
@@ -222,14 +179,12 @@
 2 Crypt of the Eternals (HOU) 169
 2 Command Tower (FRC) 22
 2 Exotic Orchard (FRC) 70
-2 Fabled Passage (FRC) 71
 2 City of Brass (2X2) 321
 2 Cavern of Souls (LCI) 269
 2 Mana Confluence (JOU) 163
 2 Reflecting Pool (FRC) 23
 2 Nykthos, Shrine to Nyx (THS) 223
 2 Gemstone Caverns (TSR) 280
-2 Prismatic Vista (ZNE) 27
 2 Ash Barrens (DRC) 147
 2 Secluded Courtyard (ECC) 62
 2 Unclaimed Territory (ECC) 175
@@ -305,6 +260,7 @@
 1 Darkbore Pathway // Slitherbore Pathway (KHM) 254
 1 Overgrown Tomb (ECL) 266
 1 Restless Cottage (WOE) 258
+1 Verdant Catacombs (MH2) 260
 1 Elephant (TC21) 13
 1 Wurm (T2XM) 29
 1 Wurm (T2XM) 30
