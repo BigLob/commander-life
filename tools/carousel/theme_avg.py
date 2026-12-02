@@ -28,7 +28,7 @@ def page(path):
     grab = lambda name: json.JSONDecoder().raw_decode(t, re.search(r'(?:const|let|var)\s+%s\s*=\s*' % name, t).end())[0]
     return grab('CFG'), grab('ALL')
 
-def extras(slug, ident, cmd, A, M):
+def extras(slug, ident, cmd, A, M, cut=frozenset()):
     """Planeswalkers, tutors, Game Changers and wincons as in theme_extras.py / theme_pws.py. There's no precon or theme
     test here, so the average deck is what's "in", and every list is ranked by the share of all the commander's decks on
     EDHREC, then EDHREC's overall rank."""
@@ -43,7 +43,7 @@ def extras(slug, ident, cmd, A, M):
         out = []
         for c in cards:
             n = front(c['name'])
-            if (n in deck) != inside or 'Basic' in typeline(c): continue
+            if (n in deck) != inside or 'Basic' in typeline(c) or (n in cut and not inside): continue
             j = job(c)
             if j is None: continue
             f = (c.get('card_faces') or [c])[0]; iu = c.get('image_uris') or f['image_uris']
@@ -74,15 +74,16 @@ def extras(slug, ident, cmd, A, M):
 def main():
     for slug, (base, name, ident, settled) in DECKS.items():
         cfg, avg = page(base + '-deck.html'); _, more = page(base + '-more.html')
-        mine = None
-        if settled:   # "1 Card Name" lines, # comments
+        mine, cut = None, set()
+        if settled:   # "1 Card Name" lines, # comments; "# cut: Card Name" for cards the user took out, never offered again
             mine = {}
             for l in open(os.path.join(ROOT, settled), encoding='utf-8'):
-                if l.strip() and not l.startswith('#'):
+                if l.startswith('# cut:'): cut.add(l[6:].strip())
+                elif l.strip() and not l.startswith('#'):
                     q, n = l.strip().split(' ', 1); mine[n] = int(q)
             cslug = re.sub(r'[^a-z0-9]+', '-', cfg['cmd'].lower().replace("'", '')).strip('-')
             cp = cached('edhrec-' + cslug, lambda: get(f'https://json.edhrec.com/pages/commanders/{cslug}.json'))['container']['json_dict']
-            opts, seen = [], set(mine) | BASICS
+            opts, seen = [], set(mine) | BASICS | cut
             for l in cp['cardlists']:
                 if l['header'] not in TYPE_LISTS: continue
                 for c in l['cardviews']:
@@ -120,7 +121,7 @@ def main():
         out = {'slug': slug, 'name': name, 'cmd': cfg['cmd'], 'direction': direction, 'decks': cfg['decks'],
                'page': f'../{base}-deck.html', 'avg': A, 'more': M}
         if mine: out.update(set=True, size=sum(mine.values()))
-        out.update(extras(slug, ident, cfg['cmd'], A, M))
+        out.update(extras(slug, ident, cfg['cmd'], A, M, cut))
         out = manacost.fill_tree(out)
         json.dump(out, open(os.path.join(ROOT, 'theme', slug + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print({k: len(out[k]) for k in ('pws', 'pws_in', 'tutors', 'gcs', 'wins', 'box_tutors', 'box_gcs', 'box_wins')})

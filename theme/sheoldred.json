@@ -2,7 +2,7 @@
 "slug": "sheoldred",
 "name": "Sheoldred",
 "cmd": "Sheoldred, the Apocalypse",
-"direction": "Your deck (97) and options to fill it",
+"direction": "Your deck (98) and options to fill it",
 "decks": 12496,
 "page": "../sheoldred/sheoldred-the-apocalypse-deck.html",
 "avg": [
@@ -721,20 +721,6 @@
 "have": true
 },
 {
-"n": "Bolas's Citadel",
-"img": "https://cards.scryfall.io/normal/front/d/2/d2124603-d20e-40eb-97f0-a66323397ac2.jpg?1783933451",
-"url": "https://scryfall.com/card/war/79/bolass-citadel",
-"mc": "{3}{B}{B}{B}",
-"usd": 9.04,
-"gc": true,
-"legal": true,
-"job": "Artifact",
-"q": 1,
-"e": 0.473,
-"sy": 0.2,
-"have": true
-},
-{
 "n": "Temple Bell",
 "img": "https://cards.scryfall.io/normal/front/6/b/6bb63a40-2cce-439f-bd97-d25340ead6ca.jpg?1783937032",
 "url": "https://scryfall.com/card/c16/277/temple-bell",
@@ -897,7 +883,7 @@
 "gc": false,
 "legal": true,
 "job": "Land",
-"q": 26,
+"q": 27,
 "e": 0.953,
 "sy": -0.002,
 "have": true
@@ -1013,45 +999,23 @@
 "e": 0.367,
 "sy": 0.069,
 "have": true
+},
+{
+"n": "Castle Locthwain",
+"img": "https://cards.scryfall.io/normal/front/1/9/19336e3a-2242-4a30-a563-32f2e4fc18e9.jpg?1783922380",
+"url": "https://scryfall.com/card/clb/884/castle-locthwain",
+"mc": "",
+"usd": 2.24,
+"gc": false,
+"legal": true,
+"job": "Land",
+"q": 1,
+"e": null,
+"sy": null,
+"have": true
 }
 ],
 "more": [
-{
-"n": "Exquisite Blood",
-"img": "https://cards.scryfall.io/normal/front/0/e/0e8ccfa7-4178-476a-a155-0ca1c98556c9.jpg?1783913874",
-"url": "https://scryfall.com/card/lcc/195/exquisite-blood",
-"mc": "{4}{B}",
-"usd": 43.15,
-"gc": false,
-"legal": true,
-"job": "Enchantments",
-"e": 0.541,
-"sy": 0.414
-},
-{
-"n": "Bloodthirsty Conqueror",
-"img": "https://cards.scryfall.io/normal/front/c/e/ce860ed4-a5bd-4347-9eab-dd716ea84db1.jpg?1783909112",
-"url": "https://scryfall.com/card/fdn/58/bloodthirsty-conqueror",
-"mc": "{3}{B}{B}",
-"usd": 40.82,
-"gc": false,
-"legal": true,
-"job": "Creatures",
-"e": 0.401,
-"sy": 0.307
-},
-{
-"n": "The One Ring",
-"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
-"url": "https://scryfall.com/card/ltr/246/the-one-ring",
-"mc": "{4}",
-"usd": 109.68,
-"gc": true,
-"legal": true,
-"job": "Utility Artifacts",
-"e": 0.361,
-"sy": 0.269
-},
 {
 "n": "Insatiable Avarice",
 "img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
@@ -1413,18 +1377,6 @@
 "sy": 0.102
 },
 {
-"n": "Castle Locthwain",
-"img": "https://cards.scryfall.io/normal/front/1/9/19336e3a-2242-4a30-a563-32f2e4fc18e9.jpg?1783922380",
-"url": "https://scryfall.com/card/clb/884/castle-locthwain",
-"mc": "",
-"usd": 2.24,
-"gc": false,
-"legal": true,
-"job": "Utility Lands",
-"e": 0.19,
-"sy": 0.015
-},
-{
 "n": "War Room",
 "img": "https://cards.scryfall.io/normal/front/0/7/0775b4be-881c-4832-8954-d961064315b6.jpg?1783903712",
 "url": "https://scryfall.com/card/soc/422/war-room",
@@ -1735,10 +1687,58 @@
 "job": "Creatures",
 "e": 0.143,
 "sy": -0.056
+},
+{
+"n": "Nirkana Revenant",
+"img": "https://cards.scryfall.io/normal/front/9/6/96da0a4c-2865-4383-875a-9f5d6503baee.jpg?1783924955",
+"url": "https://scryfall.com/card/voc/134/nirkana-revenant",
+"mc": "{4}{B}{B}",
+"usd": 6.51,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.141,
+"sy": 0.043
+},
+{
+"n": "Zenith Chronicler",
+"img": "https://cards.scryfall.io/normal/front/1/4/1431fe83-7dc7-4c40-8d66-6525560e4323.jpg?1783917984",
+"url": "https://scryfall.com/card/one/246/zenith-chronicler",
+"mc": "{2}",
+"usd": 0.61,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.136,
+"sy": 0.124
+},
+{
+"n": "Imperial Seal",
+"img": "https://cards.scryfall.io/normal/front/e/7/e71a6bd3-7478-4c3a-8ae0-98352ce28492.jpg?1783921904",
+"url": "https://scryfall.com/card/2x2/79/imperial-seal",
+"mc": "{B}",
+"usd": 150.94,
+"gc": true,
+"legal": true,
+"job": "Sorceries",
+"e": 0.136,
+"sy": 0.068
+},
+{
+"n": "Throne of Eldraine",
+"img": "https://cards.scryfall.io/normal/front/6/d/6d98bdb7-bdba-4e06-a122-9bcf131f4cc8.jpg?1783903464",
+"url": "https://scryfall.com/card/plst/WOC-28/throne-of-eldraine",
+"mc": "{5}",
+"usd": 29.65,
+"gc": false,
+"legal": true,
+"job": "Mana Artifacts",
+"e": 0.135,
+"sy": 0.05
 }
 ],
 "set": true,
-"size": 97,
+"size": 98,
 "pws": [
 {
 "n": "Ob Nixilis Reignited",
@@ -1844,7 +1844,7 @@
 "gc": true,
 "usd": 150.94,
 "theme": null,
-"pick": false,
+"pick": true,
 "cmd": false,
 "mc": "{B}"
 },
@@ -2839,19 +2839,6 @@
 ],
 "gcs": [
 {
-"n": "The One Ring",
-"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
-"url": "https://scryfall.com/card/ltr/246/the-one-ring",
-"job": "Card draw",
-"e": 0.361,
-"gc": true,
-"usd": 109.68,
-"theme": null,
-"pick": true,
-"cmd": false,
-"mc": "{4}"
-},
-{
 "n": "Ancient Tomb",
 "img": "https://cards.scryfall.io/normal/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
 "url": "https://scryfall.com/card/uma/236/ancient-tomb",
@@ -2886,7 +2873,7 @@
 "gc": true,
 "usd": 150.94,
 "theme": null,
-"pick": false,
+"pick": true,
 "cmd": false,
 "mc": "{B}"
 },
@@ -3074,32 +3061,6 @@
 }
 ],
 "wins": [
-{
-"n": "Exquisite Blood",
-"img": "https://cards.scryfall.io/normal/front/0/e/0e8ccfa7-4178-476a-a155-0ca1c98556c9.jpg?1783913874",
-"url": "https://scryfall.com/card/lcc/195/exquisite-blood",
-"job": "Finisher: Life-loss engine",
-"e": 0.541,
-"gc": false,
-"usd": 43.15,
-"theme": null,
-"pick": true,
-"cmd": false,
-"mc": "{4}{B}"
-},
-{
-"n": "Bloodthirsty Conqueror",
-"img": "https://cards.scryfall.io/normal/front/c/e/ce860ed4-a5bd-4347-9eab-dd716ea84db1.jpg?1783909112",
-"url": "https://scryfall.com/card/fdn/58/bloodthirsty-conqueror",
-"job": "Finisher: Life-loss engine",
-"e": 0.401,
-"gc": false,
-"usd": 40.82,
-"theme": null,
-"pick": true,
-"cmd": false,
-"mc": "{3}{B}{B}"
-},
 {
 "n": "Starscape Cleric",
 "img": "https://cards.scryfall.io/normal/front/5/3/53a938a7-0154-4350-87cb-00da24ec3824.jpg?1783910828",
@@ -3801,6 +3762,32 @@
 "pick": false,
 "cmd": false,
 "mc": "{4}{B}"
+},
+{
+"n": "Baneful Omen",
+"img": "https://cards.scryfall.io/normal/front/2/b/2bff6e03-b6af-4f54-b365-9a6db2dbb595.jpg?1783941989",
+"url": "https://scryfall.com/card/roe/96/baneful-omen",
+"job": "Finisher: Drain each opponent",
+"e": 0,
+"gc": false,
+"usd": 1.78,
+"theme": null,
+"pick": false,
+"cmd": false,
+"mc": "{4}{B}{B}{B}"
+},
+{
+"n": "Hostile Hostel",
+"img": "https://cards.scryfall.io/normal/front/a/c/ac83c27f-55d6-4e5a-93a4-febb0c183289.jpg?1783925549",
+"url": "https://scryfall.com/card/mid/264/hostile-hostel-creeping-inn",
+"job": "Finisher: Drain each opponent",
+"e": 0,
+"gc": false,
+"usd": 0.81,
+"theme": null,
+"pick": false,
+"cmd": false,
+"mc": ""
 }
 ],
 "box_tutors": [
@@ -3808,7 +3795,6 @@
 "Vampiric Tutor"
 ],
 "box_gcs": [
-"Bolas's Citadel",
 "Demonic Tutor",
 "Orcish Bowmasters",
 "Vampiric Tutor"
