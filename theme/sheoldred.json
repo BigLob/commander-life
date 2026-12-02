@@ -2,7 +2,7 @@
 "slug": "sheoldred",
 "name": "Sheoldred",
 "cmd": "Sheoldred, the Apocalypse",
-"direction": "Average deck and more options",
+"direction": "Your deck (98) and options to fill it",
 "decks": 12496,
 "page": "../sheoldred/sheoldred-the-apocalypse-deck.html",
 "avg": [
@@ -32,7 +32,7 @@
 "q": 1,
 "e": 0.708,
 "sy": 0.673,
-"have": false
+"have": true
 },
 {
 "n": "Vito, Thorn of the Dusk Rose",
@@ -46,7 +46,7 @@
 "q": 1,
 "e": 0.67,
 "sy": 0.568,
-"have": false
+"have": true
 },
 {
 "n": "Crypt Ghast",
@@ -60,7 +60,7 @@
 "q": 1,
 "e": 0.662,
 "sy": 0.197,
-"have": false
+"have": true
 },
 {
 "n": "Scrawling Crawler",
@@ -74,7 +74,7 @@
 "q": 1,
 "e": 0.601,
 "sy": 0.56,
-"have": false
+"have": true
 },
 {
 "n": "Gray Merchant of Asphodel",
@@ -88,7 +88,7 @@
 "q": 1,
 "e": 0.6,
 "sy": 0.095,
-"have": false
+"have": true
 },
 {
 "n": "Fate Unraveler",
@@ -102,7 +102,7 @@
 "q": 1,
 "e": 0.597,
 "sy": 0.567,
-"have": false
+"have": true
 },
 {
 "n": "Marauding Blight-Priest",
@@ -116,7 +116,7 @@
 "q": 1,
 "e": 0.574,
 "sy": 0.505,
-"have": false
+"have": true
 },
 {
 "n": "Master of the Feast",
@@ -130,7 +130,7 @@
 "q": 1,
 "e": 0.544,
 "sy": 0.522,
-"have": false
+"have": true
 },
 {
 "n": "Psychosis Crawler",
@@ -144,7 +144,7 @@
 "q": 1,
 "e": 0.543,
 "sy": 0.508,
-"have": false
+"have": true
 },
 {
 "n": "K'rrik, Son of Yawgmoth",
@@ -158,21 +158,7 @@
 "q": 1,
 "e": 0.529,
 "sy": 0.335,
-"have": false
-},
-{
-"n": "Orcish Bowmasters",
-"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
-"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
-"mc": "{1}{B}",
-"usd": 37.39,
-"gc": true,
-"legal": true,
-"job": "Creature",
-"q": 1,
-"e": 0.501,
-"sy": 0.375,
-"have": false
+"have": true
 },
 {
 "n": "Enduring Tenacity",
@@ -186,7 +172,7 @@
 "q": 1,
 "e": 0.458,
 "sy": 0.379,
-"have": false
+"have": true
 },
 {
 "n": "Vilis, Broker of Blood",
@@ -200,7 +186,7 @@
 "q": 1,
 "e": 0.442,
 "sy": 0.321,
-"have": false
+"have": true
 },
 {
 "n": "Rankle, Master of Pranks",
@@ -214,7 +200,7 @@
 "q": 1,
 "e": 0.41,
 "sy": 0.296,
-"have": false
+"have": true
 },
 {
 "n": "Bloodletter of Aclazotz",
@@ -228,7 +214,7 @@
 "q": 1,
 "e": 0.406,
 "sy": 0.304,
-"have": false
+"have": true
 },
 {
 "n": "Bloodthirsty Conqueror",
@@ -242,7 +228,7 @@
 "q": 1,
 "e": 0.4,
 "sy": 0.307,
-"have": false
+"have": true
 },
 {
 "n": "Erebos, God of the Dead",
@@ -256,7 +242,7 @@
 "q": 1,
 "e": 0.375,
 "sy": 0.334,
-"have": false
+"have": true
 },
 {
 "n": "Dread Presence",
@@ -270,7 +256,7 @@
 "q": 1,
 "e": 0.347,
 "sy": 0.221,
-"have": false
+"have": true
 },
 {
 "n": "Witch of the Moors",
@@ -284,7 +270,7 @@
 "q": 1,
 "e": 0.332,
 "sy": 0.294,
-"have": false
+"have": true
 },
 {
 "n": "Elder Brain",
@@ -298,7 +284,7 @@
 "q": 1,
 "e": 0.302,
 "sy": 0.28,
-"have": false
+"have": true
 },
 {
 "n": "Dark Ritual",
@@ -312,7 +298,7 @@
 "q": 1,
 "e": 0.827,
 "sy": 0.15,
-"have": false
+"have": true
 },
 {
 "n": "Baleful Mastery",
@@ -326,7 +312,7 @@
 "q": 1,
 "e": 0.491,
 "sy": 0.419,
-"have": false
+"have": true
 },
 {
 "n": "Deadly Rollick",
@@ -340,7 +326,7 @@
 "q": 1,
 "e": 0.453,
 "sy": 0.193,
-"have": false
+"have": true
 },
 {
 "n": "Infernal Grasp",
@@ -354,7 +340,7 @@
 "q": 1,
 "e": 0.42,
 "sy": 0.168,
-"have": false
+"have": true
 },
 {
 "n": "Blood Pact",
@@ -368,7 +354,7 @@
 "q": 1,
 "e": 0.402,
 "sy": 0.366,
-"have": false
+"have": true
 },
 {
 "n": "Vampiric Tutor",
@@ -382,7 +368,7 @@
 "q": 1,
 "e": 0.394,
 "sy": 0.189,
-"have": false
+"have": true
 },
 {
 "n": "Defile",
@@ -396,7 +382,7 @@
 "q": 1,
 "e": 0.377,
 "sy": 0.032,
-"have": false
+"have": true
 },
 {
 "n": "Imp's Mischief",
@@ -410,7 +396,7 @@
 "q": 1,
 "e": 0.377,
 "sy": 0.118,
-"have": false
+"have": true
 },
 {
 "n": "Malakir Rebirth",
@@ -424,7 +410,7 @@
 "q": 1,
 "e": 0.321,
 "sy": 0.081,
-"have": false
+"have": true
 },
 {
 "n": "Sheoldred's Edict",
@@ -438,7 +424,7 @@
 "q": 1,
 "e": 0.287,
 "sy": 0.137,
-"have": false
+"have": true
 },
 {
 "n": "Peer into the Abyss",
@@ -452,7 +438,7 @@
 "q": 1,
 "e": 0.798,
 "sy": 0.7,
-"have": false
+"have": true
 },
 {
 "n": "Sign in Blood",
@@ -466,7 +452,7 @@
 "q": 1,
 "e": 0.708,
 "sy": 0.359,
-"have": false
+"have": true
 },
 {
 "n": "Dark Deal",
@@ -480,7 +466,7 @@
 "q": 1,
 "e": 0.683,
 "sy": 0.579,
-"have": false
+"have": true
 },
 {
 "n": "Damnable Pact",
@@ -494,7 +480,7 @@
 "q": 1,
 "e": 0.603,
 "sy": 0.567,
-"have": false
+"have": true
 },
 {
 "n": "Feed the Swarm",
@@ -508,7 +494,7 @@
 "q": 1,
 "e": 0.585,
 "sy": 0.083,
-"have": false
+"have": true
 },
 {
 "n": "Toxic Deluge",
@@ -522,7 +508,7 @@
 "q": 1,
 "e": 0.547,
 "sy": 0.176,
-"have": false
+"have": true
 },
 {
 "n": "Night's Whisper",
@@ -536,7 +522,7 @@
 "q": 1,
 "e": 0.484,
 "sy": 0.221,
-"have": false
+"have": true
 },
 {
 "n": "Demonic Tutor",
@@ -550,7 +536,7 @@
 "q": 1,
 "e": 0.477,
 "sy": 0.21,
-"have": false
+"have": true
 },
 {
 "n": "Damnation",
@@ -564,7 +550,7 @@
 "q": 1,
 "e": 0.434,
 "sy": 0.235,
-"have": false
+"have": true
 },
 {
 "n": "Reanimate",
@@ -578,7 +564,7 @@
 "q": 1,
 "e": 0.432,
 "sy": 0.017,
-"have": false
+"have": true
 },
 {
 "n": "Exsanguinate",
@@ -592,7 +578,7 @@
 "q": 1,
 "e": 0.368,
 "sy": 0.123,
-"have": false
+"have": true
 },
 {
 "n": "Read the Bones",
@@ -606,7 +592,7 @@
 "q": 1,
 "e": 0.339,
 "sy": 0.188,
-"have": false
+"have": true
 },
 {
 "n": "Sol Ring",
@@ -620,7 +606,7 @@
 "q": 1,
 "e": 0.918,
 "sy": 0.064,
-"have": false
+"have": true
 },
 {
 "n": "Jet Medallion",
@@ -634,7 +620,7 @@
 "q": 1,
 "e": 0.744,
 "sy": 0.126,
-"have": false
+"have": true
 },
 {
 "n": "Howling Mine",
@@ -648,7 +634,7 @@
 "q": 1,
 "e": 0.704,
 "sy": 0.667,
-"have": false
+"have": true
 },
 {
 "n": "Teferi's Puzzle Box",
@@ -662,7 +648,7 @@
 "q": 1,
 "e": 0.667,
 "sy": 0.643,
-"have": false
+"have": true
 },
 {
 "n": "Arcane Signet",
@@ -676,7 +662,7 @@
 "q": 1,
 "e": 0.659,
 "sy": 0.043,
-"have": false
+"have": true
 },
 {
 "n": "Thought Vessel",
@@ -690,7 +676,7 @@
 "q": 1,
 "e": 0.621,
 "sy": 0.385,
-"have": false
+"have": true
 },
 {
 "n": "Lightning Greaves",
@@ -704,7 +690,7 @@
 "q": 1,
 "e": 0.598,
 "sy": 0.261,
-"have": false
+"have": true
 },
 {
 "n": "Swiftfoot Boots",
@@ -718,7 +704,7 @@
 "q": 1,
 "e": 0.518,
 "sy": 0.204,
-"have": false
+"have": true
 },
 {
 "n": "Font of Mythos",
@@ -732,7 +718,7 @@
 "q": 1,
 "e": 0.515,
 "sy": 0.494,
-"have": false
+"have": true
 },
 {
 "n": "Bolas's Citadel",
@@ -746,7 +732,7 @@
 "q": 1,
 "e": 0.473,
 "sy": 0.2,
-"have": false
+"have": true
 },
 {
 "n": "Temple Bell",
@@ -760,7 +746,7 @@
 "q": 1,
 "e": 0.471,
 "sy": 0.448,
-"have": false
+"have": true
 },
 {
 "n": "Alhammarret's Archive",
@@ -774,21 +760,7 @@
 "q": 1,
 "e": 0.397,
 "sy": 0.363,
-"have": false
-},
-{
-"n": "The One Ring",
-"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
-"url": "https://scryfall.com/card/ltr/246/the-one-ring",
-"mc": "{4}",
-"usd": 94.36,
-"gc": true,
-"legal": true,
-"job": "Artifact",
-"q": 1,
-"e": 0.36,
-"sy": 0.268,
-"have": false
+"have": true
 },
 {
 "n": "Mind Stone",
@@ -802,7 +774,7 @@
 "q": 1,
 "e": 0.346,
 "sy": 0.072,
-"have": false
+"have": true
 },
 {
 "n": "Phyrexian Arena",
@@ -816,7 +788,7 @@
 "q": 1,
 "e": 0.761,
 "sy": 0.367,
-"have": false
+"have": true
 },
 {
 "n": "Underworld Dreams",
@@ -830,7 +802,7 @@
 "q": 1,
 "e": 0.758,
 "sy": 0.702,
-"have": false
+"have": true
 },
 {
 "n": "Sanguine Bond",
@@ -844,7 +816,7 @@
 "q": 1,
 "e": 0.639,
 "sy": 0.529,
-"have": false
+"have": true
 },
 {
 "n": "Exquisite Blood",
@@ -858,7 +830,7 @@
 "q": 1,
 "e": 0.541,
 "sy": 0.415,
-"have": false
+"have": true
 },
 {
 "n": "Black Market Connections",
@@ -872,7 +844,7 @@
 "q": 1,
 "e": 0.43,
 "sy": 0.173,
-"have": false
+"have": true
 },
 {
 "n": "Greed",
@@ -886,7 +858,7 @@
 "q": 1,
 "e": 0.39,
 "sy": 0.332,
-"have": false
+"have": true
 },
 {
 "n": "Bloodchief Ascension",
@@ -900,7 +872,7 @@
 "q": 1,
 "e": 0.347,
 "sy": 0.258,
-"have": false
+"have": true
 },
 {
 "n": "No Mercy",
@@ -914,7 +886,7 @@
 "q": 1,
 "e": 0.239,
 "sy": 0.164,
-"have": false
+"have": true
 },
 {
 "n": "Ob Nixilis, the Hate-Twisted",
@@ -928,7 +900,7 @@
 "q": 1,
 "e": 0.418,
 "sy": 0.396,
-"have": false
+"have": true
 },
 {
 "n": "Swamp",
@@ -956,7 +928,7 @@
 "q": 1,
 "e": 0.703,
 "sy": 0.42,
-"have": false
+"have": true
 },
 {
 "n": "Cabal Coffers",
@@ -970,7 +942,7 @@
 "q": 1,
 "e": 0.688,
 "sy": 0.142,
-"have": false
+"have": true
 },
 {
 "n": "Bojuka Bog",
@@ -984,7 +956,7 @@
 "q": 1,
 "e": 0.536,
 "sy": 0.056,
-"have": false
+"have": true
 },
 {
 "n": "Geier Reach Sanitarium",
@@ -998,7 +970,7 @@
 "q": 1,
 "e": 0.524,
 "sy": 0.416,
-"have": false
+"have": true
 },
 {
 "n": "Urborg, Tomb of Yawgmoth",
@@ -1012,7 +984,7 @@
 "q": 1,
 "e": 0.455,
 "sy": 0.076,
-"have": false
+"have": true
 },
 {
 "n": "Mikokoro, Center of the Sea",
@@ -1026,7 +998,7 @@
 "q": 1,
 "e": 0.447,
 "sy": 0.424,
-"have": false
+"have": true
 },
 {
 "n": "Cabal Stronghold",
@@ -1040,7 +1012,7 @@
 "q": 1,
 "e": 0.417,
 "sy": 0.082,
-"have": false
+"have": true
 },
 {
 "n": "Nykthos, Shrine to Nyx",
@@ -1054,129 +1026,153 @@
 "q": 1,
 "e": 0.367,
 "sy": 0.069,
-"have": false
+"have": true
 }
 ],
 "more": [
+{
+"n": "Orcish Bowmasters",
+"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
+"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
+"mc": "{1}{B}",
+"usd": 38.24,
+"gc": true,
+"legal": true,
+"job": "Creatures",
+"e": 0.502,
+"sy": 0.376
+},
+{
+"n": "The One Ring",
+"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
+"url": "https://scryfall.com/card/ltr/246/the-one-ring",
+"mc": "{4}",
+"usd": 109.68,
+"gc": true,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.361,
+"sy": 0.269
+},
 {
 "n": "Insatiable Avarice",
 "img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
 "url": "https://scryfall.com/card/otj/91/insatiable-avarice",
 "mc": "{B}",
-"usd": 5.12,
+"usd": 5.46,
 "gc": false,
 "legal": true,
 "job": "Sorceries",
-"e": 0.33,
-"sy": 0.22
+"e": 0.324,
+"sy": 0.223
 },
 {
 "n": "Scheming Silvertongue",
 "img": "https://cards.scryfall.io/normal/front/f/e/fe85a124-0d8b-4a29-8df1-65888a39147f.jpg?1783903675",
 "url": "https://scryfall.com/card/sos/99/scheming-silvertongue-sign-in-blood",
 "mc": "{1}{B} // {B}{B}",
-"usd": 1.25,
+"usd": 1.2,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.28,
-"sy": 0.23
+"e": 0.283,
+"sy": 0.228
 },
 {
 "n": "Snuff Out",
 "img": "https://cards.scryfall.io/normal/front/7/5/75bbe89f-09af-494e-b58e-271f64bde4b5.jpg?1783938751",
 "url": "https://scryfall.com/card/gvl/53/snuff-out",
 "mc": "{3}{B}",
-"usd": 3.79,
+"usd": 13.82,
 "gc": false,
 "legal": true,
 "job": "Instants",
 "e": 0.27,
-"sy": 0.12
+"sy": 0.125
 },
 {
 "n": "Withering Torment",
 "img": "https://cards.scryfall.io/normal/front/0/6/06d44ada-f98e-405f-89d3-ac1002bfb854.jpg?1783903235",
 "url": "https://scryfall.com/card/msc/162/withering-torment",
 "mc": "{2}{B}",
-"usd": 1.64,
+"usd": 1.85,
 "gc": false,
 "legal": true,
 "job": "Instants",
-"e": 0.27,
-"sy": -0.06
+"e": 0.268,
+"sy": -0.059
 },
 {
 "n": "Dauthi Voidwalker",
 "img": "https://cards.scryfall.io/normal/front/3/5/3573b9a2-7911-475c-8ae7-25bd0dbb7159.jpg?1783907090",
 "url": "https://scryfall.com/card/tdc/176/dauthi-voidwalker",
 "mc": "{B}{B}",
-"usd": 3.68,
+"usd": 5.93,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.27,
-"sy": 0.11
+"e": 0.268,
+"sy": 0.113
 },
 {
 "n": "Aetherflux Reservoir",
 "img": "https://cards.scryfall.io/normal/front/9/6/96b6b2e1-c3e6-464c-8a13-b15deb34e862.jpg?1783937164",
 "url": "https://scryfall.com/card/kld/192/aetherflux-reservoir",
 "mc": "{4}",
-"usd": 19.81,
+"usd": 18.96,
 "gc": false,
 "legal": true,
 "job": "Utility Artifacts",
-"e": 0.26,
-"sy": 0.18
+"e": 0.265,
+"sy": 0.179
 },
 {
 "n": "Phyrexian Obliterator",
 "img": "https://cards.scryfall.io/normal/front/6/7/67a9c38b-6b3a-4056-a87c-fc48446f854f.jpg?1783918042",
 "url": "https://scryfall.com/card/one/105/phyrexian-obliterator",
 "mc": "{B}{B}{B}{B}",
-"usd": 9.77,
+"usd": 9.79,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.26,
-"sy": 0.16
+"e": 0.263,
+"sy": 0.155
 },
 {
 "n": "Sheoldred, Whispering One",
 "img": "https://cards.scryfall.io/normal/front/8/b/8b207a4a-47d1-4905-81d3-455c59bfd7da.jpg?1783930409",
 "url": "https://scryfall.com/card/jmp/278/sheoldred-whispering-one",
 "mc": "{5}{B}{B}",
-"usd": 14.08,
+"usd": 21.13,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.26,
-"sy": 0.15
+"e": 0.263,
+"sy": 0.151
 },
 {
 "n": "Cabal Ritual",
 "img": "https://cards.scryfall.io/normal/front/a/5/a5d85875-22da-4054-ae42-e85b472a6d5d.jpg?1783939296",
 "url": "https://scryfall.com/card/vma/106/cabal-ritual",
 "mc": "{1}{B}",
-"usd": 11.51,
+"usd": null,
 "gc": false,
 "legal": true,
 "job": "Instants",
-"e": 0.26,
-"sy": 0.06
+"e": 0.257,
+"sy": 0.066
 },
 {
 "n": "Go for the Throat",
 "img": "https://cards.scryfall.io/normal/front/7/f/7fdafc6a-a53e-421d-8494-2a34f945d178.jpg?1783908726",
 "url": "https://scryfall.com/card/j25/447/go-for-the-throat",
 "mc": "{1}{B}",
-"usd": 0.38,
+"usd": 0.43,
 "gc": false,
 "legal": true,
 "job": "Instants",
-"e": 0.25,
-"sy": 0.02
+"e": 0.248,
+"sy": 0.021
 },
 {
 "n": "Bloodgift Demon",
@@ -1187,151 +1183,151 @@
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.25,
-"sy": 0.22
+"e": 0.247,
+"sy": 0.219
 },
 {
 "n": "Grim Tutor",
 "img": "https://cards.scryfall.io/normal/front/9/2/928558ab-e29a-44cb-ac2f-88443571f41a.jpg?1783930707",
 "url": "https://scryfall.com/card/m21/103/grim-tutor",
 "mc": "{1}{B}{B}",
-"usd": 23.91,
+"usd": 23.36,
 "gc": false,
 "legal": true,
 "job": "Sorceries",
-"e": 0.25,
-"sy": 0.14
+"e": 0.246,
+"sy": 0.136
 },
 {
 "n": "Decanter of Endless Water",
 "img": "https://cards.scryfall.io/normal/front/5/1/518bbc36-58ea-44c4-a857-75a3aff058f5.jpg?1783922678",
 "url": "https://scryfall.com/card/clb/309/decanter-of-endless-water",
 "mc": "{3}",
-"usd": 2.83,
+"usd": 4.6,
 "gc": false,
 "legal": true,
 "job": "Mana Artifacts",
-"e": 0.24,
-"sy": 0.21
+"e": 0.238,
+"sy": 0.214
 },
 {
 "n": "Decorum Dissertation",
 "img": "https://cards.scryfall.io/normal/front/f/4/f4ab2d9b-c73d-478d-aac7-4d3bb24296d2.jpg?1783903683",
 "url": "https://scryfall.com/card/sos/78/decorum-dissertation",
 "mc": "{3}{B}{B}",
-"usd": 4.36,
+"usd": 4.53,
 "gc": false,
 "legal": true,
 "job": "Sorceries",
-"e": 0.24,
-"sy": 0.18
+"e": 0.235,
+"sy": 0.177
 },
 {
 "n": "Sensei's Divining Top",
 "img": "https://cards.scryfall.io/normal/front/e/5/e5142b7a-e580-4737-a4aa-2590f6610ceb.jpg?1783921788",
 "url": "https://scryfall.com/card/2x2/314/senseis-divining-top",
 "mc": "{1}",
-"usd": 28.26,
+"usd": 34.34,
 "gc": false,
 "legal": true,
 "job": "Utility Artifacts",
-"e": 0.23,
-"sy": 0.16
+"e": 0.234,
+"sy": 0.158
 },
 {
 "n": "Gixian Puppeteer",
 "img": "https://cards.scryfall.io/normal/front/2/c/2cc86e18-ffbc-4c5f-a694-922332b146cc.jpg?1783920087",
 "url": "https://scryfall.com/card/bro/99/gixian-puppeteer",
 "mc": "{3}{B}",
-"usd": 1.53,
+"usd": 1.63,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.23,
-"sy": 0.2
+"e": 0.233,
+"sy": 0.199
 },
 {
 "n": "Kaya's Ghostform",
 "img": "https://cards.scryfall.io/normal/front/9/8/98f3be88-24e2-433f-9138-f0cb59d09a0f.jpg?1783933444",
 "url": "https://scryfall.com/card/war/94/kayas-ghostform",
 "mc": "{B}",
-"usd": 1.2,
+"usd": 1.14,
 "gc": false,
 "legal": true,
 "job": "Enchantments",
-"e": 0.23,
-"sy": 0.13
+"e": 0.232,
+"sy": 0.131
 },
 {
 "n": "Torment of Hailfire",
 "img": "https://cards.scryfall.io/normal/front/f/6/f69d77d1-5980-436c-bf48-790939b069aa.jpg?1783936036",
 "url": "https://scryfall.com/card/hou/77/torment-of-hailfire",
 "mc": "{X}{B}{B}",
-"usd": 31.3,
+"usd": 33.19,
 "gc": false,
 "legal": true,
 "job": "Sorceries",
-"e": 0.23,
-"sy": 0.08
+"e": 0.226,
+"sy": 0.084
 },
 {
 "n": "Necrodominance",
 "img": "https://cards.scryfall.io/normal/front/f/f/ffc0109c-f939-4424-820e-d6e60cacd794.jpg?1783911278",
 "url": "https://scryfall.com/card/mh3/102/necrodominance",
 "mc": "{B}{B}{B}",
-"usd": 2.2,
+"usd": 2.11,
 "gc": false,
 "legal": true,
 "job": "Enchantments",
-"e": 0.21,
-"sy": 0.18
-},
-{
-"n": "Ob Nixilis Reignited",
-"img": "https://cards.scryfall.io/normal/front/5/a/5af237ad-9294-47f5-a338-f9ca4fce3e70.jpg?1783909616",
-"url": "https://scryfall.com/card/dsc/152/ob-nixilis-reignited",
-"mc": "{3}{B}{B}",
-"usd": 0.28,
-"gc": false,
-"legal": true,
-"job": "Planeswalkers",
-"e": 0.21,
-"sy": 0.19
-},
-{
-"n": "Charcoal Diamond",
-"img": "https://cards.scryfall.io/normal/front/f/0/f0475c79-bc7f-4de8-a020-226bc658d303.jpg?1783922679",
-"url": "https://scryfall.com/card/clb/305/charcoal-diamond",
-"mc": "{2}",
-"usd": 0.28,
-"gc": false,
-"legal": true,
-"job": "Mana Artifacts",
-"e": 0.21,
-"sy": -0.01
+"e": 0.208,
+"sy": 0.183
 },
 {
 "n": "Ancient Tomb",
 "img": "https://cards.scryfall.io/normal/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
 "url": "https://scryfall.com/card/uma/236/ancient-tomb",
 "mc": "",
-"usd": 127.14,
+"usd": 125.78,
 "gc": true,
 "legal": true,
 "job": "Utility Lands",
-"e": 0.21,
-"sy": 0.09
+"e": 0.206,
+"sy": 0.091
+},
+{
+"n": "Ob Nixilis Reignited",
+"img": "https://cards.scryfall.io/normal/front/5/a/5af237ad-9294-47f5-a338-f9ca4fce3e70.jpg?1783909616",
+"url": "https://scryfall.com/card/dsc/152/ob-nixilis-reignited",
+"mc": "{3}{B}{B}",
+"usd": 0.71,
+"gc": false,
+"legal": true,
+"job": "Planeswalkers",
+"e": 0.206,
+"sy": 0.186
+},
+{
+"n": "Charcoal Diamond",
+"img": "https://cards.scryfall.io/normal/front/f/0/f0475c79-bc7f-4de8-a020-226bc658d303.jpg?1783922679",
+"url": "https://scryfall.com/card/clb/305/charcoal-diamond",
+"mc": "{2}",
+"usd": 0.29,
+"gc": false,
+"legal": true,
+"job": "Mana Artifacts",
+"e": 0.206,
+"sy": -0.01
 },
 {
 "n": "Undying Malice",
 "img": "https://cards.scryfall.io/normal/front/9/7/97b3cf11-e352-4ee1-8c03-13898f576ef9.jpg?1783908956",
 "url": "https://scryfall.com/card/fdn/528/undying-malice",
 "mc": "{B}",
-"usd": 0.35,
+"usd": 0.38,
 "gc": false,
 "legal": true,
 "job": "Instants",
-"e": 0.21,
+"e": 0.205,
 "sy": 0.1
 },
 {
@@ -1339,48 +1335,48 @@
 "img": "https://cards.scryfall.io/normal/front/d/a/daafd816-f7c1-4630-9e5c-a1e5db570a35.jpg?1783903212",
 "url": "https://scryfall.com/card/msc/215/solemn-simulacrum",
 "mc": "{4}",
-"usd": 0.22,
+"usd": 0.32,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.2,
-"sy": 0.0
-},
-{
-"n": "Feign Death",
-"img": "https://cards.scryfall.io/normal/front/3/2/32af7061-fca6-4a06-be3c-01881e6b96f7.jpg?1783926495",
-"url": "https://scryfall.com/card/afr/103/feign-death",
-"mc": "{B}",
-"usd": 0.81,
-"gc": false,
-"legal": true,
-"job": "Instants",
-"e": 0.2,
-"sy": 0.12
+"e": 0.204,
+"sy": 0.002
 },
 {
 "n": "Dismember",
 "img": "https://cards.scryfall.io/normal/front/3/d/3d286cf6-3e16-4941-9326-1818b1e06d69.jpg?1783938413",
 "url": "https://scryfall.com/card/mm2/79/dismember",
 "mc": "{1}{B/P}{B/P}",
-"usd": 2.07,
+"usd": 3.48,
 "gc": false,
 "legal": true,
 "job": "Instants",
-"e": 0.2,
-"sy": 0.1
+"e": 0.202,
+"sy": 0.098
+},
+{
+"n": "Feign Death",
+"img": "https://cards.scryfall.io/normal/front/3/2/32af7061-fca6-4a06-be3c-01881e6b96f7.jpg?1783926495",
+"url": "https://scryfall.com/card/afr/103/feign-death",
+"mc": "{B}",
+"usd": 1.3,
+"gc": false,
+"legal": true,
+"job": "Instants",
+"e": 0.201,
+"sy": 0.117
 },
 {
 "n": "Starscape Cleric",
 "img": "https://cards.scryfall.io/normal/front/5/3/53a938a7-0154-4350-87cb-00da24ec3824.jpg?1783910828",
 "url": "https://scryfall.com/card/blb/116/starscape-cleric",
 "mc": "{1}{B}",
-"usd": 0.81,
+"usd": 0.67,
 "gc": false,
 "legal": true,
 "job": "Creatures",
-"e": 0.2,
-"sy": 0.16
+"e": 0.198,
+"sy": 0.161
 },
 {
 "n": "Myriad Landscape",
@@ -1391,7 +1387,7 @@
 "gc": false,
 "legal": true,
 "job": "Lands",
-"e": 0.19,
+"e": 0.194,
 "sy": -0.04
 },
 {
@@ -1399,26 +1395,364 @@
 "img": "https://cards.scryfall.io/normal/front/8/8/8858a941-8175-476d-8177-2db4ffdcb3ad.jpg?1783922388",
 "url": "https://scryfall.com/card/clb/866/mindcrank",
 "mc": "{2}",
-"usd": 8.45,
+"usd": 10.79,
 "gc": false,
 "legal": true,
 "job": "Utility Artifacts",
-"e": 0.19,
-"sy": 0.14
+"e": 0.193,
+"sy": 0.143
 },
 {
 "n": "Opposition Agent",
 "img": "https://cards.scryfall.io/normal/front/0/8/086f97e9-8b62-44f3-b467-149c2ac5ca78.jpg?1783928831",
 "url": "https://scryfall.com/card/cmr/141/opposition-agent",
 "mc": "{2}{B}",
-"usd": 13.09,
+"usd": 17.53,
 "gc": true,
 "legal": true,
 "job": "Creatures",
+"e": 0.191,
+"sy": 0.102
+},
+{
+"n": "Castle Locthwain",
+"img": "https://cards.scryfall.io/normal/front/1/9/19336e3a-2242-4a30-a563-32f2e4fc18e9.jpg?1783922380",
+"url": "https://scryfall.com/card/clb/884/castle-locthwain",
+"mc": "",
+"usd": 2.24,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
 "e": 0.19,
-"sy": 0.1
+"sy": 0.015
+},
+{
+"n": "War Room",
+"img": "https://cards.scryfall.io/normal/front/0/7/0775b4be-881c-4832-8954-d961064315b6.jpg?1783903712",
+"url": "https://scryfall.com/card/soc/422/war-room",
+"mc": "",
+"usd": 3.98,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
+"e": 0.18,
+"sy": 0.018
+},
+{
+"n": "Well of Lost Dreams",
+"img": "https://cards.scryfall.io/normal/front/a/8/a8c10535-c77e-4a40-b19f-23f7cb691230.jpg?1783927500",
+"url": "https://scryfall.com/card/c21/275/well-of-lost-dreams",
+"mc": "{4}",
+"usd": 5.2,
+"gc": false,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.179,
+"sy": 0.166
+},
+{
+"n": "The Meathook Massacre",
+"img": "https://cards.scryfall.io/normal/front/7/0/70d0540f-93c6-4af5-ab2d-65e6c03001c7.jpg?1783908137",
+"url": "https://scryfall.com/card/inr/122/the-meathook-massacre",
+"mc": "{X}{B}{B}",
+"usd": 25.93,
+"gc": false,
+"legal": true,
+"job": "Enchantments",
+"e": 0.177,
+"sy": 0.006
+},
+{
+"n": "Lich's Mastery",
+"img": "https://cards.scryfall.io/normal/front/7/7/77f4c9cb-f364-4556-8673-4b19d52a2cff.jpg?1783935005",
+"url": "https://scryfall.com/card/dom/98/lichs-mastery",
+"mc": "{3}{B}{B}{B}",
+"usd": 0.63,
+"gc": false,
+"legal": true,
+"job": "Enchantments",
+"e": 0.177,
+"sy": 0.164
+},
+{
+"n": "Takenuma, Abandoned Mire",
+"img": "https://cards.scryfall.io/normal/front/4/9/499037cc-a577-41cb-8ca2-5e117945634f.jpg?1783923812",
+"url": "https://scryfall.com/card/neo/278/takenuma-abandoned-mire",
+"mc": "",
+"usd": 12.81,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
+"e": 0.177,
+"sy": 0.017
+},
+{
+"n": "Mithril Coat",
+"img": "https://cards.scryfall.io/normal/front/0/f/0fd1fc09-a09d-45e6-8a07-3a8a83b4e6ec.jpg?1783916237",
+"url": "https://scryfall.com/card/ltr/245/mithril-coat",
+"mc": "{3}",
+"usd": 21.05,
+"gc": false,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.17,
+"sy": 0.113
+},
+{
+"n": "Painful Quandary",
+"img": "https://cards.scryfall.io/normal/front/0/5/05757669-e8a6-4a2f-8479-d4e2ade822ca.jpg?1783909073",
+"url": "https://scryfall.com/card/fdn/179/painful-quandary",
+"mc": "{3}{B}{B}",
+"usd": 2.1,
+"gc": false,
+"legal": true,
+"job": "Enchantments",
+"e": 0.17,
+"sy": 0.07
+},
+{
+"n": "Bubbling Muck",
+"img": "https://cards.scryfall.io/normal/front/6/c/6ca76614-78a1-4535-9162-70469d1e8a13.jpg?1783946074",
+"url": "https://scryfall.com/card/uds/54/bubbling-muck",
+"mc": "{B}",
+"usd": 4.88,
+"gc": false,
+"legal": true,
+"job": "Sorceries",
+"e": 0.169,
+"sy": 0.011
+},
+{
+"n": "Not Dead After All",
+"img": "https://cards.scryfall.io/normal/front/d/0/d01a2b68-efe6-4027-846d-db7b19d9eef6.jpg?1783915104",
+"url": "https://scryfall.com/card/woe/101/not-dead-after-all",
+"mc": "{B}",
+"usd": 1.76,
+"gc": false,
+"legal": true,
+"job": "Instants",
+"e": 0.165,
+"sy": 0.051
+},
+{
+"n": "Diabolic Tutor",
+"img": "https://cards.scryfall.io/normal/front/d/6/d650dd8c-edd8-44e4-ae95-aaaf84557a72.jpg?1783936288",
+"url": "https://scryfall.com/card/cma/54/diabolic-tutor",
+"mc": "{2}{B}{B}",
+"usd": 2.35,
+"gc": false,
+"legal": true,
+"job": "Sorceries",
+"e": 0.162,
+"sy": 0.032
+},
+{
+"n": "The Soul Stone",
+"img": "https://cards.scryfall.io/normal/front/1/9/1982f910-a9bd-4e94-a187-84381b22aacc.jpg?1783905342",
+"url": "https://scryfall.com/card/spm/66/the-soul-stone",
+"mc": "{1}{B}",
+"usd": 83.27,
+"gc": false,
+"legal": true,
+"job": "Mana Artifacts",
+"e": 0.161,
+"sy": -0.002
+},
+{
+"n": "Witch's Cottage",
+"img": "https://cards.scryfall.io/normal/front/b/8/b87891cd-b457-4dff-8d18-a7eaf6748fc6.jpg?1783932575",
+"url": "https://scryfall.com/card/eld/249/witchs-cottage",
+"mc": "",
+"usd": 0.76,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
+"e": 0.16,
+"sy": -0.094
+},
+{
+"n": "Darkness",
+"img": "https://cards.scryfall.io/normal/front/5/8/584834fb-b7b6-40eb-9fec-8df17172ce5f.jpg?1783943276",
+"url": "https://scryfall.com/card/tsb/40/darkness",
+"mc": "{B}",
+"usd": 23.86,
+"gc": false,
+"legal": true,
+"job": "Instants",
+"e": 0.159,
+"sy": 0.052
+},
+{
+"n": "Wound Reflection",
+"img": "https://cards.scryfall.io/normal/front/2/b/2b14a82c-877a-445f-8910-33aaa6fe3d15.jpg?1783930170",
+"url": "https://scryfall.com/card/2xm/113/wound-reflection",
+"mc": "{5}{B}",
+"usd": 13.89,
+"gc": false,
+"legal": true,
+"job": "Enchantments",
+"e": 0.158,
+"sy": 0.123
+},
+{
+"n": "Mutilate",
+"img": "https://cards.scryfall.io/normal/front/0/4/04587192-e5a6-46f6-98b5-3b349d618880.jpg?1783938750",
+"url": "https://scryfall.com/card/gvl/55/mutilate",
+"mc": "{2}{B}{B}",
+"usd": 2.16,
+"gc": false,
+"legal": true,
+"job": "Sorceries",
+"e": 0.157,
+"sy": 0.006
+},
+{
+"n": "Command Beacon",
+"img": "https://cards.scryfall.io/normal/front/e/5/e537cbf9-1e27-48bf-bb52-97daf3e5b41d.jpg?1793111989",
+"url": "https://scryfall.com/card/trc/520/command-beacon",
+"mc": "",
+"usd": 2.71,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
+"e": 0.157,
+"sy": 0.077
+},
+{
+"n": "Bontu's Monument",
+"img": "https://cards.scryfall.io/normal/front/1/7/171a9a3f-6278-4921-9848-2b8459869d6c.jpg?1783921400",
+"url": "https://scryfall.com/card/dmc/179/bontus-monument",
+"mc": "{3}",
+"usd": 4.21,
+"gc": false,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.157,
+"sy": -0.13
+},
+{
+"n": "The Darkness Crystal",
+"img": "https://cards.scryfall.io/normal/front/0/f/0f93b6ac-54ce-45d0-8549-19307406e6e5.jpg?1783906621",
+"url": "https://scryfall.com/card/fin/96/the-darkness-crystal",
+"mc": "{2}{B}{B}",
+"usd": 5.0,
+"gc": false,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.154,
+"sy": -0.046
+},
+{
+"n": "Massacre Wurm",
+"img": "https://cards.scryfall.io/normal/front/6/7/670a36cc-34e1-4d11-808e-1b6bc88eb5d8.jpg?1787562900",
+"url": "https://scryfall.com/card/fdn/754/massacre-wurm",
+"mc": "{3}{B}{B}{B}",
+"usd": 2.87,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.154,
+"sy": -0.021
+},
+{
+"n": "Liliana of the Dark Realms",
+"img": "https://cards.scryfall.io/normal/front/0/0/00cbe506-7332-4d29-9404-b7c6e1e791d8.jpg?1783939922",
+"url": "https://scryfall.com/card/m14/102/liliana-of-the-dark-realms",
+"mc": "{2}{B}{B}",
+"usd": 9.8,
+"gc": false,
+"legal": true,
+"job": "Planeswalkers",
+"e": 0.149,
+"sy": 0.016
+},
+{
+"n": "Fell the Profane",
+"img": "https://cards.scryfall.io/normal/front/a/3/a3cb782d-c459-468d-9779-9b5669abc337.jpg?1783911234",
+"url": "https://scryfall.com/card/mh3/244/fell-the-profane-fell-mire",
+"mc": "{2}{B}{B}",
+"usd": 5.29,
+"gc": false,
+"legal": true,
+"job": "Instants",
+"e": 0.149,
+"sy": -0.049
+},
+{
+"n": "Blood Artist",
+"img": "https://cards.scryfall.io/normal/front/b/5/b5275d76-2947-4219-be21-614c7421614a.jpg?1783903786",
+"url": "https://scryfall.com/card/soc/209/blood-artist",
+"mc": "{1}{B}",
+"usd": 3.47,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.148,
+"sy": -0.171
+},
+{
+"n": "Blasphemous Edict",
+"img": "https://cards.scryfall.io/normal/front/1/1/11040ecd-3153-4029-b42b-1441bc51ec34.jpg?1783909112",
+"url": "https://scryfall.com/card/fdn/57/blasphemous-edict",
+"mc": "{3}{B}{B}",
+"usd": 5.21,
+"gc": false,
+"legal": true,
+"job": "Sorceries",
+"e": 0.147,
+"sy": -0.01
+},
+{
+"n": "Gix, Yawgmoth Praetor",
+"img": "https://cards.scryfall.io/normal/front/1/3/135c5948-4c95-4f24-b648-eda55ab637c8.jpg?1783907088",
+"url": "https://scryfall.com/card/tdc/181/gix-yawgmoth-praetor",
+"mc": "{1}{B}{B}",
+"usd": 1.04,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.145,
+"sy": 0.094
+},
+{
+"n": "Sheoldred",
+"img": "https://cards.scryfall.io/normal/front/b/f/bf2249e6-af74-4b88-8eb7-144ce8fa7f6b.jpg?1783917007",
+"url": "https://scryfall.com/card/mom/125/sheoldred-the-true-scriptures",
+"mc": "{3}{B}{B}",
+"usd": 18.51,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.145,
+"sy": 0.092
+},
+{
+"n": "Braids, Arisen Nightmare",
+"img": "https://cards.scryfall.io/normal/front/f/9/f96223d0-04c4-40c2-87a9-0c6bc74adddb.jpg?1783906041",
+"url": "https://scryfall.com/card/eoc/82/braids-arisen-nightmare",
+"mc": "{1}{B}{B}",
+"usd": 4.13,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.143,
+"sy": -0.056
+},
+{
+"n": "Nirkana Revenant",
+"img": "https://cards.scryfall.io/normal/front/9/6/96da0a4c-2865-4383-875a-9f5d6503baee.jpg?1783924955",
+"url": "https://scryfall.com/card/voc/134/nirkana-revenant",
+"mc": "{4}{B}{B}",
+"usd": 6.51,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"e": 0.141,
+"sy": 0.043
 }
 ],
+"set": true,
+"size": 98,
 "pws": [
 {
 "n": "Ob Nixilis Reignited",
@@ -1442,7 +1776,7 @@
 "gc": false,
 "usd": 9.8,
 "theme": null,
-"pick": false,
+"pick": true,
 "cmd": false,
 "mc": "{2}{B}{B}"
 },
@@ -1453,7 +1787,7 @@
 "job": "Sorin · loyalty 4",
 "e": 0.057,
 "gc": false,
-"usd": 8.79,
+"usd": 8.64,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1468,7 +1802,7 @@
 "job": "Nixilis · loyalty 5",
 "e": 0.417,
 "gc": false,
-"usd": 0.44,
+"usd": 0.49,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1481,9 +1815,9 @@
 "img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
 "url": "https://scryfall.com/card/otj/91/insatiable-avarice",
 "job": "Any card → top of library",
-"e": 0.325,
+"e": 0.324,
 "gc": false,
-"usd": 5.38,
+"usd": 5.46,
 "theme": null,
 "pick": true,
 "cmd": false,
@@ -1496,7 +1830,7 @@
 "job": "Any card → hand",
 "e": 0.246,
 "gc": false,
-"usd": 23.31,
+"usd": 23.36,
 "theme": null,
 "pick": true,
 "cmd": false,
@@ -1511,7 +1845,7 @@
 "gc": false,
 "usd": 2.35,
 "theme": null,
-"pick": false,
+"pick": true,
 "cmd": false,
 "mc": "{2}{B}{B}"
 },
@@ -1520,9 +1854,9 @@
 "img": "https://cards.scryfall.io/normal/front/e/7/e71a6bd3-7478-4c3a-8ae0-98352ce28492.jpg?1783921904",
 "url": "https://scryfall.com/card/2x2/79/imperial-seal",
 "job": "Any card → top of library",
-"e": 0.135,
+"e": 0.136,
 "gc": true,
-"usd": 151.19,
+"usd": 150.94,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1535,7 +1869,7 @@
 "job": "Artifact with mana cost {0}/{1} → battlefield",
 "e": 0.115,
 "gc": false,
-"usd": 40.1,
+"usd": 39.5,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1548,7 +1882,7 @@
 "job": "Any card → exile",
 "e": 0.1,
 "gc": false,
-"usd": 19.21,
+"usd": 18.94,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1561,7 +1895,7 @@
 "job": "Any card → hand",
 "e": 0.093,
 "gc": false,
-"usd": 15.76,
+"usd": 15.61,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1574,7 +1908,7 @@
 "job": "Any card → hand",
 "e": 0.066,
 "gc": false,
-"usd": 11.09,
+"usd": 11.1,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1585,9 +1919,9 @@
 "img": "https://cards.scryfall.io/normal/front/2/a/2afc6f7d-ab59-4d64-bd11-6bd0fd4bfcd2.jpg?1783926857",
 "url": "https://scryfall.com/card/mh2/97/profane-tutor",
 "job": "Any card → hand",
-"e": 0.064,
+"e": 0.063,
 "gc": false,
-"usd": 3.46,
+"usd": 3.41,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1600,7 +1934,7 @@
 "job": "Any card → hand",
 "e": 0.062,
 "gc": false,
-"usd": 2.23,
+"usd": 2.08,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1613,7 +1947,7 @@
 "job": "Any card → graveyard",
 "e": 0.06,
 "gc": false,
-"usd": 18.41,
+"usd": 18.42,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1626,7 +1960,7 @@
 "job": "Artifact → hand",
 "e": 0,
 "gc": false,
-"usd": 15.82,
+"usd": 16.32,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1639,7 +1973,7 @@
 "job": "Three creature → graveyard",
 "e": 0,
 "gc": false,
-"usd": 2.35,
+"usd": 2.38,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1652,7 +1986,7 @@
 "job": "Artifact MV ≤1 → hand",
 "e": 0,
 "gc": false,
-"usd": 25.1,
+"usd": 24.37,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1665,7 +1999,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 0.93,
+"usd": 0.96,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1678,7 +2012,7 @@
 "job": "Number of colorless nonland → exile",
 "e": 0,
 "gc": false,
-"usd": 41.65,
+"usd": 41.69,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1691,7 +2025,7 @@
 "job": "Nonlegendary → graveyard",
 "e": 0,
 "gc": false,
-"usd": 2.58,
+"usd": 2.65,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1704,7 +2038,7 @@
 "job": "Any card → graveyard",
 "e": 0,
 "gc": false,
-"usd": 4.71,
+"usd": 4.75,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1717,7 +2051,7 @@
 "job": "Any card → exile",
 "e": 0,
 "gc": false,
-"usd": 5.02,
+"usd": 4.96,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1730,7 +2064,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 2.22,
+"usd": 2.14,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1743,7 +2077,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 14.77,
+"usd": 14.91,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1756,7 +2090,7 @@
 "job": "Any card → graveyard",
 "e": 0,
 "gc": false,
-"usd": 0.88,
+"usd": 0.85,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1769,7 +2103,7 @@
 "job": "Colorless creature MV ≥7 → top of library",
 "e": 0,
 "gc": false,
-"usd": 5.2,
+"usd": 5.09,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1782,7 +2116,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 2.16,
+"usd": 2.29,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1795,7 +2129,7 @@
 "job": "Artifact → battlefield",
 "e": 0,
 "gc": false,
-"usd": 10.34,
+"usd": 10.36,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1808,7 +2142,7 @@
 "job": "Two → graveyard",
 "e": 0,
 "gc": false,
-"usd": 0.49,
+"usd": 0.48,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1821,7 +2155,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 7.28,
+"usd": 7.05,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1847,7 +2181,7 @@
 "job": "Artifact → battlefield",
 "e": 0,
 "gc": false,
-"usd": 9.19,
+"usd": 9.34,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1860,7 +2194,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 3.06,
+"usd": 3.01,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1873,7 +2207,7 @@
 "job": "Any card → graveyard",
 "e": 0,
 "gc": false,
-"usd": 0.47,
+"usd": 0.46,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1899,7 +2233,7 @@
 "job": "Any card → battlefield",
 "e": 0,
 "gc": false,
-"usd": 1.15,
+"usd": 1.22,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -1977,7 +2311,7 @@
 "job": "Any card → graveyard",
 "e": 0,
 "gc": false,
-"usd": 0.51,
+"usd": 0.5,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2016,7 +2350,7 @@
 "job": "Any card → top of library",
 "e": 0,
 "gc": false,
-"usd": 44.74,
+"usd": 45.01,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2029,7 +2363,7 @@
 "job": "Creature with defender → hand",
 "e": 0,
 "gc": false,
-"usd": 0.35,
+"usd": 0.34,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2042,7 +2376,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 0.35,
+"usd": 0.36,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2068,7 +2402,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 0.3,
+"usd": 0.31,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2101,6 +2435,19 @@
 "mc": "{1}{B}"
 },
 {
+"n": "Mastermind's Acquisition",
+"img": "https://cards.scryfall.io/normal/front/2/f/2f00f09b-a113-460e-ac2f-d3988a83179e.jpg?1783935310",
+"url": "https://scryfall.com/card/rix/77/masterminds-acquisition",
+"job": "Any card → hand",
+"e": 0,
+"gc": false,
+"usd": 1.4,
+"theme": null,
+"pick": false,
+"cmd": false,
+"mc": "{2}{B}{B}"
+},
+{
 "n": "Diabolic Revelation",
 "img": "https://cards.scryfall.io/normal/front/1/4/145d6d7b-1e87-47b7-baf3-d201458ad996.jpg?1783940497",
 "url": "https://scryfall.com/card/m13/87/diabolic-revelation",
@@ -2112,19 +2459,6 @@
 "pick": false,
 "cmd": false,
 "mc": "{X}{3}{B}{B}"
-},
-{
-"n": "Mastermind's Acquisition",
-"img": "https://cards.scryfall.io/normal/front/2/f/2f00f09b-a113-460e-ac2f-d3988a83179e.jpg?1783935310",
-"url": "https://scryfall.com/card/rix/77/masterminds-acquisition",
-"job": "Any card → hand",
-"e": 0,
-"gc": false,
-"usd": 1.32,
-"theme": null,
-"pick": false,
-"cmd": false,
-"mc": "{2}{B}{B}"
 },
 {
 "n": "The Creation of Avacyn",
@@ -2315,7 +2649,7 @@
 "job": "Any card → hand",
 "e": 0,
 "gc": false,
-"usd": 0.24,
+"usd": 0.23,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2348,19 +2682,6 @@
 "mc": "{2}{B}"
 },
 {
-"n": "Brainspoil",
-"img": "https://cards.scryfall.io/normal/front/c/3/c34fa44f-274e-4914-bbd5-71193f8d2f96.jpg?1783943674",
-"url": "https://scryfall.com/card/rav/78/brainspoil",
-"job": "Same MV (transmute) → hand",
-"e": 0,
-"gc": false,
-"usd": 0.25,
-"theme": null,
-"pick": false,
-"cmd": false,
-"mc": "{3}{B}{B}"
-},
-{
 "n": "Demonic Bargain",
 "img": "https://cards.scryfall.io/normal/front/8/0/80c3741e-cf04-4aa2-a6a9-ce19f043b22c.jpg?1783924868",
 "url": "https://scryfall.com/card/vow/103/demonic-bargain",
@@ -2372,6 +2693,19 @@
 "pick": false,
 "cmd": false,
 "mc": "{2}{B}"
+},
+{
+"n": "Brainspoil",
+"img": "https://cards.scryfall.io/normal/front/c/3/c34fa44f-274e-4914-bbd5-71193f8d2f96.jpg?1783943674",
+"url": "https://scryfall.com/card/rav/78/brainspoil",
+"job": "Same MV (transmute) → hand",
+"e": 0,
+"gc": false,
+"usd": 0.25,
+"theme": null,
+"pick": false,
+"cmd": false,
+"mc": "{3}{B}{B}"
 },
 {
 "n": "Citanul Flute",
@@ -2393,7 +2727,7 @@
 "job": "Plan → hand",
 "e": 0,
 "gc": false,
-"usd": 0.23,
+"usd": 0.2,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2432,7 +2766,7 @@
 "job": "Same MV (transmute) → hand",
 "e": 0,
 "gc": false,
-"usd": 0.6,
+"usd": 0.59,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2497,7 +2831,7 @@
 "job": "Five → exile",
 "e": 0,
 "gc": false,
-"usd": 3.44,
+"usd": 3.46,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2510,7 +2844,7 @@
 "job": "Nonland → hand",
 "e": 0,
 "gc": false,
-"usd": 0.25,
+"usd": 0.24,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2518,6 +2852,32 @@
 }
 ],
 "gcs": [
+{
+"n": "Orcish Bowmasters",
+"img": "https://cards.scryfall.io/normal/front/7/c/7c024bae-5631-4e20-ac69-df392ac9e109.jpg?1783916299",
+"url": "https://scryfall.com/card/ltr/103/orcish-bowmasters",
+"job": "Removal",
+"e": 0.502,
+"gc": true,
+"usd": 38.24,
+"theme": null,
+"pick": true,
+"cmd": false,
+"mc": "{1}{B}"
+},
+{
+"n": "The One Ring",
+"img": "https://cards.scryfall.io/normal/front/d/5/d5806e68-1054-458e-866d-1f2470f682b2.jpg?1790212038",
+"url": "https://scryfall.com/card/ltr/246/the-one-ring",
+"job": "Card draw",
+"e": 0.361,
+"gc": true,
+"usd": 109.68,
+"theme": null,
+"pick": true,
+"cmd": false,
+"mc": "{4}"
+},
 {
 "n": "Ancient Tomb",
 "img": "https://cards.scryfall.io/normal/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
@@ -2538,7 +2898,7 @@
 "job": "Removal",
 "e": 0.191,
 "gc": true,
-"usd": 17.51,
+"usd": 17.53,
 "theme": null,
 "pick": true,
 "cmd": false,
@@ -2549,9 +2909,9 @@
 "img": "https://cards.scryfall.io/normal/front/e/7/e71a6bd3-7478-4c3a-8ae0-98352ce28492.jpg?1783921904",
 "url": "https://scryfall.com/card/2x2/79/imperial-seal",
 "job": "Tutor",
-"e": 0.135,
+"e": 0.136,
 "gc": true,
-"usd": 151.19,
+"usd": 150.94,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2577,7 +2937,7 @@
 "job": "Fast mana",
 "e": 0.109,
 "gc": true,
-"usd": 106.22,
+"usd": 106.02,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2603,7 +2963,7 @@
 "job": "Creature",
 "e": 0.083,
 "gc": true,
-"usd": 18.62,
+"usd": 18.63,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2629,7 +2989,7 @@
 "job": "Fast mana",
 "e": 0,
 "gc": true,
-"usd": 1133.66,
+"usd": 1135.68,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2642,7 +3002,7 @@
 "job": "Land: tokens",
 "e": 0,
 "gc": true,
-"usd": 29.23,
+"usd": 29.13,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2655,7 +3015,7 @@
 "job": "Fast mana",
 "e": 0,
 "gc": true,
-"usd": 485.97,
+"usd": 488.97,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2668,7 +3028,7 @@
 "job": "Fast mana",
 "e": 0,
 "gc": true,
-"usd": 802.65,
+"usd": 799.97,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2707,7 +3067,7 @@
 "job": "Stax",
 "e": 0,
 "gc": true,
-"usd": 0.69,
+"usd": 0.7,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2748,7 +3108,7 @@
 "job": "Finisher: Life-loss engine",
 "e": 0.198,
 "gc": false,
-"usd": 0.71,
+"usd": 0.67,
 "theme": null,
 "pick": true,
 "cmd": false,
@@ -2763,7 +3123,7 @@
 "gc": false,
 "usd": 13.89,
 "theme": null,
-"pick": false,
+"pick": true,
 "cmd": false,
 "mc": "{5}{B}"
 },
@@ -2800,7 +3160,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0.076,
 "gc": false,
-"usd": 3.63,
+"usd": 3.69,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2813,7 +3173,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0.017,
 "gc": false,
-"usd": 1.26,
+"usd": 1.21,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2826,7 +3186,7 @@
 "job": "Alt win: 10 Treasures",
 "e": 0,
 "gc": false,
-"usd": 20.26,
+"usd": 20.38,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2839,7 +3199,7 @@
 "job": "Alt win: Combat hit in chapter II",
 "e": 0,
 "gc": false,
-"usd": 1.75,
+"usd": 1.59,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2852,7 +3212,7 @@
 "job": "Alt win: Combat hit after BBB5",
 "e": 0,
 "gc": false,
-"usd": 2.03,
+"usd": 2.0,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2878,7 +3238,7 @@
 "job": "Alt win: 20 charge counters (one a turn)",
 "e": 0,
 "gc": false,
-"usd": 0.62,
+"usd": 0.61,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2891,7 +3251,7 @@
 "job": "Alt win: 4 different Demons",
 "e": 0,
 "gc": false,
-"usd": 3.49,
+"usd": 3.45,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2904,7 +3264,7 @@
 "job": "Alt win: 1,000 time counters: opponents lose 1,000",
 "e": 0,
 "gc": false,
-"usd": 3.27,
+"usd": 3.38,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2917,7 +3277,7 @@
 "job": "Alt win: Roll 6 seven times",
 "e": 0,
 "gc": false,
-"usd": 3.35,
+"usd": 3.31,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2930,7 +3290,7 @@
 "job": "Alt win: A creature it reanimates dies",
 "e": 0,
 "gc": false,
-"usd": 3.56,
+"usd": 3.57,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2982,7 +3342,7 @@
 "job": "Alt win: Empty library",
 "e": 0,
 "gc": false,
-"usd": 46.09,
+"usd": 46.13,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -2995,7 +3355,7 @@
 "job": "Alt win: Players at exactly 13 life lose",
 "e": 0,
 "gc": false,
-"usd": 0.33,
+"usd": 0.32,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3034,7 +3394,7 @@
 "job": "Finisher: Extra combat",
 "e": 0,
 "gc": false,
-"usd": 7.93,
+"usd": 7.48,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3047,7 +3407,7 @@
 "job": "Finisher: Burn each opponent",
 "e": 0,
 "gc": false,
-"usd": 27.09,
+"usd": 27.49,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3073,7 +3433,7 @@
 "job": "Finisher: Burn each opponent",
 "e": 0,
 "gc": false,
-"usd": 12.76,
+"usd": 12.77,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3086,7 +3446,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 2.41,
+"usd": 2.4,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3099,7 +3459,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 5.92,
+"usd": 6.34,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3112,7 +3472,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 1.63,
+"usd": 1.57,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3125,7 +3485,7 @@
 "job": "Finisher: Burn each opponent",
 "e": 0,
 "gc": false,
-"usd": 2.1,
+"usd": 2.18,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3138,7 +3498,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 3.34,
+"usd": 3.4,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3151,7 +3511,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.96,
+"usd": 0.94,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3164,7 +3524,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 6.72,
+"usd": 6.74,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3216,7 +3576,7 @@
 "job": "Finisher: Life-loss engine",
 "e": 0,
 "gc": false,
-"usd": 1.09,
+"usd": 1.04,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3242,7 +3602,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 4.12,
+"usd": 4.1,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3255,7 +3615,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.55,
+"usd": 0.56,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3294,7 +3654,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.43,
+"usd": 0.42,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3320,7 +3680,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.21,
+"usd": 0.22,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3372,7 +3732,7 @@
 "job": "Finisher: Burn each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.27,
+"usd": 0.28,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3398,7 +3758,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 1.51,
+"usd": 1.53,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3411,7 +3771,7 @@
 "job": "Finisher: Drain each opponent",
 "e": 0,
 "gc": false,
-"usd": 0.21,
+"usd": 0.2,
 "theme": null,
 "pick": false,
 "cmd": false,
@@ -3477,8 +3837,6 @@
 "box_gcs": [
 "Bolas's Citadel",
 "Demonic Tutor",
-"Orcish Bowmasters",
-"The One Ring",
 "Vampiric Tutor"
 ],
 "box_wins": [

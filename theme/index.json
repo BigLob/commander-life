@@ -132,7 +132,7 @@
 "name": "Multiverse Reforged",
 "cmd": "Jace, Multiverse Architect",
 "img": "https://cards.scryfall.io/normal/front/5/5/55cd03d9-2535-4cf3-a8b2-1418e1190f4a.jpg?1789644316",
-"direction": null,
+"direction": "Polymorph: tokens into fatties",
 "ready": false
 },
 {
@@ -140,7 +140,7 @@
 "name": "Sheoldred",
 "cmd": "Sheoldred, the Apocalypse",
 "img": "https://cards.scryfall.io/normal/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
-"direction": "Average deck and more options",
+"direction": "Your deck (98) and options to fill it",
 "ready": true,
 "avg": true
 }

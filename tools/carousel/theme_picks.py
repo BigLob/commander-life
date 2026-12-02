@@ -384,6 +384,31 @@ THEMES = {
    'ds-rt': ('Draftsim Revival Trance guide (swaps to Celes)', 'https://draftsim.com/revival-trance-upgrade-guide/'),
   },
  },
+ # Multiverse Reforged (Reality Fracture, not owned), Dec 2, 2026: the user picked Polymorph over Superfriends, Tokens and
+ # Nissa lands. Small creatures are off-theme: every one in the deck is a dud reveal for Jace's -3 and the Polymorph cards.
+ 'multiverse-reforged': {
+  'cmd': 'Jace, Multiverse Architect', 'id': 'wubr', 'direction': 'Polymorph: tokens into fatties',
+  'edhrec_theme': 'polymorph', 'roles': {'engine': 'Polymorph effects', 'piece': 'Fatties and token fodder', 'support': 'More Jace activations'},
+  'why': 'Jace\'s -3 exiles one of our creatures and puts the next creature or planeswalker from the library onto the '
+         'battlefield, and the box adds Proteus Staff, Mass Polymorph and Synthetic Destiny. So the deck wants more '
+         'Polymorph effects, cheap tokens to feed them, and only huge creatures in the library, so every reveal is a '
+         'bomb. Small creatures are off-theme: each one is a dud reveal.',
+  'tests': [
+   ('engine', 'Polymorph effect (turns a creature into a random one from the library)', r"reveals? cards from the top of [^.]{0,40}library until [^.]*?(?:creature|permanent card|card that shares a card type)[^.]*(?:\.[^.]*)?onto the battlefield", None),
+   ('off', 'Small creature (mana value 5 or less): a dud Polymorph reveal', None, r'^[^/]*Creature', {'mv_max': 5}),
+   ('piece', 'Fatty (creature, mana value 6 or more): a Polymorph hit', None, r'Creature', {'mv': 6}),
+   ('piece', 'Makes creature tokens (Polymorph fodder)', r'(?<!controller )(?<!player )(?<!opponent )\bcreate[^.]{0,90}creature tokens?', None),
+   ('support', 'Empowers Jace or adds loyalty (more -3s)', r'\bempower jace\b|\bproliferate\b|loyalty abilit(?:y|ies) of (?:planeswalkers|permanents)|additional loyalty abilit|loyalty counters? on (?:target|each) planeswalker', None),
+  ],
+  'sources': {
+   'edh-mr': ('EDHREC precon guide', 'https://edhrec.com/guides/multiverse-reforged-reality-fracture-precon-guide'),
+   'ds-mr': ('Draftsim upgrade guide', 'https://draftsim.com/mtg-multiverse-reforged-upgrade-guide/'),
+   'ns-mr': ('Nerd\'s Snack, 10 adds and 10 cuts', 'https://nerdsnack.com/multiverse-reforged-upgrade-guide-jace-commander/'),
+   'ck-mr': ('Card Kingdom upgrade guide', 'https://blog.cardkingdom.com/reality-fracture-multiverse-reforged-commander-deck-upgrade-guide/'),
+   'fs-mr': ('Flipside Gaming budget guide', 'https://flipsidegaming.com/blogs/magic-blog/multiverse-reforged-budget-commander-precon-upgrade-guide'),
+   'mr-mr': ('MTGRocks upgrade guide', 'https://mtgrocks.com/multiverse-reforged-upgrade-guide/'),
+  },
+ },
 }
 # Commander Spellbook's estimate-bracket tags. They only read combos, Game Changers, land denial and extra turns.
 TAG = {'E': 'Exhibition (no combos)', 'C': 'Core', 'O': 'Oddball', 'P': 'Powerful', 'S': 'Spicy', 'R': 'Ruthless'}
@@ -426,11 +451,12 @@ def typeline(c): return c.get('type_line') or ' // '.join(f['type_line'] for f i
 def passes(test, c, o, t):
     """Whether card c (o: its lowercased rules text, t: its type line) passes a theme test. A test may carry a fifth
     element, a dict of number checks the regexes can't make: 'mv' (mana value at least this, for Picard's draw) and
-    'power' (front face's power at least this, for Celes's big reanimation targets; '*' fails)."""
+    'mv_max' (mana value at most this), 'power' (front face's power at least this, for Celes's big reanimation targets; '*' fails)."""
     _, _, ot, tt, *more = test
     if not ((ot is None or re.search(ot, o)) and (tt is None or re.search(tt, t))): return False
     need = more[0] if more else {}
     if 'mv' in need and (c.get('cmc') or 0) < need['mv']: return False
+    if 'mv_max' in need and (c.get('cmc') or 0) > need['mv_max']: return False   # Jace's small creatures (dud reveals)
     if 'power' in need:
         m = re.fullmatch(r'\d+', (c.get('card_faces') or [c])[0].get('power') or c.get('power') or '')
         if not m or int(m.group()) < need['power']: return False
@@ -754,12 +780,13 @@ DIRECTIONS = {
  'squirreled-away': 'All Squirrels with Chatterfang',
  'borg': 'Artifact creature army', 'federation-fleet': 'Historic value', 'landing-party': 'Lands matter with ramp',
  'klingon-fury': 'Klingon and Warrior aggro, attack every opponent', 'revival-trance-celes': 'Big reanimator with +1/+1 counters',
+ 'multiverse-reforged': 'Polymorph: tokens into fatties',
 }
 
 # The user's queue (Nov 17, 2026): Silverquill, the five Starters, the rest, Revival Trance (Terra and Celes) last.
 ORDER = ['silverquill-influence', 'first-flight', 'grave-danger', 'chaos-incarnate', 'draconic-destruction', 'token-triumph',
          'living-energy', 'eternal-might', 'lorehold-spirit', 'borg', 'federation-fleet', 'landing-party', 'klingon-fury',
-         'revival-trance', 'revival-trance-celes', 'squirreled-away']
+         'revival-trance', 'revival-trance-celes', 'squirreled-away', 'multiverse-reforged']
 
 def write_index():
     """theme/index.json: one row per deck in decks/decks.json, ready decks first."""

@@ -134,7 +134,10 @@ const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'
   wins:{p:'w:',k:'wins',word:'wincon',next:'maybes',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'},
   // An average-deck entry (Sheoldred, Dec 1, 2026; theme_avg.py) has these two in place of the adds, then the same tabs.
   avg:{p:'v:',k:'avg',word:'card',next:'more'},more:{p:'o:',k:'more',word:'option',next:'pws'}};
-const tabsFor=()=>D&&D.avg?['avg','more','pws','tutors','gcs','wins','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
+// A settled deck (D.set, Sheoldred since Dec 2, 2026: the user fixed 98 cards on Archidekt) is all in, so its tab goes and
+// only the options to fill it are left.
+const tabsFor=()=>D&&D.avg?[...(D.set?[]:['avg']),'more','pws','tutors','gcs','wins','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
+const avgWord=()=>D&&D.set?'your deck':'the average deck';
 let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0,avg:0,more:0}, snap=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=s=>'theme-review-'+s;
@@ -195,7 +198,7 @@ async function front(){
   $('decks').innerHTML=decks.map((d,i)=>{
     const s=answers(d.slug), c=s?count(s):null;
     const f=finOf(d.slug);
-    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`Average deck ${c.v.y} yes · options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
+    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`${c.v.y?`Average deck ${c.v.y} yes · `:''}options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
     return `<li><button class="deck${d.ready?'':' off'}" data-i="${i}"><img src="${E(d.img.replace('/normal/','/small/'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="t"><b>${E(d.name)}</b><span class="d">${E(d.cmd)}${d.direction?' · '+E(d.direction):''}</span><span class="st">${st}</span></span></button><div class="ask" id="ask${i}" hidden></div></li>`}).join('');
   scrollTo(0,0);
 }
@@ -239,7 +242,7 @@ function save(){S.p=phase;store.set(key(D.slug),S)}
 function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes'){const seen=new Set();snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k)&&!seen.has(k.slice(2))&&seen.add(k.slice(2)))}save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
-  if(D.avg){$('tally').innerHTML=`<span>Average deck ${c.v.y} yes</span><span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
+  if(D.avg){$('tally').innerHTML=(D.set?`<span>Deck ${D.size}/100</span>`:`<span>Average deck ${c.v.y} yes</span>`)+`<span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
   $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
 function render(){
   const c=count(S);tally(c);
@@ -274,7 +277,7 @@ function extra(P,L,i,nextLabel){
 function all(P,L,nextLabel){
   const box=P.x?D['box_'+P.k]||[]:[], g=gcIn(), n=L.filter(x=>S.d[P.p+x.n]).length;
   const head=(phase==='lands'?`<p class="where">Each replaces a basic (${E(D.basics||'')}).</p>`:'')
-    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in the ${D.avg?'average deck':'box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?' In the average deck: ':' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
+    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in ${D.avg?avgWord():'the box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?` In ${avgWord()}: `:' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
     +`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`;
   if(D.avg&&!P.x)return averaged(L,nextLabel,`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`);
   if(P.k==='pws')return walkers(P,L,nextLabel);
@@ -289,7 +292,7 @@ function averaged(L,nextLabel,head){
   const who=E(D.cmd.split(',')[0]);
   let last='';
   const body=L.map(x=>{const g=phase==='avg'&&x.job!==last?`<p class="grp">${E(last=x.job)}</p>`:'';return g+tile(x,PH[phase].p,x.have)}).join('');
-  $('stage').innerHTML=`<p class="where">${phase==='avg'?`EDHREC's average 100-card deck from ${D.decks.toLocaleString()} ${who} decks.`:`The ${L.length} most-played cards not in the average deck.`}</p>`
+  $('stage').innerHTML=`<p class="where">${phase==='avg'?`EDHREC's average 100-card deck from ${D.decks.toLocaleString()} ${who} decks.`:D.set?`Your deck is ${D.size} cards, so ${100-D.size} slot${100-D.size===1?'':'s'} open. The ${L.length} cards most played with ${who} on EDHREC that aren't in it, most played first.`:`The ${L.length} most-played cards not in the average deck.`}</p>`
     +head+`<div class="pair all">${body}</div><p style="text-align:center;margin-top:18px"><button class="pill" data-go="${PH[phase].next}">${nextLabel} ›</button></p>`;
 }
 // Planeswalkers (Dec 1, 2026): the ones already in the deck first (no buttons, they're in), then the most played in decks
@@ -298,8 +301,8 @@ function walkers(P,L,nextLabel){
   const have=D.pws_in||[], n=L.filter(x=>S.d[P.p+x.n]).length;
   let head=`<p class="where">Already in the deck first, then the planeswalkers most played in the ${(D.pw_nd||0).toLocaleString()} Archidekt ${E(D.cmd.split(',')[0])} decks built this way and EDHREC's theme decks.</p>`
     +`<p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
-  if(D.avg)head=`<p class="where">Already in the average deck first, then the planeswalkers most played in ${E(D.cmd.split(',')[0])} decks on EDHREC.</p><p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
-  $('stage').innerHTML=head+`<div class="pair all"><p class="grp">Already in the deck (${have.length})</p>${have.length?have.map(x=>tile(x,'p:',true)).join(''):`<p class="where" style="grid-column:1/-1">None in the ${D.avg?'average deck':'box'}.</p>`}`
+  if(D.avg)head=`<p class="where">Already in ${avgWord()} first, then the planeswalkers most played in ${E(D.cmd.split(',')[0])} decks on EDHREC.</p><p class="where" id="seen">${n} of ${L.length} answered · scroll down</p>`;
+  $('stage').innerHTML=head+`<div class="pair all"><p class="grp">Already in the deck (${have.length})</p>${have.length?have.map(x=>tile(x,'p:',true)).join(''):`<p class="where" style="grid-column:1/-1">None in ${D.avg?avgWord():'the box'}.</p>`}`
     +`<p class="grp">Most played in ${D.avg?'its':'theme'} decks (${L.length})</p>${L.length?L.map(x=>tile(x,'p:')).join(''):'<p class="where" style="grid-column:1/-1">No planeswalker turns up in decks built this way.</p>'}</div>`
     +`<p style="text-align:center;margin-top:18px"><button class="pill" data-go="${P.next}">${nextLabel} ›</button></p>`;
 }
@@ -407,8 +410,8 @@ function summary(c){
 function avgSummary(c){
   const row=([x,P])=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
   const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v).map(x=>[x,PH[p].p]), g=gcIn();
-  const sets=[['Average deck: yes',grp('avg','y')],['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
-    ['Average deck: no',grp('avg','n')],['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
+  const sets=[...(D.set?[]:[['Average deck: yes',grp('avg','y')]]),['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
+    ...(D.set?[]:[['Average deck: no',grp('avg','n')]]),['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
   const text=`Reviewed: ${D.name} (${D.direction})`+sets.map(([h,L])=>`\n${h.toUpperCase()} (${L.length}): ${L.map(([x])=>x.n).join('; ')||'none'}`).join('');
   $('stage').innerHTML=(g.size>3?`<p class="warn">${g.size} GCs (${E([...g].join(', '))}): Bracket 3 allows 3.</p>`:'')
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`

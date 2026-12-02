@@ -4,6 +4,10 @@ numbers, and writes theme/<slug>.json ('avg' and 'more' lists, plus the same pws
 have, with the average deck standing in for the box; theme/review.html shows each as a tab).
     python3 tools/carousel/theme_avg.py
 then  python3 tools/carousel/theme_picks.py --index
+
+A deck the user has settled (Sheoldred, Dec 2, 2026: sheoldred/deck.txt, Archidekt's plain text) replaces the average
+deck: every card in it is "in" with no buttons, and 'more' becomes every card on EDHREC's page for the commander that
+isn't in it (the average-deck cards the user dropped come back as options), so the page is only what's left to pick.
 """
 import json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
@@ -12,7 +16,11 @@ from brew import get
 import manacost
 from theme_extras import cached, search, tutor, gc_job, finisher, gist, WIN, FIN_N
 from theme_picks import front, typeline
-DECKS = {'sheoldred': ('sheoldred/sheoldred-the-apocalypse', 'Sheoldred', 'b')}  # slug: (pages, name on the front screen, colors)
+# slug: (pages, name on the front screen, colors, the user's settled deck or None)
+DECKS = {'sheoldred': ('sheoldred/sheoldred-the-apocalypse', 'Sheoldred', 'b', 'sheoldred/deck.txt')}
+OPTIONS = 60   # with a settled deck: how many of EDHREC's most-played cards not in it to offer
+TYPE_LISTS = {'Creatures', 'Instants', 'Sorceries', 'Utility Artifacts', 'Mana Artifacts', 'Enchantments', 'Planeswalkers',
+              'Battles', 'Utility Lands', 'Lands'}   # EDHREC's lists by card type (not Top Cards, New Cards and the like)
 BASICS = {'Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Wastes'}
 
 def page(path):
@@ -64,9 +72,25 @@ def extras(slug, ident, cmd, A, M):
             'box_wins': sorted(set(inside(aq, lambda c: 1)) | set(inside(fq, finisher))), 'cedn': cp.get('card', {}).get('num_decks', 0)}
 
 def main():
-    for slug, (base, name, ident) in DECKS.items():
+    for slug, (base, name, ident, settled) in DECKS.items():
         cfg, avg = page(base + '-deck.html'); _, more = page(base + '-more.html')
-        found, names = {}, [r['n'] for r in avg + more]
+        mine = None
+        if settled:   # "1 Card Name" lines, # comments
+            mine = {}
+            for l in open(os.path.join(ROOT, settled), encoding='utf-8'):
+                if l.strip() and not l.startswith('#'):
+                    q, n = l.strip().split(' ', 1); mine[n] = int(q)
+            cslug = re.sub(r'[^a-z0-9]+', '-', cfg['cmd'].lower().replace("'", '')).strip('-')
+            cp = cached('edhrec-' + cslug, lambda: get(f'https://json.edhrec.com/pages/commanders/{cslug}.json'))['container']['json_dict']
+            opts, seen = [], set(mine) | BASICS
+            for l in cp['cardlists']:
+                if l['header'] not in TYPE_LISTS: continue
+                for c in l['cardviews']:
+                    n = front(c['name'])
+                    if n in seen or not c.get('potential_decks'): continue
+                    seen.add(n); opts.append({'n': n, 'job': l['header'], 'e': c['num_decks'] / c['potential_decks'], 'sy': c.get('synergy', 0)})
+            opts = sorted(opts, key=lambda x: -x['e'])[:OPTIONS]
+        found, names = {}, [r['n'] for r in avg + more] + (list(mine) + [x['n'] for x in opts] if mine else [])
         for i in range(0, len(names), 75):
             j = get('https://api.scryfall.com/cards/collection', json.dumps({'identifiers': [{'name': n} for n in names[i:i + 75]]}).encode())
             for c in j['data']: found[c['name']] = found[c['name'].split(' // ')[0]] = c
@@ -79,8 +103,23 @@ def main():
                  have=r['k'][0] == 'Commander' or r['n'] in BASICS) for r in avg]
         M = [rec(r, job=r['k'][0], e=r['sh'] / 100, sy=r['sy'] / 100) for r in more]
         assert sum(x['q'] for x in A) == 100
-        out = {'slug': slug, 'name': name, 'cmd': cfg['cmd'], 'direction': 'Average deck and more options', 'decks': cfg['decks'],
+        direction = 'Average deck and more options'
+        if mine:
+            # The settled deck stands in for the average deck (all in, no buttons), in the average deck's type order.
+            def scry(n, **kw):
+                c = found[n]; f = (c.get('card_faces') or [c])[0]; iu = c.get('image_uris') or f['image_uris']
+                p = c.get('prices') or {}; usd = p.get('usd') or p.get('usd_foil')
+                return {'n': n, 'img': iu['normal'], 'url': c['scryfall_uri'].split('?')[0], 'mc': manacost.mana(c), 'usd': float(usd) if usd else None,
+                        'gc': bool(c.get('game_changer')), 'legal': c['legalities']['commander'] == 'legal', **kw}
+            A = [dict(x, q=mine[x['n']], have=True) for x in A if x['n'] in mine]
+            for n in mine:
+                if n not in {x['n'] for x in A}:
+                    A.append(scry(n, job=typeline(found[n]).split(' — ')[0].split()[-1], q=mine[n], e=None, sy=None, have=True))
+            M = [scry(x['n'], job=x['job'], e=round(x['e'], 3), sy=round(x['sy'], 3)) for x in opts]
+            direction = f'Your deck ({sum(mine.values())}) and options to fill it'
+        out = {'slug': slug, 'name': name, 'cmd': cfg['cmd'], 'direction': direction, 'decks': cfg['decks'],
                'page': f'../{base}-deck.html', 'avg': A, 'more': M}
+        if mine: out.update(set=True, size=sum(mine.values()))
         out.update(extras(slug, ident, cfg['cmd'], A, M))
         out = manacost.fill_tree(out)
         json.dump(out, open(os.path.join(ROOT, 'theme', slug + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

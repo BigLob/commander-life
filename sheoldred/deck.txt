@@ -1,0 +1,77 @@
+# Sheoldred, the Apocalypse (Khan, Engineered Evil): the deck the user set on Archidekt, Dec 2, 2026.
+# EDHREC's average deck minus Orcish Bowmasters and The One Ring: 98 cards, two slots open. theme_avg.py reads it.
+# Real card names; on Archidekt two are reskins: Alhammarret's Archive is Orb of the Emissary (Star Trek, TRC) and
+# Bloodchief Ascension is Bloodbender's Rise (Avatar, TLE).
+1 Sheoldred, the Apocalypse
+1 Seizan, Perverter of Truth
+1 Vito, Thorn of the Dusk Rose
+1 Crypt Ghast
+1 Scrawling Crawler
+1 Gray Merchant of Asphodel
+1 Fate Unraveler
+1 Marauding Blight-Priest
+1 Master of the Feast
+1 Psychosis Crawler
+1 K'rrik, Son of Yawgmoth
+1 Enduring Tenacity
+1 Vilis, Broker of Blood
+1 Rankle, Master of Pranks
+1 Bloodletter of Aclazotz
+1 Bloodthirsty Conqueror
+1 Erebos, God of the Dead
+1 Dread Presence
+1 Witch of the Moors
+1 Elder Brain
+1 Dark Ritual
+1 Baleful Mastery
+1 Deadly Rollick
+1 Infernal Grasp
+1 Blood Pact
+1 Vampiric Tutor
+1 Defile
+1 Imp's Mischief
+1 Malakir Rebirth
+1 Sheoldred's Edict
+1 Peer into the Abyss
+1 Sign in Blood
+1 Dark Deal
+1 Damnable Pact
+1 Feed the Swarm
+1 Toxic Deluge
+1 Night's Whisper
+1 Demonic Tutor
+1 Damnation
+1 Reanimate
+1 Exsanguinate
+1 Read the Bones
+1 Sol Ring
+1 Jet Medallion
+1 Howling Mine
+1 Teferi's Puzzle Box
+1 Arcane Signet
+1 Thought Vessel
+1 Lightning Greaves
+1 Swiftfoot Boots
+1 Font of Mythos
+1 Bolas's Citadel
+1 Temple Bell
+1 Alhammarret's Archive
+1 Mind Stone
+1 Phyrexian Arena
+1 Underworld Dreams
+1 Sanguine Bond
+1 Exquisite Blood
+1 Black Market Connections
+1 Greed
+1 Bloodchief Ascension
+1 No Mercy
+1 Ob Nixilis, the Hate-Twisted
+26 Swamp
+1 Reliquary Tower
+1 Cabal Coffers
+1 Bojuka Bog
+1 Geier Reach Sanitarium
+1 Urborg, Tomb of Yawgmoth
+1 Mikokoro, Center of the Sea
+1 Cabal Stronghold
+1 Nykthos, Shrine to Nyx
