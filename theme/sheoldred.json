@@ -2,7 +2,7 @@
 "slug": "sheoldred",
 "name": "Sheoldred",
 "cmd": "Sheoldred, the Apocalypse",
-"direction": "Your deck (98) and options to fill it",
+"direction": "Your deck (100) and options to fill it",
 "decks": 12496,
 "page": "../sheoldred/sheoldred-the-apocalypse-deck.html",
 "avg": [
@@ -1001,6 +1001,34 @@
 "have": true
 },
 {
+"n": "Snuff Out",
+"img": "https://cards.scryfall.io/normal/front/7/5/75bbe89f-09af-494e-b58e-271f64bde4b5.jpg?1783938751",
+"url": "https://scryfall.com/card/gvl/53/snuff-out",
+"mc": "{3}{B}",
+"usd": 13.82,
+"gc": false,
+"legal": true,
+"job": "Instant",
+"q": 1,
+"e": null,
+"sy": null,
+"have": true
+},
+{
+"n": "Insatiable Avarice",
+"img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
+"url": "https://scryfall.com/card/otj/91/insatiable-avarice",
+"mc": "{B}",
+"usd": 5.46,
+"gc": false,
+"legal": true,
+"job": "Sorcery",
+"q": 1,
+"e": null,
+"sy": null,
+"have": true
+},
+{
 "n": "Castle Locthwain",
 "img": "https://cards.scryfall.io/normal/front/1/9/19336e3a-2242-4a30-a563-32f2e4fc18e9.jpg?1783922380",
 "url": "https://scryfall.com/card/clb/884/castle-locthwain",
@@ -1017,18 +1045,6 @@
 ],
 "more": [
 {
-"n": "Insatiable Avarice",
-"img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
-"url": "https://scryfall.com/card/otj/91/insatiable-avarice",
-"mc": "{B}",
-"usd": 5.46,
-"gc": false,
-"legal": true,
-"job": "Sorceries",
-"e": 0.324,
-"sy": 0.223
-},
-{
 "n": "Scheming Silvertongue",
 "img": "https://cards.scryfall.io/normal/front/f/e/fe85a124-0d8b-4a29-8df1-65888a39147f.jpg?1783903675",
 "url": "https://scryfall.com/card/sos/99/scheming-silvertongue-sign-in-blood",
@@ -1039,18 +1055,6 @@
 "job": "Creatures",
 "e": 0.283,
 "sy": 0.228
-},
-{
-"n": "Snuff Out",
-"img": "https://cards.scryfall.io/normal/front/7/5/75bbe89f-09af-494e-b58e-271f64bde4b5.jpg?1783938751",
-"url": "https://scryfall.com/card/gvl/53/snuff-out",
-"mc": "{3}{B}",
-"usd": 13.82,
-"gc": false,
-"legal": true,
-"job": "Instants",
-"e": 0.27,
-"sy": 0.125
 },
 {
 "n": "Withering Torment",
@@ -1735,10 +1739,34 @@
 "job": "Mana Artifacts",
 "e": 0.135,
 "sy": 0.05
+},
+{
+"n": "Phyrexian Tower",
+"img": "https://cards.scryfall.io/normal/front/0/b/0b47f6d2-9f65-47a4-bfc4-15619befe53d.jpg?1783911207",
+"url": "https://scryfall.com/card/mh3/303/phyrexian-tower",
+"mc": "",
+"usd": 31.71,
+"gc": false,
+"legal": true,
+"job": "Utility Lands",
+"e": 0.135,
+"sy": -0.137
+},
+{
+"n": "Commander's Plate",
+"img": "https://cards.scryfall.io/normal/front/1/9/19992dbd-7a6a-43d3-b1db-01716b2eed27.jpg?1783928762",
+"url": "https://scryfall.com/card/cmr/305/commanders-plate",
+"mc": "{1}",
+"usd": 37.6,
+"gc": false,
+"legal": true,
+"job": "Utility Artifacts",
+"e": 0.134,
+"sy": 0.072
 }
 ],
 "set": true,
-"size": 98,
+"size": 100,
 "pws": [
 {
 "n": "Ob Nixilis Reignited",
@@ -1796,19 +1824,6 @@
 }
 ],
 "tutors": [
-{
-"n": "Insatiable Avarice",
-"img": "https://cards.scryfall.io/normal/front/a/1/a108b0e4-1b43-4659-9e91-facb0bd57ebb.jpg?1783911830",
-"url": "https://scryfall.com/card/otj/91/insatiable-avarice",
-"job": "Any card → top of library",
-"e": 0.324,
-"gc": false,
-"usd": 5.46,
-"theme": null,
-"pick": true,
-"cmd": false,
-"mc": "{B}"
-},
 {
 "n": "Grim Tutor",
 "img": "https://cards.scryfall.io/normal/front/9/2/928558ab-e29a-44cb-ac2f-88443571f41a.jpg?1783930707",
@@ -3792,6 +3807,7 @@
 ],
 "box_tutors": [
 "Demonic Tutor",
+"Insatiable Avarice",
 "Vampiric Tutor"
 ],
 "box_gcs": [
