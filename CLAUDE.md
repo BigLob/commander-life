@@ -76,7 +76,8 @@ multi-page print layout must line up front to back:
   extended art, Secret Lair or a Universes Beyond crossover); for a card going into a Star Trek precon, take its
   Star Trek printing where one exists. `buylist-print.txt` (built by `python tools/buylist_print.py` from
   `buylist.txt`; set `BUYLIST_PRINTS_CACHE=<file>` to keep Scryfall's printings between runs) holds the chosen
-  printing for every card on the decks-and-singles buy list, the Dandân deck and the Xenagos tokens: pull proxy
+  printing for every card on the decks-and-singles buy list (a printing named in `buylist.txt` wins: the sell-list
+  cards keep the printings that were sold, the user's call, Dec 2, 2026), the Dandân deck and the Xenagos tokens: pull proxy
   art from it, and rerun it after `buylist.txt` changes.
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 
