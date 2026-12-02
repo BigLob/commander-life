@@ -133,7 +133,7 @@
 "cmd": "Jace, Multiverse Architect",
 "img": "https://cards.scryfall.io/normal/front/5/5/55cd03d9-2535-4cf3-a8b2-1418e1190f4a.jpg?1789644316",
 "direction": "Polymorph: tokens into fatties",
-"ready": false
+"ready": true
 },
 {
 "slug": "sheoldred",
