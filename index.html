@@ -1032,7 +1032,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.116';
+  const VERSION = '1.117';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated only at the five-player table (FIVE).
@@ -2005,7 +2005,11 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const live = state.mode === SPLIT ? [0, 1, 2, 3] : PEOPLE[state.mode];
     return live.filter(o => o !== e && state.picked[o]).map(o => deckOfArt(state.bgs[o])).filter(Boolean);
   };
+  // Off since v1.117 (the user: no more choosing, backgrounds random for everyone). New game deals
+  // each player a different deck at random (dealBgs()); set true to bring the picker back.
+  const SHOW_PICKER = false;
   function wantsPicker(i, spot) {
+    if (!SHOW_PICKER) return false;
     const e = edgeOf(i);
     if (state.picked[e] || dkSkip.has(e) || isAe(i) || !untouched(players[i].k)) return false;
     if (spot === 'd-cl' || spot === 'd-cr') return true;
