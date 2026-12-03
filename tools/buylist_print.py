@@ -82,6 +82,19 @@ def prints(card):
     return out
 
 
+# Cards with two physical sides. On every print and mass-entry list (the user, Dec 3, 2026) such a card never
+# shows as "Front // Back": each side is printed as the front of its own proxy, so each side gets its own line
+# under its own name, same set and number. One-sided cards with two halves (split, adventure, Room) keep their name.
+TWO_SIDED = {'transform', 'modal_dfc', 'double_faced_token', 'reversible_card', 'art_series'}
+
+
+def sides(p):
+    """The names to list for this printing: one per side for a two-sided card, else its name."""
+    if p.get('layout') in TWO_SIDED and ' // ' in p['name']:
+        return p['name'].split(' // ')
+    return [p['name']]
+
+
 def traditional(p):
     return (p['set_type'] not in BAD_SET_TYPES and not p.get('promo') and not p.get('full_art')
             and p.get('border_color') in ('black', 'white') and not ODD_FRAMES & set(p.get('frame_effects', []))
@@ -126,8 +139,9 @@ def main():
     # Fixed printings in one batch; the rest by name, then their printings one card at a time.
     lines, illegal = OrderedDict(), set()
     def add(card, n):
-        key = (card['name'], card['set'].upper(), card['collector_number'])
-        lines[key] = lines.get(key, 0) + n
+        for side in sides(card):
+            key = (side, card['set'].upper(), card['collector_number'])
+            lines[key] = lines.get(key, 0) + n
         if card['layout'] not in ('token', 'emblem', 'double_faced_token') and \
                 card.get('legalities', {}).get('commander') != 'legal':
             illegal.add(card['name'])

@@ -1,6 +1,6 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **557 cards** in all, 399 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **564 cards** in all, 405 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
 
 Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins.
 
@@ -50,11 +50,11 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Erode (SOS) 15
 - 1 Ertai Resurrected (DMU) 199
 - 1 Evolved Sleeper (DMU) 93
-- 1 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki (NEO) 141
+- 1 Fable of the Mirror-Breaker (NEO) 141 + Reflection of Kiki-Jiki (NEO) 141
 - 1 Fabled Passage (FRC) 71
 - 1 Fading Hope (J25) 310
 - 1 Fatal Push (2XM) 93
-- 1 Fell the Profane // Fell Mire (MH3) 244
+- 1 Fell the Profane (MH3) 244 + Fell Mire (MH3) 244
 - 1 Figure of Destiny (2X2) 213
 - 1 Figure of Fable (ECL) 224
 - 1 Flame Slash (CN2) 157
@@ -81,7 +81,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Inspiring Vantage (OTJ) 269
 - 1 Inti, Seneschal of the Sun (LCI) 156
 - 1 Izzet Charm (RVR) 190
-- 1 Jace, Vryn's Prodigy // Jace, Telepath Unbound (V17) 12
+- 1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
 - 1 Jace, the Mind Sculptor (2XM) 56
 - 1 Kari Zev, Skyship Raider (LCC) 227
 - 1 Kellan, Planar Trailblazer (FDN) 91
@@ -105,7 +105,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Multiversal Passage (SPM) 180
 - 1 Murderous Rider // Swift End (DRC) 45
 - 1 Mutable Explorer (ECL) 186
-- 1 Nissa, Vastwood Seer // Nissa, Sage Animist (V17) 15
+- 1 Nissa, Vastwood Seer (V17) 15 + Nissa, Sage Animist (V17) 15
 - 1 Nissa, Who Shakes the World (WAR) 169★
 - 1 No More Lies (MKM) 221
 - 1 Nova Hellkite (EOE) 148
@@ -129,7 +129,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Questing Beast (ELD) 171
 - 1 Raging Ravine (ECC) 160
 - 1 Ravenous Chupacabra (MKC) 136
-- 1 Razorgrass Ambush // Razorgrass Field (MH3) 238
+- 1 Razorgrass Ambush (MH3) 238 + Razorgrass Field (MH3) 238
 - 1 Razorverge Thicket (BLC) 325
 - 1 Reprieve (LTR) 26
 - 1 Restless Bivouac (WOE) 257
@@ -269,7 +269,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Jace, Architect of Thought (CMM) 851
 - 1 Jace, Unraveler of Secrets (INR) 70
 - 1 Jace, Mirror Mage (CMM) 852
-- 1 Jace, Vryn's Prodigy // Jace, Telepath Unbound (V17) 12
+- 1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
 - 1 Jace's Machinations (FRA) 32
 - 1 Protege's Awakening (FRA) 37
 - 1 Vraska's Final Mercy (FRA) 71
@@ -439,7 +439,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 2 Wizard (TCMM) 71 · from Commodore Guff
 - 1 Beast (TFRA) 8 · from Way of the Deathbringer
 - 1 Elspeth, Sun's Champion Emblem (TCMM) 80 · from Elspeth, Sun's Champion
-- 1 Incubator // Phyrexian (TFRC) 13 · from Sunfall
+- 1 Incubator (TFRC) 13 + Phyrexian (TFRC) 13 · from Sunfall
 - 1 Jace (TFRA) 5 · from Jace, Reality Sculptor, Jace's Machinations, Protege's Awakening, Vraska's Final Mercy, Way of the Mind Sculptor, Way of the Cryomancer, Way of the Mentor, Way of the Healer, Way of the Deathbringer, Way of the Warlord, Way of the Pyromancer, Mindseeker Oculus, Theorist's Proxy, Sanctum Lurker, Fatehold Charm, Countersculpt, Overwrite the Multiverse, Theorist's Sanctum, Rewrite Regrets, Way of the Necromancer
 - 1 Jace, Telepath Unbound Emblem (TORI) 12 · from Jace, Vryn's Prodigy // Jace, Telepath Unbound
 - 1 Jace, Unraveler of Secrets Emblem (TINR) 25 · from Jace, Unraveler of Secrets

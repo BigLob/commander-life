@@ -117,7 +117,8 @@
 3 Shizo, Death's Storehouse (DMC) 233
 3 Witch's Cottage (FDC) 319
 3 Unholy Grotto (DRC) 182
-3 Pinnacle Monk // Mystic Peak (MH3) 246
+3 Pinnacle Monk (MH3) 246
+3 Mystic Peak (MH3) 246
 3 Sokenzan, Crucible of Defiance (NEO) 276
 3 Mines of Moria (LTR) 257
 3 City of Brass (2X2) 321
@@ -184,7 +185,8 @@
 2 Tainted Wood (DSC) 305
 2 Necroblossom Snarl (SOC) 389
 2 Viridescent Bog (SOC) 421
-2 Revitalizing Repast // Old-Growth Grove (MH3) 256
+2 Revitalizing Repast (MH3) 256
+2 Old-Growth Grove (MH3) 256
 2 Furycalm Snarl (SOC) 375
 2 Sunscorched Divide (SOC) 410
 2 Hinterland Harbor (SOC) 381
@@ -192,32 +194,45 @@
 2 Overflowing Basin (SOC) 392
 2 Willowrush Verge (DFT) 270
 2 Alchemist's Refuge (SOC) 360
-2 Witch Enchanter // Witch-Blessed Meadow (MH3) 239
+2 Witch Enchanter (MH3) 239
+2 Witch-Blessed Meadow (MH3) 239
 2 Eiganjo, Seat of the Empire (NEO) 268
 2 Minas Tirith (LTR) 256
 2 Castle Ardenvale (BLC) 298
-2 Ojer Taq, Deepest Foundation // Temple of Civilization (LCI) 26
-2 Sejiri Shelter // Sejiri Glacier (ZNR) 37
+2 Ojer Taq, Deepest Foundation (LCI) 26
+2 Temple of Civilization (LCI) 26
+2 Sejiri Shelter (ZNR) 37
+2 Sejiri Glacier (ZNR) 37
 2 Otawara, Soaring City (NEO) 271
-2 Sink into Stupor // Soporific Springs (MH3) 241
+2 Sink into Stupor (MH3) 241
+2 Soporific Springs (MH3) 241
 2 Mystic Sanctuary (SOC) 388
 2 Mistrise Village (TDM) 261
 2 Academy Ruins (DRC) 58
-2 Hydroelectric Specimen // Hydroelectric Laboratory (MH3) 240
+2 Hydroelectric Specimen (MH3) 240
+2 Hydroelectric Laboratory (MH3) 240
 2 Minamo, School at Water's Edge (CHK) 279
 2 Archway of Innovation (MH3) 214
-2 Fell the Profane // Fell Mire (MH3) 244
+2 Fell the Profane (MH3) 244
+2 Fell Mire (MH3) 244
 2 Cabal Coffers (MH2) 301
-2 Malakir Rebirth // Malakir Mire (ZNR) 111
+2 Malakir Rebirth (ZNR) 111
+2 Malakir Mire (ZNR) 111
 2 Arena of Glory (MH3) 215
-2 Valakut Awakening // Valakut Stoneforge (ZNR) 174
-2 Sundering Eruption // Volcanic Fissure (MH3) 248
+2 Valakut Awakening (ZNR) 174
+2 Valakut Stoneforge (ZNR) 174
+2 Sundering Eruption (MH3) 248
+2 Volcanic Fissure (MH3) 248
 2 Castle Embereth (ONC) 150
-2 Bala Ged Recovery // Bala Ged Sanctuary (ZNR) 180
+2 Bala Ged Recovery (ZNR) 180
+2 Bala Ged Sanctuary (ZNR) 180
 2 Shifting Woodland (MH3) 228
-2 Disciple of Freyalise // Garden of Freyalise (MH3) 250
-2 Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun (LCI) 188
-2 Bridgeworks Battle // Tanglespan Bridgeworks (MH3) 249
+2 Disciple of Freyalise (MH3) 250
+2 Garden of Freyalise (MH3) 250
+2 Growing Rites of Itlimoc (LCI) 188
+2 Itlimoc, Cradle of the Sun (LCI) 188
+2 Bridgeworks Battle (MH3) 249
+2 Tanglespan Bridgeworks (MH3) 249
 2 Murmuring Bosk (DMC) 220
 2 Crystal Quarry (DMC) 206
 2 Crosis's Catacombs (DMR) 242
@@ -272,7 +287,8 @@
 2 Etherium Sculptor (FDC) 62
 2 Thought Monitor (FDC) 80
 2 Elegant Parlor (MKM) 260
-2 Joshua, Phoenix's Dominant // Phoenix, Warden of Fire (FIN) 229
+2 Joshua, Phoenix's Dominant (FIN) 229
+2 Phoenix, Warden of Fire (FIN) 229
 2 Primary Unimatrix Adjunct (TRK) 30
 2 Sea of Clouds (TRC) 555
 2 Uthros Research Craft (EOC) 7
@@ -300,7 +316,8 @@
 2 Jaheira, Friend of the Forest (CLB) 237
 2 Mirkwood Bats (LTR) 95
 2 Scurry Oak (MH2) 172
-2 Darkbore Pathway // Slitherbore Pathway (KHM) 254
+2 Darkbore Pathway (KHM) 254
+2 Slitherbore Pathway (KHM) 254
 2 Verdant Catacombs (MH2) 260
 2 Seedborn Muse (MKC) 186
 2 Cryptolith Rite (INR) 189
@@ -363,13 +380,15 @@
 1 Ardenn, Intrepid Archaeologist (CMR) 10
 1 Blind Obedience (RVR) 9
 1 Boon of the Spirit Realm (CMM) 720
-1 Brightclimb Pathway // Grimclimb Pathway (ZNR) 259
+1 Brightclimb Pathway (ZNR) 259
+1 Grimclimb Pathway (ZNR) 259
 1 Brilliant Wings (FIC) 454
 1 Concealed Courtyard (OTJ) 268
 1 Danitha Capashen, Paragon (J25) 59
 1 Ethereal Armor (DSK) 7
 1 Eye of Nidhogg (FIC) 44
-1 Glasswing Grace // Age-Graced Chapel (MH3) 254
+1 Glasswing Grace (MH3) 254
+1 Age-Graced Chapel (MH3) 254
 1 Greater Auramancy (SHM) 7
 1 Grim Guardian (JOU) 73
 1 Hero of Iroas (UMA) 20
@@ -514,7 +533,8 @@
 1 The Great Henge (CMM) 294
 1 Anointed Procession (AKH) 2
 1 Aura Shards (CMD) 182
-1 Branchloft Pathway // Boulderloft Pathway (ZNR) 258
+1 Branchloft Pathway (ZNR) 258
+1 Boulderloft Pathway (ZNR) 258
 1 Brushland (BLC) 295
 1 Chord of Calling (RVR) 134
 1 Divine Visitation (RVR) 16
@@ -580,7 +600,8 @@
 1 Wooded Foothills (MH3) 236
 1 Brudiclad, Telchor Engineer (SOC) 299
 1 Enthusiastic Mechanaut (EOC) 114
-1 Rush of Inspiration // Crackling Falls (MH3) 257
+1 Rush of Inspiration (MH3) 257
+1 Crackling Falls (MH3) 257
 1 Saheeli, the Sun's Brilliance (LCI) 239
 1 Vault 112: Sadistic Simulation (PIP) 651
 1 Bloodline Bidding (ECL) 91
@@ -617,7 +638,8 @@
 1 Bag of Holding (J22) 756
 1 Banon, the Returners' Leader (FIC) 78
 1 Boros Garrison (CLU) 231
-1 Brass's Tunnel-Grinder // Tecutlan, the Searing Rift (LCI) 135
+1 Brass's Tunnel-Grinder (LCI) 135
+1 Tecutlan, the Searing Rift (LCI) 135
 1 Caretaker's Talent (BLB) 6
 1 Cool but Rude (TMT) 89
 1 Dedicated Commons (FRA) 175
@@ -625,7 +647,8 @@
 1 Ghost Vacuum (DSK) 248
 1 Hardened Academic (SOS) 194
 1 Monument to Endurance (DFT) 237
-1 Needleverge Pathway // Pillarverge Pathway (ZNR) 263
+1 Needleverge Pathway (ZNR) 263
+1 Pillarverge Pathway (ZNR) 263
 1 On Wings of Gold (DRC) 5
 1 Pursue the Past (SOS) 216
 1 Quintorius Kand (LCI) 238
@@ -806,7 +829,8 @@
 1 Way of the Pyromancer (FRA) 254
 1 Way of the Warlord (FRA) 255
 1 Whirlwind of Thought (FRC) 51
-1 Jace, Vryn's Prodigy // Jace, Telepath Unbound (V17) 12
+1 Jace, Vryn's Prodigy (V17) 12
+1 Jace, Telepath Unbound (V17) 12
 1 Elephant (TC21) 13
 1 Wurm (T2XM) 29
 1 Wurm (T2XM) 30

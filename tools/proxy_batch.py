@@ -125,10 +125,10 @@ _tok = json.load(open(TOK_CACHE, encoding='utf-8')) if TOK_CACHE and os.path.exi
 
 
 def token(uri):
-    if uri not in _tok:
+    if 'layout' not in _tok.get(uri, {}):  # layout tells a two-sided token (BP.sides); older cache entries lack it
         t = BP.get(uri)
         _tok[uri] = {k: t[k] for k in ('id', 'name', 'type_line', 'power', 'toughness', 'colors', 'oracle_text',
-                                       'set', 'collector_number') if k in t}
+                                       'set', 'collector_number', 'layout') if k in t}
         if TOK_CACHE:
             json.dump(_tok, open(TOK_CACHE, 'w', encoding='utf-8'))
     return _tok[uri]
@@ -167,10 +167,11 @@ def main():
     paste = OrderedDict()   # (name, SET, number) -> copies
     md = []
 
-    def put(p, n):
-        key = (p['name'], p['set'].upper(), p['collector_number'])
-        paste[key] = paste.get(key, 0) + n
-        return '%s (%s) %s' % key
+    def put(p, n):  # a two-sided card is two proxies, one line per side (buylist_print.sides)
+        keys = [(side, p['set'].upper(), p['collector_number']) for side in BP.sides(p)]
+        for key in keys:
+            paste[key] = paste.get(key, 0) + n
+        return ' + '.join('%s (%s) %s' % k for k in keys)
 
     # Twobert and its land station
     tb, tm = twobert(), twobert('maybe')

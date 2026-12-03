@@ -84,6 +84,13 @@ multi-page print layout must line up front to back:
   printing for every card on the decks-and-singles buy list (a printing named in `buylist.txt` wins: the sell-list
   cards keep the printings that were sold, the user's call, Dec 2, 2026), the Dandân deck and the Xenagos tokens: pull proxy
   art from it, and rerun it after `buylist.txt` changes.
+- **Two-sided cards** (the user's rule, Dec 3, 2026, "forever more in all instances"): in any mass-entry list (the
+  "N Name (SET) number" lists, a names-only list pasted in chat, a Moxfield or TCGplayer import) a card with two
+  physical sides (transform, modal DFC, double-faced token: "Incubator // Phyrexian") never shows " // " and its back
+  name. On a proxy print list each side is the front of its own card: one line per side under that side's name, same
+  set and number, so the card counts twice. `buylist_print.sides()` does it for `buylist-print.txt`,
+  `proxy-master.txt`, `tokens-print.txt` and `proxy-batch.txt`; any new list must use it. One-sided cards with two
+  halves (adventure, split, Room: "Bonecrusher Giant // Stomp") aren't two-sided and keep their name.
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 - **Master proxy list and token map** (Dec 3, 2026, the user's ask): `python tools/proxy_master.py` (after `buylist_print.py`) writes
   `proxy-master.txt`, the one list for the proxy printer: `buylist-print.txt` plus the Sisko proxy sheet (`sisko_proxies.py`'s `CARDS`,
@@ -104,7 +111,7 @@ multi-page print layout must line up front to back:
   **without basic lands** (the user's ask) plus the 31 Jace extra picks outside the 100 (`buylist.txt`'s Jace lines), the
   Twobert maybeboard (30, added Dec 3, 2026 at the user's ask), and each group's tokens (copies set by hand in `COPIES`;
   emblems printed). **Over 500 on purpose** (the user: some cards will end up bought as real cards, so fill-ins are
-  needed): 557 cards as built. `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
+  needed): 564 cards as built (two-sided cards counted once per side). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
 
 ## Deploying
 

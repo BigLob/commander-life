@@ -24,7 +24,8 @@
 2 Elspeth, Sun's Champion (FRC) 24
 2 Godless Shrine (EOE) 254
 2 Hallowed Fountain (ECL) 265
-2 Jace, Vryn's Prodigy // Jace, Telepath Unbound (V17) 12
+2 Jace, Vryn's Prodigy (V17) 12
+2 Jace, Telepath Unbound (V17) 12
 2 Jace, the Mind Sculptor (2XM) 56
 2 Path to Exile (FRC) 30
 2 Sacred Foundry (EOE) 256
@@ -111,10 +112,12 @@
 1 Erode (SOS) 15
 1 Ertai Resurrected (DMU) 199
 1 Evolved Sleeper (DMU) 93
-1 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki (NEO) 141
+1 Fable of the Mirror-Breaker (NEO) 141
+1 Reflection of Kiki-Jiki (NEO) 141
 1 Fading Hope (J25) 310
 1 Fatal Push (2XM) 93
-1 Fell the Profane // Fell Mire (MH3) 244
+1 Fell the Profane (MH3) 244
+1 Fell Mire (MH3) 244
 1 Figure of Destiny (2X2) 213
 1 Figure of Fable (ECL) 224
 1 Flame Slash (CN2) 157
@@ -161,7 +164,8 @@
 1 Multiversal Passage (SPM) 180
 1 Murderous Rider // Swift End (DRC) 45
 1 Mutable Explorer (ECL) 186
-1 Nissa, Vastwood Seer // Nissa, Sage Animist (V17) 15
+1 Nissa, Vastwood Seer (V17) 15
+1 Nissa, Sage Animist (V17) 15
 1 Nissa, Who Shakes the World (WAR) 169★
 1 No More Lies (MKM) 221
 1 Nova Hellkite (EOE) 148
@@ -184,7 +188,8 @@
 1 Questing Beast (ELD) 171
 1 Raging Ravine (ECC) 160
 1 Ravenous Chupacabra (MKC) 136
-1 Razorgrass Ambush // Razorgrass Field (MH3) 238
+1 Razorgrass Ambush (MH3) 238
+1 Razorgrass Field (MH3) 238
 1 Razorverge Thicket (BLC) 325
 1 Reprieve (LTR) 26
 1 Restless Bivouac (WOE) 257
@@ -395,5 +400,6 @@
 1 Jace (TFRA) 5
 1 Jace, Unraveler of Secrets Emblem (TINR) 25
 1 Beast (TFRA) 8
-1 Incubator // Phyrexian (TFRC) 13
+1 Incubator (TFRC) 13
+1 Phyrexian (TFRC) 13
 1 Teferi's Talent Emblem (TMOC) 44
