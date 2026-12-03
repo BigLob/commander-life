@@ -3838,6 +3838,18 @@
 "mc": ""
 },
 {
+"n": "Myriad Landscape",
+"img": "https://cards.scryfall.io/normal/front/a/0/a0e2098f-1d94-491a-a7e9-a45a9f69e3a8.jpg?1783906009",
+"url": "https://scryfall.com/card/eoc/169/myriad-landscape",
+"job": "Budget fetches",
+"e": 0.195,
+"gc": false,
+"usd": 0.27,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
 "n": "War Room",
 "img": "https://cards.scryfall.io/normal/front/0/7/0775b4be-881c-4832-8954-d961064315b6.jpg?1783903712",
 "url": "https://scryfall.com/card/soc/422/war-room",
@@ -3910,6 +3922,18 @@
 "mc": ""
 },
 {
+"n": "Mortuary Mire",
+"img": "https://cards.scryfall.io/normal/front/0/5/058f30e5-64a9-4d6b-b7a6-0fd95d460cae.jpg?1783922373",
+"url": "https://scryfall.com/card/clb/900/mortuary-mire",
+"job": "Mono-color utility",
+"e": 0.093,
+"gc": false,
+"usd": 0.4,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
 "n": "Command Tower",
 "img": "https://cards.scryfall.io/normal/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg?1793021256",
 "url": "https://scryfall.com/card/trc/521/command-tower",
@@ -3929,6 +3953,18 @@
 "e": 0.076,
 "gc": false,
 "usd": 127.4,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Urza's Cave",
+"img": "https://cards.scryfall.io/normal/front/9/2/926916ed-2f22-4ba9-9427-194886ad6c1e.jpg?1783911233",
+"url": "https://scryfall.com/card/mh3/234/urzas-cave",
+"job": "Budget fetches",
+"e": 0.073,
+"gc": false,
+"usd": 2.21,
 "theme": null,
 "pick": false,
 "mc": ""
@@ -3958,58 +3994,16 @@
 "mc": ""
 },
 {
-"n": "Cavern of Souls",
-"img": "https://cards.scryfall.io/normal/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
-"url": "https://scryfall.com/card/lci/269/cavern-of-souls",
-"job": "Any-color lands",
-"e": 0.063,
+"n": "Barren Moor",
+"img": "https://cards.scryfall.io/normal/front/3/8/380eb7fd-bc79-4cad-9c2b-9b2b10761a72.jpg?1783909580",
+"url": "https://scryfall.com/card/dsc/262/barren-moor",
+"job": "Card-draw lands",
+"e": 0.068,
 "gc": false,
-"usd": 49.53,
-"theme": null,
-"pick": false,
-"mc": ""
-},
-{
-"n": "Rogue's Passage",
-"img": "https://cards.scryfall.io/normal/front/c/8/c84f49bb-3780-4f92-8db2-b27605ceefed.jpg?1793021355",
-"url": "https://scryfall.com/card/trc/552/rogues-passage",
-"job": "Colorless utility",
-"e": 0.057,
-"gc": false,
-"usd": 0.47,
-"theme": null,
-"pick": false,
-"mc": ""
-},
-{
-"n": "Demolition Field",
-"img": "https://cards.scryfall.io/normal/front/0/c/0c7e51b6-4898-4632-b39c-3ce438caa882.jpg?1783908902",
-"url": "https://scryfall.com/card/fdn/687/demolition-field",
-"job": "Budget fetches",
-"e": 0.057,
-"gc": false,
-"usd": 0.38,
-"theme": null,
-"pick": false,
-"mc": ""
-},
-{
-"n": "Strip Mine",
-"img": "https://cards.scryfall.io/normal/front/a/5/a5899b46-226b-4be6-8e80-d2396f54210d.jpg?1783947790",
-"url": "https://scryfall.com/card/4ed/363/strip-mine",
-"job": "Land removal",
-"e": 0.057,
-"gc": false,
-"usd": 20.44,
+"usd": 0.66,
 "theme": null,
 "pick": false,
 "mc": ""
 }
-],
-"lands_slow": [
-"Myriad Landscape",
-"Mortuary Mire",
-"Urza's Cave",
-"Barren Moor"
 ]
 }

@@ -133,8 +133,8 @@ const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'
   gcs:{p:'g:',k:'gcs',word:'Game Changer',next:'wins',x:1,h:'Game Changers',what:'every Game Changer'},
   wins:{p:'w:',k:'wins',word:'wincon',next:'toplands',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'},
   // Lands (Dec 3, 2026, the user's ask): the 15 nonbasic lands most played with the commander on EDHREC that aren't in the
-  // deck, minus shock lands and lands that always enter tapped (the user's rule; theme_extras.py top_lands()). Keys L:,
-  // apart from the retired land swaps' l:.
+  // deck, shock and tapped lands included (the user: the no-shock, no-tapped rule doesn't apply here; theme_extras.py
+  // top_lands()). Keys L:, apart from the retired land swaps' l:.
   toplands:{p:'L:',k:'top_lands',word:'land',next:'maybes',x:1,h:'Lands',what:'the 15 most-played nonbasic lands'},
   // An average-deck entry (Sheoldred, Dec 1, 2026; theme_avg.py) has these two in place of the adds, then the same tabs.
   avg:{p:'v:',k:'avg',word:'card',next:'more'},more:{p:'o:',k:'more',word:'option',next:'pws'}};
@@ -285,7 +285,7 @@ function extra(P,L,i,nextLabel){
 function all(P,L,nextLabel){
   const box=P.x?D['box_'+P.k]||[]:[], g=gcIn(), n=L.filter(x=>S.d[P.p+x.n]).length;
   const head=(phase==='lands'?`<p class="where">Each replaces a basic (${E(D.basics||'')}).</p>`:'')
-    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in ${D.avg?avgWord():'the box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?` In ${avgWord()}: `:' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+(P.k==='top_lands'?` Left out, as shock lands or always tapped: ${E((D.lands_slow||[]).join(', ')||'none')}.`:'')+`</p>`:'')
+    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in ${D.avg?avgWord():'the box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?` In ${avgWord()}: `:' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
     +`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`;
   if(D.avg&&!P.x)return averaged(L,nextLabel,`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`);
   if(P.k==='pws')return walkers(P,L,nextLabel);
