@@ -87,12 +87,13 @@ multi-page print layout must line up front to back:
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 - **Master proxy list and token map** (Dec 3, 2026, the user's ask): `python tools/proxy_master.py` (after `buylist_print.py`) writes
   `proxy-master.txt`, the one list for the proxy printer: `buylist-print.txt` plus the Sisko proxy sheet (`sisko_proxies.py`'s `CARDS`,
-  Star Trek printings), Lenn's Chatterfang proxies (`brews/chatterfang-lenn-proxies.txt`, all 92, though 43 are in the Squirreled Away
-  box) and one copy of each token per deck that needs it (Xenagos's tokens are already in as its sheet; emblems Scryfall has no token
-  for are left off, to be written on a blank). It also writes `tokens-added.md`: every card we add that makes a token, by deck (the
+  Star Trek printings), Lenn's Chatterfang proxies (`brews/chatterfang-lenn-proxies.txt`, minus the 43 that are in the Squirreled Away
+  box: the user has that precon, Dec 3, 2026) and one copy of each token per deck that needs it (Xenagos's tokens are already in as its sheet; emblems Scryfall has no token
+  for are left off, to be written on a blank). It also writes `tokens-print.txt` (the master list's tokens only, one line per kind, most copies first, a short
+  description after a dot; tokens merge by kind, not name) and `tokens-added.md`: every card we add that makes a token, by deck (the
   buy list, the whole Xenagos deck, the Sisko and Chatterfang proxies; cards stock in the precon they're for left out), tokens
   grouped by kind (one printing each, the one linked most), and each deck's token payoffs that make none (read by hand). The
-  Xenagos still-to-buy cards (`xenagos_buy.py`) aren't on `buylist.txt`, so they aren't on the master list either. Rerun both
+  Xenagos still-to-buy cards (`xenagos_buy.py`) stay off the master list (the user's call, Dec 3, 2026). Rerun both
   scripts whenever `buylist.txt` changes.
 
 ## Deploying

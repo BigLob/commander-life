@@ -17,7 +17,10 @@
    (the decks-and-singles buy list with its printings, the Dandân deck and the Xenagos token sheet), the Sisko proxies
    (Star Trek printing where one exists), Lenn's Chatterfang proxies (traditional art), and one copy of each token per
    deck that needs it (the Xenagos deck's tokens are already in buylist-print.txt as its token sheet). Printings are
-   picked by buylist_print.py's rules; a token takes the printing Scryfall links from the card.
+   picked by buylist_print.py's rules; a token takes the printing Scryfall links from the card. Lenn's Chatterfang
+   proxies that are in the Squirreled Away box are left off (the user has the precon, Dec 3, 2026).
+3. tokens-print.txt: just the tokens from the master list, one line per kind, most copies first, each with a short
+   description after a dot, since two tokens can share a name (two 4/4 Angels, two 2/2 Zombies).
 Rerun buylist_print.py first when buylist.txt has changed.
 """
 import ast, json, os, re, sys
@@ -89,6 +92,18 @@ def stats(t):
     pt = f"{t['power']}/{t['toughness']} " if 'power' in t else ''
     kw = ', '.join(t.get('keywords', []))
     return f"{pt}{col} {t['name']} ({tl.replace('Token ', '')}{', ' + kw.lower() if kw else ''})"
+
+
+def short(t):
+    """'4/4 white flying, vigilance Angel creature': enough to tell two tokens of one name apart."""
+    if 'Emblem' in t.get('type_line', ''):
+        return 'emblem'
+    cols = {'W': 'white', 'U': 'blue', 'B': 'black', 'R': 'red', 'G': 'green'}
+    col = ' and '.join(cols[c] for c in t.get('colors', [])) or 'colorless'
+    pt = f"{t['power']}/{t['toughness']} " if 'power' in t else ''
+    kw = ', '.join(k.lower() for k in t.get('keywords', []))
+    ty = t.get('type_line', '').replace('Token ', '').split(' — ')[0].lower()
+    return f"{pt}{col} {ty}{', ' + kw if kw else ''}"
 
 
 def main():
@@ -200,7 +215,7 @@ def main():
         t = tid[i]
         L.append(f"| {stats(t)} | {t['set'].upper()} {t['collector_number']} | {len(allt[i])}: {', '.join(sorted(allt[i]))} |")
     L += ['', f"Squirreled Away box check: {len(inbox)} of Lenn's Chatterfang proxies ({len(chat)}) are in the Squirreled Away precon: "
-          + (', '.join(inbox) or 'none') + '. They stay on the master list (Lenn\'s deck is its own deck) but their tokens aren\'t counted above.', '']
+          + (', '.join(inbox) or 'none') + '. They\'re off the master list and their tokens aren\'t counted above: the user has the precon (Dec 3, 2026).', '']
     open(os.path.join(ROOT, 'tokens-added.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 
     # proxy-master.txt
@@ -215,19 +230,32 @@ def main():
         if c['name'] in have:  # same card already on the list: add to its line, keep its printing
             k = next(x for x in lines if x[0] == c['name'])
         lines[k] = lines.get(k, 0) + n
-    more = [(n, True) for n in sisko] + [(n, False) for n in chat]
+    # Lenn's Chatterfang proxies minus the cards in the Squirreled Away box (the user has that precon, Dec 3, 2026).
+    more = [(n, True) for n in sisko] + [(n, False) for n in chat if n not in inbox]
     miss = [n for n, _ in more if not card(n)]
     for i in range(0, len(miss), 75):
         for c in BP.get('https://api.scryfall.com/cards/collection', {'identifiers': [{'name': n} for n in miss[i:i + 75]]})['data']:
             cards[c['name'].lower()] = c
     for n, trek in more:
         add(BP.pick(card(n), trek), 1)
+    # Tokens merge by kind, not by name (a 4/4 flying Angel isn't a 4/4 flying vigilance Angel): the Xenagos sheet's
+    # faces (buylist_print.TOKENS, already in buylist-print.txt) first, then one per deck that needs each kind.
+    tokline, label = {}, {}
+    for t in BP.get('https://api.scryfall.com/cards/collection', {'identifiers': [{'id': x} for x, _ in BP.TOKENS]})['data']:
+        key = (t['name'], t['set'].upper(), t['collector_number'])
+        tokline[kind(t)] = key
+        label[key] = short(t)
     ntok = 0
     for (deck, i), t in need.items():
         if deck.startswith('Xenagos') or i.startswith('emblem:'):
-            continue  # its token sheet is already in buylist-print.txt
-        add(t, 1)
+            continue  # its token sheet is already in buylist-print.txt; emblems go on a blank card
+        key = tokline.setdefault(kind(t), (t['name'], t['set'].upper(), t['collector_number']))
+        label.setdefault(key, short(t))
+        lines[key] = lines.get(key, 0) + 1
         ntok += 1
+    toks = sorted(((k, lines[k]) for k in label), key=lambda kv: (-kv[1], kv[0][0]))
+    open(os.path.join(ROOT, 'tokens-print.txt'), 'w', encoding='utf-8', newline='\n').write(
+        ''.join(f'{n} {name} ({st}) {num} · {label[(name, st, num)]}\n' for (name, st, num), n in toks))
     out = sorted(lines.items(), key=lambda kv: -kv[1])
     open(os.path.join(ROOT, 'proxy-master.txt'), 'w', encoding='utf-8', newline='\n').write(
         ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))

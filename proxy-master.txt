@@ -1,6 +1,5 @@
 13 Hallowed Fountain (TRK) 286
 13 Bayou (3ED) 283
-13 Sol Ring (FRC) 21
 12 Godless Shrine (TRK) 285
 12 Sacred Foundry (TRK) 295
 12 Tundra (3ED) 289
@@ -12,6 +11,7 @@
 12 Volcanic Island (3ED) 291
 12 Plateau (3ED) 284
 12 Tropical Island (3ED) 288
+12 Sol Ring (FRC) 21
 11 Blood Crypt (TRK) 278
 11 Breeding Pool (TRK) 279
 11 Steam Vents (TRK) 298
@@ -49,7 +49,6 @@
 5 Phyrexian Tower (MH3) 303
 5 Three Tree City (BLB) 260
 5 Yavimaya, Cradle of Growth (M3C) 409
-5 Command Tower (FRC) 22
 5 Plant (TECC) 5
 4 Sunbillow Verge (DFT) 264
 4 Accumulated Knowledge (SLD) 2140
@@ -66,6 +65,7 @@
 4 Dreamroot Cascade (SOS) 254
 4 Ancient Den (EOC) 148
 4 Great Furnace (EOC) 161
+4 Command Tower (FRC) 22
 4 Inventors' Fair (KLD) 247
 4 Evolving Wilds (ECL) 264
 4 Hallowed Fountain (ECL) 265
@@ -79,7 +79,6 @@
 4 Undergrowth Stadium (CMM) 435
 4 Boseiju, Who Endures (NEO) 266
 4 Gaea's Cradle (USG) 321
-4 Bojuka Bog (FDC) 296
 4 Craterhoof Behemoth (CMM) 280
 4 Zombie (TMIC) 5
 4 Construct (TMH2) 16
@@ -132,6 +131,7 @@
 3 Karn's Bastion (EOC) 163
 3 HELIOS One (PIP) 677
 3 Smothering Tithe (CMM) 57
+3 Bojuka Bog (FDC) 296
 3 Field of the Dead (M20) 247
 3 Jeska's Will (MKC) 156
 3 Sulfurous Springs (FRC) 85
@@ -140,11 +140,7 @@
 3 Caves of Koilos (FRC) 66
 3 Heroic Intervention (CMM) 295
 3 Parallel Lives (ISD) 199
-3 Woodland Cemetery (SOC) 424
-3 Necroblossom Snarl (SOC) 389
 3 Misty Rainforest (MH2) 250
-3 Arcane Signet (FRC) 20
-3 Beast (TTRC) 11
 3 Food (TLTR) 24
 3 Fish (TBLB) 7
 3 Illusion (TFRA) 4
@@ -184,7 +180,9 @@
 2 Ferrous Lake (SOC) 370
 2 Riverpyre Verge (DFT) 260
 2 Fiery Islet (MH1) 238
+2 Woodland Cemetery (SOC) 424
 2 Tainted Wood (DSC) 305
+2 Necroblossom Snarl (SOC) 389
 2 Viridescent Bog (SOC) 421
 2 Revitalizing Repast // Old-Growth Grove (MH3) 256
 2 Furycalm Snarl (SOC) 375
@@ -305,15 +303,14 @@
 2 Darkbore Pathway // Slitherbore Pathway (KHM) 254
 2 Verdant Catacombs (MH2) 260
 2 Seedborn Muse (MKC) 186
-2 Shamanic Revelation (FDC) 229
 2 Cryptolith Rite (INR) 189
-2 Second Harvest (INR) 213
-2 Skullclamp (BLC) 283
 2 Captain Kathryn Janeway (TRK) 187
 2 Bitterblossom (2X2) 69
 2 Insatiable Avarice (OTJ) 91
+2 Arcane Signet (FRC) 20
 2 Chromatic Lantern (FRC) 54
 2 Fellwar Stone (FRC) 57
+2 Beast (TTRC) 11
 2 Birds of Paradise (FDC) 191
 2 Squirrel (TMH2) 11
 2 Human (TTDC) 5
@@ -532,12 +529,15 @@
 1 Rhys the Redeemed (2XM) 213
 1 Rumor Gatherer (CLB) 705
 1 Selesnya Sanctuary (CLU) 246
+1 Shamanic Revelation (FDC) 229
 1 Sundering Growth (C19) 203
 1 Survivors' Encampment (HOU) 184
 1 Swords to Plowshares (FRC) 37
 1 Temple Garden (ECL) 268
 1 Wirewood Lodge (EVG) 27
 1 Bennie Bracks, Zoologist (MKC) 57
+1 Second Harvest (INR) 213
+1 Skullclamp (BLC) 283
 1 Welcoming Vampire (MKC) 91
 1 Aether Refinery (M3C) 106
 1 Aether Revolt (MH3) 113
@@ -819,55 +819,21 @@
 1 Timeless Lotus (ECC) 143
 1 Scour for Scrap (EOE) 73
 1 Mastermind's Acquisition (RIX) 77
-1 Academy Manufactor (BLC) 264
 1 Arachnogenesis (FDC) 187
 1 Assassin's Trophy (SOC) 294
-1 Bastion of Remembrance (J25) 403
 1 Beast Within (FDC) 190
-1 Beastmaster Ascension (BLC) 118
 1 Black Market Connections (LCC) 181
 1 Blooming Marsh (OTJ) 266
 1 Champion of Lambholt (MOC) 293
-1 Chatterfang, Squirrel General (BLC) 209
-1 Chatterstorm (BLC) 210
-1 Chitterspitter (BLC) 211
-1 Deadly Dispute (J25) 115
 1 Deadly Rollick (CMM) 147
-1 Deep Forest Hermit (BLC) 213
 1 Deranged Hermit (ULG) 101
-1 Garruk, Cursed Huntsman (ELD) 191
-1 Gilded Goose (SOC) 269
-1 Golgari Rot Farm (ECC) 151
 1 Green Sun's Zenith (2X2) 150
-1 Hazel of the Rootbloom (BLC) 102
-1 Hazel's Brewmaster (BLC) 17
-1 Honored Dreyleader (BLB) 178
-1 Idol of Oblivion (BLC) 277
-1 Llanowar Wastes (SOC) 383
-1 Maelstrom Pulse (INR) 244
-1 Nadier's Nightblade (BLC) 184
 1 Nature's Lore (SOC) 278
-1 Oran-Rief, the Vastwood (SOC) 391
 1 Pest Infestation (SOC) 282
-1 Prosperous Innkeeper (BLC) 121
-1 Ravenous Squirrel (BLC) 258
-1 Rootcast Apprenticeship (BLC) 32
-1 Saw in Half (BLC) 113
-1 Scurry of Squirrels (BLC) 33
 1 Scute Swarm (DSC) 197
-1 Squirrel Nest (BLC) 239
-1 Squirrel Sovereign (BLC) 240
-1 Swarmyard (BLC) 133
-1 Swarmyard Massacre (BLC) 20
-1 Sword of the Squeak (BLC) 40
 1 Sylvan Library (DMR) 179
 1 Tendershoot Dryad (SOC) 125
 1 The Meathook Massacre (INR) 122
-1 The Odd Acorn Gang (BLC) 7
-1 Tireless Provisioner (J25) 728
-1 Toski, Bearer of Secrets (BLC) 244
-1 Twilight Mire (SOC) 418
-1 Zulaport Cutthroat (SOC) 233
 1 Lotus (TFRA) 12
 1 Monster // Sorcerer (TWOE) 15
 1 Spirit (TCMR) 3
@@ -896,6 +862,7 @@
 1 Kor Ally (TCMM) 64
 1 Insect (TFRC) 2
 1 Map (TFRC) 14
+1 Beast (TFRA) 8
 1 Spider (TDSC) 16
 1 Shapeshifter (TMSC) 18
 1 Pest (TSOC) 23
