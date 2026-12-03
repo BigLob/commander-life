@@ -1,9 +1,8 @@
 """Build tokens-custom.html: custom-framed, full-color tokens for the tokens we still need, one deck at a time,
-as double-sided print-and-cut cards (9 per US Letter sheet at 2.5 x 3.5 in). Each card pairs two kinds the SAME deck
-needs (Dec 3, 2026, the user's ask: a 2-for-1 inside a deck, never across decks); a deck's odd one out has the same
-token on both sides (Dec 3, 2026, the user's ask: tokens only, no deck crest cards). Art is Scryfall's art_crop for the token's printing (saved in tokens-art/), framed by our own design
+as SINGLE-SIDED print-and-cut cards, one token per card (9 per US Letter sheet at 2.5 x 3.5 in; the user prints this
+sheet single-sided, Dec 3, 2026). DECKS still lists each deck's tokens in pairs (from when they were 2-for-1
+double-sided cards); each pair is now two cards, and a pair whose back is CREST is one card. Art is Scryfall's art_crop for the token's printing (saved in tokens-art/), framed by our own design
 (colors by the token's color, name bar, art window, type line, rules box, P/T plate, illustrator credit).
-Pages run front, back, front, back; each back page is the front mirrored left to right (flip on the long edge).
 Cards stay 0.25 in inside the paper's edge. The PDF is printed from http://localhost with Playwright.
 Run from the repo root:  python3 tools/carousel/tokens_custom.py
 """
@@ -23,7 +22,7 @@ T = {
     'Construct': ('tmh2', 16), 'Aetherborn': ('tm3c', 9), 'Golem': ('tmh3', 32), 'Myr': ('tsoc', 8),
     'Survivor': ('tc18', 12), 'Kobolds': ('tfrc', 10), 'Kor Ally': ('tcmm', 64), 'Insect': ('tfrc', 2),
 }
-CREST = 'crest'  # in DECKS: the back repeats the front token (it was the deck's crest until Dec 3, 2026)
+CREST = 'crest'  # in DECKS: no second token in this pair (was the deck's crest, then a repeat, before single-sided)
 # Art from another printing or card where the token's own is unusable (the text still comes from T): the tmh1 Angel's
 # art_crop has round black corners (ttdc 2 is the same painting, clean), and the WOE Roles have only a small silhouette,
 # so Monster takes Monstrous Rage's bear and Sorcerer Spellbook Vendor (the card that makes it in Silverquill).
@@ -35,7 +34,7 @@ FOCUS = {
     'tgk21': ('12% 70%', '142%'),   # Bird: arched top corners
     'woe142': ('42% 40%', None), 'woe31': ('40% 30%', None), 'tsoc18': ('62% 30%', None),
 }
-# (deck, deck art key (unused since the crests went), [(front, back), ...]); the back CREST repeats the front
+# (deck, deck art key (unused since the crests went), [(token, token or CREST), ...])
 DECKS = [
     ('Squirreled Away', 'name:Chatterfang, Squirrel General', [('Squirrel', 'Fish')]),
     ("Lenn's Chatterfang", 'name:Camellia, the Seedmiser', [('Squirrel', 'Fish'), ('Spider', 'Pest'), ('Saproling', CREST)]),
@@ -123,22 +122,19 @@ def face(c, deck):
             f'<div class="tx{" haspt" if c["pt"] else ""}"><p>{rules(c["text"])}</p></div>{pt}'
             f'<div class="ft"><span>{html.escape(deck)}</span><span>Token{" · Art: " + html.escape(c["artist"]) if c["artist"] else ""}</span></div></div>')
 
-# one list of (front html, back html, deck)
+# one list of (card html, deck, token), in deck order
 cards = []
 for deck, key, pairs in DECKS:
-    for a, b in pairs:
-        fa = card(a)
-        fb = card(b) if b != CREST else fa  # odd one out: the same token on its back
-        cards.append((face(fa, deck), face(fb, deck), deck, a, b if b != CREST else a))
+    for pair in pairs:
+        for t in pair:
+            if t != CREST:
+                cards.append((face(card(t), deck), deck, t))
 
-def cell(h): return h or '<div class="card blank"></div>'
 body = ''
 sheets = [cards[i:i + 9] for i in range(0, len(cards), 9)]
-for n, sheet in enumerate(sheets, 1):
-    fr = [cell(c[0]) for c in sheet] + ['<div class="card blank"></div>'] * (9 - len(sheet))
-    bk = [cell(c[1]) for c in sheet] + ['<div class="card blank"></div>'] * (9 - len(sheet))
-    bk = [bk[r * 3 + 2 - c] for r in range(3) for c in range(3)]  # mirror each row: backs sit behind their fronts
-    body += f'<section class="pg">{"".join(fr)}</section><section class="pg">{"".join(bk)}</section>'
+for sheet in sheets:
+    cells = [c[0] for c in sheet] + ['<div class="card blank"></div>'] * (9 - len(sheet))
+    body += f'<section class="pg">{"".join(cells)}</section>'
 
 board = re.search(r'<!-- app-board-link.*?</script>', open(os.path.join(ROOT, 'xenagos-proxies.html'), encoding='utf-8').read(), re.S).group(0)
 css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tokens-custom.css'), encoding='utf-8').read()
@@ -147,9 +143,9 @@ page = f'''<!doctype html>
 <title>Custom tokens</title>
 {board}
 <style>{css}</style></head><body>
-<div class="note">Custom tokens for the kinds each deck still needs, {len(cards)} double-sided cards on {len(sheets)} sheets, front then back.
-Print double-sided, flip on the long edge, at 100% (Actual size). Each card is a 2-for-1 inside one deck; a deck's odd one out has the same token on both sides.</div>
+<div class="note">Custom tokens for the kinds each deck still needs, {len(cards)} cards on {len(sheets)} sheets.
+Print single-sided at 100% (Actual size), then cut on the outlines.</div>
 {body}</body></html>'''
 open(os.path.join(ROOT, 'tokens-custom.html'), 'w', encoding='utf-8').write(page)
 print(len(cards), 'cards,', len(sheets), 'sheets')
-for c in cards: print(c[2], '|', c[3], '/', c[4])
+for c in cards: print(c[1], '|', c[2])
