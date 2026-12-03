@@ -251,7 +251,7 @@ def main():
     def add(c, n):
         k = (c['name'], c['set'].upper(), c['collector_number'])
         side = BP.sides(c)
-        if len(side) > 1:
+        if side != [c['name']]:  # two-sided, or an adventure listed by its front
             two[c['name']] = side
         if c['name'] in have or side[0] in have:  # same card already on the list: add to its line, keep its printing
             x = next(x for x in lines if x[0] in (c['name'], side[0]))
@@ -283,7 +283,7 @@ def main():
         if deck.startswith('Xenagos') or i.startswith('emblem:'):
             continue  # its token sheet is already in buylist-print.txt; emblems go on a blank card
         key = tokline.setdefault(kind(t), (t['name'], t['set'].upper(), t['collector_number']))
-        if len(BP.sides(t)) > 1:
+        if BP.sides(t) != [t['name']]:
             two[t['name']] = BP.sides(t)
         label.setdefault(key, short(t))
         lines[key] = lines.get(key, 0) + 1

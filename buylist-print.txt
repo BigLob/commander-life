@@ -320,7 +320,7 @@
 1 Craterclaw Colossus (FRA) 78
 1 Darklight Phoenix (FRA) 53
 1 Lich's Relic (FRA) 365
-1 Bloodline Recollector // Ancestral Craving (FRA) 49
+1 Bloodline Recollector (FRA) 49
 1 Overwrite the Multiverse (FRA) 445
 1 Samut, Hazoret's Champion (FRA) 311
 1 Master Transmuter (FDC) 67
@@ -368,7 +368,7 @@
 1 Grim Guardian (JOU) 73
 1 Hero of Iroas (UMA) 20
 1 Idyllic Tutor (THB) 24
-1 Ishgard, the Holy See // Faith & Grief (FIN) 283
+1 Ishgard, the Holy See (FIN) 283
 1 Kaya, Intangible Slayer (ONE) 205
 1 Light-Paws, Emperor's Voice (NEO) 25
 1 Mantle of the Ancients (WOC) 70
@@ -499,7 +499,7 @@
 1 Utvara Hellkite (FDC) 185
 1 Wrathful Red Dragon (CLB) 207
 1 Ancient Bronze Dragon (CLB) 214
-1 Bloomvine Regent // Claim Territory (TDM) 136
+1 Bloomvine Regent (TDM) 136
 1 Desolation of Smaug (HOB) 93
 1 Hellkite Tyrant (RVR) 111
 1 Herd Heirloom (TDM) 144
@@ -738,7 +738,7 @@
 1 Mortuary Mire (J22) 817
 1 Myriad Landscape (EOC) 169
 1 Ob Nixilis Reignited (DSC) 152
-1 Scheming Silvertongue // Sign in Blood (SOS) 99
+1 Scheming Silvertongue (SOS) 99
 1 Sheoldred, Whispering One (JMP) 278
 1 Snuff Out (GVL) 53
 1 Torment of Hailfire (HOU) 77

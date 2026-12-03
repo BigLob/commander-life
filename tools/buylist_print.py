@@ -84,14 +84,19 @@ def prints(card):
 
 # Cards with two physical sides. On every print and mass-entry list (the user, Dec 3, 2026) such a card never
 # shows as "Front // Back": each side is printed as the front of its own proxy, so each side gets its own line
-# under its own name, same set and number. One-sided cards with two halves (split, adventure, Room) keep their name.
+# under its own name, same set and number. Adventure-style cards (adventure, omen, prepare) are one card listed by
+# the front name only, as TCGplayer lists them (the user, Dec 3, 2026). Split cards and Rooms keep "A // B".
 TWO_SIDED = {'transform', 'modal_dfc', 'double_faced_token', 'reversible_card', 'art_series'}
+FRONT_ONLY = {'adventure', 'prepare', 'omen'}
 
 
 def sides(p):
-    """The names to list for this printing: one per side for a two-sided card, else its name."""
-    if p.get('layout') in TWO_SIDED and ' // ' in p['name']:
-        return p['name'].split(' // ')
+    """The names to list for this printing: one per side for a two-sided card, the front for an adventure, else its name."""
+    if ' // ' in p['name']:
+        if p.get('layout') in TWO_SIDED:
+            return p['name'].split(' // ')
+        if p.get('layout') in FRONT_ONLY:
+            return [p['name'].split(' // ')[0]]
     return [p['name']]
 
 

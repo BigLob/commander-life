@@ -81,9 +81,9 @@
 1 Bloodchief's Thirst (ZNR) 94
 1 Bloodtithe Harvester (INR) 233
 1 Blooming Marsh (OTJ) 266
-1 Bonecrusher Giant // Stomp (CLB) 781
+1 Bonecrusher Giant (CLB) 781
 1 Botanical Sanctum (OTJ) 267
-1 Brazen Borrower // Petty Theft (SOC) 190
+1 Brazen Borrower (SOC) 190
 1 Breeding Pool (EOE) 251
 1 Bristly Bill, Spine Sower (OTJ) 157
 1 Burst Lightning (FDN) 192
@@ -134,9 +134,9 @@
 1 Growth Spiral (DSC) 88
 1 Gruff Triplets (WOE) 172
 1 Harvester of Misery (BIG) 9
-1 Heartflame Duelist // Heartflame Slash (WOE) 228
+1 Heartflame Duelist (WOE) 228
 1 Hexdrinker (MH1) 168
-1 Horned Loch-Whale // Lagoon Breach (WOE) 53
+1 Horned Loch-Whale (WOE) 53
 1 Hornet Queen (DSC) 184
 1 Hydroid Krasis (SOC) 315
 1 Inspiring Vantage (OTJ) 269
@@ -159,10 +159,10 @@
 1 Mana Leak (2X2) 58
 1 Mawloc (40K) 133★
 1 Miscalculation (ULG) 36
-1 Mosswood Dreadknight // Dread Whispers (WOE) 231
+1 Mosswood Dreadknight (WOE) 231
 1 Mulldrifter (ECC) 67
 1 Multiversal Passage (SPM) 180
-1 Murderous Rider // Swift End (DRC) 45
+1 Murderous Rider (DRC) 45
 1 Mutable Explorer (ECL) 186
 1 Nissa, Vastwood Seer (V17) 15
 1 Nissa, Sage Animist (V17) 15
@@ -211,7 +211,7 @@
 1 Shriekmaw (ECC) 85
 1 Simulacrum Shaper (FRA) 113
 1 Skyclave Apparition (SOC) 173
-1 Skycoach Conductor // All Aboard (SOS) 67
+1 Skycoach Conductor (SOS) 67
 1 Snapcaster Mage (UMA) 71
 1 Sorin the Mirthless (VOW) 131
 1 Spell Pierce (DFT) 64
@@ -237,7 +237,7 @@
 1 Tithe Taker (WOC) 80
 1 Vendilion Clique (J22) 368
 1 Vibrance (ECL) 249
-1 Virtue of Loyalty // Ardenvale Fealty (WOE) 38
+1 Virtue of Loyalty (WOE) 38
 1 Voice of Resurgence (2XM) 227
 1 Walking Ballista (J22) 806
 1 Wandering Fumarole (CLB) 928
