@@ -803,10 +803,11 @@ def write_index():
         rows.append({'slug': slug, 'name': d['name'], 'cmd': d['cmd'], 'img': d['img'], 'direction': DIRECTIONS.get(slug),
                      'ready': ready})
     rows.sort(key=lambda r: ORDER.index(r['slug']) if r['slug'] in ORDER else len(ORDER))
-    for slug in ('sheoldred',):   # average-deck entries (theme_avg.py), after the precons
+    # average-deck entries (theme_avg.py) and recommended 100s (jace_walkers.py, 'rec'), after the precons
+    for slug in ('sheoldred', 'jace-walkers'):
         d = json.load(open(os.path.join(ROOT, 'theme', slug + '.json'), encoding='utf-8'))
         rows.append({'slug': slug, 'name': d['name'], 'cmd': d['cmd'], 'img': d['avg'][0]['img'], 'direction': d['direction'],
-                     'ready': True, 'avg': True})
+                     'ready': True, 'avg': True, **({'rec': True} if d.get('rec') else {})})
     json.dump(rows, open(os.path.join(ROOT, 'theme', 'index.json'), 'w'), indent=0)
 
 if __name__ == '__main__':
