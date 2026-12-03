@@ -8,8 +8,8 @@ printed stock feels different from real cards it never matters. Writes:
     python tools/proxy_batch.py        (BUYLIST_PRINTS_CACHE=<file> reuses buylist_print.py's printings cache)
 
 Groups:
-- Original Recipe Twobert, the 180-card mainboard (buylist-cubes.txt's yes lines). The maybeboard is left out: it's
-  the designer's bonus sheet, which he no longer uses. Plus a basic land station (BASICS of each), since the cube has
+- Original Recipe Twobert, the 180-card mainboard (buylist-cubes.txt's yes lines) and its 30-card maybeboard (the
+  maybe lines: the designer's bonus sheet; the user asked for it, Dec 3, 2026, as more fill-ins). Plus a basic land station (BASICS of each), since the cube has
   none of its own and a proxy cube drafted with real basics would mix the two.
 - The Secret Lair Dandân deck, 80 cards, at old-school art (the user's ask): each card's earliest printing in the
   1993 or 1997 frame, skipping Alpha and Beta (rounded corners) where a later printing has the same art, and the
@@ -49,6 +49,7 @@ COPIES = {
         'Samurai': 2, 'Knight Ally': 2, 'Vampire': 2,  # a planeswalker that makes one each turn
         'Map': 2,               # Sentinel of the Nameless City, on entering and each attack
         'Treasure': 2,          # Fable of the Mirror-Breaker
+        'Dragon': 2,            # Dragonmaster Outcast (maybeboard) makes one every upkeep
     },
     'Jace': {
         'Soldier': 5,           # Martial Coup, cast for X of 5 or more; Elspeth makes three
@@ -93,11 +94,11 @@ def by_name(names):
     return lambda n: cards[n.split(' // ')[0].lower()]
 
 
-def twobert():
+def twobert(answer='yes'):
     out = []
     for line in open(os.path.join(ROOT, 'buylist-cubes.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        if len(p) >= 6 and p[4] == 'Original Recipe Twobert' and 'yes' in p[5]:
+        if len(p) >= 6 and p[4] == 'Original Recipe Twobert' and re.search(r'\b%s\)' % answer, p[5]):
             out.append(re.sub(r'\s*\((not )?Commander-legal\)$', '', p[1]))
     return out
 
@@ -172,10 +173,12 @@ def main():
         return '%s (%s) %s' % key
 
     # Twobert and its land station
-    tb = twobert()
-    card = by_name(tb + list(BASIC_NAMES))
+    tb, tm = twobert(), twobert('maybe')
+    card = by_name(tb + tm + list(BASIC_NAMES))
     md += ['## Original Recipe Twobert: %d cards' % len(tb), '']
     md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tb]
+    md += ['', '## Twobert maybeboard (bonus sheet): %d cards' % len(tm), '']
+    md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tm]
     md += ['', '## Twobert basic land station: %d cards (%d of each)' % (BASICS * 5, BASICS), '']
     md += ['- %d %s' % (BASICS, put(BP.pick(card(n), False), BASICS)) for n in BASIC_NAMES]
 
@@ -210,7 +213,7 @@ def main():
     md += ['- 1 %s' % put(BP.pick(jcard(n), False), 1) for n in jx]
 
     # Tokens
-    for group, names, look in (('Twobert', tb, card), ('Jace', [n for n, _ in jc] + jx, jcard)):
+    for group, names, look in (('Twobert', tb + tm, card), ('Jace', [n for n, _ in jc] + jx, jcard)):
         prints, makers = tokens(group, [look(n) for n in names])
         kinds = list(prints)
         rows = []
@@ -237,8 +240,8 @@ def main():
             'Built by `python tools/proxy_batch.py` (Dec 3, 2026). **%d cards** in all, %d lines in `proxy-batch.txt` '
             '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own '
             'basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.' % (total, len(out)), '',
-            'Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks are fill-ins. '
-            'Left out: the Twobert maybeboard (30 cards, the designer\'s bonus sheet).', '']
+            'Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the '
+            'Twobert maybeboard are fill-ins.', '']
     with open(os.path.join(ROOT, 'proxy-batch.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(head + md) + '\n')
     print(total, 'cards,', len(out), 'lines')

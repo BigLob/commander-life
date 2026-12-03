@@ -15,13 +15,13 @@
 4 Insect (TDSC) 12
 4 Spirit (TFRC) 4
 4 Treasure (TCMM) 48
+3 Fabled Passage (FRC) 71
 3 Copy (TTRC) 8
 3 Beast (TTRC) 11
 3 Clue (TINR) 22
 2 Blood Crypt (ECL) 262
 2 Counterspell (FDC) 61
 2 Elspeth, Sun's Champion (FRC) 24
-2 Fabled Passage (FRC) 71
 2 Godless Shrine (EOE) 254
 2 Hallowed Fountain (ECL) 265
 2 Jace, Vryn's Prodigy // Jace, Telepath Unbound (V17) 12
@@ -60,6 +60,7 @@
 2 Map (TLCI) 17
 2 Vampire (TVOW) 7
 2 Samurai (TNEO) 3
+2 Dragon (TTDC) 14
 2 Illusion (TFRA) 4
 2 Copy (TCMM) 55
 2 Cadet (TFRA) 1
@@ -235,6 +236,35 @@
 1 Voice of Resurgence (2XM) 227
 1 Walking Ballista (J22) 806
 1 Wandering Fumarole (CLB) 928
+1 Blink of an Eye (J25) 289
+1 Bushwhack (J25) 641
+1 Char (V13) 14
+1 Disallow (DRC) 74
+1 Disfigure (J25) 424
+1 Dragonmaster Outcast (FDC) 153
+1 Duress (FDN) 606
+1 Faith's Fetters (J25) 195
+1 Firedrinker Satyr (THS) 122
+1 Hero's Downfall (FDN) 175
+1 Isamaru, Hound of Konda (J22) 201
+1 Oblivion Ring (MM2) 29
+1 Phyrexian Revoker (CLB) 868
+1 Serum Visions (OTC) 112
+1 Sigil of Distinction (ALA) 219
+1 Solemn Simulacrum (SOC) 355
+1 Stonecoil Serpent (SOC) 356
+1 Temple of Abandon (FDN) 696
+1 Temple of Deceit (DRC) 176
+1 Temple of Enlightenment (EOC) 186
+1 Temple of Epiphany (SOC) 412
+1 Temple of Malady (SOC) 413
+1 Temple of Malice (FDN) 701
+1 Temple of Mystery (SOC) 414
+1 Temple of Plenty (FDN) 703
+1 Temple of Silence (SOC) 415
+1 Temple of Triumph (SOC) 417
+1 Untamed Kavu (DOM) 186
+1 Utopia Tree (9ED) 277★
 1 Jace, Multiverse Architect (FRC) 1
 1 Jace, Reality Sculptor (FRA) 216
 1 Jace Beleren (CMM) 850

@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **525 cards** in all, 369 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **557 cards** in all, 399 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
 
-Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks are fill-ins. Left out: the Twobert maybeboard (30 cards, the designer's bonus sheet).
+Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins.
 
 ## Original Recipe Twobert: 180 cards
 
@@ -187,6 +187,39 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Wandering Fumarole (CLB) 928
 - 1 Watery Grave (EOE) 261
 
+## Twobert maybeboard (bonus sheet): 30 cards
+
+- 1 Blink of an Eye (J25) 289
+- 1 Bushwhack (J25) 641
+- 1 Char (V13) 14
+- 1 Disallow (DRC) 74
+- 1 Disfigure (J25) 424
+- 1 Dragonmaster Outcast (FDC) 153
+- 1 Duress (FDN) 606
+- 1 Fabled Passage (FRC) 71
+- 1 Faith's Fetters (J25) 195
+- 1 Firedrinker Satyr (THS) 122
+- 1 Hero's Downfall (FDN) 175
+- 1 Isamaru, Hound of Konda (J22) 201
+- 1 Oblivion Ring (MM2) 29
+- 1 Phyrexian Revoker (CLB) 868
+- 1 Serum Visions (OTC) 112
+- 1 Sigil of Distinction (ALA) 219
+- 1 Solemn Simulacrum (SOC) 355
+- 1 Stonecoil Serpent (SOC) 356
+- 1 Temple of Abandon (FDN) 696
+- 1 Temple of Deceit (DRC) 176
+- 1 Temple of Enlightenment (EOC) 186
+- 1 Temple of Epiphany (SOC) 412
+- 1 Temple of Malady (SOC) 413
+- 1 Temple of Malice (FDN) 701
+- 1 Temple of Mystery (SOC) 414
+- 1 Temple of Plenty (FDN) 703
+- 1 Temple of Silence (SOC) 415
+- 1 Temple of Triumph (SOC) 417
+- 1 Untamed Kavu (DOM) 186
+- 1 Utopia Tree (9ED) 277★
+
 ## Twobert basic land station: 50 cards (10 of each)
 
 - 10 Plains (FRA) 282
@@ -352,7 +385,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Watery Grave (EOE) 261
 - 1 Way of the Necromancer (FRA) 239
 
-## Twobert tokens: 59 tokens, 35 kinds
+## Twobert tokens: 61 tokens, 36 kinds
 
 - 4 Insect (TDSC) 12 · from Hornet Queen
 - 4 Spirit (TFRC) 4 · from Lingering Souls, Occult Epiphany
@@ -361,6 +394,7 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 3 Clue (TINR) 22 · from Thraben Inspector, Tireless Tracker
 - 3 Copy (TTRC) 8 · from Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Gruff Triplets, Sphinx of False Conclusions
 - 3 Soldier (TFRC) 3 · from Elspeth, Sun's Champion
+- 2 Dragon (TTDC) 14 · from Dragonmaster Outcast
 - 2 Elemental (T2X2) 13 · from Seasoned Pyromancer
 - 2 Knight Ally (TBFZ) 5 · from Gideon, Ally of Zendikar
 - 2 Map (TLCI) 17 · from Sentinel of the Nameless City
