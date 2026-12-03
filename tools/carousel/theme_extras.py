@@ -24,7 +24,7 @@ import manacost
 import glob, json, os, re, sys, time, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
-from theme_picks import THEMES, get, oracle, typeline, front, passes
+from theme_picks import THEMES, get, oracle, typeline, front, passes, slow_land
 
 CACHE = os.environ.get('THEME_EXTRAS_CACHE', '/tmp/theme-extras')
 _types = None
@@ -155,6 +155,39 @@ def gist(c):
     s = ' '.join(s) or t   # The Millennium Calendar: "each opponent loses 1,000 life"
     return s if len(s) <= 180 else s[:177].rsplit(' ', 1)[0] + '…'
 
+# Lands tab (Dec 3, 2026, the user's ask: "the top 15 most used lands that aren't already in that deck"): nonbasic lands
+# by the share of EDHREC's decks for the commander that play them. Shock lands and lands that always enter tapped are
+# left out (the user's rule for land suggestions, Nov 22, 2026; slow_land() in theme_picks.py), and so are spells with a
+# land back (MDFCs): EDHREC counts them as spells. Each tile's job line is the land's family from lands.py's cat().
+LANDS_N = 15
+def edhrec(cmd):
+    """{card name: share of the commander's EDHREC decks playing it}, and the commander's deck count."""
+    cslug = re.sub(r'[^a-z0-9]+', '-', cmd.lower().replace("'", '')).strip('-')
+    cp = cached('edhrec-' + cslug, lambda: get(f'https://json.edhrec.com/pages/commanders/{cslug}.json'))['container']['json_dict']
+    ed = {front(c['name']): c['num_decks'] / c['potential_decks'] for l in cp['cardlists'] for c in l['cardviews'] if c.get('potential_decks')}
+    return ed, cp.get('card', {}).get('num_decks', 0)
+
+def top_lands(ident, cmd, inside, picked=frozenset(), role=None):
+    """The LANDS_N most-played nonbasic lands with the commander that aren't in `inside` (the box, or the deck)."""
+    import lands as LB
+    ed, _ = edhrec(cmd)
+    out, slow = [], []
+    for c in search(f'id<={ident} legal:commander game:paper t:land -t:basic'):
+        n = front(c['name'])
+        if n in inside or 'Land' not in typeline(c).split(' // ')[0] or not ed.get(n): continue
+        if slow_land(c): slow.append((ed[n], n)); continue
+        iu = c.get('image_uris') or c['card_faces'][0]['image_uris']
+        p = c.get('prices') or {}; usd = p.get('usd') or p.get('usd_foil')
+        out.append({'n': n, 'img': iu['normal'], 'url': c['scryfall_uri'].split('?')[0], 'job': LB.cat(c), 'e': round(ed[n], 3),
+                    'rank': c.get('edhrec_rank') or 10 ** 6, 'gc': bool(c.get('game_changer')), 'usd': float(usd) if usd else None,
+                    'theme': role(c) if role else None, 'pick': n in picked})
+    out.sort(key=lambda x: (-x['e'], x['rank']))
+    out = out[:LANDS_N]
+    for x in out: del x['rank']
+    bar = out[-1]['e'] if len(out) == LANDS_N else 0
+    # the slow lands that would have made the list, so the page can say what the rule kept off
+    return out, [n for e, n in sorted(slow, reverse=True) if e >= bar]
+
 def run(slug):
     T = THEMES[slug]; path = os.path.join(ROOT, 'theme', slug + '.json')
     J = json.load(open(path))
@@ -208,11 +241,39 @@ def run(slug):
                            | {front(c['name']) for c in search(base + ' (o:"additional combat" or o:"creatures you control" or o:"each opponent" or o:"opponent loses")')
                               if front(c['name']) in box and finisher(c)})
     J['cedn'] = edn
+    J['top_lands'], J['lands_slow'] = top_lands(T['id'], T['cmd'], box, picked, role)
     json.dump(manacost.fill_tree(J), open(path, 'w'), separators=(',', ':'))
     print(f'{slug}: {len(J["tutors"])} tutors, {len(J["gcs"])} Game Changers, {len(alt)} alt wins + {len(fin)} finishers '
-          f'(box: {len(J["box_tutors"])}, {len(J["box_gcs"])}, {len(J["box_wins"])}; EDHREC {edn:,} decks)')
+          f'(box: {len(J["box_tutors"])}, {len(J["box_gcs"])}, {len(J["box_wins"])}; EDHREC {edn:,} decks), {len(J["top_lands"])} lands')
+
+def lands_only(slug):
+    """Adds just the Lands tab to theme/<slug>.json, leaving every other list as it is (their answers are on the table)."""
+    path = os.path.join(ROOT, 'theme', slug + '.json')
+    J = json.load(open(path, encoding='utf-8'))
+    if J.get('avg'):   # an average-deck entry: the deck (or the 100) is what's in
+        if slug == 'jace-walkers':
+            from jace_walkers import IDENT as ident, CMD as cmd
+        else:
+            from theme_avg import DECKS; ident, cmd = DECKS[slug][2], J['cmd']
+        J['top_lands'], J['lands_slow'] = top_lands(ident, cmd, {x['n'] for x in J['avg']}, {x['n'] for x in J['more']})
+    else:
+        T = THEMES[slug]
+        h = open(os.path.join(ROOT, 'decks', T.get('precon', slug) + '.html'), encoding='utf-8').read()
+        box = {front(c['n']) for c in json.loads(re.search(r'const ALL=(\[.*?\]);\n', h, re.S).group(1))}
+        def role(c):
+            o, t = oracle(c).lower(), typeline(c)
+            for test in T['tests']:
+                if passes(test, c, o, t): return test[1] if test[0] != 'off' else None
+            return None
+        J['top_lands'], J['lands_slow'] = top_lands(T['id'], T['cmd'], box, {x['n'] for x in J['adds'] if x.get('top')}, role)
+    # keep each file's own layout (the average-deck entries are written with indent=0)
+    fmt = {'indent': 0} if J.get('avg') else {'separators': (',', ':')}
+    json.dump(manacost.fill_tree(J), open(path, 'w', encoding='utf-8'), ensure_ascii=False, **fmt)
+    print(f'{slug}: {len(J["top_lands"])} lands', '| left out (shock or always tapped):', ', '.join(J['lands_slow']) or 'none')
 
 if __name__ == '__main__':
-    slugs = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'theme', '*.json'))
-                                   if os.path.basename(p)[:-5] in THEMES)
-    for s in slugs: run(s)
+    # --lands [slug ...]: only the Lands tab, for every entry in the approver (average-deck ones too)
+    only = '--lands' in sys.argv; args = [a for a in sys.argv[1:] if a != '--lands']
+    every = [os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'theme', '*.json'))]
+    slugs = args or sorted(s for s in every if s in THEMES or (only and s in ('sheoldred', 'jace-walkers')))
+    for s in slugs: (lands_only if only else run)(s)

@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 sys.path.insert(0, HERE)
 from brew import get
 import manacost
-from theme_extras import cached, search, tutor, gc_job, finisher, gist, WIN, FIN_N
+from theme_extras import cached, search, tutor, gc_job, finisher, gist, WIN, FIN_N, top_lands
 from theme_picks import front, typeline
 # slug: (pages, name on the front screen, colors, the user's settled deck or None)
 DECKS = {'sheoldred': ('sheoldred/sheoldred-the-apocalypse', 'Sheoldred', 'b', 'sheoldred/deck.txt')}
@@ -67,7 +67,8 @@ def extras(slug, ident, cmd, A, M, cut=frozenset()):
     altn = {x['n'] for x in alt}
     fin = [x for x in rows(search(base + fq), lambda c: finisher(c) and 'Finisher: ' + finisher(c)) if x['n'] not in altn][:FIN_N]
     inside = lambda q, job: sorted(x['n'] for x in rows(search(base + q), job, True))
-    return {'pws': pws, 'pws_in': rows(pw, walker, True), 'tutors': tutors, 'gcs': gcs, 'wins': sorted(alt + fin, key=lambda x: -x['e']),
+    tl, slow = top_lands(ident, cmd, deck | set(cut), more)
+    return {'top_lands': tl, 'lands_slow': slow, 'pws': pws, 'pws_in': rows(pw, walker, True), 'tutors': tutors, 'gcs': gcs, 'wins': sorted(alt + fin, key=lambda x: -x['e']),
             'box_tutors': inside(tq, lambda c: tutor(c, '')), 'box_gcs': inside(' is:gamechanger', gc_job),
             'box_wins': sorted(set(inside(aq, lambda c: 1)) | set(inside(fq, finisher))), 'cedn': cp.get('card', {}).get('num_decks', 0)}
 

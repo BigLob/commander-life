@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Approve the theme picks, every card in a section in one scroll, two per row. Front: which deck next. Then the adds (the 15, then the options), the
-   planeswalkers (the box's, then the most played in theme decks), tutors, Game Changers, wincons, the maybes in one grid, and a summary to
+   planeswalkers (the box's, then the most played in theme decks), tutors, Game Changers, wincons, lands, the maybes in one grid, and a summary to
    copy back to Claude. Decisions are saved to the shared table (Firebase tables/t7q2xm4k-theme), so every phone
    sees them; a deck with no answers anywhere that Claude has locked in (theme/<slug>-review.json) starts from that.
    Controls sit bottom-left (the user is left-handed). Same tokens as the theme pages. */
@@ -113,7 +113,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
   <p class="sub" id="rs"></p>
   <div class="tally" id="tally"></div>
   <p class="sync" data-sync></p>
-  <div class="tabs" id="tabs"><button data-p="avg">Average deck</button><button data-p="more">More options</button><button data-p="adds">Adds</button><button data-p="pws" aria-label="Planeswalkers">PWs</button><button data-p="tutors">Tutors</button><button data-p="gcs" aria-label="Game Changers">GCs</button><button data-p="wins">Wincons</button><button data-p="maybes">Maybes</button><button data-p="sum">Done</button></div>
+  <div class="tabs" id="tabs"><button data-p="avg">Average deck</button><button data-p="more">More options</button><button data-p="adds">Adds</button><button data-p="pws" aria-label="Planeswalkers">PWs</button><button data-p="tutors">Tutors</button><button data-p="gcs" aria-label="Game Changers">GCs</button><button data-p="wins">Wincons</button><button data-p="toplands">Lands</button><button data-p="maybes">Maybes</button><button data-p="sum">Done</button></div>
   <div id="stage"></div>
 </main>
 <div class="foot" id="foot" hidden><button id="back" type="button">‹ Decks</button><button id="undo" type="button">Undo</button></div>
@@ -131,17 +131,21 @@ const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'
   pws:{p:'p:',k:'pws',word:'planeswalker',next:'tutors',x:1,h:'Planeswalkers',what:'the planeswalkers most played in decks built this way'},
   tutors:{p:'t:',k:'tutors',word:'tutor',next:'gcs',x:1,h:'Tutors',what:'every tutor for a nonland card'},
   gcs:{p:'g:',k:'gcs',word:'Game Changer',next:'wins',x:1,h:'Game Changers',what:'every Game Changer'},
-  wins:{p:'w:',k:'wins',word:'wincon',next:'maybes',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'},
+  wins:{p:'w:',k:'wins',word:'wincon',next:'toplands',x:1,h:'Wincons',what:'alt wins and the 40 most-played finishers'},
+  // Lands (Dec 3, 2026, the user's ask): the 15 nonbasic lands most played with the commander on EDHREC that aren't in the
+  // deck, minus shock lands and lands that always enter tapped (the user's rule; theme_extras.py top_lands()). Keys L:,
+  // apart from the retired land swaps' l:.
+  toplands:{p:'L:',k:'top_lands',word:'land',next:'maybes',x:1,h:'Lands',what:'the 15 most-played nonbasic lands'},
   // An average-deck entry (Sheoldred, Dec 1, 2026; theme_avg.py) has these two in place of the adds, then the same tabs.
   avg:{p:'v:',k:'avg',word:'card',next:'more'},more:{p:'o:',k:'more',word:'option',next:'pws'}};
 // A settled deck (D.set, Sheoldred since Dec 2, 2026: the user fixed 98 cards on Archidekt) is all in, so its tab goes and
 // only the options to fill it are left.
-const tabsFor=()=>D&&D.avg?[...(D.set?[]:['avg']),'more','pws','tutors','gcs','wins','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
+const tabsFor=()=>D&&D.avg?[...(D.set?[]:['avg']),'more','pws','tutors','gcs','wins','toplands','maybes','sum']:['adds','pws','tutors','gcs','wins','toplands','maybes','sum'];
 const avgWord=()=>D&&D.set?'your deck':D&&D.rec?'the 100':'the average deck';
 // A recommended entry (D.rec, Jace planeswalkers, Dec 3, 2026; jace_walkers.py): the 100 are Claude's picks for a direction,
 // not EDHREC's average deck, so the tab and the words say so; each card's why line shows in the zoom.
 const avgName=()=>D&&D.rec?'The 100':'Average deck';
-let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0,avg:0,more:0}, snap=[];
+let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0,toplands:0,avg:0,more:0}, snap=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=s=>'theme-review-'+s;
 // Answers live on the shared table (Firebase, under tables/ like Commander Life), so they follow the user to any phone
@@ -186,9 +190,9 @@ const scroll=()=>!!D&&!PAGED.has(D.slug);
 // answers lock until it is reopened. fin lives beside d, so every phone sees it; the phone that finalized keeps a copy
 // until the queue sends it.
 const finOf=slug=>(remote&&remote[slug]&&remote[slug].fin)||store.get('theme-fin-'+slug)||null;
-const KIND={a:'Add',l:'Land',p:'Planeswalker',t:'Tutor',g:'Game Changer',w:'Wincon'};
+const KIND={a:'Add',l:'Land',L:'Land',p:'Planeswalker',t:'Tutor',g:'Game Changer',w:'Wincon'};
 function buyList(){const m={};
-  for(const p of ['adds','pws','tutors','gcs','wins'])for(const x of list(p)){const v=S.d[PH[p].p+x.n];if(v!=='y'&&v!=='m')continue;
+  for(const p of ['adds','pws','tutors','gcs','wins','toplands'])for(const x of list(p)){const v=S.d[PH[p].p+x.n];if(v!=='y'&&v!=='m')continue;
     const o=m[x.n]||(m[x.n]={n:x.n,k:[],a:'m',usd:x.usd||null,url:x.url,img:x.img});o.k.push(KIND[PH[p].p[0]]);if(v==='y')o.a='y'}
   return Object.values(m).sort((a,b)=>(a.a===b.a?0:a.a==='y'?-1:1)||a.n.localeCompare(b.n))}
 const item=k=>{for(const p in PH){if(k.startsWith(PH[p].p)){return list(p).find(x=>PH[p].p+x.n===k)}}};
@@ -201,7 +205,7 @@ async function front(){
   $('decks').innerHTML=decks.map((d,i)=>{
     const s=answers(d.slug), c=s?count(s):null;
     const f=finOf(d.slug);
-    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`${c.v.y?`${d.rec?'The 100':'Average deck'} ${c.v.y} yes · `:''}options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
+    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`${c.v.y?`${d.rec?'The 100':'Average deck'} ${c.v.y} yes · `:''}options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · lands ${c.L.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y+c.L.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · lands ${c.L.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
     return `<li><button class="deck${d.ready?'':' off'}" data-i="${i}"><img src="${E(d.img.replace('/normal/','/small/'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="t"><b>${E(d.name)}</b><span class="d">${E(d.cmd)}${d.direction?' · '+E(d.direction):''}</span><span class="st">${st}</span></span></button><div class="ask" id="ask${i}" hidden></div></li>`}).join('');
   scrollTo(0,0);
 }
@@ -241,13 +245,13 @@ function openFrom(p,from){const L=list(p);for(let i=from;i<L.length;i++)if(!S.d[
 function count(s){const c={total:0};for(const p in PH)c[PH[p].p[0]]={y:0,m:0};for(const k in s.d){const g=k[1]===':'&&c[k[0]];if(!g)continue;c.total++;if(g[s.d[k]]!=null)g[s.d[k]]++}
   c.m=Object.values(PH).reduce((n,P)=>n+(P.p==='l:'?0:c[P.p[0]].m),0);c.left=Math.max(0,(s.t||0)-c.total);return c}
 // Game Changers in the deck as answered so far: the box's, plus every yes (adds, lands, tutors, the GC tab) that is one.
-function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptgvo'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}if(D.avg)for(const x of D.avg)if(S.d['v:'+x.n]==='n')n.delete(x.n);return n}
+function gcIn(){const n=new Set(D.box_gcs||[]);for(const k in S.d){const x=S.d[k]==='y'&&k[1]===':'&&'alptgvoL'.includes(k[0])&&item(k);if(x&&x.gc)n.add(x.n)}if(D.avg)for(const x of D.avg)if(S.d['v:'+x.n]==='n')n.delete(x.n);return n}
 function save(){S.p=phase;store.set(key(D.slug),S)}
 function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes'){const seen=new Set();snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k)&&!seen.has(k.slice(2))&&seen.add(k.slice(2)))}save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
-  if(D.avg){$('tally').innerHTML=(D.set?`<span>Deck ${D.size}/100</span>`:`<span>${avgName()} ${c.v.y} yes</span>`)+`<span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
-  $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
+  if(D.avg){$('tally').innerHTML=(D.set?`<span>Deck ${D.size}/100</span>`:`<span>${avgName()} ${c.v.y} yes</span>`)+`<span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Lands ${c.L.y}</span><span>Maybe ${c.m}</span>`;return}
+  $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Lands ${c.L.y}</span><span>Maybe ${c.m}</span>`}
 function render(){
   const c=count(S);tally(c);
   for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===phase);
@@ -257,7 +261,7 @@ function render(){
   if(F)setTimeout(()=>$('stage').insertAdjacentHTML('afterbegin',`<p class="where">✓ Finalized: answers locked. Reopen it on Done to change them.</p>`));
   if(phase==='maybes')return maybes();
   const P=PH[phase], L=list(phase), i=pos[phase];
-  const nextLabel={more:'On to the more options',pws:'On to the planeswalkers',lands:'On to the lands',tutors:'On to the tutors',gcs:'On to the Game Changers',wins:'On to the wincons',maybes:'Go over the maybes'}[P.next];
+  const nextLabel={more:'On to the more options',pws:'On to the planeswalkers',lands:'On to the lands',tutors:'On to the tutors',gcs:'On to the Game Changers',wins:'On to the wincons',toplands:'On to the lands',maybes:'Go over the maybes'}[P.next];
   if(scroll())return all(P,L,nextLabel);
   if(i>=L.length){$('stage').innerHTML=`<p class="empty">That's every ${P.word}.</p><p style="text-align:center"><button class="pill" data-go="${P.next}">${nextLabel}</button></p>`;return}
   if(P.x)return extra(P,L,i,nextLabel);
@@ -281,7 +285,7 @@ function extra(P,L,i,nextLabel){
 function all(P,L,nextLabel){
   const box=P.x?D['box_'+P.k]||[]:[], g=gcIn(), n=L.filter(x=>S.d[P.p+x.n]).length;
   const head=(phase==='lands'?`<p class="where">Each replaces a basic (${E(D.basics||'')}).</p>`:'')
-    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in ${D.avg?avgWord():'the box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?` In ${avgWord()}: `:' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+`</p>`:'')
+    +(P.x?`<p class="where">${E(P.what[0].toUpperCase()+P.what.slice(1))} not in ${D.avg?avgWord():'the box'}, most played with ${E(D.cmd.split(',')[0])} first.${box.length?(D.avg?` In ${avgWord()}: `:' In the box: ')+E(box.join(', '))+'.':''}`+(P.k==='gcs'?` Deck: ${g.size} of 3${g.size?' ('+E([...g].join(', '))+')':''}.`:'')+(P.k==='top_lands'?` Left out, as shock lands or always tapped: ${E((D.lands_slow||[]).join(', ')||'none')}.`:'')+`</p>`:'')
     +`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`;
   if(D.avg&&!P.x)return averaged(L,nextLabel,`<p class="where" id="seen">${n} of ${L.filter(x=>!x.have).length} answered · scroll down</p>`);
   if(P.k==='pws')return walkers(P,L,nextLabel);
@@ -319,14 +323,14 @@ function paintTile(k){const v=S.d[k]||'';
 // Maybes: every card marked maybe when the tab opened, two to a row, so they can be settled in one place.
 function maybes(){
   if(!snap.length){$('stage').innerHTML=`<p class="empty">No maybes.</p><p style="text-align:center"><button class="pill" data-go="sum">See the summary</button></p>`;return}
-  const grp=[['Maybe in '+avgWord(),'v:'],['Maybe options','o:'],['Maybe in','a:'],['Maybe planeswalkers','p:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:']];
+  const grp=[['Maybe in '+avgWord(),'v:'],['Maybe options','o:'],['Maybe in','a:'],['Maybe planeswalkers','p:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:'],['Maybe lands','L:']];
   $('stage').innerHTML=grp.map(([h,p])=>{const ks=snap.filter(k=>k.startsWith(p));return ks.length?`<h2>${h} (${ks.length})</h2><div class="pair">${ks.map(k=>tile(item(k),p)).join('')}</div>`:''}).join('')
     +`<p style="text-align:center;margin-top:16px"><button class="pill" data-go="sum">See the summary</button></p>`;
 }
 // Mana cost as Scryfall's symbols, right-aligned on the name line (the user's ask, Nov 24, 2026).
 function manaCost(s){return s?'<span class="mc" title="'+s+'">'+s.split(' // ').map(h=>(h.match(/\{[^}]+\}/g)||[]).map(t=>'<img src="https://svgs.scryfall.io/card-symbols/'+t.slice(1,-1).replace(/\//g,'')+'.svg" alt="'+t+'" draggable="false">').join('')).join('<b>//</b>')+'</span>':''}
 function tile(x,P,have){
-  const v=have?'':S.d[P+x.n]||'', add=P!=='c:', ex='tgw'.includes(P[0]), pw=P==='p:', av='vo'.includes(P[0]);
+  const v=have?'':S.d[P+x.n]||'', add=P!=='c:', ex='tgwL'.includes(P[0]), pw=P==='p:', av='vo'.includes(P[0]);
   // One line of what it does, one of numbers: play share (theme decks, or all of the commander's for the extras), guides, price.
   // Price sits right-aligned on the name line (the user's ask, Nov 24, 2026).
   const $p=x.usd?'$'+x.usd.toFixed(x.usd<10?2:0):'';
@@ -350,7 +354,7 @@ const btn=(c,l,v)=>`<button class="${c}" data-v="${c}" aria-pressed="${v===c}">$
 // One answer per card (the user's ask, Dec 2, 2026): a card can sit in several tabs (an add that's also a wincon or a
 // tutor), and a yes, maybe or no in one tab is that card's answer everywhere in the deck. LINK holds the tabs where yes
 // means "I want it in the deck"; cuts (c:) mean the opposite and old land swaps (l:) are retired, so they stay apart.
-const LINK='aptgwvo';
+const LINK='aptgwvoL';
 function twins(k){const P=k.slice(0,2),n=k.slice(2);if(!LINK.includes(P[0]))return [k];
   const ks=[k];for(const p in PH){const Q=PH[p].p;if(Q!==P&&LINK.includes(Q[0])&&list(p).some(x=>x.n===n))ks.push(Q+n)}return ks}
 // Answers made before this: a card answered in one tab only takes that answer in its other tabs too. A card already
@@ -389,33 +393,33 @@ function summary(c){
   const row=(x,P)=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
   const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v);
   const ai=grp('adds','y'),am=grp('adds','m'),pi=grp('pws','y'),pm=grp('pws','m');
-  const ti=grp('tutors','y'),gi=grp('gcs','y'),wi=grp('wins','y'),tm=grp('tutors','m'),gm=grp('gcs','m'),wm=grp('wins','m'),gset=gcIn();
+  const ti=grp('tutors','y'),gi=grp('gcs','y'),wi=grp('wins','y'),tm=grp('tutors','m'),gm=grp('gcs','m'),wm=grp('wins','m'),li=grp('toplands','y'),lm=grp('toplands','m'),gset=gcIn();
   const unseen=p=>list(p).filter(x=>x.top&&!S.d[PH[p].p+x.n]).length;
   const msgs=[];
   if(unseen('adds'))msgs.push(`Unseen: ${unseen('adds')} of the 15 adds.`);
   if(gset.size>3)msgs.push(`${gset.size} GCs (${[...gset].join(', ')}): Bracket 3 allows 3.`);
-  if(c.p.y+c.t.y+c.g.y+c.w.y)msgs.push(`Each yes on a planeswalker, tutor, GC or wincon needs its own cut.`);
+  if(c.p.y+c.t.y+c.g.y+c.w.y+c.L.y)msgs.push(`Each yes on a planeswalker, tutor, GC, wincon or land needs its own cut.`);
   if(c.m)msgs.push(`${c.m} maybe${c.m>1?'s':''} open.`);
   const L=a=>a.map(x=>x.n).join('; ');
   const text=`Theme picks reviewed: ${D.name} (${D.direction})\nIN (${ai.length}): ${L(ai)||'none'}\nPLANESWALKERS (${pi.length}): ${L(pi)||'none'}`
-    +`\nTUTORS (${ti.length}): ${L(ti)||'none'}\nGAME CHANGERS (${gi.length}): ${L(gi)||'none'}\nWINCONS (${wi.length}): ${L(wi)||'none'}`
+    +`\nTUTORS (${ti.length}): ${L(ti)||'none'}\nGAME CHANGERS (${gi.length}): ${L(gi)||'none'}\nWINCONS (${wi.length}): ${L(wi)||'none'}\nLANDS (${li.length}): ${L(li)||'none'}`
     +(am.length?`\nMAYBE IN (${am.length}): ${L(am)}`:'')+(pm.length?`\nMAYBE PLANESWALKERS (${pm.length}): ${L(pm)}`:'')
-    +(tm.length?`\nMAYBE TUTORS (${tm.length}): ${L(tm)}`:'')+(gm.length?`\nMAYBE GAME CHANGERS (${gm.length}): ${L(gm)}`:'')+(wm.length?`\nMAYBE WINCONS (${wm.length}): ${L(wm)}`:'');
+    +(tm.length?`\nMAYBE TUTORS (${tm.length}): ${L(tm)}`:'')+(gm.length?`\nMAYBE GAME CHANGERS (${gm.length}): ${L(gm)}`:'')+(wm.length?`\nMAYBE WINCONS (${wm.length}): ${L(wm)}`:'')+(lm.length?`\nMAYBE LANDS (${lm.length}): ${L(lm)}`:'');
   const F=finOf(D.slug), buy=buyList(), by=t=>buy.filter(x=>x.k.includes(t)).length, left=unseen('adds');
   const cost=buy.reduce((t,x)=>t+(x.usd||0),0), ny=buy.filter(x=>x.a==='y').length;
   const finBox=F?`<div class="fin done"><h2>✓ Finalized ${E(new Date(F.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</h2><p>${Object.keys(F.cards||{}).length} cards on the buy list for ${E(D.name)}. Answers are locked.</p><p><a class="pill" href="../buylist.html#${E(D.slug)}" style="text-decoration:none;display:inline-block">Buy list ›</a> <button class="pill ghost" id="reopen">Reopen</button></p></div>`
     :`<div class="fin"><h2>Next: Final review</h2><p>${left?`Answer the rest of the picks first (${left} left), then bring`:'Bring'} the shortlist down in Final review, one card at a time: 15 adds, 2 tutors, 1 Game Changer and 1 infinite combo, and the cuts to match. Finalize is there.</p><p><a class="pill" href="final.html" style="text-decoration:none;display:inline-block">Final review ›</a></p></div>`;
-  $('stage').innerHTML=finBox+(msgs.length?msgs.map(m=>`<p class="warn">${E(m)}</p>`).join(''):`<p class="ok">${c.a.y} in, ${c.p.y} planeswalkers, ${c.t.y} tutors, ${c.g.y} Game Changers, ${c.w.y} wincons. All settled.</p>`)
+  $('stage').innerHTML=finBox+(msgs.length?msgs.map(m=>`<p class="warn">${E(m)}</p>`).join(''):`<p class="ok">${c.a.y} in, ${c.p.y} planeswalkers, ${c.t.y} tutors, ${c.g.y} Game Changers, ${c.w.y} wincons, ${c.L.y} lands. All settled.</p>`)
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`
-    +[['In',ai,'a:'],['Planeswalkers',pi,'p:'],['Tutors',ti,'t:'],['Game Changers',gi,'g:'],['Wincons',wi,'w:'],['Maybe in',am,'a:'],['Maybe planeswalkers',pm,'p:'],['Maybe tutors',tm,'t:'],['Maybe Game Changers',gm,'g:'],['Maybe wincons',wm,'w:']].filter(g=>g[1].length||!g[0].startsWith('Maybe'))
+    +[['In',ai,'a:'],['Planeswalkers',pi,'p:'],['Tutors',ti,'t:'],['Game Changers',gi,'g:'],['Wincons',wi,'w:'],['Lands',li,'L:'],['Maybe in',am,'a:'],['Maybe planeswalkers',pm,'p:'],['Maybe tutors',tm,'t:'],['Maybe Game Changers',gm,'g:'],['Maybe wincons',wm,'w:'],['Maybe lands',lm,'L:']].filter(g=>g[1].length||!g[0].startsWith('Maybe'))
       .map(([h,Ls,P])=>`<h2>${h} (${Ls.length})</h2><ul class="rows">${Ls.map(x=>row(x,P)).join('')||'<li><span class="st">none yet</span></li>'}</ul>`).join('')
     +`<h2>Start over</h2><p><button class="pill ghost" id="reset">Clear this deck's answers</button></p>`;
 }
 function avgSummary(c){
   const row=([x,P])=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
   const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v).map(x=>[x,PH[p].p]), g=gcIn();
-  const sets=[...(D.set?[]:[[avgName()+': yes',grp('avg','y')]]),['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
-    ...(D.set?[]:[[avgName()+': no',grp('avg','n')]]),['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
+  const sets=[...(D.set?[]:[[avgName()+': yes',grp('avg','y')]]),['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],['Lands',grp('toplands','y')],
+    ...(D.set?[]:[[avgName()+': no',grp('avg','n')]]),['Maybe',['avg','more','pws','tutors','gcs','wins','toplands'].flatMap(p=>grp(p,'m'))]];
   const text=`Reviewed: ${D.name} (${D.direction})`+sets.map(([h,L])=>`\n${h.toUpperCase()} (${L.length}): ${L.map(([x])=>x.n).join('; ')||'none'}`).join('');
   $('stage').innerHTML=(g.size>3?`<p class="warn">${g.size} GCs (${E([...g].join(', '))}): Bracket 3 allows 3.</p>`:'')
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`
@@ -447,7 +451,7 @@ function zoom(x,p){const Z=$('zoom');Z.querySelector('img').src=x.img;Z.querySel
   Z.querySelector('p').innerHTML=E('vo'.includes(p)?`${x.job}.`+(x.w?` ${x.w}`:'')+(x.e!=null?` ${pct(x.e)} of ${D.decks.toLocaleString()} ${D.rec?D.theme+' decks for '+cmd:cmd+' decks'}.`:'')+(x.gc&&!/Game Changer/.test(x.w||'')?' Game Changer.':''):p==='h'?`${x.job}. ${x.cmd?'The commander.':'Already in the deck.'}`+(x.theme?` Fits the theme: ${x.theme}.`:'')
     :p==='p'&&D.avg?`${x.job}. ${pct(x.e)} of EDHREC's ${D.cedn.toLocaleString()} ${cmd} decks.`+(x.gc?' Game Changer.':'')
     :p==='p'?`${x.job}. ${pct(x.a)} of ${(D.pw_nd||0).toLocaleString()} Archidekt ${cmd} decks built this way, ${pct(x.b)} of EDHREC's theme decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
-    :'tgw'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
+    :'tgwL'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
     :add?`${x.job}. ${pct(x.a)} of ${D.nd.toLocaleString()} Archidekt theme decks, ${pct(x.b)} of EDHREC's ${D.edn.toLocaleString()}. `+(x.src.length?'Guides: '+x.src.join(', ')+'.':'No guide adds it.')
     :`Cut by ${pct(x.out)} of ${D.nd.toLocaleString()} Archidekt theme decks; EDHREC cut ${pct(x.ed)}.`)+`<br><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.n)} on Scryfall (text, prices) ↗</a>`;
   Z.classList.add('on')}

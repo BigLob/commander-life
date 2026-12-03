@@ -3823,5 +3823,193 @@
 "Sanguine Bond",
 "Vito, Thorn of the Dusk Rose"
 ],
-"cedn": 12551
+"cedn": 12551,
+"top_lands": [
+{
+"n": "Ancient Tomb",
+"img": "https://cards.scryfall.io/normal/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
+"url": "https://scryfall.com/card/uma/236/ancient-tomb",
+"job": "Ramp lands",
+"e": 0.206,
+"gc": true,
+"usd": 126.06,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "War Room",
+"img": "https://cards.scryfall.io/normal/front/0/7/0775b4be-881c-4832-8954-d961064315b6.jpg?1783903712",
+"url": "https://scryfall.com/card/soc/422/war-room",
+"job": "Card-draw lands",
+"e": 0.18,
+"gc": false,
+"usd": 3.98,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "Takenuma, Abandoned Mire",
+"img": "https://cards.scryfall.io/normal/front/4/9/499037cc-a577-41cb-8ca2-5e117945634f.jpg?1783923812",
+"url": "https://scryfall.com/card/neo/278/takenuma-abandoned-mire",
+"job": "Channel lands",
+"e": 0.177,
+"gc": false,
+"usd": 12.71,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "Witch's Cottage",
+"img": "https://cards.scryfall.io/normal/front/b/8/b87891cd-b457-4dff-8d18-a7eaf6748fc6.jpg?1783932575",
+"url": "https://scryfall.com/card/eld/249/witchs-cottage",
+"job": "Mono-color utility",
+"e": 0.16,
+"gc": false,
+"usd": 0.75,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "Command Beacon",
+"img": "https://cards.scryfall.io/normal/front/e/5/e537cbf9-1e27-48bf-bb52-97daf3e5b41d.jpg?1793111989",
+"url": "https://scryfall.com/card/trc/520/command-beacon",
+"job": "Colorless utility",
+"e": 0.157,
+"gc": false,
+"usd": 2.6,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "Phyrexian Tower",
+"img": "https://cards.scryfall.io/normal/front/0/b/0b47f6d2-9f65-47a4-bfc4-15619befe53d.jpg?1783911207",
+"url": "https://scryfall.com/card/mh3/303/phyrexian-tower",
+"job": "Ramp lands",
+"e": 0.135,
+"gc": false,
+"usd": 31.83,
+"theme": null,
+"pick": true,
+"mc": ""
+},
+{
+"n": "Urza's Saga",
+"img": "https://cards.scryfall.io/normal/front/c/1/c1e0f201-42cb-46a1-901a-65bb4fc18f6c.jpg?1783926791",
+"url": "https://scryfall.com/card/mh2/259/urzas-saga",
+"job": "Sagas & town lands",
+"e": 0.115,
+"gc": false,
+"usd": 39.39,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Command Tower",
+"img": "https://cards.scryfall.io/normal/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg?1793021256",
+"url": "https://scryfall.com/card/trc/521/command-tower",
+"job": "Any-color lands",
+"e": 0.085,
+"gc": false,
+"usd": 0.31,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Lake of the Dead",
+"img": "https://cards.scryfall.io/normal/front/a/e/aee806ce-effa-4244-9659-43246e944d80.jpg?1783947158",
+"url": "https://scryfall.com/card/all/140/lake-of-the-dead",
+"job": "Ramp lands",
+"e": 0.076,
+"gc": false,
+"usd": 127.4,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Shizo, Death's Storehouse",
+"img": "https://cards.scryfall.io/normal/front/0/9/099352e2-38c8-4fb4-a25f-6d928aa20f9e.jpg?1783921377",
+"url": "https://scryfall.com/card/dmc/233/shizo-deaths-storehouse",
+"job": "Mono-color utility",
+"e": 0.072,
+"gc": false,
+"usd": 24.18,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Temple of the False God",
+"img": "https://cards.scryfall.io/normal/front/c/d/cd5e9799-00e1-41a9-b5b9-5d5164c71561.jpg?1793281644",
+"url": "https://scryfall.com/card/trc/570/temple-of-the-false-god",
+"job": "Ramp lands",
+"e": 0.069,
+"gc": false,
+"usd": 0.29,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Cavern of Souls",
+"img": "https://cards.scryfall.io/normal/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
+"url": "https://scryfall.com/card/lci/269/cavern-of-souls",
+"job": "Any-color lands",
+"e": 0.063,
+"gc": false,
+"usd": 49.53,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Rogue's Passage",
+"img": "https://cards.scryfall.io/normal/front/c/8/c84f49bb-3780-4f92-8db2-b27605ceefed.jpg?1793021355",
+"url": "https://scryfall.com/card/trc/552/rogues-passage",
+"job": "Colorless utility",
+"e": 0.057,
+"gc": false,
+"usd": 0.47,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Demolition Field",
+"img": "https://cards.scryfall.io/normal/front/0/c/0c7e51b6-4898-4632-b39c-3ce438caa882.jpg?1783908902",
+"url": "https://scryfall.com/card/fdn/687/demolition-field",
+"job": "Budget fetches",
+"e": 0.057,
+"gc": false,
+"usd": 0.38,
+"theme": null,
+"pick": false,
+"mc": ""
+},
+{
+"n": "Strip Mine",
+"img": "https://cards.scryfall.io/normal/front/a/5/a5899b46-226b-4be6-8e80-d2396f54210d.jpg?1783947790",
+"url": "https://scryfall.com/card/4ed/363/strip-mine",
+"job": "Land removal",
+"e": 0.057,
+"gc": false,
+"usd": 20.44,
+"theme": null,
+"pick": false,
+"mc": ""
+}
+],
+"lands_slow": [
+"Myriad Landscape",
+"Mortuary Mire",
+"Urza's Cave",
+"Barren Moor"
+]
 }
