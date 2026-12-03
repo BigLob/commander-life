@@ -142,6 +142,21 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sp-2 { grid-area: b; }
 .sp-3 { grid-area: c; }
 .board.n1 { grid-template: 1fr / 1fr; }
+/* Five players (v1.115, the user's ask): the board's two long sides. Upright (portrait), Lenn above
+   Rand on the left, Trent, Greg and Andrew top to bottom on the right; on its side (.wide, set by
+   measure()), Trent, Greg and Andrew along the top and Lenn and Rand along the bottom. On a Center
+   phone each seat faces its own side, so every face's top points at the middle, where the turn
+   button sits; the names go to each face's bottom, by its player. */
+.board.five { grid-template-areas: "la ra" "la ra" "la rb" "lb rb" "lb rc" "lb rc"; grid-template-rows: repeat(6, 1fr); grid-template-columns: 1fr 1fr; }
+.board.five.wide { grid-template-areas: "ra ra rb rb rc rc" "la la la lb lb lb"; grid-template-rows: 1fr 1fr; grid-template-columns: repeat(6, 1fr); }
+.f5-la { grid-area: la; } .f5-lb { grid-area: lb; } .f5-ra { grid-area: ra; } .f5-rb { grid-area: rb; } .f5-rc { grid-area: rc; }
+.five:not(.upright):not(.wide) .f5 .face { width: calc(100 * var(--sh, 1vh)); height: calc(100 * var(--sw, 1vw)); }
+.five:not(.upright):not(.wide) .f5-la .face, .five:not(.upright):not(.wide) .f5-lb .face { --rot: 90deg; }
+.five:not(.upright):not(.wide) .f5-ra .face, .five:not(.upright):not(.wide) .f5-rb .face, .five:not(.upright):not(.wide) .f5-rc .face { --rot: -90deg; }
+.five.wide:not(.upright) .f5-ra .face, .five.wide:not(.upright) .f5-rb .face, .five.wide:not(.upright) .f5-rc .face { --rot: 180deg; }
+.five:not(.upright) .name { top: auto; bottom: calc(6 * var(--cqh, 1vh)); max-width: calc(62 * var(--cqw, 1vw)); margin-inline: auto; }
+.five ~ .turn-big { border-width: 5px; box-shadow: 0 0 0 3px var(--line), 0 0 44px rgba(255, 179, 71, .6), 0 8px 20px rgba(0, 0, 0, .55); }
+.five + .menu-btn { z-index: 11; }
 /* The button box (v1.44, the user's ask): in Classic and Side by side, without the Spotify bar, each
    seat is a third shorter, pulled in to its short edge, and the middle third holds the turn and menu
    buttons, both bigger (sized in placeTurn()). */
@@ -615,6 +630,26 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 .dk-b .sw { width: var(--dkd, 48px); height: var(--dkd, 48px); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
 .dk-b span { height: 2.1em; max-width: 100%; overflow: hidden; text-wrap: balance; }
 .dk-b:disabled { opacity: .25; }
+/* The death check (v1.115): at 0 life or 21 commander damage the seat asks before anyone is out.
+   Red confirms they died, green keeps them in (some cards keep a player alive below 0). */
+.fate {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: 7;
+  display: flex; flex-direction: column; align-items: center; gap: .4em; padding: .55em .7em;
+  border-radius: 1em; background: rgba(8, 8, 12, .88); border: 2px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .6); max-width: 92%;
+  font-size: clamp(14px, min(calc(9 * var(--cqh, 1vh)), calc(6.5 * var(--cqw, 1vw))), 30px);
+  animation: askIn .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+.fate-q { font-family: var(--f-name); font-weight: 600; letter-spacing: .06em; color: #fff; white-space: nowrap; }
+.fate-q b { font-family: var(--f-num); font-weight: 800; letter-spacing: 0; }
+.fate-row { display: flex; gap: .5em; }
+.fate-b {
+  min-width: 3.6em; padding: .55em .9em; border-radius: 999px; border: 3px solid #000; white-space: nowrap;
+  font-family: var(--f-name); font-weight: 600; font-size: 1em; letter-spacing: .04em; color: #fff;
+  -webkit-text-stroke: .1em #000; paint-order: stroke fill; touch-action: manipulation;
+}
+.fate-b.dead { background: radial-gradient(circle at 35% 30%, #ff8a7a, #d9271c 60%, #7d0f08); box-shadow: 0 0 16px rgba(217, 39, 28, .6); }
+.fate-b.stay { background: radial-gradient(circle at 35% 30%, #a6f0a0, #2fa83a 60%, #145c1b); box-shadow: 0 0 16px rgba(47, 168, 58, .6); }
 /* Menu */
 /* The "Pick who goes first" popup after New game (v1.48). It leaves the seats tappable: any change
    to a total sends it away too. */
@@ -847,6 +882,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <button type="button" id="mode2" data-v="2">2</button>
         <button type="button" id="mode3" data-v="3">3</button>
         <button type="button" id="mode4" data-v="4">4</button>
+        <button type="button" id="mode7" data-v="7">5</button>
         <button type="button" id="mode5" data-v="5">1v1 ×2</button>
         <button type="button" id="mode6" data-v="6" aria-label="Archenemy">AE</button>
       </div>
@@ -958,7 +994,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <div class="who-row" id="edge1"><button type="button" class="pick" data-v="1"></button><input id="name1" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Andrew"></div>
         <div class="who-row" id="edge2"><button type="button" class="pick" data-v="2"></button><input id="name2" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Trent"></div>
         <div class="who-row" id="edge3"><button type="button" class="pick" data-v="3"></button><input id="name3" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Lenn"></div>
-        <div class="who-row"><button type="button" class="pick" data-v="4" aria-label="This phone is in the center of the table"></button><span>Center</span></div>
+        <div class="who-row" id="edge4"><button type="button" class="pick" data-v="4"></button><input id="name4" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Greg"></div>
+        <div class="who-row"><button type="button" class="pick" data-v="9" aria-label="This phone is in the center of the table"></button><span>Center</span></div>
         <p class="name-note" id="nameNote" role="status" hidden></p>
       </div>
     </details>
@@ -989,13 +1026,16 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.114';
+  const VERSION = '1.115';
   const KEY = 'mtg-commander-life-v1';
-  // Seats go clockwise from the phone's bottom edge: bottom, left, top, right.
-  const DEFAULT_NAMES = ['Rand', 'Andrew', 'Trent', 'Lenn'];
+  // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
+  // user's ask) is the fifth person: index 4, seated only at the five-player table (FIVE).
+  const DEFAULT_NAMES = ['Rand', 'Andrew', 'Trent', 'Lenn', 'Greg'];
+  // Everyone, by their index (names, backgrounds, picks and colors are kept by it).
+  const ALL = [0, 1, 2, 3, 4];
   // Color pairs, by the class that paints them; everyone starts on a different one.
   const SCHEMES = { gr: 'Green and red', uw: 'Blue and white', rb: 'Red and black', bu: 'Black and blue', gw: 'Green and white' };
-  const DEFAULT_COLORS = ['uw', 'rb', 'gr', 'bu'];
+  const DEFAULT_COLORS = ['uw', 'rb', 'gr', 'bu', 'gw'];
   // The Starter Commander Decks (2022) the group plays, by the color pair each one is. Decklists
   // from Forge's copy of the official lists; "no" is the commander's number in the set (SCD).
   const DECKS = {
@@ -1056,7 +1096,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   }
   const OLD_DEFAULT_NAMES = ['Trent', 'Andrew', 'Rand', 'Lenn'];
   const CMD_LETHAL = 21;
-  const CENTER = 4;
+  // v1.115: was 4, which is Greg's index now; a phone that saved 4 as Center is moved over on load.
+  const CENTER = 9;
   // A finished game is logged only if it ran at least this long.
   const MIN_GAME_MINUTES = 15;
   const RESULTS_KEY = 'mtg-commander-results-v1';
@@ -1065,9 +1106,12 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // ARCH is Archenemy (v1.25): one player, the archenemy, at 40 against the other three at 20, with
   // a scheme deck. Its own game, key 6, so it never touches a 4-player game in progress.
   const ARCH = 6;
-  const MODES = [1, 2, 3, 4, SPLIT, ARCH];
+  // FIVE is the five-player table (v1.115, the user's ask: Greg joins). Its own game, key 7. Seats
+  // sit on the board's two long sides (fiveSpot()), not on the four edges.
+  const FIVE = 7;
+  const MODES = [1, 2, 3, 4, SPLIT, ARCH, FIVE];
   // The phone edges each table size seats players at, in clockwise order from the bottom.
-  const EDGES = { 1: [0], 2: [0, 2], 3: [0, 1, 3], 4: [0, 1, 2, 3], [SPLIT]: [0, 1, 2, 3], [ARCH]: [0, 1, 2, 3] };
+  const EDGES = { 1: [0], 2: [0, 2], 3: [0, 1, 3], 4: [0, 1, 2, 3], [SPLIT]: [0, 1, 2, 3], [ARCH]: [0, 1, 2, 3], [FIVE]: [0, 1, 4, 2, 3] };
   // Who plays at each table size, by their default edge: Rand and Lenn head to head, and Rand,
   // Andrew and Trent at three (seated at the edges above), so the same people play every time.
   const PEOPLE = Object.assign({}, EDGES, { 2: [0, 3] });
@@ -1075,10 +1119,14 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Kept in edge order, which keeps them in their order around the real table.
   Object.defineProperty(PEOPLE, 3, { enumerable: true, get: () => [0, 1, 2, 3].filter(e => e !== state.sitout) });
   // Picking a table size starts it at its usual life: 20 head to head, 30 for three, 40 for four.
-  const DEFAULT_START = { 2: 20, 3: 30, 4: 40, [SPLIT]: 20 };
+  const DEFAULT_START = { 2: 20, 3: 30, 4: 40, [SPLIT]: 20, [FIVE]: 40 };
   // Every game the table keeps, by key, and how many play it. One per table size, plus the two 1v1s
   // of SPLIT: 'a' is Rand and whoever he plays, 'b' the other two.
-  const SIZE = { 1: 1, 2: 2, 3: 3, 4: 4, a: 2, b: 2, [ARCH]: 4 };
+  // At five, seats in turn order backwards (the edge-order convention): Rand, Andrew, Greg, Trent,
+  // Lenn, so turns pass Rand → Lenn → Trent → Greg → Andrew.
+  const SIZE = { 1: 1, 2: 2, 3: 3, 4: 4, a: 2, b: 2, [ARCH]: 4, [FIVE]: 5 };
+  // Commander damage slots per seat: one per opponent, at least three (every older game has three).
+  const CMDS = k => Math.max(3, SIZE[k] - 1);
   const KEYS = Object.keys(SIZE);
   const DUELS = ['a', 'b'];
   // Games with a turn tracker ("Solo" has no turns to pass).
@@ -1250,7 +1298,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // archenemy, 20 for each hero, whatever Starting life says).
   const startOf = (k, j) => isArch(k) ? (j === state.ae ? AE_LIFE : HERO_LIFE) : state.start;
   const blankGame = k =>
-    Array.from({ length: SIZE[k] }, (_, j) => ({ life: startOf(k, j), cmd: [0, 0, 0], conceded: false }));
+    Array.from({ length: SIZE[k] }, (_, j) => ({ life: startOf(k, j), cmd: Array(CMDS(k)).fill(0), conceded: false, fate: null }));
 
   const valid = s => s && MODES.includes(s.mode) && [20, 30, 40].includes(s.start) &&
     s.games && typeof s.games === 'object';
@@ -1271,7 +1319,12 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   KEYS.forEach(k => {
     if (!Array.isArray(state.games[k]) || state.games[k].length !== SIZE[k]) state.games[k] = blankGame(k);
   });
-  if (!Array.isArray(state.names) || state.names.length !== 4 || state.names.join() === OLD_DEFAULT_NAMES.join()) {
+  // v1.115: saves from before Greg hold four of each; Greg is added on the end.
+  ['names', 'colors', 'picked'].forEach(f => { if (Array.isArray(state[f]) && state[f].length === 4) state[f].push(f === 'names' ? 'Greg' : f === 'colors' ? 'gw' : null); });
+  if (Array.isArray(state.bgs) && state.bgs.length === 4 && state.bgs.every(b => ARTS.includes(b))) state.bgs.push(dealBgs([4], state.bgs)[0]);
+  if (state.me === 4 && !state.g115) state.me = CENTER;
+  state.g115 = true;
+  if (!Array.isArray(state.names) || state.names.length !== 5 || state.names.slice(0, 4).join() === OLD_DEFAULT_NAMES.join()) {
     state.names = DEFAULT_NAMES.slice();
   }
   // A blank name, or one that's another player's default name (typed into the wrong box), is back
@@ -1279,7 +1332,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const badName = (i, n) => typeof n !== 'string' || !n.trim() ||
     DEFAULT_NAMES.some((d, j) => j !== i && d.toLowerCase() === n.trim().toLowerCase());
   state.names = state.names.map((n, i) => badName(i, n) ? DEFAULT_NAMES[i] : n);
-  if (!Array.isArray(state.colors) || state.colors.length !== 4) state.colors = DEFAULT_COLORS.slice();
+  if (!Array.isArray(state.colors) || state.colors.length !== 5) state.colors = DEFAULT_COLORS.slice();
   // Left over from the wallpaper choices of v3.24 and before; every seat shows its commander's art now.
   delete state.patterns; delete state.cards;
   // Per table size, the game in progress: its id, when its clock started, and when it ended (null while on).
@@ -1289,16 +1342,16 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // v3.20 made Rand v Lenn the default; phones that saved v3.16's default (Trent) move over once.
   if (![1, 2, 3].includes(state.pairs) || !state.pairs320) { state.pairs = 3; state.pairs320 = true; }
   // Each player's background, by edge (v1.6). Dealt at random until the table says otherwise.
-  if (!Array.isArray(state.bgs) || state.bgs.length !== 4 || !state.bgs.every(b => ARTS.includes(b))) state.bgs = dealBgs([0, 1, 2, 3], []);
+  if (!Array.isArray(state.bgs) || state.bgs.length !== 5 || !state.bgs.every(b => ARTS.includes(b))) state.bgs = dealBgs(ALL, []);
   // Who has picked their deck this game (v1.87), by edge. Synced as picked/<edge>; New game clears it.
-  if (!Array.isArray(state.picked) || state.picked.length !== 4) state.picked = [null, null, null, null];
+  if (!Array.isArray(state.picked) || state.picked.length !== 5) state.picked = [null, null, null, null, null];
   // Who sits out a three-player game (v1.5; before, it was always Lenn). Synced.
   if (![0, 1, 2, 3].includes(state.sitout)) state.sitout = 3;
   delete state.clock; // left over from v1.2's sync
   // Whose phone this is (by their default edge); their seat sits at its bottom and every seat faces
   // them. CENTER is a phone lying in the middle of the table, each seat facing its own edge.
   // Kept on this phone only.
-  if (![0, 1, 2, 3, CENTER].includes(state.me)) state.me = 0;
+  if (![...ALL, CENTER].includes(state.me)) state.me = 0;
   // v1.90 (the user's ask): an iPad lies in the middle of the table, so it defaults to Center, each
   // seat facing its own player. Set once (state.ctr190), so it can still be changed in the menu.
   // iPadOS Safari calls itself a Mac, so a Mac with a touch screen counts as an iPad.
@@ -1367,7 +1420,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const bgOf = e => SHOW_DECKS ? colorOf(e).slice(2) : state.bgs[e];
   // Deals new backgrounds to the players on this board; returns the patch to send.
   function reroll() {
-    const edges = players.map(p => p.e), keep = [0, 1, 2, 3].filter(e => !edges.includes(e)).map(e => state.bgs[e]);
+    const edges = players.map(p => p.e), keep = ALL.filter(e => !edges.includes(e)).map(e => state.bgs[e]);
     const dealt = dealBgs(edges, keep), patch = {};
     edges.forEach((e, n) => { state.bgs[e] = dealt[n]; patch['bgs/' + e] = dealt[n]; state.picked[e] = patch['picked/' + e] = null; });
     dkSkip.clear();
@@ -1841,12 +1894,22 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // one turn order and a player to face, so a Center phone and the two 1v1s use the table instead.
   function layoutOf(n) {
     if (n < 3) return null;
+    if (n === 5) return 'five';
     if (state.ipad) return 'hub';
     let lay = state.layout4;
     if (lay === 'quad' && n !== 4) lay = 'spot';
     if (lay === 'spot' && (state.me === CENTER || state.mode === SPLIT)) lay = 'table';
     return lay;
   }
+  // Five players (v1.115, the user's ask, made for the iPad lying on the table): Rand and Lenn share
+  // one long side and Andrew, Trent and Greg the other, the right side with the iPad upright. Around
+  // the real table, Lenn is on Rand's left and Andrew on his right, so on the left side Lenn is above
+  // Rand, and on the right Trent is at the top (next to Lenn), Greg in the middle and Andrew at the
+  // bottom (next to Rand). With the iPad on its side the long sides are the bottom (Lenn, Rand) and
+  // the top (Trent, Greg, Andrew). On a Center phone each seat faces its own side; on a player's
+  // phone every seat is upright.
+  const FIVE_SPOTS = { 3: 'la', 0: 'lb', 2: 'ra', 4: 'rb', 1: 'rc' };
+  const fiveSpot = e => 'f5 f5-' + FIVE_SPOTS[e];
   // Who the spotlight is on: whoever has the turn, or before anyone does, this phone's player.
   let builtSpot = null;
   // Turns aren't tracked since v1.3, so the spotlight is this phone's player.
@@ -1869,16 +1932,18 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       app.appendChild(mini);
     }
     const board = document.createElement('div');
+    // Five players (v1.115): their own layout, the two long sides; no Spotify bar there.
+    const five = n === 5;
     // 4-player Table with Spotify on is drawn as Big button, with the dock in the bottom seat (v1.37).
     const dock = sfy.on && n === 4 && !duel4 && ['table', 'hub'].includes(layoutOf(n));
     // At 3 players the iPad view with the Spotify bar is Table with the bar in the middle.
     const lay = dock ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
     // Side by side with the Spotify bar keeps only the upright half (v1.36).
     const half = duel && sfy.on;
-    board.className = couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
+    board.className = five ? 'board n5 five' + (state.me !== CENTER ? ' upright' : '') : couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
       : 'board n' + n + (n > 1 ? ' table' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
     // The Spotify remote, in every layout (v1.35): the grid gives it the top or the middle (see the styles).
-    if (sfy.on && !dock) { board.classList.add('sfy'); board.appendChild(sfyBar()); }
+    if (sfy.on && !dock && !five) { board.classList.add('sfy'); board.appendChild(sfyBar()); }
     if (dock) board.classList.add('sfyp');
     // Classic and Side by side (not Couch) without the bar: the button box in the middle (v1.44).
     // The iPad's 1v1 (v1.74, the user's ask) has no box: with no Spotify bar the two seats fill the
@@ -1892,7 +1957,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     }
     // In the spotlight, this phone's player and then everyone after them, clockwise.
     builtSpot = lay === 'spot' ? spotPlayer() : null;
-    const place = i => lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
+    const place = i => five ? fiveSpot(edgeOf(i)) : lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
     seats = [];
     for (let i = 0; i < n; i++) {
       // No concede flag on the seats (v1.34, the user's pick): the menu's Concede does it.
@@ -1962,7 +2027,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // A commander of the deck at random, one nobody else shows if it can be. Anyone not yet picked who
   // shows that art is dealt another, so no two seats match.
   function pickDeck(e, d) {
-    const others = [0, 1, 2, 3].filter(o => o !== e);
+    const others = ALL.filter(o => o !== e);
     const free = d.arts.filter(a => !others.some(o => state.bgs[o] === a));
     const pool = free.length ? free : d.arts, art = pool[Math.floor(Math.random() * pool.length)];
     const patch = { ['bgs/' + e]: art, ['picked/' + e]: true };
@@ -1970,7 +2035,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     others.forEach(o => {
       // Anyone who hasn't picked and was dealt this deck is dealt another.
       if (deckOfArt(state.bgs[o]) !== d || state.picked[o]) return;
-      const nb = dealBgs([o], [0, 1, 2, 3].filter(x => x !== o).map(x => state.bgs[x]))[0];
+      const nb = dealBgs([o], ALL.filter(x => x !== o).map(x => state.bgs[x]))[0];
       state.bgs[o] = patch['bgs/' + o] = nb;
     });
     buzz(); send(patch); save(); build(); askAfterPick();
@@ -2051,6 +2116,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 
   // Size each seat and its face from the actual layout (see .face in the styles).
   function measure() {
+    // Five players: the long sides are left and right in portrait, top and bottom on its side.
+    const fb = app.querySelector('.board.five');
+    if (fb) fb.classList.toggle('wide', fb.clientWidth > fb.clientHeight);
     wheel();
     seats.flat().forEach(seat => {
       seat.style.setProperty('--sw', seat.clientWidth / 100 + 'px');
@@ -2279,6 +2347,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // button's reach is cut off the side toward the middle (its top, on a Center phone, where the
   // name moves to the bottom). Null for any other seat.
   function hubFree(seat) {
+    if (seat.closest('.board.five')) return fiveFree(seat);
     const hub = hubGeom();
     if (hub && seat._wheel) {
       const wl = seat._wheel;
@@ -2308,9 +2377,42 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const best = size(above) > size(beside) ? above : beside;
     return { ...best, cap: size(best), pad: { ...best.pad, Right: `calc(${best.pad.Right || 0}px + .45 * var(--life, 0px))` } };
   }
+  // Five players (v1.115): the turn button at the board's middle, on the seam between the two long
+  // sides, and the menu button just past it along the seam. Layout offsets, so a pinned board measures the same.
+  function fiveGeom() {
+    const board = app.querySelector('.board.five');
+    if (!board) return null;
+    const W = board.offsetWidth, H = board.offsetHeight;
+    return { x: board.offsetLeft + W / 2, y: board.offsetTop + H / 2, r: Math.round(Math.max(40, Math.min(.1 * Math.min(W, H), 110))), wide: W > H };
+  }
+  // The room a five-player seat has for its total, in its face's own (unturned) layout: the side
+  // toward the middle gives up the button's reach. On a Center phone that's always the face's top
+  // (the name sits at the bottom); on a player's phone it's whichever side of the seat is on the seam.
+  function fiveFree(seat) {
+    const g = fiveGeom(), face = seat.querySelector('.face'), name = seat.querySelector('.name');
+    if (!g || !face) return null;
+    const fw = face.offsetWidth, fh = face.offsetHeight, cut = g.r + 6, nm = .06 * fh + name.offsetHeight + 6, low = .07 * fh;
+    const left = seat.classList.contains('f5-la') || seat.classList.contains('f5-lb');
+    let f;
+    if (!seat.closest('.upright')) f = { pad: { Top: cut, Bottom: nm }, w: .9 * fw, h: fh - cut - nm };
+    else if (!g.wide) f = { pad: { Top: nm, Bottom: low, [left ? 'Right' : 'Left']: cut }, w: fw - cut - 12, h: fh - nm - low };
+    else if (!left) f = { pad: { Top: nm, Bottom: cut }, w: .9 * fw, h: fh - nm - cut };
+    else f = { pad: { Top: Math.max(nm, cut), Bottom: low }, w: .9 * fw, h: fh - Math.max(nm, cut) - low };
+    return { ...f, cap: Math.max(20, Math.min(f.w / 1.8, f.h)) };
+  }
   function placeTurn() {
     const board = app.querySelector('.board'), btns = app.querySelectorAll('.turn-big, .menu-btn');
     btns.forEach(b => { b.style.top = b.style.left = b.style.width = b.style.height = b.style.margin = ''; });
+    const fg = fiveGeom();
+    if (fg) {
+      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
+      const m = Math.round(Math.max(46, Math.min(64, .6 * fg.r)));
+      Object.assign(tb.style, { left: fg.x + 'px', top: fg.y + 'px', width: 2 * fg.r + 'px', height: 2 * fg.r + 'px', margin: '0' });
+      Object.assign(mb.style, fg.wide ? { left: fg.x + fg.r + 12 + 'px', top: fg.y - m / 2 + 'px' } : { left: fg.x - m / 2 + 'px', top: fg.y + fg.r + 12 + 'px' },
+        { width: m + 'px', height: m + 'px', margin: '0' });
+      mb.style.setProperty('--mbi', Math.round(m * .6) + 'px');
+      return;
+    }
     // Big button: the turn button sits where the side seats meet, the menu button on its rim.
     const hub = hubGeom();
     if (hub) {
@@ -2504,12 +2606,22 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(app);
   else addEventListener('resize', () => setTimeout(measure, 50));
 
-  function outReason(p) {
-    if (p.conceded) return 'conceded';
+  // What would knock a player out: 21 from one commander, or 0 life or less.
+  function lethal(p) {
     if (p.cmd.some(c => c >= CMD_LETHAL)) return CMD_LETHAL + ' commander';
     if (p.life <= 0) return 'no life';
     return '';
   }
+  // v1.115 (the user's ask: Magic has cards that keep you alive below 0): reaching 0 or 21 no longer
+  // knocks a player out by itself. Their seat asks (askFate()): red confirms they died (fate 'dead'),
+  // green keeps them in (fate 'stay'). Synced as games/<k>/<j>/fate. A total that comes back above
+  // 0 (and under 21) clears it, so a later drop asks again.
+  function outReason(p) {
+    if (p.conceded) return 'conceded';
+    const why = lethal(p);
+    return why && p.fate === 'dead' ? why : '';
+  }
+  const asking = p => !p.conceded && !!lethal(p) && !p.fate;
 
   const slotsOf = seat => Array.from(seat.querySelectorAll('.chip'), c => +c.dataset.slot);
 
@@ -2529,7 +2641,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const why = outReason(p);
     const label = state.mode === 1 ? 'Life' : (isAe(i) ? ICON_CROWN : '') + nameOf(edgeOf(i));
     let refit = false;
+    const ask = asking(p);
     seats[i].forEach(seat => {
+      askFate(seat, i, ask, lethal(p));
       seat.querySelector('.num').textContent = p.life;
       seat.querySelector('.life').dataset.len = String(p.life).length;
       seat.classList.toggle('out', !!why);
@@ -2559,6 +2673,37 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (refit) { fitNames(); centerLife(); }
     if (isAe(i)) paintSchemeBtn();
     watchWins();
+  }
+
+  // The death check (v1.115): over the seat's middle, red "Dead" and green "Still in". Taps on it
+  // never reach the life zones; the rest of the seat still changes the total.
+  function askFate(seat, i, on, why) {
+    let el = seat.querySelector('.fate');
+    if (!on) { if (el) el.remove(); seat.classList.remove('asking'); return; }
+    // Numbers in the totals' font (Matrix's digits are old-style).
+    const q = (why === 'no life' ? 'At <b>' + String(playerOf(i).life).replace('-', '−') + '</b>' : '<b>' + CMD_LETHAL + '</b> commander') + '. Out?';
+    if (el) { el.querySelector('.fate-q').innerHTML = q; return; }
+    el = document.createElement('div');
+    el.className = 'fate';
+    el.innerHTML = `<div class="fate-q"></div><div class="fate-row">
+      <button type="button" class="fate-b dead" aria-label="${nameOf(edgeOf(i))} is dead">Dead</button>
+      <button type="button" class="fate-b stay" aria-label="${nameOf(edgeOf(i))} is still in">Still in</button></div>`;
+    el.querySelector('.fate-q').innerHTML = q;
+    ['pointerdown', 'pointerup', 'touchstart', 'touchend'].forEach(t => el.addEventListener(t, ev => ev.stopPropagation()));
+    el.querySelector('.dead').addEventListener('click', () => setFate(i, 'dead'));
+    el.querySelector('.stay').addEventListener('click', () => setFate(i, 'stay'));
+    seat.querySelector('.face').appendChild(el);
+    seat.classList.add('asking');
+  }
+  function setFate(i, f) {
+    const { k, j } = players[i], p = playerOf(i);
+    if (!asking(p)) return;
+    const was = finished(k);
+    p.fate = f;
+    send({ [`games/${k}/${j}/fate`]: f });
+    update(i); save(); buzz();
+    if (f === 'dead') play('out');
+    settle(k, was);
   }
 
   function showDelta(i, d) {
@@ -2733,6 +2878,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       p.cmd[slot] = Math.max(0, was - d);
       bump[at + 'cmd/' + slot] = inc(p.cmd[slot] - was);
     }
+    // v1.115: any change to a dead player's total asks again (a mistaken "Dead" is undone by a tap),
+    // and back above 0 a "Still in" is cleared, so the next drop asks.
+    if (p.fate && (p.fate === 'dead' || !lethal(p))) { p.fate = null; bump[at + 'fate'] = null; }
     send(bump);
     showDelta(i, d); update(i); save(); buzz();
     lifeGame = k;
@@ -3061,7 +3209,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const edges = PEOPLE[state.mode];
     const me = center ? CENTER : edges.includes(state.me) ? state.me : 0;
     document.getElementById('meLabel').textContent = center ? 'This phone is in the center' : 'This phone is ' + (state.names[me].trim() || DEFAULT_NAMES[me]);
-    [0, 1, 2, 3].forEach(e => {
+    ALL.forEach(e => {
       const row = document.getElementById('edge' + e);
       row.hidden = !edges.includes(e);
       row.querySelector('.pick').setAttribute('aria-label', 'This phone is ' + (state.names[e].trim() || DEFAULT_NAMES[e]));
@@ -3351,7 +3499,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     newGameBtn.textContent = 'Tap again to reset everyone';
     armTimer = setTimeout(disarm, 3000);
   });
-  [0, 1, 2, 3].forEach(i => {
+  ALL.forEach(i => {
     const input = document.getElementById('name' + i);
     input.addEventListener('input', e => {
       state.names[i] = e.target.value; send({ ['names/' + i]: state.names[i] }); save(); build(); syncMenu();
@@ -3756,10 +3904,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const RESULTS_URL = DB + '/tables/t7q2xm4k-results';
 
   const inc = d => ({ '.sv': { increment: d } });
-  const allPaths = () => ['mode', 'start', 'pairs', 'sitout', 'ae', 'schemes', 'speaker/id', 'speaker/me', 'speaker/at', 'bgs/0', 'bgs/1', 'bgs/2', 'bgs/3', 'picked/0', 'picked/1', 'picked/2', 'picked/3', 'names/0', 'names/1', 'names/2', 'names/3',
-    'colors/0', 'colors/1', 'colors/2', 'colors/3']
+  const allPaths = () => ['mode', 'start', 'pairs', 'sitout', 'ae', 'schemes', 'speaker/id', 'speaker/me', 'speaker/at']
+    .concat(...['bgs', 'picked', 'names', 'colors'].map(f => ALL.map(e => f + '/' + e)))
     .concat(...KEYS.map(k => [].concat(...Array.from({ length: SIZE[k] }, (_, i) =>
-      ['life', 'cmd/0', 'cmd/1', 'cmd/2', 'conceded'].map(f => `games/${k}/${i}/${f}`)))),
+      ['life', ...Array.from({ length: CMDS(k) }, (_, s) => 'cmd/' + s), 'conceded', 'fate'].map(f => `games/${k}/${i}/${f}`)))),
       ...KEYS.map(k => [`meta/${k}/id`, `meta/${k}/at`, `meta/${k}/end`]), TURN_KEYS.map(k => 'turns/' + k),
       ...TURN_KEYS.map(k => [`clock/${k}/at`, `clock/${k}/count`].concat(
         ...Array.from({ length: SIZE[k] }, (_, i) => [`clock/${k}/t/${i}`, `clock/${k}/c/${i}`]))));
@@ -3805,7 +3953,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (p === 'sitout' || p === 'ae') return [0, 1, 2, 3].includes(v);
     if (p === 'schemes') return ['app', 'cards'].includes(v);
     if (p === 'speaker/id') return v === null || (typeof v === 'string' && /^[a-z0-9]{6,16}$/.test(v));
-    if (p === 'speaker/me') return v === null || [0, 1, 2, 3, CENTER].includes(v);
+    if (p === 'speaker/me') return v === null || [...ALL, CENTER].includes(v);
     if (p === 'speaker/at') return v === null || (typeof v === 'number' && isFinite(v) && v > 0);
     if (p.startsWith('bgs/')) return ARTS.includes(v);
     if (p.startsWith('picked/')) return v === null || typeof v === 'boolean';
@@ -3814,6 +3962,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (p.startsWith('names/')) return typeof v === 'string' && v.length <= 12 && !badName(+p.slice(6), v);
     if (p.startsWith('colors/')) return Object.prototype.hasOwnProperty.call(SCHEMES, v);
     if (p.endsWith('/conceded')) return typeof v === 'boolean';
+    if (p.endsWith('/fate')) return v === null || v === 'dead' || v === 'stay';
     if (p.startsWith('clock/')) return v === null || (typeof v === 'number' && isFinite(v) && v >= 0);
     if (p.startsWith('turns/')) return v === null || (Number.isInteger(v) && v >= 0 && v < SIZE[p.slice(6)]);
     if (p.startsWith('meta/')) return v === null || (p.endsWith('/id') ? typeof v === 'string' && v.length <= 24 : typeof v === 'number' && isFinite(v));
@@ -3835,22 +3984,32 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const changed = [];
     // Put back any blank or wrong-box name the table holds, unless someone here is typing it.
     const fix = {};
-    [0, 1, 2, 3].forEach(i => {
+    ALL.forEach(i => {
       const v = getAt(mirror, 'names/' + i);
       if (typeof v === 'string' && badName(i, v) && document.activeElement !== document.getElementById('name' + i)) fix['names/' + i] = state.names[i];
     });
     // A table from before v1.6 has no backgrounds: this phone's own go up, so every phone shows the same.
     if (mirror && typeof mirror === 'object' && !mirror.bgs) state.bgs.forEach((b, e) => { fix['bgs/' + e] = b; });
+    // v1.115: a table from before Greg has no background for him; one of a deck nobody else shows goes up.
+    let gregBg = false;
+    if (mirror && typeof mirror === 'object' && mirror.bgs && getAt(mirror, 'bgs/4') === undefined) {
+      const others = [0, 1, 2, 3].map(e => getAt(mirror, 'bgs/' + e)).filter(b => ARTS.includes(b));
+      if (others.some(b => deckOfArt(b) === deckOfArt(state.bgs[4]))) { state.bgs[4] = dealBgs([4], others)[0]; gregBg = true; }
+      fix['bgs/4'] = state.bgs[4];
+    }
     if (Object.keys(fix).length) send(fix);
     allPaths().forEach(p => {
       let v = getAt(mirror, p);
       const was = getAt(state, p);
       // A seat reset by a phone from before v3.0 carries no concession: it's back in.
       if (v === undefined && p.endsWith('/conceded') && getAt(mirror, p.slice(0, -'/conceded'.length))) v = false;
+      // Likewise a seat with no fate (v1.115; Firebase drops nulls, older phones never send it) has none.
+      if (v === undefined && p.endsWith('/fate') && getAt(mirror, p.slice(0, -'/fate'.length))) v = null;
       // A table that holds no meta, turn or turn timer (cleared, or set up by an older phone) has none.
       if (v === undefined && /^(meta|turns|clock|speaker|picked)\//.test(p) && mirror && typeof mirror === 'object') v = null;
       if (v !== undefined && v !== was && !held(p) && validValue(p, v)) { setAt(p, v); changed.push({ p, was }); }
     });
+    if (gregBg) changed.push({ p: 'bgs/4', was: null });
     hearPing();
     // The scheme deck (v1.25) goes up and comes back whole. While this phone's own move is still on
     // its way it's left alone, like any path (see held()). A table without one has none.
