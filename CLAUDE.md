@@ -96,6 +96,14 @@ multi-page print layout must line up front to back:
   Xenagos still-to-buy cards (`xenagos_buy.py`) stay off the master list (the user's call, Dec 3, 2026). Rerun both
   scripts whenever `buylist.txt` changes.
 
+- **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
+  case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
+  group, token copies with makers). Groups: Original Recipe Twobert's 180 (no maybeboard) plus a basic land station
+  (`BASICS`, 10 of each), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
+  Beta last; the box's retro-frame SLD printing where no old frame exists; four old Island arts), the Jace planeswalkers 100
+  **without basic lands** (the user's ask), and each group's tokens (copies set by hand in `COPIES`; emblems printed).
+  483 cards as built. The Jace extra picks and the Twobert maybeboard are left out (listed in the .md).
+
 ## Deploying
 
 **Always deploy, never ask.** Once a change is tested, commit it, push it to the session's branch

@@ -74,7 +74,7 @@ def prints(card):
         url = page.get('next_page')
     keep = ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at', 'promo', 'full_art',
             'border_color', 'frame_effects', 'finishes', 'oversized', 'security_stamp', 'frame', 'highres_image', 'promo_types',
-            'layout', 'legalities')
+            'layout', 'legalities', 'illustration_id')
     out = [{k: p[k] for k in keep if k in p} for p in out if 'paper' in p.get('games', [])]
     if CACHE:
         _cache[card['oracle_id']] = out
