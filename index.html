@@ -143,17 +143,23 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sp-3 { grid-area: c; }
 .board.n1 { grid-template: 1fr / 1fr; }
 /* Five players (v1.115, the user's ask): the board's two long sides. Upright (portrait), Lenn above
-   Rand on the left, Trent, Greg and Andrew top to bottom on the right; on its side (.wide, set by
-   measure()), Trent, Greg and Andrew along the top and Lenn and Rand along the bottom. On a Center
-   phone each seat faces its own side, so every face's top points at the middle, where the turn
-   button sits; the names go to each face's bottom, by its player. */
+   Rand on the left, Trent, Andrew and Greg top to bottom on the right (v1.116 swapped Andrew and
+   Greg); on its side (.wide, set by measure()), Trent, Andrew and Greg along the top and Lenn and
+   Rand along the bottom. On a Center phone Lenn, Rand and Andrew face their own long side, and the
+   two end seats (v1.116, the user's ask from a photo of the iPad) face the short ends past them:
+   Trent the end beyond Lenn (the top in portrait, the left on its side), Greg the end beyond Rand
+   (the bottom, or the right). Names go to each face's bottom, by its player. */
 .board.five { grid-template-areas: "la ra" "la ra" "la rb" "lb rb" "lb rc" "lb rc"; grid-template-rows: repeat(6, 1fr); grid-template-columns: 1fr 1fr; }
 .board.five.wide { grid-template-areas: "ra ra rb rb rc rc" "la la la lb lb lb"; grid-template-rows: 1fr 1fr; grid-template-columns: repeat(6, 1fr); }
 .f5-la { grid-area: la; } .f5-lb { grid-area: lb; } .f5-ra { grid-area: ra; } .f5-rb { grid-area: rb; } .f5-rc { grid-area: rc; }
-.five:not(.upright):not(.wide) .f5 .face { width: calc(100 * var(--sh, 1vh)); height: calc(100 * var(--sw, 1vw)); }
+.five:not(.upright):not(.wide) .f5-la .face, .five:not(.upright):not(.wide) .f5-lb .face, .five:not(.upright):not(.wide) .f5-rb .face,
+.five.wide:not(.upright) .f5-ra .face, .five.wide:not(.upright) .f5-rc .face { width: calc(100 * var(--sh, 1vh)); height: calc(100 * var(--sw, 1vw)); }
 .five:not(.upright):not(.wide) .f5-la .face, .five:not(.upright):not(.wide) .f5-lb .face { --rot: 90deg; }
-.five:not(.upright):not(.wide) .f5-ra .face, .five:not(.upright):not(.wide) .f5-rb .face, .five:not(.upright):not(.wide) .f5-rc .face { --rot: -90deg; }
-.five.wide:not(.upright) .f5-ra .face, .five.wide:not(.upright) .f5-rb .face, .five.wide:not(.upright) .f5-rc .face { --rot: 180deg; }
+.five:not(.upright):not(.wide) .f5-rb .face { --rot: -90deg; }
+.five:not(.upright):not(.wide) .f5-ra .face { --rot: 180deg; }
+.five.wide:not(.upright) .f5-rb .face { --rot: 180deg; }
+.five.wide:not(.upright) .f5-ra .face { --rot: 90deg; }
+.five.wide:not(.upright) .f5-rc .face { --rot: -90deg; }
 .five:not(.upright) .name { top: auto; bottom: calc(6 * var(--cqh, 1vh)); max-width: calc(62 * var(--cqw, 1vw)); margin-inline: auto; }
 .five ~ .turn-big { border-width: 5px; box-shadow: 0 0 0 3px var(--line), 0 0 44px rgba(255, 179, 71, .6), 0 8px 20px rgba(0, 0, 0, .55); }
 .five + .menu-btn { z-index: 11; }
@@ -1026,7 +1032,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.115';
+  const VERSION = '1.116';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated only at the five-player table (FIVE).
@@ -1902,13 +1908,12 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     return lay;
   }
   // Five players (v1.115, the user's ask, made for the iPad lying on the table): Rand and Lenn share
-  // one long side and Andrew, Trent and Greg the other, the right side with the iPad upright. Around
-  // the real table, Lenn is on Rand's left and Andrew on his right, so on the left side Lenn is above
-  // Rand, and on the right Trent is at the top (next to Lenn), Greg in the middle and Andrew at the
-  // bottom (next to Rand). With the iPad on its side the long sides are the bottom (Lenn, Rand) and
-  // the top (Trent, Greg, Andrew). On a Center phone each seat faces its own side; on a player's
-  // phone every seat is upright.
-  const FIVE_SPOTS = { 3: 'la', 0: 'lb', 2: 'ra', 4: 'rb', 1: 'rc' };
+  // one long side, Lenn above Rand on the left with the iPad upright. On the right, Trent at the top
+  // (next to Lenn), Andrew in the middle and Greg at the bottom (next to Rand): v1.116 swapped Andrew
+  // and Greg (the user's ask). With the iPad on its side the long sides are the bottom (Lenn, Rand)
+  // and the top (Trent, Andrew, Greg). On a Center phone each seat faces its own side (Trent and Greg
+  // the short ends, see the styles); on a player's phone every seat is upright.
+  const FIVE_SPOTS = { 3: 'la', 0: 'lb', 2: 'ra', 1: 'rb', 4: 'rc' };
   const fiveSpot = e => 'f5 f5-' + FIVE_SPOTS[e];
   // Who the spotlight is on: whoever has the turn, or before anyone does, this phone's player.
   let builtSpot = null;
@@ -2394,7 +2399,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const fw = face.offsetWidth, fh = face.offsetHeight, cut = g.r + 6, nm = .06 * fh + name.offsetHeight + 6, low = .07 * fh;
     const left = seat.classList.contains('f5-la') || seat.classList.contains('f5-lb');
     let f;
-    if (!seat.closest('.upright')) f = { pad: { Top: cut, Bottom: nm }, w: .9 * fw, h: fh - cut - nm };
+    // The end seats (Trent and Greg, v1.116) face the short ends, clear of the button: no cut.
+    const end = seat.classList.contains('f5-ra') || seat.classList.contains('f5-rc');
+    if (!seat.closest('.upright') && end) f = { pad: { Top: low, Bottom: nm }, w: .9 * fw, h: fh - low - nm };
+    else if (!seat.closest('.upright')) f = { pad: { Top: cut, Bottom: nm }, w: .9 * fw, h: fh - cut - nm };
     else if (!g.wide) f = { pad: { Top: nm, Bottom: low, [left ? 'Right' : 'Left']: cut }, w: fw - cut - 12, h: fh - nm - low };
     else if (!left) f = { pad: { Top: nm, Bottom: cut }, w: .9 * fw, h: fh - nm - cut };
     else f = { pad: { Top: Math.max(nm, cut), Bottom: low }, w: .9 * fw, h: fh - Math.max(nm, cut) - low };
