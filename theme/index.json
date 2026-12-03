@@ -143,5 +143,15 @@
 "direction": "Your deck (100) and options to fill it",
 "ready": true,
 "avg": true
+},
+{
+"slug": "jace-walkers",
+"name": "Jace planeswalkers",
+"cmd": "Jace, Multiverse Architect",
+"img": "https://cards.scryfall.io/normal/front/5/5/55cd03d9-2535-4cf3-a8b2-1418e1190f4a.jpg?1789644316",
+"direction": "25 loyalty among Jaces, then exile their libraries",
+"ready": true,
+"avg": true,
+"rec": true
 }
 ]

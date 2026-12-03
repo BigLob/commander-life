@@ -137,7 +137,10 @@ const PH={adds:{p:'a:',k:'adds',goal:15,word:'add',next:'pws'},lands:{p:'l:',k:'
 // A settled deck (D.set, Sheoldred since Dec 2, 2026: the user fixed 98 cards on Archidekt) is all in, so its tab goes and
 // only the options to fill it are left.
 const tabsFor=()=>D&&D.avg?[...(D.set?[]:['avg']),'more','pws','tutors','gcs','wins','maybes','sum']:['adds','pws','tutors','gcs','wins','maybes','sum'];
-const avgWord=()=>D&&D.set?'your deck':'the average deck';
+const avgWord=()=>D&&D.set?'your deck':D&&D.rec?'the 100':'the average deck';
+// A recommended entry (D.rec, Jace planeswalkers, Dec 3, 2026; jace_walkers.py): the 100 are Claude's picks for a direction,
+// not EDHREC's average deck, so the tab and the words say so; each card's why line shows in the zoom.
+const avgName=()=>D&&D.rec?'The 100':'Average deck';
 let decks=[], D=null, S=null, phase='adds', pos={adds:0,lands:0,pws:0,tutors:0,gcs:0,wins:0,avg:0,more:0}, snap=[];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=s=>'theme-review-'+s;
@@ -198,7 +201,7 @@ async function front(){
   $('decks').innerHTML=decks.map((d,i)=>{
     const s=answers(d.slug), c=s?count(s):null;
     const f=finOf(d.slug);
-    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`${c.v.y?`Average deck ${c.v.y} yes · `:''}options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
+    const st=f?`✓ Finalized ${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${Object.keys(f.cards||{}).length} on the buy list`:d.ready?(c&&c.total?d.avg?`${c.v.y?`${d.rec?'The 100':'Average deck'} ${c.v.y} yes · `:''}options ${c.o.y} yes · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y} · ${c.left} to see`:`In ${c.a.y}/15${c.p.y+c.t.y+c.g.y+c.w.y?` · PWs ${c.p.y} · tutors ${c.t.y} · GCs ${c.g.y} · wins ${c.w.y}`:''} · ${c.left} to see`:'Ready to review'):d.direction?'Not built yet: tap to ask Claude':'No direction chosen yet: tap to ask Claude';
     return `<li><button class="deck${d.ready?'':' off'}" data-i="${i}"><img src="${E(d.img.replace('/normal/','/small/'))}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="t"><b>${E(d.name)}</b><span class="d">${E(d.cmd)}${d.direction?' · '+E(d.direction):''}</span><span class="st">${st}</span></span></button><div class="ask" id="ask${i}" hidden></div></li>`}).join('');
   scrollTo(0,0);
 }
@@ -229,6 +232,7 @@ async function open(d){
   $('rs').innerHTML=`${E(D.cmd)} · <a href="${E(D.page||D.slug+'.html')}">full page and sources ›</a>`;
   for(const p in PH)pos[p]=openFrom(p,0);
   for(const b of $('tabs').children)b.hidden=!tabsFor().includes(b.dataset.p);
+  $('tabs').querySelector('[data-p=avg]').textContent=avgName();
   go(S.p||tabsFor()[0]);
   $('front').hidden=true;$('rev').hidden=false;$('foot').hidden=false;
 }
@@ -242,7 +246,7 @@ function save(){S.p=phase;store.set(key(D.slug),S)}
 function go(p){if(p==='lands')p='tutors';if(p==='cuts')p='pws';if(!tabsFor().includes(p))p=tabsFor()[0];phase=p;if(p==='maybes'){const seen=new Set();snap=Object.keys(S.d).filter(k=>S.d[k]==='m'&&item(k)&&!seen.has(k.slice(2))&&seen.add(k.slice(2)))}save();render();scrollTo(0,0)}
 
 function tally(c){const g=gcIn().size;
-  if(D.avg){$('tally').innerHTML=(D.set?`<span>Deck ${D.size}/100</span>`:`<span>Average deck ${c.v.y} yes</span>`)+`<span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
+  if(D.avg){$('tally').innerHTML=(D.set?`<span>Deck ${D.size}/100</span>`:`<span>${avgName()} ${c.v.y} yes</span>`)+`<span>Options ${c.o.y} yes</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`;return}
   $('tally').innerHTML=`<span class="${c.a.y>=15?'full':''}">In ${c.a.y}/15</span><span>PWs ${c.p.y}</span><span>Tutors ${c.t.y}</span><span class="${g>3?'over':''}">GCs ${g}/3</span><span>Wins ${c.w.y}</span><span>Maybe ${c.m}</span>`}
 function render(){
   const c=count(S);tally(c);
@@ -292,7 +296,7 @@ function averaged(L,nextLabel,head){
   const who=E(D.cmd.split(',')[0]);
   let last='';
   const body=L.map(x=>{const g=phase==='avg'&&x.job!==last?`<p class="grp">${E(last=x.job)}</p>`:'';return g+tile(x,PH[phase].p,x.have)}).join('');
-  $('stage').innerHTML=`<p class="where">${phase==='avg'?`EDHREC's average 100-card deck from ${D.decks.toLocaleString()} ${who} decks.`:D.set?`Your deck is ${D.size} cards, so ${100-D.size} slot${100-D.size===1?'':'s'} open. The ${L.length} cards most played with ${who} on EDHREC that aren't in it, most played first.`:`The ${L.length} most-played cards not in the average deck.`}</p>`
+  $('stage').innerHTML=`<p class="where">${phase==='avg'?(D.rec?`The 100 I recommend, grouped by role. Numbers are the share of EDHREC's ${D.decks.toLocaleString()} ${E(D.theme)} decks for ${E(D.cmd)} that play each card; tap a card for why it's in.`:`EDHREC's average 100-card deck from ${D.decks.toLocaleString()} ${who} decks.`):D.set?`Your deck is ${D.size} cards, so ${100-D.size} slot${100-D.size===1?'':'s'} open. The ${L.length} cards most played with ${who} on EDHREC that aren't in it, most played first.`:D.rec?`${L.length} more cards to pick from, left out of the 100. Tap a card for why.`:`The ${L.length} most-played cards not in the average deck.`}</p>`
     +head+`<div class="pair all">${body}</div><p style="text-align:center;margin-top:18px"><button class="pill" data-go="${PH[phase].next}">${nextLabel} ›</button></p>`;
 }
 // Planeswalkers (Dec 1, 2026): the ones already in the deck first (no buttons, they're in), then the most played in decks
@@ -315,7 +319,7 @@ function paintTile(k){const v=S.d[k]||'';
 // Maybes: every card marked maybe when the tab opened, two to a row, so they can be settled in one place.
 function maybes(){
   if(!snap.length){$('stage').innerHTML=`<p class="empty">No maybes.</p><p style="text-align:center"><button class="pill" data-go="sum">See the summary</button></p>`;return}
-  const grp=[['Maybe in the average deck','v:'],['Maybe options','o:'],['Maybe in','a:'],['Maybe planeswalkers','p:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:']];
+  const grp=[['Maybe in '+avgWord(),'v:'],['Maybe options','o:'],['Maybe in','a:'],['Maybe planeswalkers','p:'],['Maybe tutors','t:'],['Maybe Game Changers','g:'],['Maybe wincons','w:']];
   $('stage').innerHTML=grp.map(([h,p])=>{const ks=snap.filter(k=>k.startsWith(p));return ks.length?`<h2>${h} (${ks.length})</h2><div class="pair">${ks.map(k=>tile(item(k),p)).join('')}</div>`:''}).join('')
     +`<p style="text-align:center;margin-top:16px"><button class="pill" data-go="sum">See the summary</button></p>`;
 }
@@ -327,7 +331,7 @@ function tile(x,P,have){
   // Price sits right-aligned on the name line (the user's ask, Nov 24, 2026).
   const $p=x.usd?'$'+x.usd.toFixed(x.usd<10?2:0):'';
   const info=pw&&D.avg?`<span class="job">${E(x.job)}</span>`+(have?'':`<span class="num">${pct(x.e)} of ${E(D.cmd.split(',')[0])} decks</span>`)
-    :av?`<span class="job">${E(x.job)}${x.q>1?' ×'+x.q:''}</span>`+(x.e!=null&&!x.have?`<span class="num">${pct(x.e)} of decks · synergy ${x.sy>0?'+':''}${Math.round(x.sy*100)}%</span>`:'')
+    :av?`<span class="job">${E(x.job)}${x.q>1?' ×'+x.q:''}</span>`+(x.e!=null&&!x.have?`<span class="num">${pct(x.e)} of ${D.rec?E(D.theme)+' ':''}decks · synergy ${x.sy>0?'+':''}${Math.round(x.sy*100)}%</span>`:'')
     :pw?`<span class="job">${E(x.job)}</span>`+(have?'':`<span class="num">${pct(x.a)} of theme decks · EDHREC ${pct(x.b)}</span>`)
     :ex?`<span class="job">${E(x.job)}</span><span class="num">${x.e?pct(x.e):'<5%'} of ${E(D.cmd.split(',')[0])} decks</span>`
     :add?`<span class="job">${E(x.job)}</span><span class="num">${pct(x.a)} of theme decks${x.src.length?' · '+x.src.length+' guide'+(x.src.length>1?'s':''):''}</span>`
@@ -410,8 +414,8 @@ function summary(c){
 function avgSummary(c){
   const row=([x,P])=>`<li data-k="${E(P+x.n)}"><span>${E(x.n)}</span><div class="yn">${btn('y','Y',S.d[P+x.n])}${btn('m','?',S.d[P+x.n])}${btn('n','N',S.d[P+x.n])}</div></li>`;
   const grp=(p,v)=>list(p).filter(x=>S.d[PH[p].p+x.n]===v).map(x=>[x,PH[p].p]), g=gcIn();
-  const sets=[...(D.set?[]:[['Average deck: yes',grp('avg','y')]]),['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
-    ...(D.set?[]:[['Average deck: no',grp('avg','n')]]),['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
+  const sets=[...(D.set?[]:[[avgName()+': yes',grp('avg','y')]]),['More options: yes',grp('more','y')],['Planeswalkers',grp('pws','y')],['Tutors',grp('tutors','y')],['Game Changers',grp('gcs','y')],['Wincons',grp('wins','y')],
+    ...(D.set?[]:[[avgName()+': no',grp('avg','n')]]),['Maybe',['avg','more','pws','tutors','gcs','wins'].flatMap(p=>grp(p,'m'))]];
   const text=`Reviewed: ${D.name} (${D.direction})`+sets.map(([h,L])=>`\n${h.toUpperCase()} (${L.length}): ${L.map(([x])=>x.n).join('; ')||'none'}`).join('');
   $('stage').innerHTML=(g.size>3?`<p class="warn">${g.size} GCs (${E([...g].join(', '))}): Bracket 3 allows 3.</p>`:'')
     +`<p class="where">Tell Claude "lock in ${E(D.name)}", or copy:</p><pre id="out">${E(text)}</pre><p><button class="pill" data-copy-out>Copy for Claude</button></p>`
@@ -440,7 +444,7 @@ function zoom(x,p){const Z=$('zoom');Z.querySelector('img').src=x.img;Z.querySel
   const add='a' in x;
   // The zoom holds the detail the tiles leave out: both shares, which guides add it, and what the card ties to.
   const cmd=D.cmd.split(',')[0];
-  Z.querySelector('p').innerHTML=E('vo'.includes(p)?`${x.job}.`+(x.e!=null?` ${pct(x.e)} of ${D.decks.toLocaleString()} ${cmd} decks.`:'')+(x.gc?' Game Changer.':''):p==='h'?`${x.job}. ${x.cmd?'The commander.':'Already in the deck.'}`+(x.theme?` Fits the theme: ${x.theme}.`:'')
+  Z.querySelector('p').innerHTML=E('vo'.includes(p)?`${x.job}.`+(x.w?` ${x.w}`:'')+(x.e!=null?` ${pct(x.e)} of ${D.decks.toLocaleString()} ${D.rec?D.theme+' decks for '+cmd:cmd+' decks'}.`:'')+(x.gc&&!/Game Changer/.test(x.w||'')?' Game Changer.':''):p==='h'?`${x.job}. ${x.cmd?'The commander.':'Already in the deck.'}`+(x.theme?` Fits the theme: ${x.theme}.`:'')
     :p==='p'&&D.avg?`${x.job}. ${pct(x.e)} of EDHREC's ${D.cedn.toLocaleString()} ${cmd} decks.`+(x.gc?' Game Changer.':'')
     :p==='p'?`${x.job}. ${pct(x.a)} of ${(D.pw_nd||0).toLocaleString()} Archidekt ${cmd} decks built this way, ${pct(x.b)} of EDHREC's theme decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
     :'tgw'.includes(p)?`${x.job}. ${x.e?pct(x.e):'Under 5%'} of EDHREC's ${(D.cedn||0).toLocaleString()} ${cmd} decks.`+(x.theme?` Fits the theme: ${x.theme}.`:'')+(x.gc?' Game Changer.':'')
