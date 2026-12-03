@@ -20,7 +20,10 @@
    picked by buylist_print.py's rules; a token takes the printing Scryfall links from the card. Lenn's Chatterfang
    proxies that are in the Squirreled Away box are left off (the user has the precon, Dec 3, 2026).
 3. tokens-print.txt: just the tokens from the master list, one line per kind, most copies first, each with a short
-   description after a dot, since two tokens can share a name (two 4/4 Angels, two 2/2 Zombies).
+   description after a dot, since two tokens can share a name (two 4/4 Angels, two 2/2 Zombies). A token that's on the
+   custom full-color sheet (tokens-custom.pdf, tools/carousel/tokens_custom.py) gets a second dot: how many copies are
+   custom cards and the art each uses (source card, artist, file in tokens-art/, crop), read from tokens-art/custom-art.json,
+   so the final art pull starts from the art already picked (the user's ask, Dec 3, 2026).
 Rerun buylist_print.py first when buylist.txt has changed.
 """
 import ast, json, os, re, sys
@@ -104,6 +107,22 @@ def short(t):
     kw = ', '.join(k.lower() for k in t.get('keywords', []))
     ty = t.get('type_line', '').replace('Token ', '').split(' — ')[0].lower()
     return f"{pt}{col} {ty}{', ' + kw if kw else ''}"
+
+
+def custom_notes():
+    """(SET, number) -> ' · custom: ...' for the tokens on the custom sheet (tokens-art/custom-art.json)."""
+    path = os.path.join(ROOT, 'tokens-art', 'custom-art.json')
+    if not os.path.exists(path):
+        return {}
+    by = defaultdict(list)
+    for e in json.load(open(path, encoding='utf-8')):
+        by[tuple(e['printing'].split(' ', 1))].append(e)
+    out = {}
+    for k, es in by.items():
+        n = sum(e['copies'] for e in es)  # Monster and Sorcerer: one token, two cards on the sheet
+        arts = '; '.join((f"{e['token']}: " if len(es) > 1 else '') + f"art {e['art']} by {e['artist']}, {e['file']}, crop {e['crop']}" for e in es)
+        out[k] = f" · custom card ×{n} on tokens-custom.pdf ({', '.join(dict.fromkeys(d for e in es for d in e['decks']))}): {arts}"
+    return out
 
 
 def main():
@@ -254,8 +273,12 @@ def main():
         lines[key] = lines.get(key, 0) + 1
         ntok += 1
     toks = sorted(((k, lines[k]) for k in label), key=lambda kv: (-kv[1], kv[0][0]))
+    custom = custom_notes()
     open(os.path.join(ROOT, 'tokens-print.txt'), 'w', encoding='utf-8', newline='\n').write(
-        ''.join(f'{n} {name} ({st}) {num} · {label[(name, st, num)]}\n' for (name, st, num), n in toks))
+        ''.join(f'{n} {name} ({st}) {num} · {label[(name, st, num)]}{custom.get((st, num), "")}\n' for (name, st, num), n in toks))
+    lost = [k for k in custom if not any((st, num) == k for (_, st, num), _ in toks)]
+    if lost:
+        print('Custom tokens not on the master list:', lost)
     out = sorted(lines.items(), key=lambda kv: -kv[1])
     open(os.path.join(ROOT, 'proxy-master.txt'), 'w', encoding='utf-8', newline='\n').write(
         ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))

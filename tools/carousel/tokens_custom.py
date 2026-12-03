@@ -87,14 +87,16 @@ def card(name):
         a = json.load(open(acache, encoding='utf-8'))
         artist = a.get('artist') or a['card_faces'][0].get('artist', '')
         art_url = (a.get('image_uris') or a['card_faces'][0]['image_uris'])['art_crop']
+        art_card = f"{a['name']} ({s2.upper()} {n2})"
     else:
+        art_card = f"{c['name']} ({s.upper()} {n})"
         key = f'{s}{n}'
         art_url = f['image_uris']['art_crop']
     path = os.path.join(ART, key + '.jpg')
     if not os.path.exists(path):
         get(art_url, path)
         time.sleep(0.12)
-    return {'key': key, 'name': f.get('name', c['name']), 'type': f.get('type_line', ''), 'text': f.get('oracle_text', ''),
+    return {'key': key, 'art_card': art_card, 'name': f.get('name', c['name']), 'type': f.get('type_line', ''), 'text': f.get('oracle_text', ''),
             'pt': (f.get('power') + '/' + f.get('toughness')) if f.get('power') is not None else '',
             'colors': f.get('colors') or c.get('colors') or [], 'artist': artist,
             'set': s.upper(), 'num': n}
@@ -129,6 +131,21 @@ for deck, key, pairs in DECKS:
         for t in pair:
             if t != CREST:
                 cards.append((face(card(t), deck), deck, t))
+
+# The art each custom token uses, for the master list (Dec 3, 2026, the user's ask: so the final art pull finds it).
+# proxy_master.py reads this and notes it on tokens-print.txt's line for the same printing.
+art = {}
+for _, deck, t in cards:
+    c = card(t)
+    s_, n_ = T[t]
+    e = art.setdefault(t, {'token': t, 'printing': f'{s_.upper()} {n_}', 'name': c['name'], 'copies': 0, 'decks': [],
+                           'art': c['art_card'], 'artist': c['artist'], 'file': f'tokens-art/{c["key"]}.jpg',
+                           'crop': ' '.join(x for x in FOCUS.get(c['key'], ('50% 30%', None)) if x)})
+    e['copies'] += 1
+    if deck not in e['decks']:
+        e['decks'].append(deck)
+open(os.path.join(ART, 'custom-art.json'), 'w', encoding='utf-8', newline='\n').write(
+    json.dumps(list(art.values()), indent=1, ensure_ascii=False) + '\n')
 
 body = ''
 sheets = [cards[i:i + 9] for i in range(0, len(cards), 9)]

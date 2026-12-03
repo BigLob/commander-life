@@ -1,0 +1,375 @@
+[
+ {
+  "token": "Squirrel",
+  "printing": "TMH2 11",
+  "name": "Squirrel",
+  "copies": 2,
+  "decks": [
+   "Squirreled Away",
+   "Lenn's Chatterfang"
+  ],
+  "art": "Squirrel (TMH2 11)",
+  "artist": "Daniel Ljunggren",
+  "file": "tokens-art/tmh211.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Fish",
+  "printing": "TBLB 7",
+  "name": "Fish",
+  "copies": 2,
+  "decks": [
+   "Squirreled Away",
+   "Lenn's Chatterfang"
+  ],
+  "art": "Fish (TBLB 7)",
+  "artist": "Rhonda Libbey",
+  "file": "tokens-art/tblb7.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Spider",
+  "printing": "TDSC 16",
+  "name": "Spider",
+  "copies": 1,
+  "decks": [
+   "Lenn's Chatterfang"
+  ],
+  "art": "Spider (TDSC 16)",
+  "artist": "Slawomir Maniak",
+  "file": "tokens-art/tdsc16.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Pest",
+  "printing": "TSOC 23",
+  "name": "Pest",
+  "copies": 1,
+  "decks": [
+   "Lenn's Chatterfang"
+  ],
+  "art": "Pest (TSOC 23)",
+  "artist": "Nino Vecia",
+  "file": "tokens-art/tsoc23.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Saproling",
+  "printing": "TSOC 18",
+  "name": "Saproling",
+  "copies": 1,
+  "decks": [
+   "Lenn's Chatterfang"
+  ],
+  "art": "Saproling (TSOC 18)",
+  "artist": "Joseph Meehan",
+  "file": "tokens-art/tsoc18.jpg",
+  "crop": "62% 30%"
+ },
+ {
+  "token": "Angel",
+  "printing": "TDSC 2",
+  "name": "Angel",
+  "copies": 2,
+  "decks": [
+   "First Flight",
+   "Silverquill Influence"
+  ],
+  "art": "Angel (TDSC 2)",
+  "artist": "Magali Villeneuve",
+  "file": "tokens-art/tdsc2.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Angel (vigilance)",
+  "printing": "TMH1 2",
+  "name": "Angel",
+  "copies": 2,
+  "decks": [
+   "First Flight",
+   "Token Triumph"
+  ],
+  "art": "Angel (TTDC 2)",
+  "artist": "Grzegorz Rutkowski",
+  "file": "tokens-art/ttdc2.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Spirit (flying)",
+  "printing": "TCMR 3",
+  "name": "Spirit",
+  "copies": 1,
+  "decks": [
+   "First Flight"
+  ],
+  "art": "Spirit (TCMR 3)",
+  "artist": "Jason A. Engle",
+  "file": "tokens-art/tcmr3.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Bird",
+  "printing": "TGK2 1",
+  "name": "Bird",
+  "copies": 1,
+  "decks": [
+   "First Flight"
+  ],
+  "art": "Bird (TGK2 1)",
+  "artist": "Shishizaru",
+  "file": "tokens-art/tgk21.jpg",
+  "crop": "12% 70% 142%"
+ },
+ {
+  "token": "Monster",
+  "printing": "TWOE 15",
+  "name": "Monster",
+  "copies": 1,
+  "decks": [
+   "Silverquill Influence"
+  ],
+  "art": "Monstrous Rage (WOE 142)",
+  "artist": "Borja Pindado",
+  "file": "tokens-art/woe142.jpg",
+  "crop": "42% 40%"
+ },
+ {
+  "token": "Sorcerer",
+  "printing": "TWOE 15",
+  "name": "Sorcerer",
+  "copies": 1,
+  "decks": [
+   "Silverquill Influence"
+  ],
+  "art": "Spellbook Vendor (WOE 31)",
+  "artist": "Scott Murphy",
+  "file": "tokens-art/woe31.jpg",
+  "crop": "40% 30%"
+ },
+ {
+  "token": "Soldier",
+  "printing": "TDMU 4",
+  "name": "Soldier",
+  "copies": 1,
+  "decks": [
+   "Token Triumph"
+  ],
+  "art": "Soldier (TDMU 4)",
+  "artist": "Justine Cruz",
+  "file": "tokens-art/tdmu4.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Zombie",
+  "printing": "TMIC 5",
+  "name": "Zombie",
+  "copies": 3,
+  "decks": [
+   "Eternal Might",
+   "Grave Danger",
+   "Landing Party"
+  ],
+  "art": "Zombie (TMIC 5)",
+  "artist": "Anna Steinbauer",
+  "file": "tokens-art/tmic5.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Zombie Rogue",
+  "printing": "TOTJ 15",
+  "name": "Zombie Rogue",
+  "copies": 1,
+  "decks": [
+   "Eternal Might"
+  ],
+  "art": "Zombie Rogue (TOTJ 15)",
+  "artist": "Caio E Santos",
+  "file": "tokens-art/totj15.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Zombie (decayed)",
+  "printing": "TMID 5",
+  "name": "Zombie",
+  "copies": 2,
+  "decks": [
+   "Eternal Might",
+   "Grave Danger"
+  ],
+  "art": "Zombie (TMID 5)",
+  "artist": "Sam White",
+  "file": "tokens-art/tmid5.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Zombie (blue)",
+  "printing": "TVOW 5",
+  "name": "Zombie",
+  "copies": 1,
+  "decks": [
+   "Grave Danger"
+  ],
+  "art": "Zombie (TVOW 5)",
+  "artist": "Dave Kendall",
+  "file": "tokens-art/tvow5.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Plant",
+  "printing": "TECC 5",
+  "name": "Plant",
+  "copies": 1,
+  "decks": [
+   "Landing Party"
+  ],
+  "art": "Plant (TECC 5)",
+  "artist": "Daren Bader",
+  "file": "tokens-art/tecc5.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Zombie (white)",
+  "printing": "TDRC 3",
+  "name": "Zombie",
+  "copies": 1,
+  "decks": [
+   "Lorehold Spirit"
+  ],
+  "art": "Zombie (TDRC 3)",
+  "artist": "Bram Sels",
+  "file": "tokens-art/tdrc3.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Spirit (red-white)",
+  "printing": "TLCI 14",
+  "name": "Spirit",
+  "copies": 1,
+  "decks": [
+   "Lorehold Spirit"
+  ],
+  "art": "Spirit (TLCI 14)",
+  "artist": "Milivoj Ćeran",
+  "file": "tokens-art/tlci14.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Spirit",
+  "printing": "TNEO 2",
+  "name": "Spirit",
+  "copies": 1,
+  "decks": [
+   "Lorehold Spirit"
+  ],
+  "art": "Spirit (TNEO 2)",
+  "artist": "Brent Hollowell",
+  "file": "tokens-art/tneo2.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Construct",
+  "printing": "TMH2 16",
+  "name": "Construct",
+  "copies": 3,
+  "decks": [
+   "Lorehold Spirit",
+   "We Are the Borg",
+   "Sheoldred"
+  ],
+  "art": "Construct (TMH2 16)",
+  "artist": "Mark Behm",
+  "file": "tokens-art/tmh216.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Aetherborn",
+  "printing": "TM3C 9",
+  "name": "Aetherborn",
+  "copies": 1,
+  "decks": [
+   "Living Energy"
+  ],
+  "art": "Aetherborn (TM3C 9)",
+  "artist": "Yeong-Hao Han",
+  "file": "tokens-art/tm3c9.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Golem",
+  "printing": "TMH3 32",
+  "name": "Phyrexian Golem",
+  "copies": 1,
+  "decks": [
+   "Living Energy"
+  ],
+  "art": "Phyrexian Golem (TMH3 32)",
+  "artist": "Volkan Baǵa",
+  "file": "tokens-art/tmh332.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Myr",
+  "printing": "TSOC 8",
+  "name": "Phyrexian Myr",
+  "copies": 1,
+  "decks": [
+   "Living Energy"
+  ],
+  "art": "Phyrexian Myr (TSOC 8)",
+  "artist": "Samuel Perin",
+  "file": "tokens-art/tsoc8.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Survivor",
+  "printing": "TC18 12",
+  "name": "Survivor",
+  "copies": 1,
+  "decks": [
+   "Chaos Incarnate"
+  ],
+  "art": "Survivor (TC18 12)",
+  "artist": "Johannes Voss",
+  "file": "tokens-art/tc1812.jpg",
+  "crop": "50% 8% 166%"
+ },
+ {
+  "token": "Kobolds",
+  "printing": "TFRC 10",
+  "name": "Kobolds of Kher Keep",
+  "copies": 1,
+  "decks": [
+   "Jace planeswalkers"
+  ],
+  "art": "Kobolds of Kher Keep (TFRC 10)",
+  "artist": "Paolo Parente",
+  "file": "tokens-art/tfrc10.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Kor Ally",
+  "printing": "TCMM 64",
+  "name": "Kor Ally",
+  "copies": 1,
+  "decks": [
+   "Jace planeswalkers"
+  ],
+  "art": "Kor Ally (TCMM 64)",
+  "artist": "Jeremy Wilson",
+  "file": "tokens-art/tcmm64.jpg",
+  "crop": "50% 30%"
+ },
+ {
+  "token": "Insect",
+  "printing": "TFRC 2",
+  "name": "Insect",
+  "copies": 1,
+  "decks": [
+   "Jace planeswalkers"
+  ],
+  "art": "Insect (TFRC 2)",
+  "artist": "Michele Giorgi",
+  "file": "tokens-art/tfrc2.jpg",
+  "crop": "50% 30%"
+ }
+]
