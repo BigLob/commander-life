@@ -58,14 +58,15 @@ let rows=[], view='deck', ans='', note=[], list=['cubes','real'].find(l=>l===new
 const slugOf=d=>d.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 // buylist.txt: "date | card | version | how | for deck | status". The card cell can carry "(WB, Commander-legal)" and
-// the status "(card, yes)" or "(land, maybe)".
+// the status "(card, yes)" or "(land, maybe)", or since Dec 3, 2026 (tools/buylist_sync.py, straight from Approve theme
+// picks) every tab the card was picked in: "(add, tutor, yes)", "(land, yes)", "(in the 100, maybe)".
 async function fromLog(file,src){const cube=src==='cubes';
   try{const t=await (await fetch(file,{cache:'no-store'})).text();
     for(const line of t.split('\n')){const p=line.split('|').map(x=>x.trim());if(p.length<6||!/^\d{4}-/.test(p[0]))continue;
       const q=p[1].replace(/\s*\(.*$/,'').match(/ x(\d+)$/);   // "Opt x2": two copies, priced each
-      const st=p[5], m=st.match(/\((card|land)[^)]*?\b(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
+      const st=p[5], m=st.match(/\(([^()]*?),\s*(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
       const pr=p[2].match(/^([A-Z0-9]+) #(\w+) (foil|nonfoil)(?: \(([^)]*)\))?/);   // an exact printing: show it and link to it
-      rows.push({pr:pr?[pr[1]+' #'+pr[2],pr[3],pr[4]].filter(Boolean).join(' · '):'',n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='land'?'Land':'Add'):'',
+      rows.push({pr:pr?[pr[1]+' #'+pr[2],pr[3],pr[4]].filter(Boolean).join(' · '):'',n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='card'?'Add':m[1].replace(/\b\w/g,c=>c.toUpperCase())):'',
         how:p[3],usd:price&&!cube?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st),cube,src})}
   }catch(e){note.push("Couldn't read "+file+".")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.

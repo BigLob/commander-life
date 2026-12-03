@@ -112,14 +112,6 @@
 "ready": true
 },
 {
-"slug": "revival-trance-celes",
-"name": "Revival Trance (Celes)",
-"cmd": "Celes, Rune Knight",
-"img": "https://cards.scryfall.io/normal/front/3/0/30584c53-533b-4dc7-b07c-8600164a99b3.jpg?1783906375",
-"direction": "Big reanimator with +1/+1 counters",
-"ready": true
-},
-{
 "slug": "squirreled-away",
 "name": "Squirreled Away (Chatterfang)",
 "cmd": "Chatterfang, Squirrel General",

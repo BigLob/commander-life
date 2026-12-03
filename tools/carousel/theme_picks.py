@@ -783,17 +783,16 @@ DIRECTIONS = {
  'multiverse-reforged': 'Polymorph: tokens into fatties',
 }
 
-# The user's queue (Nov 17, 2026): Silverquill, the five Starters, the rest, Revival Trance (Terra and Celes) last.
+# The user's queue (Nov 17, 2026): Silverquill, the five Starters, the rest, Revival Trance (Terra) last.
 ORDER = ['silverquill-influence', 'first-flight', 'grave-danger', 'chaos-incarnate', 'draconic-destruction', 'token-triumph',
          'living-energy', 'eternal-might', 'lorehold-spirit', 'borg', 'federation-fleet', 'landing-party', 'klingon-fury',
-         'revival-trance', 'revival-trance-celes', 'squirreled-away', 'multiverse-reforged']
+         'revival-trance', 'squirreled-away', 'multiverse-reforged']
+# Revival Trance (Celes) dropped from the approver (the user's call, Dec 3, 2026); its THEMES entry and page stay.
 
 def write_index():
     """theme/index.json: one row per deck in decks/decks.json, ready decks first."""
     decks = json.load(open(os.path.join(ROOT, 'decks', 'decks.json')))
     rows = []
-    decks['revival-trance-celes'] = {**decks['revival-trance'], 'name': 'Revival Trance (Celes)', 'cmd': 'Celes, Rune Knight',
-                                     'img': 'https://cards.scryfall.io/normal/front/3/0/30584c53-533b-4dc7-b07c-8600164a99b3.jpg?1783906375'}
     decks['revival-trance'] = {**decks['revival-trance'], 'name': 'Revival Trance (Terra)'}
     # We run Chatterfang, the box's other commander, not Hazel.
     decks['squirreled-away'] = {**decks['squirreled-away'], 'name': 'Squirreled Away (Chatterfang)', 'cmd': 'Chatterfang, Squirrel General',
