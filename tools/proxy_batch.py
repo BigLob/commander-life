@@ -15,8 +15,9 @@ Groups:
   1993 or 1997 frame, skipping Alpha and Beta (rounded corners) where a later printing has the same art, and the
   deck's own retro-frame Secret Lair printing for a card that never had an old frame. The 20 Islands take the four
   oldest old-frame Island arts, 5 each, as the box has four Island arts.
-- Jace planeswalkers, the 100 (theme/jace-walkers.json) without its basic lands (the user's ask). The extra picks
-  outside the 100 are left out: the deck is 100 cards; swapping one in means printing it too.
+- Jace planeswalkers, the 100 (theme/jace-walkers.json) without its basic lands (the user's ask), and the extra picks
+  outside the 100 (buylist.txt's Jace lines not in the 100: more options, the Lands tab, Game Changers, wincons). The
+  user wants the batch over 500 on purpose: some cards will end up bought as real cards, so the extras are fill-ins.
 - Tokens for Twobert and for Jace, kept apart (both may be out at once). Copies per kind are set by hand in COPIES:
   how many its cards can make at once or over a couple of turns. Emblems are printed (Scryfall has a card for each).
 Every other printing follows buylist_print.py's rules (traditional art, normal border, no Secret Lair or crossover).
@@ -51,7 +52,11 @@ COPIES = {
     },
     'Jace': {
         'Soldier': 5,           # Martial Coup, cast for X of 5 or more; Elspeth makes three
-        'Illusion': 2,          # The Theorist, Jace Beleren makes one every turn
+        'Illusion 1/1': 2,      # The Theorist, Jace Beleren makes one every turn
+        'Illusion 2/2': 2,      # Jace, Cunning Castaway's -2
+        'Treasure': 4,          # Smothering Tithe: one each time an opponent draws and doesn't pay
+        'Kor Ally': 2,          # Oath of Gideon makes two
+        'Insect': 2,            # Overlord of the Mistmoors makes two
         'Kobolds of Kher Keep': 2, 'Cadet': 2, 'Wizard': 2, 'Copy': 2, 'Map': 2,
     },
 }
@@ -100,6 +105,18 @@ def twobert():
 def jace():
     d = json.load(open(os.path.join(ROOT, 'theme', 'jace-walkers.json'), encoding='utf-8'))
     return [(c['n'], c.get('q', 1)) for c in d['avg'] if c['n'] not in BASIC_NAMES]
+
+
+def jace_extra(hundred):
+    """The Jace picks on buylist.txt outside the 100, in list order."""
+    out = []
+    for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
+        p = [x.strip() for x in line.split('|')]
+        if len(p) >= 6 and p[4] == 'Jace planeswalkers' and p[5].startswith('to get'):
+            n = re.sub(r'\s*\((not )?Commander-legal\)$', '', p[1])
+            if n not in hundred and n not in out:
+                out.append(n)
+    return out
 
 
 TOK_CACHE = (BP.CACHE + '.tokens') if BP.CACHE else None
@@ -185,12 +202,15 @@ def main():
 
     # Jace, no basics
     jc = jace()
-    jcard = by_name([n for n, _ in jc])
+    jx = jace_extra({n for n, _ in jc} | set(BASIC_NAMES))
+    jcard = by_name([n for n, _ in jc] + jx)
     md += ['', '## Jace planeswalkers, the 100 without basic lands: %d cards' % sum(q for _, q in jc), '']
     md += ['- %d %s' % (q, put(BP.pick(jcard(n), False), q)) for n, q in jc]
+    md += ['', '## Jace extra picks outside the 100 (fill-ins): %d cards' % len(jx), '']
+    md += ['- 1 %s' % put(BP.pick(jcard(n), False), 1) for n in jx]
 
     # Tokens
-    for group, names, look in (('Twobert', tb, card), ('Jace', [n for n, _ in jc], jcard)):
+    for group, names, look in (('Twobert', tb, card), ('Jace', [n for n, _ in jc] + jx, jcard)):
         prints, makers = tokens(group, [look(n) for n in names])
         kinds = list(prints)
         rows = []
@@ -217,8 +237,8 @@ def main():
             'Built by `python tools/proxy_batch.py` (Dec 3, 2026). **%d cards** in all, %d lines in `proxy-batch.txt` '
             '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own '
             'basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.' % (total, len(out)), '',
-            'Left out (print them too if wanted): the Twobert maybeboard (30 cards, the designer\'s bonus sheet) and the '
-            '31 Jace picks outside the 100 (in `buylist.txt`).', '']
+            'Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks are fill-ins. '
+            'Left out: the Twobert maybeboard (30 cards, the designer\'s bonus sheet).', '']
     with open(os.path.join(ROOT, 'proxy-batch.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(head + md) + '\n')
     print(total, 'cards,', len(out), 'lines')

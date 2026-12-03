@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **483 cards** in all, 339 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **525 cards** in all, 369 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
 
-Left out (print them too if wanted): the Twobert maybeboard (30 cards, the designer's bonus sheet) and the 31 Jace picks outside the 100 (in `buylist.txt`).
+Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks are fill-ins. Left out: the Twobert maybeboard (30 cards, the designer's bonus sheet).
 
 ## Original Recipe Twobert: 180 cards
 
@@ -318,6 +318,40 @@ Left out (print them too if wanted): the Twobert maybeboard (30 cards, the desig
 - 1 Restless Anchorage (FRC) 81
 - 1 Kher Keep (FRC) 75
 
+## Jace extra picks outside the 100 (fill-ins): 31 cards
+
+- 1 Archfiend of Despair (FRC) 46
+- 1 Archon of Cruelty (FRC) 47
+- 1 Blood Crypt (ECL) 262
+- 1 Bloodstained Mire (MH3) 216
+- 1 Comeuppance (MKC) 58
+- 1 Contaminated Landscape (FRC) 68
+- 1 Flooded Strand (MH3) 220
+- 1 Godless Shrine (EOE) 254
+- 1 Hallowed Fountain (ECL) 265
+- 1 Ichormoon Gauntlet (ONE) 56
+- 1 Jace Reawakened (OTJ) 271
+- 1 Jace, Cunning Castaway (XLN) 60
+- 1 Jace, Wielder of Mysteries (WAR) 54★
+- 1 Oath of Gideon (CMM) 830
+- 1 Overlord of the Mistmoors (FRC) 29
+- 1 Path of Ancestry (FRC) 77
+- 1 Perilous Landscape (FRC) 78
+- 1 Polluted Delta (MH3) 224
+- 1 Radiant Summit (FRC) 80
+- 1 Restless Spire (FRC) 82
+- 1 Rewrite Regrets (FRA) 62
+- 1 Rhystic Study (J22) 114
+- 1 Sacred Foundry (EOE) 256
+- 1 Scalding Tarn (MH2) 254
+- 1 Smothering Tithe (CMM) 57
+- 1 Steam Vents (ECL) 267
+- 1 Teferi's Talent (MOC) 74
+- 1 Tekuthal, Inquiry Dominus (EOC) 78
+- 1 Tomik, Orzhov Lawmage (FRA) 206
+- 1 Watery Grave (EOE) 261
+- 1 Way of the Necromancer (FRA) 239
+
 ## Twobert tokens: 59 tokens, 35 kinds
 
 - 4 Insect (TDSC) 12 · from Hornet Queen
@@ -356,18 +390,23 @@ Left out (print them too if wanted): the Twobert maybeboard (30 cards, the desig
 - 1 Spirit (TRNA) 10 · from Tithe Taker
 - 1 Teferi, Hero of Dominaria Emblem (TDOM) 16 · from Teferi, Hero of Dominaria
 
-## Jace tokens: 23 tokens, 13 kinds
+## Jace tokens: 34 tokens, 18 kinds
 
 - 5 Soldier (TFRC) 3 · from Elspeth, Sun's Champion, Martial Coup
+- 4 Treasure (TCMM) 48 · from Smothering Tithe
 - 2 Cadet (TFRA) 1 · from Way of the Healer, Ajani Unrelenting
 - 2 Copy (TCMM) 55 · from Jace, Mirror Mage
 - 2 Illusion (TFRA) 4 · from The Theorist, Jace Beleren
+- 2 Illusion (TXLN) 2 · from Jace, Cunning Castaway
+- 2 Insect (TFRC) 2 · from Overlord of the Mistmoors
 - 2 Kobolds of Kher Keep (TFRC) 10 · from Kher Keep
+- 2 Kor Ally (TCMM) 64 · from Oath of Gideon
 - 2 Map (TFRC) 14 · from Restless Anchorage
 - 2 Wizard (TCMM) 71 · from Commodore Guff
 - 1 Beast (TFRA) 8 · from Way of the Deathbringer
 - 1 Elspeth, Sun's Champion Emblem (TCMM) 80 · from Elspeth, Sun's Champion
 - 1 Incubator // Phyrexian (TFRC) 13 · from Sunfall
-- 1 Jace (TFRA) 5 · from Jace, Reality Sculptor, Jace's Machinations, Protege's Awakening, Vraska's Final Mercy, Way of the Mind Sculptor, Way of the Cryomancer, Way of the Mentor, Way of the Healer, Way of the Deathbringer, Way of the Warlord, Way of the Pyromancer, Mindseeker Oculus, Theorist's Proxy, Sanctum Lurker, Fatehold Charm, Countersculpt, Overwrite the Multiverse, Theorist's Sanctum
+- 1 Jace (TFRA) 5 · from Jace, Reality Sculptor, Jace's Machinations, Protege's Awakening, Vraska's Final Mercy, Way of the Mind Sculptor, Way of the Cryomancer, Way of the Mentor, Way of the Healer, Way of the Deathbringer, Way of the Warlord, Way of the Pyromancer, Mindseeker Oculus, Theorist's Proxy, Sanctum Lurker, Fatehold Charm, Countersculpt, Overwrite the Multiverse, Theorist's Sanctum, Rewrite Regrets, Way of the Necromancer
 - 1 Jace, Telepath Unbound Emblem (TORI) 12 · from Jace, Vryn's Prodigy // Jace, Telepath Unbound
 - 1 Jace, Unraveler of Secrets Emblem (TINR) 25 · from Jace, Unraveler of Secrets
+- 1 Teferi's Talent Emblem (TMOC) 44 · from Teferi's Talent

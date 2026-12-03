@@ -101,8 +101,9 @@ multi-page print layout must line up front to back:
   group, token copies with makers). Groups: Original Recipe Twobert's 180 (no maybeboard) plus a basic land station
   (`BASICS`, 10 of each), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
   Beta last; the box's retro-frame SLD printing where no old frame exists; four old Island arts), the Jace planeswalkers 100
-  **without basic lands** (the user's ask), and each group's tokens (copies set by hand in `COPIES`; emblems printed).
-  483 cards as built. The Jace extra picks and the Twobert maybeboard are left out (listed in the .md).
+  **without basic lands** (the user's ask) plus the 31 Jace extra picks outside the 100 (`buylist.txt`'s Jace lines), and
+  each group's tokens (copies set by hand in `COPIES`; emblems printed). **Over 500 on purpose** (the user: some cards will
+  end up bought as real cards, so fill-ins are needed): 525 cards as built. The Twobert maybeboard (30) is left out.
 
 ## Deploying
 
