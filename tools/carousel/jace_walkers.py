@@ -3,7 +3,7 @@ bottom card of each opponent's library once Jaces you control hold 25 or more lo
 (theme/review.html). The user's ask, Dec 3, 2026: "first tab is the 100 cards you're recommending, next tab is 15 more
 cards to pick from, then PW, then GC, Tutor, Wincon, etc as normal".
 
-It's an average-deck entry like Sheoldred (theme_avg.py): 'avg' holds the 100 (keys v:), 'more' the 15 options (o:), and
+It's an average-deck entry like Sheoldred (theme_avg.py): 'avg' holds the 100 (keys v:), 'more' the options (o:, 15, then 3 creatures the user asked for), and
 theme_avg.extras() adds the PWs, Tutors, GCs and Wincons tabs against the 100. 'rec' tells the page these are Claude's
 picks, not EDHREC's average deck. Each card's role is its group on the page; its why line shows in the zoom.
 
@@ -153,6 +153,10 @@ MORE = [
     ('Plan for All Outcomes', 'Empower', 'From the box: empowers 1 on your first noncreature spell each turn.'),
     ('Aminatou, the Fateshifter', 'Planeswalkers', 'Card selection, and its −1 blinks a walker back at full loyalty.'),
     ('Worzel, the Protector', 'Planeswalkers', 'Finds a planeswalker in the top six, and its Cats add loyalty to every walker.'),
+    # Added Dec 3, 2026 at the user's ask (worried about too few creatures): two big bodies from the box and a walker guard.
+    ('Overlord of the Mistmoors', 'Creatures', 'From the box: two 2/1 flying blockers when it enters, and a 6/6 later.'),
+    ('Archon of Cruelty', 'Creatures', 'From the box: whenever it enters or attacks, an opponent sacrifices a creature or planeswalker and you draw.'),
+    ('Tomik, Orzhov Lawmage', 'Creatures', 'Only one creature can attack each of your planeswalkers each combat.'),
 ]
 
 def main():

@@ -1629,6 +1629,45 @@
 "w": "Finds a planeswalker in the top six, and its Cats add loyalty to every walker.",
 "e": 0.041,
 "sy": 0.031
+},
+{
+"n": "Overlord of the Mistmoors",
+"img": "https://cards.scryfall.io/normal/front/1/5/152d9e61-40f4-489a-b94d-af17a3674441.jpg?1789599797",
+"url": "https://scryfall.com/card/frc/29/overlord-of-the-mistmoors",
+"mc": "{5}{W}{W}",
+"usd": 0.26,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"w": "From the box: two 2/1 flying blockers when it enters, and a 6/6 later.",
+"e": 0.209,
+"sy": 0.073
+},
+{
+"n": "Archon of Cruelty",
+"img": "https://cards.scryfall.io/normal/front/9/5/95ff951b-a098-409c-86c8-373b6c9f8331.jpg?1789599818",
+"url": "https://scryfall.com/card/frc/47/archon-of-cruelty",
+"mc": "{6}{B}{B}",
+"usd": 2.17,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"w": "From the box: whenever it enters or attacks, an opponent sacrifices a creature or planeswalker and you draw.",
+"e": 0.25,
+"sy": 0.039
+},
+{
+"n": "Tomik, Orzhov Lawmage",
+"img": "https://cards.scryfall.io/normal/front/7/c/7ca95235-6e54-4ff8-bc2e-6a3d483ff007.jpg?1789729766",
+"url": "https://scryfall.com/card/fra/206/tomik-orzhov-lawmage",
+"mc": "{1}{W}",
+"usd": 0.2,
+"gc": false,
+"legal": true,
+"job": "Creatures",
+"w": "Only one creature can attack each of your planeswalkers each combat.",
+"e": 0.176,
+"sy": 0.15
 }
 ],
 "pws": [
