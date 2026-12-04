@@ -95,6 +95,10 @@ multi-page print layout must line up front to back:
   grouped by kind (one printing each, the one linked most), and each deck's token payoffs that make none (read by hand). The
   Xenagos still-to-buy cards (`xenagos_buy.py`) stay off the master list (the user's call, Dec 3, 2026). Rerun both
   scripts whenever `buylist.txt` changes.
+- **Proxxied** (Dec 4, 2026, the user's ask): `python tools/proxxied_list.py [cutoff]` (after `buylist_print.py`) writes
+  `proxxied-list.txt`, the buy list's proxy half (`buy_or_proxy.py`'s split at $0.50, the Dandân deck as its 80 cards, the Xenagos
+  token faces) as "Nx Name (SET) number" for proxxied.com's Proxy Builder (Decklist → Add Cards → Fetch Cards). It fetches at most
+  1,000 cards a time, so paste it in two halves; its Copy Decklist export confirmed every printing matched (Dec 4: 560 lines, 1,154 copies).
 
 ## Deploying
 
