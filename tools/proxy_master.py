@@ -122,6 +122,9 @@ def custom_notes():
         n = sum(e['copies'] for e in es)  # Monster and Sorcerer: one token, two cards on the sheet
         arts = '; '.join((f"{e['token']}: " if len(es) > 1 else '') + f"art {e['art']} by {e['artist']}, {e['file']}, crop {e['crop']}" for e in es)
         out[k] = f" · custom card ×{n} on tokens-custom.pdf ({', '.join(dict.fromkeys(d for e in es for d in e['decks']))}): {arts}"
+        for e in es:  # a two-sided token's sides get their own lines on tokens-print.txt, each with its own note
+            out[k + (e['token'],)] = (f" · custom card ×{e['copies']} on tokens-custom.pdf ({', '.join(e['decks'])}): "
+                                      f"art {e['art']} by {e['artist']}, {e['file']}, crop {e['crop']}")
     return out
 
 
@@ -244,11 +247,22 @@ def main():
         if m:
             lines[(m.group(2), m.group(3), m.group(4))] = lines.get((m.group(2), m.group(3), m.group(4)), 0) + int(m.group(1))
     have = {k[0] for k in lines}
+    two = {}  # full "Front // Back" name -> its sides, for two-sided cards (split into one line per side at the end)
     def add(c, n):
         k = (c['name'], c['set'].upper(), c['collector_number'])
-        if c['name'] in have:  # same card already on the list: add to its line, keep its printing
-            k = next(x for x in lines if x[0] == c['name'])
+        side = BP.sides(c)
+        if side != [c['name']]:  # two-sided, or an adventure listed by its front
+            two[c['name']] = side
+        if c['name'] in have or side[0] in have:  # same card already on the list: add to its line, keep its printing
+            x = next(x for x in lines if x[0] in (c['name'], side[0]))
+            k = (c['name'], x[1], x[2])
         lines[k] = lines.get(k, 0) + n
+    def split(d):  # each side of a two-sided card is its own proxy: one line per side (the user, Dec 3, 2026)
+        out = OrderedDict()
+        for (name, st, num), n in d.items():
+            for side in two.get(name, [name]):
+                out[(side, st, num)] = out.get((side, st, num), 0) + n
+        return out
     # Lenn's Chatterfang proxies minus the cards in the Squirreled Away box (the user has that precon, Dec 3, 2026).
     more = [(n, True) for n in sisko] + [(n, False) for n in chat if n not in inbox]
     miss = [n for n, _ in more if not card(n)]
@@ -269,14 +283,19 @@ def main():
         if deck.startswith('Xenagos') or i.startswith('emblem:'):
             continue  # its token sheet is already in buylist-print.txt; emblems go on a blank card
         key = tokline.setdefault(kind(t), (t['name'], t['set'].upper(), t['collector_number']))
+        if BP.sides(t) != [t['name']]:
+            two[t['name']] = BP.sides(t)
         label.setdefault(key, short(t))
         lines[key] = lines.get(key, 0) + 1
         ntok += 1
+    lines = split(lines)
+    label = {(side, st, num): lab for (name, st, num), lab in label.items() for side in two.get(name, [name])}
     toks = sorted(((k, lines[k]) for k in label), key=lambda kv: (-kv[1], kv[0][0]))
     custom = custom_notes()
+    note = lambda name, st, num: custom.get((st, num, name), custom.get((st, num), ''))
     open(os.path.join(ROOT, 'tokens-print.txt'), 'w', encoding='utf-8', newline='\n').write(
-        ''.join(f'{n} {name} ({st}) {num} · {label[(name, st, num)]}{custom.get((st, num), "")}\n' for (name, st, num), n in toks))
-    lost = [k for k in custom if not any((st, num) == k for (_, st, num), _ in toks)]
+        ''.join(f'{n} {name} ({st}) {num} · {label[(name, st, num)]}{note(name, st, num)}\n' for (name, st, num), n in toks))
+    lost = [k for k in custom if len(k) == 2 and not any((st, num) == k for (_, st, num), _ in toks)]
     if lost:
         print('Custom tokens not on the master list:', lost)
     out = sorted(lines.items(), key=lambda kv: -kv[1])

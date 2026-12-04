@@ -74,12 +74,30 @@ def prints(card):
         url = page.get('next_page')
     keep = ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at', 'promo', 'full_art',
             'border_color', 'frame_effects', 'finishes', 'oversized', 'security_stamp', 'frame', 'highres_image', 'promo_types',
-            'layout', 'legalities')
+            'layout', 'legalities', 'illustration_id')
     out = [{k: p[k] for k in keep if k in p} for p in out if 'paper' in p.get('games', [])]
     if CACHE:
         _cache[card['oracle_id']] = out
         json.dump(_cache, open(CACHE, 'w', encoding='utf-8'))
     return out
+
+
+# Cards with two physical sides. On every print and mass-entry list (the user, Dec 3, 2026) such a card never
+# shows as "Front // Back": each side is printed as the front of its own proxy, so each side gets its own line
+# under its own name, same set and number. Adventure-style cards (adventure, omen, prepare) are one card listed by
+# the front name only, as TCGplayer lists them (the user, Dec 3, 2026). Split cards and Rooms keep "A // B".
+TWO_SIDED = {'transform', 'modal_dfc', 'double_faced_token', 'reversible_card', 'art_series'}
+FRONT_ONLY = {'adventure', 'prepare', 'omen'}
+
+
+def sides(p):
+    """The names to list for this printing: one per side for a two-sided card, the front for an adventure, else its name."""
+    if ' // ' in p['name']:
+        if p.get('layout') in TWO_SIDED:
+            return p['name'].split(' // ')
+        if p.get('layout') in FRONT_ONLY:
+            return [p['name'].split(' // ')[0]]
+    return [p['name']]
 
 
 def traditional(p):
@@ -126,8 +144,9 @@ def main():
     # Fixed printings in one batch; the rest by name, then their printings one card at a time.
     lines, illegal = OrderedDict(), set()
     def add(card, n):
-        key = (card['name'], card['set'].upper(), card['collector_number'])
-        lines[key] = lines.get(key, 0) + n
+        for side in sides(card):
+            key = (side, card['set'].upper(), card['collector_number'])
+            lines[key] = lines.get(key, 0) + n
         if card['layout'] not in ('token', 'emblem', 'double_faced_token') and \
                 card.get('legalities', {}).get('commander') != 'legal':
             illegal.add(card['name'])

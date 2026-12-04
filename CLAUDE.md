@@ -84,6 +84,14 @@ multi-page print layout must line up front to back:
   printing for every card on the decks-and-singles buy list (a printing named in `buylist.txt` wins: the sell-list
   cards keep the printings that were sold, the user's call, Dec 2, 2026), the Dandân deck and the Xenagos tokens: pull proxy
   art from it, and rerun it after `buylist.txt` changes.
+- **Two-sided cards** (the user's rule, Dec 3, 2026, "forever more in all instances"): in any mass-entry list (the
+  "N Name (SET) number" lists, a names-only list pasted in chat, a Moxfield or TCGplayer import) a card with two
+  physical sides (transform, modal DFC, double-faced token: "Incubator // Phyrexian") never shows " // " and its back
+  name. On a proxy print list each side is the front of its own card: one line per side under that side's name, same
+  set and number, so the card counts twice. `buylist_print.sides()` does it for `buylist-print.txt`,
+  `proxy-master.txt`, `tokens-print.txt` and `proxy-batch.txt`; any new list must use it. Adventures (and the
+  prepare and omen cards built the same way) are one card listed by the front name only ("Bonecrusher Giant"; the
+  user, Dec 3, 2026). Split cards and Rooms keep "A // B", as TCGplayer lists them.
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 - **Master proxy list and token map** (Dec 3, 2026, the user's ask): `python tools/proxy_master.py` (after `buylist_print.py`) writes
   `proxy-master.txt`, the one list for the proxy printer: `buylist-print.txt` plus the Sisko proxy sheet (`sisko_proxies.py`'s `CARDS`,
@@ -99,6 +107,16 @@ multi-page print layout must line up front to back:
   `proxxied-list.txt`, the buy list's proxy half (`buy_or_proxy.py`'s split at $0.50, the Dandân deck as its 80 cards, the Xenagos
   token faces) as "Nx Name (SET) number" for proxxied.com's Proxy Builder (Decklist → Add Cards → Fetch Cards). It fetches at most
   1,000 cards a time, so paste it in two halves; its Copy Decklist export confirmed every printing matched (Dec 4: 560 lines, 1,154 copies).
+
+- **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
+  case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
+  group, token copies with makers). Groups: Original Recipe Twobert's 180 plus a basic land station
+  (`BASICS`, 10 of each), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
+  Beta last; the box's retro-frame SLD printing where no old frame exists; four old Island arts), the Jace planeswalkers 100
+  **without basic lands** (the user's ask) plus the 31 Jace extra picks outside the 100 (`buylist.txt`'s Jace lines), the
+  Twobert maybeboard (30, added Dec 3, 2026 at the user's ask), and each group's tokens (copies set by hand in `COPIES`;
+  emblems printed). **Over 500 on purpose** (the user: some cards will end up bought as real cards, so fill-ins are
+  needed): 564 cards as built (two-sided cards counted once per side). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
 
 ## Deploying
 
