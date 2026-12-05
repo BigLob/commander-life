@@ -18,7 +18,8 @@ Groups:
 - Jace planeswalkers, the 100 (theme/jace-walkers.json) without its basic lands (the user's ask), and the extra picks
   outside the 100 (buylist.txt's Jace lines not in the 100: more options, the Lands tab, Game Changers, wincons). The
   user wants the batch over 500 on purpose: some cards will end up bought as real cards, so the extras are fill-ins.
-- Tokens for Twobert and for Jace, kept apart (both may be out at once). Copies per kind are set by hand in COPIES:
+- Tokens for Twobert and for Jace, kept apart (both may be out at once). Set aside since Dec 5, 2026 (the user: tokens
+  don't go on the proxy print list): proxy-batch.md still lists them, proxy-batch.txt doesn't. Copies per kind are set by hand in COPIES:
   how many its cards can make at once or over a couple of turns. Emblems are printed (Scryfall has a card for each).
 Every other printing follows buylist_print.py's rules (traditional art, normal border, no Secret Lair or crossover).
 """
@@ -167,10 +168,14 @@ def main():
     paste = OrderedDict()   # (name, SET, number) -> copies
     md = []
 
-    def put(p, n):  # a two-sided card is two proxies, one line per side (buylist_print.sides)
-        keys = [(side, p['set'].upper(), p['collector_number']) for side in BP.sides(p)]
+    picks = BP.art_picks.load()
+
+    def put(p, n, printed=True):  # a two-sided card is two proxies, one line per side (buylist_print.sides)
+        sn = picks.get((p['set'].upper(), p['collector_number']), (p['set'].upper(), p['collector_number']))  # art picker swap
+        keys = [(side,) + sn for side in BP.sides(p)]
         for key in keys:
-            paste[key] = paste.get(key, 0) + n
+            if printed:  # tokens are set aside (the user, Dec 5, 2026): listed in the .md, never in proxy-batch.txt
+                paste[key] = paste.get(key, 0) + n
         return ' + '.join('%s (%s) %s' % k for k in keys)
 
     # Twobert and its land station
@@ -225,12 +230,13 @@ def main():
             for t in prints[k]:
                 ids[t['id']] += 1
             best = max(prints[k], key=lambda t: ids[t['id']])   # the printing linked most
-            rows.append((n, lab, put(best, n), makers[k]))
+            rows.append((n, lab, put(best, n, printed=False), makers[k]))
         rows.sort(key=lambda r: (-r[0], r[1]))
         unused = set(COPIES[group]) - {r[1] for r in rows}
         if unused:
             raise SystemExit('COPIES names no token here (%s): %s; kinds: %s' % (group, ', '.join(sorted(unused)), [r[1] for r in rows]))
-        md += ['', '## %s tokens: %d tokens, %d kinds' % (group, sum(r[0] for r in rows), len(rows)), '']
+        md += ['', '## Set aside, not printed: %s tokens: %d tokens, %d kinds' % (group, sum(r[0] for r in rows), len(rows)), '',
+               'Tokens stay off the proxy print list (the user, Dec 5, 2026); kept here so the counts are ready when they\'re made.', '']
         md += ['- %d %s · from %s' % (n, p, ', '.join(m)) for n, lab, p, m in rows]
 
     total = sum(paste.values())
@@ -240,7 +246,8 @@ def main():
     head = ['# Proxy batch: cards that only play with each other', '',
             'Built by `python tools/proxy_batch.py` (Dec 3, 2026). **%d cards** in all, %d lines in `proxy-batch.txt` '
             '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own '
-            'basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.' % (total, len(out)), '',
+            'basics, the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, '
+            'listed at the end but not in the paste-in list (the user, Dec 5, 2026).' % (total, len(out)), '',
             'Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the '
             'Twobert maybeboard are fill-ins.', '']
     with open(os.path.join(ROOT, 'proxy-batch.md'), 'w', encoding='utf-8', newline='\n') as f:

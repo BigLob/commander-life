@@ -10,14 +10,17 @@ How each printing is picked (the user's rules, Dec 2, 2026):
 - Everything else takes traditional art: a normal black- or white-bordered printing, no borderless,
   showcase, extended-art, full-art, etched, Secret Lair, promo or Universes Beyond crossover versions,
   modern frame first, newest first (best scans). Foil doesn't matter: the printer can't do foil.
-- The Secret Lair Dandân deck is listed card by card at its own SLD printings (DANDAN below), and the
-  Xenagos tokens at the printings xenagos-tokens.pdf uses (TOKENS, Scryfall ids).
-Lines marked got/bought/have/done are skipped. Run from the repo root:  python tools/buylist_print.py
+- The Secret Lair Dandân deck is listed card by card at its own SLD printings (DANDAN below).
+- A printing swapped on the art picker (art.html, art-picks.json from tools/art_picks.py) replaces the default.
+Tokens stay off the print lists (the user, Dec 5, 2026): the Xenagos token lines are set aside, and TOKENS below is
+only kept for proxy_master.py's tokens-print.txt. Lines marked got/bought/have/done/cut/set aside are skipped. Run from the repo root:  python tools/buylist_print.py
 """
-import json, os, re, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from collections import OrderedDict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import art_picks
 UA = {'User-Agent': 'commander-life-buylist/1.0', 'Accept': 'application/json'}
 
 # Wizards' decklist for Secret Lair Dandân Deck (Mar 15, 2026), all SLD: (name, copies, collector number).
@@ -28,7 +31,7 @@ DANDAN = [('Dandân', 5, '2138'), ('Dandân', 5, '2139')] + [('Island', 5, n) fo
         'Mental Note', 'Metamorphose', 'Predict', 'Telling Time', 'Unsubstantiate', 'Halimar Depths',
         'Haunted Fengraf', 'Lonely Sandbar', 'Remote Isle', 'The Surgical Bay', 'Svyelunite Temple'), 2148)]
 
-# The faces on xenagos-tokens.pdf (Scryfall ids, from IMG in tools/carousel/xenagos_tokens.py), with copies.
+# The faces on xenagos-tokens.pdf (not printed with the proxies since Dec 5, 2026: tokens are set aside) (Scryfall ids, from IMG in tools/carousel/xenagos_tokens.py), with copies.
 TOKENS = [('45364163-62b7-4641-b2c9-c2e46d61335c', 5), ('3db07715-d315-4361-8af5-ce68d20e6c08', 4),
           ('2853ba8b-650e-49e3-ab12-86b76e02743b', 1), ('8292126c-a7b4-40d3-8a08-f15dd871207d', 4),
           ('b68e816f-f9ac-435b-ad0b-ceedbe72447a', 1), ('a6ee0db9-ac89-4ab6-ac2e-8a7527d9ecbd', 1),
@@ -74,8 +77,11 @@ def prints(card):
         url = page.get('next_page')
     keep = ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at', 'promo', 'full_art',
             'border_color', 'frame_effects', 'finishes', 'oversized', 'security_stamp', 'frame', 'highres_image', 'promo_types',
-            'layout', 'legalities', 'illustration_id')
+            'layout', 'legalities', 'illustration_id', 'id', 'card_faces', 'lang')
     out = [{k: p[k] for k in keep if k in p} for p in out if 'paper' in p.get('games', [])]
+    for p in out:  # only whether each face has its own image (two-sided cards): the art picker builds image links from it
+        if 'card_faces' in p:
+            p['card_faces'] = [{'image': 'image_uris' in f} for f in p['card_faces']]
     if CACHE:
         _cache[card['oracle_id']] = out
         json.dump(_cache, open(CACHE, 'w', encoding='utf-8'))
@@ -129,7 +135,7 @@ def main():
     want = []  # (name, copies, (set, number) or None, trek)
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done)\b', p[5], re.I):
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside)\b', p[5], re.I):
             continue
         if 'Dandân Deck' in p[1] or 'token' in p[5]:
             continue  # listed from DANDAN and TOKENS
@@ -171,10 +177,7 @@ def main():
             cards[c['name'].split(' // ')[0].lower()] = c
     for name, n, _, trek in loose:
         add(pick(cards[name.split(' // ')[0].lower()], trek), n)
-    for sid, n in TOKENS:
-        add(get('https://api.scryfall.com/cards/' + sid), n)
-
-    out = sorted(lines.items(), key=lambda kv: -kv[1])  # stable: same count keeps buylist.txt order
+    out = sorted(art_picks.remap(lines).items(), key=lambda kv: -kv[1])  # stable: same count keeps buylist.txt order
     with open(os.path.join(ROOT, 'buylist-print.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     print(len(out), 'lines,', sum(lines.values()), 'copies')

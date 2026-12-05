@@ -14,12 +14,12 @@
    under "Care about tokens but make none" (all read by hand: doublers, anthems, payoffs). An emblem Scryfall links
    no token for gets a line saying to write it on a blank card.
 2. proxy-master.txt: one paste-in list for the proxy printer, "N Name (SET) number", most copies first: buylist-print.txt
-   (the decks-and-singles buy list with its printings, the Dandân deck and the Xenagos token sheet), the Sisko proxies
-   (Star Trek printing where one exists), Lenn's Chatterfang proxies (traditional art), and one copy of each token per
-   deck that needs it (the Xenagos deck's tokens are already in buylist-print.txt as its token sheet). Printings are
-   picked by buylist_print.py's rules; a token takes the printing Scryfall links from the card. Lenn's Chatterfang
-   proxies that are in the Squirreled Away box are left off (the user has the precon, Dec 3, 2026).
-3. tokens-print.txt: just the tokens from the master list, one line per kind, most copies first, each with a short
+   (the decks-and-singles buy list with its printings and the Dandân deck), the Sisko proxies (Star Trek printing where
+   one exists) and Lenn's Chatterfang proxies (traditional art). Printings are picked by buylist_print.py's rules, then
+   any swap from the art picker (art_picks.py). Lenn's Chatterfang proxies that are in the Squirreled Away box are left
+   off (the user has the precon, Dec 3, 2026). **No tokens** (the user, Dec 5, 2026): they're set aside in tokens-print.txt.
+3. tokens-print.txt: the tokens, set aside from the print list (Dec 5, 2026): the Xenagos sheet's faces and one copy of
+   each token per deck that needs it, a token taking the printing Scryfall links from the card, one line per kind, most copies first, each with a short
    description after a dot, since two tokens can share a name (two 4/4 Angels, two 2/2 Zombies). A token that's on the
    custom full-color sheet (tokens-custom.pdf, tools/carousel/tokens_custom.py) gets a second dot: how many copies are
    custom cards and the art each uses (source card, artist, file in tokens-art/, crop), read from tokens-art/custom-art.json,
@@ -55,7 +55,7 @@ def gather():
     for f in ('buylist.txt', 'buylist-real.txt'):
         for line in rd(f).splitlines():
             p = [x.strip() for x in line.split('|')]
-            if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done)\b', p[5], re.I):
+            if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside)\b', p[5], re.I):
                 continue
             if 'token' in p[5] or 'Dandân Deck' in p[1]:
                 continue  # the Xenagos token faces themselves; the Dandân deck is listed card by card below
@@ -277,24 +277,29 @@ def main():
         add(BP.pick(card(n), trek), 1)
     # Tokens merge by kind, not by name (a 4/4 flying Angel isn't a 4/4 flying vigilance Angel): the Xenagos sheet's
     # faces (buylist_print.TOKENS, already in buylist-print.txt) first, then one per deck that needs each kind.
-    tokline, label = {}, {}
+    tokline, label, tlines = {}, {}, OrderedDict()
+    xcopies = dict(BP.TOKENS)
     for t in BP.get('https://api.scryfall.com/cards/collection', {'identifiers': [{'id': x} for x, _ in BP.TOKENS]})['data']:
         key = (t['name'], t['set'].upper(), t['collector_number'])
         tokline[kind(t)] = key
         label[key] = short(t)
+        tlines[key] = tlines.get(key, 0) + xcopies[t['id']]
+        if BP.sides(t) != [t['name']]:
+            two[t['name']] = BP.sides(t)
     ntok = 0
     for (deck, i), t in need.items():
         if deck.startswith('Xenagos') or i.startswith('emblem:'):
-            continue  # its token sheet is already in buylist-print.txt; emblems go on a blank card
+            continue  # its token sheet is counted above (BP.TOKENS); emblems go on a blank card
         key = tokline.setdefault(kind(t), (t['name'], t['set'].upper(), t['collector_number']))
         if BP.sides(t) != [t['name']]:
             two[t['name']] = BP.sides(t)
         label.setdefault(key, short(t))
-        lines[key] = lines.get(key, 0) + 1
+        tlines[key] = tlines.get(key, 0) + 1
         ntok += 1
-    lines = split(lines)
+    lines = split(BP.art_picks.remap(lines))
+    tlines = split(tlines)
     label = {(side, st, num): lab for (name, st, num), lab in label.items() for side in two.get(name, [name])}
-    toks = sorted(((k, lines[k]) for k in label), key=lambda kv: (-kv[1], kv[0][0]))
+    toks = sorted(((k, tlines[k]) for k in label if k in tlines), key=lambda kv: (-kv[1], kv[0][0]))
     custom = custom_notes()
     note = lambda name, st, num: custom.get((st, num, name), custom.get((st, num), ''))
     open(os.path.join(ROOT, 'tokens-print.txt'), 'w', encoding='utf-8', newline='\n').write(
@@ -306,7 +311,7 @@ def main():
     open(os.path.join(ROOT, 'proxy-master.txt'), 'w', encoding='utf-8', newline='\n').write(
         ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     print(f'{total_cards} token-making cards in {sum(1 for D in decks.values() if D["cards"])} decks, {len(allt)} distinct tokens; '
-          f'master list {len(out)} lines, {sum(lines.values())} copies ({ntok} token copies); '
+          f'master list {len(out)} lines, {sum(lines.values())} copies; tokens set aside: {len(toks)} lines, {sum(n for _, n in toks)} copies; '
           f'Chatterfang proxies in the box: {len(inbox)} of {len(chat)}: {inbox}')
 
 

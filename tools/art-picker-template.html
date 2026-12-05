@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art picker</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
+<style>
+/* Art picker (the user's ask, Dec 5, 2026): QC the art of every card on the proxy print lists before printing.
+   Every card shows at the printing the rules picked (traditional art, Star Trek printings for Trek decks, old-school
+   for the batch's Dandân deck). Scroll the grid and tap only what looks wrong: anything left alone is approved.
+   A tapped card shows each of its arts; tapping one picks it, and a card can be flagged (bad scan, wants custom art).
+   Picks go to the shared table, tables/t7q2xm4k-art/<default "SET number">: {p: picked "SET number", f: flag, at},
+   through a queue kept on the phone, so taps made offline are sent later. tools/art_picks.py reads them and the list
+   builders swap them in. Built by tools/art_picker.py from tools/art-picker-template.html; don't edit art-picker.html. */
+:root{--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--no:#ff8a80;--ok:#7bd88f;
+--f:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--no:#b3261e;--ok:#2e7d32;color-scheme:light}}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);line-height:1.35;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.page{max-width:1100px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 90px max(12px,env(safe-area-inset-left,0px))}
+h1{font-size:1.3rem;margin:0 0 2px}
+.sub{font-size:.8rem;color:var(--muted);margin:0 0 6px;text-wrap:pretty}
+.sync{font-family:var(--mono);font-size:.66rem;color:var(--ok);min-height:1em;margin:0 0 8px}
+.sync.off{color:var(--no)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.bar select,.bar input{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
+.bar select{flex:1 1 180px;max-width:100%}
+.bar input{flex:1 1 140px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.82rem;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#14161a;font-weight:600}
+.count{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.t{position:relative;display:block;padding:0;border:0;background:none;text-align:left;min-width:0}
+.t img{display:block;width:100%;aspect-ratio:488/680;border-radius:5%/3.6%;background:var(--surface);object-fit:cover}
+.t .cap{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.t .arts{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.72);color:#fff;font:600 .64rem/1 var(--mono);padding:3px 5px;border-radius:999px}
+.t .fl{position:absolute;right:4px;top:4px;background:var(--no);color:#14161a;font:700 .62rem/1 var(--f);padding:3px 6px;border-radius:999px}
+.t.chg img{outline:3px solid var(--accent);outline-offset:1px}
+.t.chg .cap{color:var(--accent);font-weight:600}
+.g-head{grid-column:1/-1;font-weight:600;font-size:.92rem;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:3px}
+.foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom)) ;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+.foot .btn{flex:none}
+.foot .sum{font-family:var(--mono);font-size:.72rem;color:var(--muted);min-width:0}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;text-decoration:none;color:var(--fg);font-size:.9rem}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#14161a}
+/* The card sheet: one card, its arts below. Controls at the bottom left (the user is left-handed). */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+.sh-in{flex:1;overflow-y:auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));max-width:900px;margin:0 auto;width:100%;box-sizing:border-box}
+.nl{display:flex;align-items:center;gap:8px}
+.nl b{font-size:1.1rem;flex:1;min-width:0}
+.rt{display:flex;align-items:center;gap:8px;flex:none;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.mc{display:flex;gap:1px;align-items:center;height:1.25em;flex:none}.mc img{width:1em;height:1em;display:block}.mc b{font-weight:400;color:var(--muted);margin:0 2px;font-size:.8em}
+.meta{font-size:.8rem;color:var(--muted);margin:3px 0 8px}
+.red{display:inline-block;background:var(--no);color:#14161a;font-weight:700;font-size:.7rem;padding:2px 7px;border-radius:999px;margin-left:4px}
+.big{display:flex;gap:8px;justify-content:center}
+.big img{width:min(78vw,340px);max-height:56vh;aspect-ratio:488/680;object-fit:contain;border-radius:4.5%/3.3%;background:var(--surface)}
+.big img + img{width:min(38vw,170px)}
+.cur{text-align:center;font-size:.82rem;margin:6px 0 4px}
+.cur .who{font-weight:600;color:var(--accent)}
+.flags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0 4px;font-size:.82rem}
+.flags .chip[aria-pressed="true"]{background:var(--no);border-color:var(--no)}
+h3{font-size:.95rem;margin:14px 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px;align-items:center}
+.alts{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.a{padding:0;border:0;background:none;text-align:left;min-width:0}
+.a img{display:block;width:100%;aspect-ratio:488/680;border-radius:5%/3.6%;background:var(--surface)}
+.a.on img{outline:3px solid var(--accent);outline-offset:1px}
+.a .lb{display:block;font-size:.68rem;color:var(--muted);margin-top:3px;line-height:1.25}
+.a .lb i{font-style:normal;color:var(--fg)}
+.a.on .lb{color:var(--accent)}
+.sh-bar{display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.sh-bar .pos{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-left:auto}
+.help{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.help summary{cursor:pointer;color:var(--fg);font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Art picker</h1>
+  <p class="sub" id="sub"></p>
+  <p class="sync" id="sync"></p>
+  <details class="help"><summary>How it works</summary>
+    <p>Every card on the proxy print lists, at the art the rules picked: normal-bordered traditional art, the Star Trek printing for a Trek deck, old-school frames for the batch's Dandân deck. Tokens aren't here: they're set aside.</p>
+    <p>Scroll and tap only what looks wrong. Anything you don't touch is approved. A tapped card shows its other arts: tap one to use it, or flag the card. The number in a card's corner is how many arts it has.</p>
+    <p>Your picks save to the shared table as you tap (offline taps send later). When you're done, tell Claude "art picks are in", and every print list gets rebuilt with them.</p>
+  </details>
+  <div class="bar">
+    <select id="grp" aria-label="Deck or list"></select>
+    <input id="q" type="search" placeholder="Search cards" aria-label="Search cards">
+  </div>
+  <div class="bar">
+    <button class="chip" data-f="many" aria-pressed="false">2+ arts</button>
+    <button class="chip" data-f="chg" aria-pressed="false">Changed</button>
+    <button class="chip" data-f="flag" aria-pressed="false">Flagged</button>
+    <button class="chip" data-f="real" aria-pressed="false">Show bought-real cards</button>
+    <button class="chip" data-f="big" aria-pressed="false">Big tiles</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="foot"><a class="btn" id="back" href="links.html">Back</a><span class="sum" id="sum"></span></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sh-in" id="shIn">
+    <div class="nl"><b id="shName"></b><span class="rt" id="shRt"></span></div>
+    <div class="meta" id="shMeta"></div>
+    <div class="big" id="shBig"></div>
+    <div class="cur" id="shCur"></div>
+    <div class="flags">Flag:
+      <button class="chip" data-flag="scan" aria-pressed="false">Bad scan</button>
+      <button class="chip" data-flag="custom" aria-pressed="false">Want custom art</button>
+      <button class="chip" data-flag="other" aria-pressed="false">Other problem</button>
+    </div>
+    <h3><span id="shArts"></span><label><input type="checkbox" id="every"> every printing</label></h3>
+    <div class="alts" id="alts"></div>
+  </div>
+  <div class="sh-bar">
+    <button class="btn gold" id="close">Done</button>
+    <button class="btn" id="prev" aria-label="Previous card">‹</button>
+    <button class="btn" id="next" aria-label="Next card">›</button>
+    <button class="btn" id="reset">Rule pick</button>
+    <span class="pos" id="pos"></span>
+  </div>
+</div>
+
+<script>
+const D=/*DATA*/null;
+/*MANAJS*/
+const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-art';
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAG={n:'normal',o:'old frame',t:'Star Trek',u:'crossover',l:'Secret Lair',b:'borderless',s:'showcase',e:'extended',f:'full art',x:'etched',p:'promo',w:'white border'};
+const img=(id,size,face)=>`https://cards.scryfall.io/${size}/${face||'front'}/${id[0]}/${id[1]}/${id}.jpg`;
+
+// Answers: A[default key] = {p, f}. Firebase keys can't hold . $ # [ ] / so those (and %) are %-escaped.
+let A=store.get('art-cache')||{};
+const enc=k=>k.replace(/[.$#\[\]\/%]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
+function send(key,body){const q=store.get('art-queue')||[];q.push([key,body]);store.set('art-queue',q);
+  const a=A[key]=Object.assign({},A[key]);for(const k in body){if(body[k]===null)delete a[k];else a[k]=body[k]}store.set('art-cache',A);flush()}
+let flushing=null;
+function flush(){if(flushing)return flushing;flushing=(async()=>{
+  for(;;){const q=store.get('art-queue')||[];if(!q.length)break;const [key,body]=q[0];
+    try{const r=await fetch(DB+'/'+encodeURIComponent(enc(key))+'.json',{method:'PATCH',body:JSON.stringify(body)});if(!r.ok)throw 0}catch(e){showSync(false);break}
+    const q2=store.get('art-queue')||[];q2.shift();store.set('art-queue',q2)}
+  if(!(store.get('art-queue')||[]).length)showSync(true)})().finally(()=>{flushing=null});return flushing}
+async function load(){
+  try{const r=await fetch(DB+'.json',{cache:'no-store'});if(!r.ok)throw 0;const o=(await r.json())||{};A={};
+    for(const k in o)A[decodeURIComponent(k)]=o[k]||{};
+    for(const [key,body] of store.get('art-queue')||[]){const a=A[key]=A[key]||{};for(const k in body){if(body[k]===null)delete a[k];else a[k]=body[k]}}
+    store.set('art-cache',A);showSync(true)}catch(e){showSync(false)}
+  render();flush()}
+function showSync(ok){const n=(store.get('art-queue')||[]).length,s=$('sync');
+  s.className='sync'+(ok&&!n?'':' off');s.textContent=ok&&!n?'Saved to the shared table':n?n+' change'+(n>1?'s':'')+' waiting to send (offline)':'Offline: showing this phone\'s copy'}
+addEventListener('online',flush);
+
+// Each card's chosen printing: the picked one, else the rule's (row 0).
+const pickOf=c=>{const p=(A[c.k]||{}).p;if(!p)return 0;const i=c.p.findIndex(r=>r[1]+' '+r[2]===p);return i<0?0:i};
+const nArts=c=>c.p.reduce((m,r)=>Math.max(m,r[5]),0)+1;
+const flagOf=c=>(A[c.k]||{}).f;
+
+const F={many:false,chg:false,flag:false,real:false,big:false};
+let VIEW=[];
+function filtered(){const g=$('grp').value,q=$('q').value.trim().toLowerCase();
+  return D.cards.filter(c=>(F.real||!c.real)&&(!g||c.g.includes(g))&&(!q||c.n.toLowerCase().includes(q))
+    &&(!F.many||nArts(c)>1)&&(!F.chg||pickOf(c)>0)&&(!F.flag||flagOf(c)))}
+function tileHTML(c,i){const r=c.p[pickOf(c)],n=nArts(c),f=flagOf(c);
+  return `<button class="t${pickOf(c)?' chg':''}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
+    +(n>1?`<span class="arts">${n}</span>`:'')+(f?`<span class="fl">!</span>`:'')+`<span class="cap">${esc(c.n.split(' // ')[0])}</span></button>`}
+function render(){VIEW=filtered();const g=$('grp').value;let h='',last=null;
+  VIEW.forEach((c,i)=>{const head=g||c.g[0];if(head!==last&&!g){h+=`<div class="g-head">${esc(head)}</div>`;last=head}h+=tileHTML(c,i)});
+  $('grid').innerHTML=h||'<p class="count">Nothing matches.</p>';$('grid').classList.toggle('big',F.big);
+  $('count').textContent=VIEW.length+' card'+(VIEW.length===1?'':'s')+' shown';summary()}
+function summary(){const all=D.cards.filter(c=>!c.real),chg=D.cards.filter(c=>pickOf(c)>0).length,fl=D.cards.filter(c=>flagOf(c)).length;
+  $('sum').textContent=`${chg} changed · ${fl} flagged`;
+  $('sub').textContent=`${all.length} proxied cards (${all.filter(c=>nArts(c)>1).length} with more than one art), plus ${D.cards.length-all.length} under $${D.cut.toFixed(2)} that are bought real (hidden). Tap only what looks wrong.`}
+function paintTile(i){const el=$('grid').querySelector(`.t[data-i="${i}"]`);if(el)el.outerHTML=tileHTML(VIEW[i],i);summary()}
+
+// Sheet
+let cur=-1;
+function open(i){cur=i;const c=VIEW[i],k=pickOf(c),r=c.p[k];$('sheet').hidden=false;document.body.style.overflow='hidden';
+  $('shName').textContent=c.n;
+  $('shRt').innerHTML=manaCost(c.mc)+(c.usd!=null?'<span>$'+c.usd.toFixed(2)+'</span>':'');
+  const lists=[c.M?'master list ×'+c.M:'',c.B?'batch ×'+c.B:''].filter(Boolean).join(' · ');
+  $('shMeta').innerHTML=esc(c.g.join(' · '))+(lists?' — '+esc(lists):'')+(c.real?' — bought real (under $'+D.cut.toFixed(2)+')':'')
+    +(c.nl?'<span class="red">Not Commander-legal</span>':'');
+  $('shBig').innerHTML=`<img alt="${esc(c.n)}" src="${img(r[0],'large')}">`+(r[6]?`<img alt="Back" src="${img(r[0],'large','back')}">`:'');
+  $('shCur').innerHTML=label(r)+' · '+(k?'<span class="who">your pick</span>':'the rule\'s pick');
+  const f=flagOf(c);document.querySelectorAll('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flag===f));
+  $('reset').disabled=!k;$('pos').textContent=(i+1)+' / '+VIEW.length;alts();$('shIn').scrollTop=0}
+const label=r=>`${r[1]} ${esc(r[2])} · ${r[3]}`+(r[4]?' · '+r[4].split('').map(t=>TAG[t]).join(', '):'');
+function alts(){const c=VIEW[cur],k=pickOf(c),every=$('every').checked;
+  // One tile per art unless "every printing": the chosen printing stands for its art, else the rule's, else the first
+  // (normal-art printings come first, newest first).
+  let rows=c.p.map((r,i)=>i);
+  if(!every){const by=new Map();rows.forEach(i=>{const a=c.p[i][5];if(!by.has(a)||i===k)by.set(a,i)});rows=[...by.values()].sort((x,y)=>c.p[x][5]-c.p[y][5])}
+  const per=a=>c.p.filter(r=>r[5]===a).length;
+  $('shArts').textContent=every?c.p.length+' printings':nArts(c)+' art'+(nArts(c)>1?'s':'');
+  $('alts').innerHTML=rows.map(i=>{const r=c.p[i],m=per(r[5]);
+    return `<button class="a${i===k?' on':''}" data-r="${i}"><img loading="lazy" alt="" src="${img(r[0],'normal')}"><span class="lb"><i>${i===0?'Rule pick':i===k?'Your pick':''}</i>${i===0||i===k?'<br>':''}${label(r)}${!every&&m>1?' · '+m+' printings':''}</span></button>`}).join('')}
+function choose(i){const c=VIEW[cur];if(i===pickOf(c))return;send(c.k,{p:i?c.p[i][1]+' '+c.p[i][2]:null,at:Date.now()});open(cur);paintTile(cur)}
+function close(){$('sheet').hidden=true;document.body.style.overflow='';const el=$('grid').querySelector(`.t[data-i="${cur}"]`);if(el)el.scrollIntoView({block:'nearest'})}
+$('alts').addEventListener('click',e=>{const b=e.target.closest('.a');if(b)choose(+b.dataset.r)});
+$('every').addEventListener('change',alts);
+$('close').onclick=close;
+$('prev').onclick=()=>{if(cur>0)open(cur-1)};
+$('next').onclick=()=>{if(cur<VIEW.length-1)open(cur+1)};
+$('reset').onclick=()=>choose(0);
+document.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{const c=VIEW[cur],f=b.dataset.flag;
+  send(c.k,{f:flagOf(c)===f?null:f,at:Date.now()});open(cur);paintTile(cur)});
+addEventListener('keydown',e=>{if($('sheet').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='ArrowRight')$('next').click()});
+
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.t');if(t)open(+t.dataset.i)});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);render()});
+$('grp').innerHTML='<option value="">All decks and lists</option>'+D.groups.map(g=>`<option>${esc(g)}</option>`).join('');
+$('grp').onchange=render;$('q').oninput=render;
+render();load();
+</script>
+</body>
+</html>

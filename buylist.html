@@ -67,7 +67,7 @@ async function fromLog(file,src){const cube=src==='cubes';
       const st=p[5], m=st.match(/\(([^()]*?),\s*(yes|maybe)\)/), price=p[2].match(/\$([\d.]+)/);
       const pr=p[2].match(/^([A-Z0-9]+) #(\w+) (foil|nonfoil)(?: \(([^)]*)\))?/);   // an exact printing: show it and link to it
       rows.push({pr:pr?[pr[1]+' #'+pr[2],pr[3],pr[4]].filter(Boolean).join(' · '):'',n:p[1].replace(/\s*\([^)]*Commander-legal\)$/,''),deck:p[4],slug:slugOf(p[4]),a:m?m[2][0]:'y',k:m?(m[1]==='card'?'Add':m[1].replace(/\b\w/g,c=>c.toUpperCase())):'',
-        how:p[3],usd:price&&!cube?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done)\b/i.test(st),cube,src})}
+        how:p[3],usd:price&&!cube?+price[1]:null,url:pr?'https://scryfall.com/card/'+pr[1].toLowerCase()+'/'+pr[2]:'https://scryfall.com/search?q='+encodeURIComponent('!"'+p[1].replace(/\s*\(.*$/,'').replace(/ x\d+$/,'')+'"'),q:q?+q[1]:1,nl:/\(not Commander-legal\)$/.test(p[1]),done:/\b(got|bought|have|done|cut|set aside)\b/i.test(st),cube,src})}
   }catch(e){note.push("Couldn't read "+file+".")}}
 // Finalized decks on the shared table: one small read per deck in theme/index.json.
 async function fromTable(){

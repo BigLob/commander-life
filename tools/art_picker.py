@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Build art-picker.html: every card on the proxy print lists, at the printing the rules picked, with every other
+printing of it, so the user can QC the art before printing (the user's ask, Dec 5, 2026).
+
+    python tools/art_picker.py      (BUYLIST_PRINTS_CACHE=<file> reuses buylist_print.py's printings cache)
+
+Reads the print lists as built: proxy-master.txt (the buy list, the Dandân deck, the Sisko and Chatterfang proxies)
+and proxy-batch.md (Twobert with its land station, Dandân at old-school art, Jace). Tokens are not on them (set aside,
+Dec 5, 2026). One tile per default printing: a card the rules print two ways (a Star Trek printing for a Trek deck,
+traditional elsewhere; Dandân's Secret Lair and old-school versions) gets a tile for each. Cards and cuts are settled
+in the other carousels; this page only changes art. Picks and flags go to tables/t7q2xm4k-art (see art_picks.py),
+then `python tools/art_picks.py` and the list builders put them on every list.
+Run it after the list builders whenever buylist.txt or the batch changes."""
+import json, os, re, sys, urllib.parse
+from collections import OrderedDict, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'carousel'))
+import buylist_print as BP
+import art_picks
+import manacost
+from proxy_master import gather
+
+CUT = 0.50  # buy_or_proxy.py's line: a buy-list card under it is bought as a real card, not proxied
+TREK_SETS = {'TRK', 'TRC', 'TTRK', 'TTRC'}
+LINE = re.compile(r'(.+?) \((\w+)\) (\S+)')
+SKIP_TYPES = {'memorabilia', 'token', 'minigame', 'alchemy'}  # gold-bordered, tokens, digital leftovers: never the art
+
+
+def tags(p):
+    t = []
+    if p.get('frame') in ('1993', '1997'):
+        t.append('o')                                   # old frame
+    if 'Star Trek' in p.get('set_name', ''):
+        t.append('t')
+    elif BP.crossover(p):
+        t.append('u')                                   # another Universes Beyond crossover
+    if p['set'] == 'sld':
+        t.append('l')
+    if p.get('border_color') == 'borderless':
+        t.append('b')
+    fe = set(p.get('frame_effects', []))
+    if 'showcase' in fe:
+        t.append('s')
+    if 'extendedart' in fe:
+        t.append('e')
+    if p.get('full_art'):
+        t.append('f')
+    if p.get('finishes') == ['etched'] or 'etched' in fe:
+        t.append('x')
+    if p.get('promo'):
+        t.append('p')
+    if p.get('border_color') == 'white':
+        t.append('w')
+    if BP.traditional(p) and not BP.crossover(p):
+        t.append('n')                                   # fits the "traditional art" rule
+    return ''.join(t)
+
+
+def main():
+    back = art_picks.original()
+    tiles = OrderedDict()   # (SET, number) of the default printing -> info
+
+    def tile(s, num):
+        s, num = back.get((s, num), (s, num))
+        return tiles.setdefault((s, num), {'names': [], 'M': 0, 'B': 0, 'groups': []})
+
+    for line in open(os.path.join(ROOT, 'proxy-master.txt'), encoding='utf-8'):
+        m = re.match(r'(\d+) (.+) \((\w+)\) (\S+)$', line.strip())
+        if m:
+            t = tile(m.group(3), m.group(4))
+            t['names'].append(m.group(2))
+            t['M'] = max(t['M'], int(m.group(1)))      # a two-sided card's sides have a line each: count it once
+
+    section, batch_groups = None, []
+    for line in open(os.path.join(ROOT, 'proxy-batch.md'), encoding='utf-8'):
+        if line.startswith('## '):
+            section = None if line.startswith('## Set aside') else re.sub(r':.*$', '', line[3:].strip())
+            if section:
+                batch_groups.append('Batch: ' + section)
+            continue
+        m = re.match(r'- (\d+) (.+)$', line.strip())
+        if section and m:
+            body = re.sub(r' \(no old-frame printing.*$', '', m.group(2))
+            for i, (name, s, num) in enumerate(LINE.findall(body)):
+                t = tile(s, num)
+                t['names'].append(name.lstrip('+ ').strip())
+                if i == 0:
+                    t['B'] += int(m.group(1))
+                if 'Batch: ' + section not in t['groups']:
+                    t['groups'].append('Batch: ' + section)
+
+    # Who wants each name, for the master list's tiles: buy-list decks (with prices), Sisko, Chatterfang, Dandân.
+    decks, prices, order = defaultdict(list), defaultdict(list), []
+    for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
+        p = [x.strip() for x in line.split('|')]
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or not p[5].lower().startswith('to get') or 'Dandân Deck' in p[1]:
+            continue
+        name = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*\)$', '', p[1])).strip()
+        decks[name].append(p[4])
+        if p[4] not in order:
+            order.append(p[4])
+        m = re.search(r'about \$([\d,]+\.\d+)', p[2])
+        prices[name].append(float(m.group(1).replace(',', '')) if m else None)
+    _, chat, inbox, sisko = gather()
+    for n in sisko:
+        decks[n].append('Sisko (proxy sheet)')
+    for n in chat:
+        if n not in inbox:
+            decks[n].append("Lenn's Chatterfang (proxies)")
+    dandan = {('SLD', num) for _, _, num in BP.DANDAN}
+
+    # The default printings' cards, 75 a request.
+    keys = list(tiles)
+    cards = {}
+    for i in range(0, len(keys), 75):
+        got = BP.get('https://api.scryfall.com/cards/collection',
+                     {'identifiers': [{'set': s.lower(), 'collector_number': n} for s, n in keys[i:i + 75]]})
+        if got['not_found']:
+            print('Not on Scryfall:', got['not_found'])
+        for c in got['data']:
+            cards[(c['set'].upper(), c['collector_number'])] = c
+
+    out, sets = [], {}
+    for key, t in tiles.items():
+        c = cards.get(key)
+        if not c:
+            continue
+        full, front = c['name'], c['name'].split(' // ')[0]
+        if t['M']:  # on the master list: name its decks
+            want = decks.get(full) or decks.get(front) or []
+            trek = key[0] in TREK_SETS
+            mine = [d for d in want if bool(BP.TREK_DECK.search(d)) == trek] or want
+            if key in dandan:
+                mine = ['Dandân deck (Secret Lair art)']
+            for d in mine:
+                if d not in t['groups']:
+                    t['groups'].append(d)
+            if not t['groups']:
+                t['groups'].append('Other')
+        pr = [x for x in prices.get(full, prices.get(front, [])) if x is not None]
+        usd = min(pr) if pr else (float(c['prices']['usd']) if c.get('prices', {}).get('usd') else None)
+        # Bought as a real card, not proxied: only on the master list through buy-list lines, every one under the line.
+        real = (not t['B'] and pr and len(pr) == len(prices.get(full, prices.get(front, [])))
+                and max(pr) < CUT and all(g in decks.get(full, decks.get(front, [])) for g in t['groups']))
+        ps = [p for p in BP.prints(c) if p['set_type'] not in SKIP_TYPES and not p.get('oversized')
+              and p.get('layout') != 'art_series']
+        if not any((p['set'].upper(), p['collector_number']) == key for p in ps):
+            ps.append({k: c.get(k) for k in ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at',
+                                             'frame', 'border_color', 'id', 'illustration_id')})
+        dflt = next(p for p in ps if (p['set'].upper(), p['collector_number']) == key)
+        rest = sorted((p for p in ps if p is not dflt), key=lambda p: p['released_at'], reverse=True)
+        rest.sort(key=lambda p: not (BP.traditional(p) and not BP.crossover(p)))  # normal-art printings first, newest first
+        arts = {}
+        rows = []
+        for p in [dflt] + rest:
+            art = p.get('illustration_id') or p['id']
+            arts.setdefault(art, len(arts))
+            faces = p.get('card_faces') or []
+            two = len(faces) > 1 and all(f.get('image', 'image_uris' in f) for f in faces)
+            sets[p['set'].upper()] = p.get('set_name', '')
+            rows.append([p['id'], p['set'].upper(), p['collector_number'], p['released_at'][:4], tags(p),
+                         arts[art], 1 if two else 0])
+        out.append({'k': '%s %s' % key, 'n': full, 'mc': manacost.mana(c), 'usd': usd, 'M': t['M'], 'B': t['B'],
+                    'g': t['groups'], 'real': bool(real),
+                    'nl': c.get('legalities', {}).get('commander') != 'legal', 'p': rows})
+
+    groups = batch_groups + [g for g in order if any(g in x['g'] for x in out)]
+    groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other')
+               if any(g in x['g'] for x in out)]
+    rank = {g: i for i, g in enumerate(groups)}
+    out.sort(key=lambda x: (min(rank[g] for g in x['g']), x['n']))
+    data = {'cut': CUT, 'groups': groups, 'sets': sets, 'cards': out}
+    tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
+    html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
+    open(os.path.join(ROOT, 'art-picker.html'), 'w', encoding='utf-8', newline='\n').write(html)
+    many = sum(1 for x in out if max(r[5] for r in x['p']) > 0)
+    print(f"{len(out)} cards ({sum(1 for x in out if not x['real'])} proxied, {sum(1 for x in out if x['real'])} bought real), "
+          f"{many} with more than one art, {sum(len(x['p']) for x in out)} printings; {len(html) // 1024} KB")
+
+
+if __name__ == '__main__':
+    main()
