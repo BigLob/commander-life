@@ -4,8 +4,8 @@
 Each page holds that deck's yes and maybe picks from buylist.txt (its own lands are in the land bank section and stay out),
 minus the 15 adds the approver picked for it (theme/<slug>.json's first 15 adds). So what's left is the extra adds from More
 options, planeswalkers, tutors, Game Changers and wincons. Same carousel as cuts/ (cuts-template.html): Trash is shown as
-Cut and Bench as Unsure; the marks sync to tables/t7q2xm4k-picks like every carousel's. Maybes come first, then the
-approver's order (adds by score, planeswalkers, tutors, Game Changers, wincons).
+Cut and Bench as Unsure; the marks sync to tables/t7q2xm4k-picks like every carousel's. Off-theme cards first (no tab's
+entry passes one of the deck's theme tests), then maybes, then yeses, each in the approver's order.
 
 Run from the repo root:  python tools/carousel/cut_review.py
 """
@@ -49,11 +49,15 @@ def build(slug, deck, today):
     top = {x['n'] for x in J['adds'][:15]}
     P = picks(deck)
     keep = {n: v for n, v in P.items() if n not in top}
-    order, info = {}, {}
+    order, info, fits = {}, {}, {}
     for t, _ in TABS:   # the approver's order: adds by score, then the other tabs
         for x in J.get(t) or []:
             order.setdefault(x['n'], len(order)); info.setdefault(x['n'], x)
-    names = sorted(keep, key=lambda n: (not keep[n][1], order.get(n, 9999), n))
+            # On-theme if any tab's entry passes one of the deck's theme tests (adds: theme True; other tabs: the test's name)
+            fits[x['n']] = fits.get(x['n'], False) or bool(x.get('theme'))
+    # Off-theme first, then maybes, then yeses (the user's ask, Dec 4, 2026); the approver's order inside each group
+    grp = lambda n: 0 if not fits.get(n) else 1 if keep[n][1] else 2
+    names = sorted(keep, key=lambda n: (grp(n), order.get(n, 9999), n))
     cards = scry(names)
     ALL = []
     for n in names:
@@ -62,21 +66,22 @@ def build(slug, deck, today):
         ks, maybe = keep[n]
         x = info.get(n, {})
         r = record(1, c)
-        r.update(k=ks + (['Maybe'] if maybe else ['Yes']), r=len(ALL) + 1, x=0,
-                 o=' · '.join(filter(None, ['Maybe' if maybe else 'Yes', ', '.join(ks), x.get('job'),
+        off = not fits.get(n)
+        r.update(k=ks + (['Maybe'] if maybe else ['Yes']) + (['Off-theme'] if off else []), r=len(ALL) + 1, x=0,
+                 o=' · '.join(filter(None, ['<b>Off-theme</b>' if off else '', 'Maybe' if maybe else 'Yes', ', '.join(ks), x.get('job') if x.get('job') != 'Off-theme' else '',
                                             ('Fits: ' + x['theme']) if isinstance(x.get('theme'), str) else ''])),
                  u=x.get('url') or 'https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"'))
         ALL.append(r)
-    n, mb = len(ALL), sum(1 for r in ALL if 'Maybe' in r['k'])
+    n, mb, off = len(ALL), sum(1 for r in ALL if 'Maybe' in r['k']), sum(1 for r in ALL if 'Off-theme' in r['k'])
     gone = sorted(top & set(P))
     srcs = (f'<p><b>What this is:</b> every card you said yes or maybe to for {html.escape(deck)} in Approve theme picks '
             f'(as logged on the buy list, {today:%b} {today.day}, {today.year}), minus the 15 adds the approver picked for it, '
             f'so only the extras are here: more add options, planeswalkers, tutors, Game Changers and wincons. '
-            f'The deck\'s lands are in the land bank and aren\'t shown. Maybes come first. Tap <b>Cut</b> to take a card off, '
+            f'The deck\'s lands are in the land bank and aren\'t shown. Off-theme cards come first (they pass none of the deck\'s theme tests), then maybes, then yeses. Tap <b>Cut</b> to take a card off, '
             f'<b>Unsure</b> to set it aside; what\'s left on the Deck tab stays. Your marks are saved to the shared table.</p>'
             f'<p>Left out as part of the picked 15 ({len(gone)}): {html.escape(", ".join(gone))}.</p>')
     cfg = {'slug': 'cutreview-' + slug, 'deck': f'{deck}: cut review', 'set': '', 'cmd': '', 'alt': '', 'decks': n,
-           'edh': '', 'srcs': srcs, 'sub': f'{n} picks beyond the 15 · {mb} maybe · cut down to what makes the deck'}
+           'edh': '', 'srcs': srcs, 'sub': f'{n} picks beyond the 15 · {off} off-theme · {mb} maybe · off-theme first, then maybes, then yeses'}
     t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
     t, k = re.subn(r"function why\(c\)\{return `.*?`\}",
         lambda m: "function why(c){return `<p class=\"cite\">${c.o}<br><a href=\"${c.u}\" target=\"_blank\" rel=\"noopener\">card text</a></p>`}",
@@ -86,20 +91,20 @@ def build(slug, deck, today):
     for a, b in [(">Bench</button>", ">Unsure</button>"), (">Trash</button>", ">Cut</button>"),
                  ("bench:'Bench',trash:'Trash'", "bench:'Unsure',trash:'Cut'"),
                  ('Use the Fav, Bench and Trash buttons', 'Use the Fav, Unsure and Cut buttons'),
-                 ('<option value="">Most cut first</option>', '<option value="">Maybes first</option>')]:
+                 ('<option value="">Most cut first</option>', '<option value="">Off-theme, maybes, yeses</option>')]:
         assert a in t, a
         t = t.replace(a, b)
     t = (t.replace('__TITLE__', html.escape(deck) + ': cut review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
-    print(f'{deck}: {n} cards ({mb} maybe), {len(gone)} of the picked 15 left out')
-    return deck, slug, n, mb
+    print(f'{deck}: {n} cards ({off} off-theme, {mb} maybe), {len(gone)} of the picked 15 left out')
+    return deck, slug, n, mb, off
 
 def index(rows):
     head = open(os.path.join(ROOT, 'links.html'), encoding='utf-8').read()
     head = head[:head.index('</style>') + len('</style>')].replace('<title>All Our Pages</title>', '<title>Cut review</title>')
     li = ''.join(f'<li><a href="{s}.html"><span class="i">✂️</span><span class="t">{html.escape(d)}</span>'
-                 f'<span class="d">{n} picks beyond the 15 · {m} maybe</span><span class="go">›</span></a></li>' for d, s, n, m in rows)
+                 f'<span class="d">{n} picks beyond the 15 · {o} off-theme · {m} maybe</span><span class="go">›</span></a></li>' for d, s, n, m, o in rows)
     body = ('</head><body>\n<h1>Cut review</h1>\n<p class="note">The five precons with the most picks. Each page shows only the '
             'picks beyond the 15 adds the approver chose: cut what doesn\'t make the deck.</p>\n<ul>' + li +
             '</ul>\n<p class="note"><a href="../links.html" style="display:inline;padding:0;color:var(--accent)">‹ All our pages</a></p>\n</body></html>\n')
