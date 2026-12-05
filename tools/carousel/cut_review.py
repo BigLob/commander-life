@@ -98,16 +98,39 @@ def build(slug, deck, today):
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
     print(f'{deck}: {n} cards ({off} off-theme, {mb} maybe), {len(gone)} of the picked 15 left out')
-    return deck, slug, n, mb, off
+    return deck, slug, n, mb, off, [[r['n'], int('Maybe' in r['k']), int('Off-theme' in r['k'])] for r in ALL]
 
 def index(rows):
+    """The deck list. Its counts are worked out in the page from the user's Cut and Unsure marks (the user's ask, Dec 5, 2026:
+    the numbers should match the cuts): this browser's marks first (what the carousel shows here), else the shared table's."""
     head = open(os.path.join(ROOT, 'links.html'), encoding='utf-8').read()
     head = head[:head.index('</style>') + len('</style>')].replace('<title>All Our Pages</title>', '<title>Cut review</title>')
     li = ''.join(f'<li><a href="{s}.html"><span class="i">✂️</span><span class="t">{html.escape(d)}</span>'
-                 f'<span class="d">{n} picks beyond the 15 · {o} off-theme · {m} maybe</span><span class="go">›</span></a></li>' for d, s, n, m, o in rows)
+                 f'<span class="d" data-s="{s}">{n} picks beyond the 15 · {o} off-theme · {m} maybe</span><span class="go">›</span></a></li>'
+                 for d, s, n, m, o, _ in rows)
+    data = json.dumps({s: c for d, s, n, m, o, c in rows}, ensure_ascii=False, separators=(',', ':'))
+    js = ('<script>\n/* Each deck\'s cards as [name, maybe, off-theme]; marks are pc-cutreview-<slug>-marks, {name: "trash" | "bench"} */\n'
+          f'const CARDS={data};\n'
+          """const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-picks/';
+let shared={};  /* marks from the shared table: every carousel uploads all marks its browser holds, so take the newest copy */
+const key=s=>'pc-cutreview-'+s+'-marks';
+function marksOf(s){const l=localStorage.getItem(key(s));if(l!=null){try{return JSON.parse(l)}catch(e){}}return shared[s]||{}}
+function paint(){let all=0,cutAll=0;
+ for(const el of document.querySelectorAll('.d[data-s]')){const s=el.dataset.s,c=CARDS[s],mk=marksOf(s);
+  let cut=0,uns=0,off=0,mb=0;for(const [n,m,o] of c){const k=mk[n];if(k=='trash')cut++;else if(k=='bench')uns++;else{off+=o;mb+=m}}
+  const left=c.length-cut-uns;all+=c.length;cutAll+=cut;
+  el.textContent=(cut||uns?`${left} left of ${c.length} · ${cut} cut`+(uns?` · ${uns} unsure`:''):`${c.length} picks beyond the 15`)+` · ${off} off-theme · ${mb} maybe`}
+ document.getElementById('tot').textContent=`Cut so far: ${cutAll} of ${all}.`}
+async function pull(){try{const got=await Promise.all(Object.keys(CARDS).map(s=>
+  fetch(DB+'commander-life_cutreview_'+s+'_html.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
+ const best={};for(const o of got){if(!o)continue;for(const s in CARDS){const v=o[key(s)];if(v!=null&&(!best[s]||(o.at||0)>best[s].at))best[s]={at:o.at||0,v}}}
+ for(const s in best){try{shared[s]=JSON.parse(best[s].v)}catch(e){}}paint()}catch(e){}}
+paint();pull();
+addEventListener('pageshow',()=>{paint();pull()});  /* coming Back from a carousel shows its new cuts */
+</script>\n""")
     body = ('</head><body>\n<h1>Cut review</h1>\n<p class="note">The five precons with the most picks. Each page shows only the '
-            'picks beyond the 15 adds the approver chose: cut what doesn\'t make the deck.</p>\n<ul>' + li +
-            '</ul>\n<p class="note"><a href="../links.html" style="display:inline;padding:0;color:var(--accent)">‹ All our pages</a></p>\n</body></html>\n')
+            'picks beyond the 15 adds the approver chose: cut what doesn\'t make the deck. Counts follow your Cut and Unsure marks. <span id="tot"></span></p>\n<ul>' + li +
+            '</ul>\n<p class="note"><a href="../links.html" style="display:inline;padding:0;color:var(--accent)">‹ All our pages</a></p>\n' + js + '</body></html>\n')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(head + body)
 
 def main():
