@@ -984,3 +984,6 @@ myinstants.com uploads named for each game: Half-Life, Mario (incl. Mario 64, Su
 
 ### v1.111 additions (Call of Duty turn clips)
 `cod-*` in sounds/ and sounds/long/ (28): myinstants.com uploads, each title and link in `clips.json`; cut to 10 s at most, -16 LUFS. Activision's, not CC0.
+
+### v1.118 additions (Borat turn clips)
+`borat-*` in sounds/ and sounds/long/ (25): myinstants.com uploads (Borat quotes, the Kazakhstan anthem, dance and theme music), each title and link in `clips.json`; cut to 10 s at most, -16 LUFS. Sacha Baron Cohen / film audio, not CC0.
