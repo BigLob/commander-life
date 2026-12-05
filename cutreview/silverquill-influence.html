@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}html{background:#f1efe9}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}
+@media (prefers-color-scheme:dark){html{background:#14161a}:root:not([data-theme="light"]){color-scheme:dark}}/*mana+price*/figcaption .pr{display:flex;align-items:center;gap:6px;align-self:flex-start}.mc{display:flex;gap:1px;align-items:center;height:1.25em;flex:none}.mc img{width:1em;height:1em;display:block}.mc b{font-weight:400;color:var(--muted);margin:0 2px;font-size:.8em}
+</style>
+</head><body>
+<title>Silverquill Influence: cut review</title>
+<script>/*picks-sync: back up fav/bench/trash marks to the shared table; see tools/add_sync.py*/(function(){try{var B="https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-picks/"+location.pathname.replace(/[^A-Za-z0-9_-]+/g,"_").replace(/^_+|_+$/g,"")+".json",R=/(favs|marks)$/,t;function snap(){var o={},i,k,v;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(R.test(k)){v=localStorage.getItem(k);o[k]=v}}return o}function has(o){for(var k in o)if(o[k]&&o[k].length>2)return 1;return 0}function push(force){clearTimeout(t);t=setTimeout(function(){try{var o=snap();if(!force&&!has(o))return;o.at=Date.now();fetch(B,{method:"PATCH",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify(o)}).catch(function(){})}catch(e){}},400)}var si=Storage.prototype.setItem,ri=Storage.prototype.removeItem;Storage.prototype.setItem=function(k){si.apply(this,arguments);if(this===localStorage&&R.test(k))push(1)};Storage.prototype.removeItem=function(k){ri.apply(this,arguments);if(this===localStorage&&R.test(k))push(1)};push(0)}catch(e){}})()</script>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout (cuts): the deck carousel cut to a precon's 15 most-removed cards, with EDHREC's cut share and links under each card. One full-height stage; a snap-scrolling card carousel with a header and a position bar; tap a card for a pan/zoom viewer. */
+:root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--shade:#0b0c0e;
+--f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--shade:#0b0c0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--shade:#0b0c0e;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-display);margin:0;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;overflow-x:hidden}
+header{padding-block:14px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:1.15rem;margin:0;font-weight:700;text-wrap:balance}
+.total{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.back{flex:none;font-family:var(--f-mono);font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:9px 14px;touch-action:manipulation}
+.total b{color:var(--accent);font-weight:500}
+.seg{padding-top:4px;display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}
+.seg button{font:inherit;font-size:.72rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px}
+.bar #fbtn,#f-reset{font:inherit;font-size:.76rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.bar #fbtn.on{border-color:var(--accent);color:var(--accent)}
+#fpanel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:8px}
+#fpanel label{display:flex;flex-direction:column;gap:3px;font-size:.68rem;color:var(--muted);font-family:var(--f-mono);min-width:0}
+#fpanel select{font:inherit;font-size:.8rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 4px;min-width:0;width:100%}
+.share{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:.68rem;color:var(--muted);font-family:var(--f-mono)}
+.share div{display:flex;gap:6px}
+.share input{flex:1;min-width:0;font:inherit;font-size:.8rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.share button{font:inherit;font-size:.76rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+#f-reset{align-self:end}
+.seg .ct{color:var(--muted);margin-left:3px;font-size:.68rem;font-family:var(--f-mono)}
+.seg button[aria-pressed="true"] .ct{color:inherit;opacity:.8}
+.favtot{margin-left:auto;align-self:center;color:var(--accent);font-family:var(--f-mono);font-size:.85rem;font-weight:500;white-space:nowrap}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rail{flex:1;min-height:0;display:flex;align-items:center;position:relative}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;height:100%;align-items:center;padding-inline:calc(50% - var(--w)/2);box-sizing:border-box;--w:200px}
+.track::-webkit-scrollbar{display:none}
+figure{margin:0;flex:0 0 var(--w);scroll-snap-align:center;display:flex;flex-direction:column;gap:10px}
+figure .zb{all:unset;cursor:zoom-in;display:block;border-radius:4.5%/3.2%;aspect-ratio:488/680;background:var(--surface)}
+figure .zb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure img{width:100%;height:100%;display:block;border-radius:4.5%/3.2%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+/* per-card actions */
+.acts{display:flex;gap:8px}
+.acts button{flex:1;font:inherit;font-size:.8rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 6px;cursor:pointer;touch-action:manipulation}
+.acts button:focus-visible{outline:2px solid var(--accent)}
+.acts button.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
+figure.fav .zb img{box-shadow:0 0 0 3px var(--accent),0 8px 24px rgba(0,0,0,.35)}
+.empty{margin:0 auto;max-width:260px;text-align:center;color:var(--muted);font-size:.9rem}
+figcaption{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;line-height:1.25}
+figcaption .nm{min-width:0;font-weight:500}
+figcaption .pr{font-family:var(--f-mono);color:var(--accent);white-space:nowrap}
+figcaption small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.7rem}
+.nav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:1.2rem;cursor:pointer;z-index:2;opacity:.9}
+.nav.l{left:-6px}.nav.r{right:-6px}
+.nav:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:600px){.nav{display:none}}
+/* the user is left-handed, so Back sits in the bottom-left corner, in the footer row under the cards */
+footer{padding-block:10px 14px;display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+footer input{flex:1;accent-color:var(--accent);min-width:0}
+/* zoom viewer */
+#zoom{touch-action:none;overscroll-behavior:none;position:fixed;inset:0;background:var(--shade);z-index:20;display:none;flex-direction:column;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+#zoom.on{display:flex}
+#stage{flex:1;min-height:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;cursor:grab}
+#zimg{max-width:100%;max-height:100%;border-radius:4.5%/3.2%;transform-origin:center;will-change:transform;user-select:none;-webkit-user-drag:none;image-rendering:auto}
+.zbar #zt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;color:#ece8dd;font-size:.9rem}
+.zbar button{touch-action:manipulation;background:#2b3038;color:#ece8dd;border:1px solid #444b55;border-radius:8px;padding:8px 10px;font:inherit;cursor:pointer}
+.zbar button:focus-visible{outline:2px solid #e8b44a}
+.zbar .g{display:flex;gap:6px}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+.why{margin:0;font-size:.78rem;line-height:1.3}
+.why b{color:var(--accent);font-weight:500}
+.cite b{color:var(--accent);font-weight:500}
+.cite{margin:0;font-family:var(--f-mono);font-size:.66rem;color:var(--muted);line-height:1.4}
+.cite a,.srcs a{color:var(--accent)}
+.srcs{font-size:.78rem;padding-bottom:6px}
+.srcs summary{cursor:pointer;color:var(--accent);font-family:var(--f-mono);font-size:.72rem}
+.srcs div{color:var(--muted);line-height:1.45;padding-top:4px}
+.srcs p{margin:4px 0}
+figure{gap:7px}
+/* Phone on its side (the user, Nov 26, 2026: "I can't see anything", then "start it at the tabs"): the title, subtitle
+   and sources are hidden, the tabs and sort bar share one row, and each card sits beside its text and buttons instead of
+   above them, so the card gets the full height of the rail. fit() sizes --iw and --w. */
+@media (orientation:landscape) and (max-height:560px){
+ body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:14px}
+ header,.srcs{display:none}
+ .seg{grid-area:1/1;padding-block:8px 4px}.bar{grid-area:1/2;padding-block:8px 4px}
+ #fpanel{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .rail{grid-column:1/-1;grid-row:3}footer{grid-column:1/-1;grid-row:4;padding-block:4px 8px}
+ figure{display:grid;grid-template-columns:var(--iw) minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;row-gap:6px;align-content:center}
+ figure .zb{grid-row:1/span 5;height:calc(var(--iw)*680/488)}
+ .nav{display:none}
+}
+</style>
+<header><h1 id="h1"></h1><span class="total" id="sub"></span></header>
+<details class="srcs"><summary>Sources and how this list was made</summary><div id="srcs"></div></details>
+<div class="seg" id="seg"><button data-v="deck" aria-pressed="true">Deck</button><button data-v="fav" aria-pressed="false">Fav</button><button data-v="bench" aria-pressed="false">Unsure</button><button data-v="trash" aria-pressed="false">Cut</button></div>
+<div class="bar"><button id="fbtn" aria-expanded="false" aria-controls="fpanel">Sort &amp; filter</button><button id="f-reset" hidden>Reset</button><span class="favtot" id="favtot" title="Favorites: count, their cost / whole deck cost"></span></div>
+<div id="fpanel" hidden>
+<label>Sort<select id="f-sort"><option value="">Maybes first</option><option value="cl">Cost, low to high</option><option value="ch">Cost, high to low</option><option value="ph">Price, high to low</option><option value="pl">Price, low to high</option><option value="n">Name A to Z</option><option value="t">Type</option><option value="c">Color</option></select></label>
+<label>Type<select id="f-type"><option value="">All</option></select></label>
+<label>Color<select id="f-col"><option value="">All</option><option value="W">White</option><option value="U">Blue</option><option value="B">Black</option><option value="R">Red</option><option value="G">Green</option><option value="M">Multicolor</option><option value="C">Colorless or land</option></select></label>
+<label>Cost<select id="f-cost"><option value="">Any</option><option value="0">0 to 1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6 or more</option></select></label>
+<label>Kind<select id="f-kw"><option value="">All</option></select></label>
+<label>Show<select id="f-fav"><option value="">All cards</option><option value="1">Favorites only</option></select></label>
+<div class="share"><span>Move your picks to another page or phone</span><div><input id="f-code" placeholder="Picks code" aria-label="Picks code" autocomplete="off" spellcheck="false"><button id="f-copy">Copy picks</button><button id="f-load">Load</button></div><small id="f-msg" role="status"></small></div>
+</div>
+
+<div class="rail"><button class="nav l" id="prev" aria-label="Previous card">‹</button><div class="track" id="track" tabindex="0" aria-label="Cards"></div><button class="nav r" id="next" aria-label="Next card">›</button></div>
+<footer><a class="back" id="back" href="./">‹ Back</a><span id="pos"></span><input type="range" id="scrub" min="0" value="0" aria-label="Jump to card" hidden></footer>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Card zoom"><div class="zbar"><span id="zt"></span><div class="g"><button id="zo">−</button><button id="zi">+</button><button id="zfl" hidden>Flip</button><button id="zf">Fit</button><button id="zx">Close</button></div></div><div id="stage"><img id="zimg" alt=""></div><div class="zbar"><button id="zp">‹ Prev</button><span style="opacity:.7;font-size:.75rem">Pinch, scroll or double-tap to zoom</span><button id="zn">Next ›</button></div></div>
+<script>
+/* A precon's 15 most-cut cards, built by tools/carousel/cuts.py from EDHREC's precon page (Cards to Cut plus Lands to Cut) and the card data on decks/<slug>.html.
+   Images load from Scryfall's CDN. Extra fields: k [Spell or Land], r rank (1 = most cut), x share of EDHREC's decks from this precon that cut it, u Scryfall page. */
+const CFG={"slug": "cutreview-silverquill-influence", "deck": "Silverquill Influence: cut review", "set": "", "cmd": "", "alt": "", "decks": 24, "edh": "", "srcs": "<p><b>What this is:</b> every card you said yes or maybe to for Silverquill Influence in Approve theme picks (as logged on the buy list, Dec 4, 2026), minus the 15 adds the approver picked for it, so only the extras are here: more add options, planeswalkers, tutors, Game Changers and wincons. The deck's lands are in the land bank and aren't shown. Maybes come first. Tap <b>Cut</b> to take a card off, <b>Unsure</b> to set it aside; what's left on the Deck tab stays. Your marks are saved to the shared table.</p><p>Left out as part of the picked 15 (15): All That Glitters, Danitha Capashen, Paragon, Ethereal Armor, Eye of Nidhogg, Glasswing Grace, Kaya&#x27;s Ghostform, Light-Paws, Emperor&#x27;s Voice, Mantle of the Ancients, Mesa Enchantress, Ondu Spiritdancer, Retether, Sigil of the Empty Throne, Spellbook Vendor, Sphere of Safety, Spirit Link.</p>", "sub": "24 picks beyond the 15 · 0 maybe · cut down to what makes the deck"};
+const ALL=[{"n":"Vampiric Link","p":1.81,"q":1,"s":"PLC","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/a/9/a9be1058-0668-4938-8801-e9a98464651c.jpg?1783943149","m":1,"c":"B","k":["Add","Yes"],"r":1,"x":0,"o":"Yes · Add · Aura","u":"https://scryfall.com/card/plc/92/vampiric-link","mc":"{B}"},{"n":"Sigarda's Aid","p":18.33,"q":1,"s":"CMR","t":"Enchantment","i":"https://cards.scryfall.io/normal/front/5/3/531da950-dc96-4050-94a8-e01b73ddd965.jpg?1783928726","m":1,"c":"W","k":["Add","Yes"],"r":2,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/cmr/384/sigardas-aid","mc":"{W}"},{"n":"Tempest Technique","p":0.37,"q":1,"s":"TDC","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/5/d/5d5ee7cc-4854-4b52-ba9b-64d5a401fca1.jpg?1783907183","m":4,"c":"W","k":["Add","Yes"],"r":3,"x":0,"o":"Yes · Add · Scales with enchantments you control","u":"https://scryfall.com/card/tdc/16/tempest-technique","mc":"{3}{W}"},{"n":"Spirit Loop","p":6.65,"q":1,"s":"TSP","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/3/1/31ffb2e6-b1bc-41c5-9e52-294c060b1d45.jpg?1783943249","m":2,"c":"W","k":["Add","Yes"],"r":4,"x":0,"o":"Yes · Add · Aura that comes back","u":"https://scryfall.com/card/tsp/42/spirit-loop","mc":"{1}{W}"},{"n":"Unquestioned Authority","p":1.52,"q":1,"s":"CMR","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/8/2/829710f9-6554-4391-bdb1-2ccdefc2caf5.jpg?1783928723","m":3,"c":"W","k":["Add","Yes"],"r":5,"x":0,"o":"Yes · Add · Aura","u":"https://scryfall.com/card/cmr/389/unquestioned-authority","mc":"{2}{W}"},{"n":"Orzhov Signet","p":0.41,"q":1,"s":"TDC","t":"Artifact","i":"https://cards.scryfall.io/normal/front/9/0/90894726-1940-4291-a05c-b85cefbfa344.jpg?1783907008","m":2,"c":"","k":["Add","Yes"],"r":6,"x":0,"o":"Yes · Add · Off-theme","u":"https://scryfall.com/card/tdc/323/orzhov-signet","mc":"{2}"},{"n":"Smothering Tithe","p":59.69,"q":1,"s":"CMM","t":"Enchantment","i":"https://cards.scryfall.io/normal/front/8/6/861b5889-0183-4bee-afeb-a4b2aa700a8e.jpg?1783915712","m":4,"c":"W","k":["Add","Yes"],"r":7,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/cmm/57/smothering-tithe","mc":"{3}{W}"},{"n":"Reprobation","p":0.24,"q":1,"s":"MH1","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/b/1/b1349c3d-39ad-40ba-897e-59e5b76de853.jpg?1783933159","m":2,"c":"W","k":["Add","Yes"],"r":8,"x":0,"o":"Yes · Add · Aura","u":"https://scryfall.com/card/mh1/23/reprobation","mc":"{1}{W}"},{"n":"Greater Auramancy","p":36.4,"q":1,"s":"SHM","t":"Enchantment","i":"https://cards.scryfall.io/normal/front/1/1/1177787f-bf1e-438b-9615-97d03b04128c.jpg?1783942768","m":2,"c":"W","k":["Add","Yes"],"r":9,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/shm/7/greater-auramancy","mc":"{1}{W}"},{"n":"Open the Armory","p":2.28,"q":1,"s":"CMR","t":"Sorcery","i":"https://cards.scryfall.io/normal/front/6/d/6db45698-9da9-4cea-b9bf-0f84ab276b51.jpg?1783928877","m":2,"c":"W","k":["Add","Tutor","Yes"],"r":10,"x":0,"o":"Yes · Add, Tutor · Gets Auras or enchantments back or finds them","u":"https://scryfall.com/card/cmr/34/open-the-armory","mc":"{1}{W}"},{"n":"Hero of Iroas","p":0.8,"q":1,"s":"UMA","t":"Creature — Human Soldier","i":"https://cards.scryfall.io/normal/front/f/c/fcc9a63b-e7cd-404a-8d5c-0c1396e16d0b.jpg?1783933871","m":2,"c":"W","k":["Add","Yes"],"r":11,"x":0,"o":"Yes · Add · Makes Auras or enchantments cheaper","u":"https://scryfall.com/card/uma/20/hero-of-iroas","mc":"{1}{W}"},{"n":"Brilliant Wings","p":24.7,"q":1,"s":"FIC","t":"Enchantment — Aura","i":"https://cards.scryfall.io/normal/front/c/3/c358af5d-61e3-4c4d-9d7d-2f3e43210339.jpg?1783904653","m":2,"c":"W","k":["Add","Yes"],"r":12,"x":0,"o":"Yes · Add · Aura","u":"https://scryfall.com/card/fic/454/brilliant-wings","mc":"{1}{W}"},{"n":"Replenish","p":200.7,"q":1,"s":"UDS","t":"Sorcery","i":"https://cards.scryfall.io/normal/front/7/f/7fd2fe13-bbc0-42b7-bc42-3b51910ce118.jpg?1783946084","m":4,"c":"W","k":["Add","Yes"],"r":13,"x":0,"o":"Yes · Add · Gets Auras or enchantments back or finds them","u":"https://scryfall.com/card/uds/15/replenish","mc":"{3}{W}"},{"n":"Ardenn, Intrepid Archaeologist","p":2.74,"q":1,"s":"CMR","t":"Legendary Creature — Kor Scout","i":"https://cards.scryfall.io/normal/front/7/2/728b802c-969b-4865-b7a0-871c585d097a.jpg?1783928890","m":3,"c":"W","k":["Add","Yes"],"r":14,"x":0,"o":"Yes · Add · Off-theme","u":"https://scryfall.com/card/cmr/10/ardenn-intrepid-archaeologist","mc":"{2}{W}"},{"n":"Grim Guardian","p":0.24,"q":1,"s":"JOU","t":"Enchantment Creature — Zombie","i":"https://cards.scryfall.io/normal/front/7/3/732b5444-0410-430b-87ca-cf2d9f165bd7.jpg?1783939434","m":3,"c":"B","k":["Add","Yes"],"r":15,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/jou/73/grim-guardian","mc":"{2}{B}"},{"n":"Blind Obedience","p":6.76,"q":1,"s":"RVR","t":"Enchantment","i":"https://cards.scryfall.io/normal/front/d/8/d859e1f9-feb3-497a-af0b-f74fee46861f.jpg?1783913350","m":2,"c":"W","k":["Add","Yes"],"r":16,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/rvr/9/blind-obedience","mc":"{1}{W}"},{"n":"Enlightened Tutor","p":38.29,"q":1,"s":"DMR","t":"Instant","i":"https://cards.scryfall.io/normal/front/1/c/1c9675fb-1a89-420f-aea8-50e0642f549c.jpg?1783918516","m":1,"c":"W","k":["Add","Tutor","Yes"],"r":17,"x":0,"o":"Yes · Add, Tutor · Off-theme","u":"https://scryfall.com/card/dmr/6/enlightened-tutor","mc":"{W}"},{"n":"Idyllic Tutor","p":11.13,"q":1,"s":"THB","t":"Sorcery","i":"https://cards.scryfall.io/normal/front/f/0/f06edd53-f3ac-44b0-a087-5670ba8f0fa5.jpg?1783931595","m":3,"c":"W","k":["Add","Yes"],"r":18,"x":0,"o":"Yes · Add · Gets Auras or enchantments back or finds them","u":"https://scryfall.com/card/thb/24/idyllic-tutor","mc":"{2}{W}"},{"n":"Boon of the Spirit Realm","p":5.56,"q":1,"s":"CMM","t":"Enchantment","i":"https://cards.scryfall.io/normal/front/a/5/a588fc39-ed88-4262-96cd-908fadc7f049.jpg?1783915485","m":5,"c":"W","k":["Add","Yes"],"r":19,"x":0,"o":"Yes · Add · Other enchantment (triggers Killian)","u":"https://scryfall.com/card/cmm/720/boon-of-the-spirit-realm","mc":"{3}{W}{W}"},{"n":"Starnheim Courser","p":0.36,"q":1,"s":"J25","t":"Creature — Pegasus","i":"https://cards.scryfall.io/normal/front/8/9/89acced7-347b-40eb-b22b-96ce099c8ebc.jpg?1783908786","m":3,"c":"W","k":["Add","Yes"],"r":20,"x":0,"o":"Yes · Add · Makes Auras or enchantments cheaper","u":"https://scryfall.com/card/j25/261/starnheim-courser","mc":"{2}{W}"},{"n":"Secret Arcade // Dusty Parlor","p":2.86,"q":1,"s":"DSC","t":"Enchantment — Room // Enchantment — Room","i":"https://cards.scryfall.io/normal/front/f/e/fe050c16-9be5-42ef-988f-0531a8bb2352.jpg?1783909661","m":8,"c":"W","k":["Add","Yes"],"r":21,"x":0,"o":"Yes · Add · Pays off casting or entering enchantments","u":"https://scryfall.com/card/dsc/10/secret-arcade-dusty-parlor","mc":"{4}{W} // {2}{W}"},{"n":"Slumbering Keepguard","p":0.27,"q":1,"s":"WOE","t":"Creature — Human Knight","i":"https://cards.scryfall.io/normal/front/d/7/d7f41ae2-ebc6-439f-95af-c34818a3f4e6.jpg?1783915127","m":1,"c":"W","k":["Add","Yes"],"r":22,"x":0,"o":"Yes · Add · Pays off casting or entering enchantments","u":"https://scryfall.com/card/woe/29/slumbering-keepguard","mc":"{W}"},{"n":"Kaya, Intangible Slayer","p":0.26,"q":1,"s":"ONE","t":"Legendary Planeswalker — Kaya","i":"https://cards.scryfall.io/normal/front/6/8/6865b8c7-b260-48e8-a905-64cbf06b7e57.jpg?1783918001","m":7,"c":"WB","k":["Planeswalker","Yes"],"r":23,"x":0,"o":"Yes · Planeswalker · Kaya · loyalty 6","u":"https://scryfall.com/card/one/205/kaya-intangible-slayer","mc":"{3}{W}{W}{B}{B}"},{"n":"Serra's Sanctum","p":516.67,"q":1,"s":"USG","t":"Legendary Land","i":"https://cards.scryfall.io/normal/front/f/7/f7a18130-dbaa-4657-a885-3a96a985935a.jpg?1783946298","m":0,"c":"","k":["Game Changer","Yes"],"r":24,"x":0,"o":"Yes · Game Changer · Land: fast mana · Fits: Scales with enchantments you control","u":"https://scryfall.com/card/usg/325/serras-sanctum","mc":""}];
+/* price for sums and sorts; cards not sold yet have none */
+const pv=c=>c.p||0;
+const EVERY=ALL;
+/* fav, bench and trash marks, kept on this device only, one set per deck; a card carries at most one mark */
+const KEY='pc-'+CFG.slug+'-';  /* cuts-<deck>, apart from the deck page's own marks */
+let favs={};try{favs=JSON.parse(localStorage.getItem(KEY+'favs')||'{}')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem(KEY+'favs',JSON.stringify(favs))}catch(e){}};
+const flip={};const face=c=>flip[c.n]&&c.b?c.b:c.i;
+let mark={};try{mark=JSON.parse(localStorage.getItem(KEY+'marks')||'{}')}catch(e){}
+const saveMarks=()=>{try{localStorage.setItem(KEY+'marks',JSON.stringify(mark))}catch(e){}};
+const DECK_TOTAL=ALL.reduce((a,c)=>a+pv(c)*c.q,0);
+let tab='deck',D=[];
+/* sort and filter, applied on top of whichever tab is open */
+const F={sort:'',type:'',col:'',cost:'',kw:'',fav:''};
+const TYPES=['Creature','Planeswalker','Artifact','Enchantment','Instant','Sorcery','Land'];
+const COLS='WUBRG';
+const typeOf=c=>{const i=TYPES.findIndex(t=>c.t.includes(t));return i<0?99:i};
+const colOf=c=>c.c.length==1?COLS.indexOf(c.c):c.c.length>1?5:6;
+function sortFilter(list){
+ let r=list.filter(c=>(!F.type||c.t.includes(F.type))&&(!F.col||(F.col=='M'?c.c.length>1:F.col=='C'?!c.c.length:c.c.includes(F.col)))&&(!F.kw||c.k.includes(F.kw))&&(!F.fav||favs[c.n])&&(!F.cost||(F.cost=='6'?c.m>=6:F.cost=='0'?c.m<=1:c.m==+F.cost)));
+ const S={cl:(a,b)=>a.m-b.m||pv(b)-pv(a),ch:(a,b)=>b.m-a.m||pv(b)-pv(a),ph:(a,b)=>pv(b)-pv(a),pl:(a,b)=>pv(a)-pv(b),n:(a,b)=>a.n.localeCompare(b.n),t:(a,b)=>typeOf(a)-typeOf(b)||b.m-a.m,c:(a,b)=>colOf(a)-colOf(b)||b.m-a.m}[F.sort];
+ return S?r.slice().sort(S):r}
+const TABS={deck:'Deck',fav:'Fav',bench:'Unsure',trash:'Cut'};
+function view(k){if(k=='fav')return EVERY.filter(c=>favs[c.n]&&!mark[c.n]);if(k=='deck')return ALL.filter(c=>!mark[c.n]);
+ return EVERY.filter(c=>mark[c.n]==k).sort((a,b)=>b.m-a.m||pv(b)-pv(a))}
+const $=id=>document.getElementById(id), tr=$('track');
+$('h1').textContent=CFG.deck;
+/* the deck list lives beside the page on the live site; a claude.ai artifact has no neighbours */
+if(location.hostname&&!location.hostname.endsWith('github.io'))$('back').hidden=true;$('sub').innerHTML=CFG.sub;$('srcs').innerHTML=CFG.srcs;
+document.querySelector('.srcs').addEventListener('toggle',()=>{fit();go(cur())});
+/* each card's rank and the share of EDHREC's decks built from this precon that cut it, with links to the source and the card */
+const pct=x=>Math.round(x*100)+'%';
+function why(c){return `<p class="cite">${c.o}<br><a href="${c.u}" target="_blank" rel="noopener">card text</a></p>`}
+// Mana cost as Scryfall's symbols, right-aligned on the name line (the user's ask, Nov 24, 2026).
+function manaCost(s){return s?'<span class="mc" title="'+s+'">'+s.split(' // ').map(h=>(h.match(/\{[^}]+\}/g)||[]).map(t=>'<img src="https://svgs.scryfall.io/card-symbols/'+t.slice(1,-1).replace(/\//g,'')+'.svg" alt="'+t+'" draggable="false">').join('')).join('<b>//</b>')+'</span>':''}
+const money=v=>v==null?'no price':'$'+v.toFixed(2);
+const SIDE=matchMedia('(orientation:landscape) and (max-height:560px)');
+function fit(){if(SIDE.matches){const iw=Math.max(90,Math.min((tr.clientHeight-8)*488/680,300));tr.style.setProperty('--iw',iw+'px');tr.style.setProperty('--w',Math.min(tr.clientWidth*.92,iw+330)+'px');return}
+ const w=Math.max(120,Math.min(innerWidth*.8,(tr.clientHeight-165)*488/680,340));tr.style.setProperty('--w',w+'px')}
+addEventListener('resize',()=>{fit();go(cur())});
+let figs=[];
+function btns(c){const home='Deck';
+ const fl=c.b?'<button data-a="flip">Flip</button>':'';
+ if(favs[c.n]&&!mark[c.n])return `<button class="on" data-a="unfav">★ Favorite · tap to undo</button>${fl}`;
+ return fl+btns2(c,home)}
+function btns2(c,home){
+ if(tab=='bench')return `<button data-a="">Back to ${home}</button><button data-a="trash">Cut</button>`;
+ if(tab=='trash')return `<button data-a="">Back to ${home}</button><button data-a="bench">Unsure</button>`;
+ return `<button data-a="fav">Fav</button><button data-a="bench">Unsure</button><button data-a="trash">Cut</button>`}
+function render(keep){D=sortFilter(view(tab));fit();
+ for(const k in TABS){const b=document.querySelector('#seg [data-v='+k+']');b.innerHTML=TABS[k]+'<span class="ct">'+view(k).reduce((a,c)=>a+c.q,0)+'</span>';b.setAttribute('aria-pressed',k==tab)}
+ const fv=EVERY.filter(c=>favs[c.n]&&!mark[c.n]);$('favtot').textContent='★ '+fv.reduce((a,c)=>a+c.q,0)+' · '+money(fv.reduce((a,c)=>a+pv(c)*c.q,0))+' / '+money(DECK_TOTAL);
+  tr.innerHTML=D.length?D.map((c,i)=>`<figure class="${favs[c.n]&&!mark[c.n]?'fav':''}" data-i="${i}" data-n="${c.n.replace(/"/g,'&quot;')}"><button class="zb" aria-label="Zoom ${c.n}"><img src="${face(c)}" alt="${c.n}" loading="lazy" draggable="false" referrerpolicy="no-referrer"></button><figcaption><span class="nm">${c.n}<small>MV ${c.m} · ${c.q>1?c.q+' copies · ':''}${c.s}${c.n==CFG.cmd?' · commander':c.n==CFG.alt?' · alt commander':''}${c.note?'<br>'+c.note:''}</small></span><span class="pr">${manaCost(c.mc)}${money(c.p)}${c.q>1&&c.p!=null?' ea':''}</span></figcaption>${why(c)}<div class="acts">${btns(c)}</div></figure>`).join(''):'<p class="empty">'+(view(tab).length?'No cards match these filters.':tab=='fav'?'No favorites yet. Tap Fav on a card.':'Nothing here yet. Use the Fav, Unsure and Cut buttons on a card to send it here.')+'</p>';
+ figs=[...tr.querySelectorAll('figure')];sc.max=Math.max(0,D.length-1);tr.scrollLeft=0;if(keep!=null&&figs.length){const f=figs[Math.min(keep,figs.length-1)];tr.scrollLeft=f.offsetLeft+f.offsetWidth/2-tr.clientWidth/2}upd()}
+const sc=$('scrub'); /* hidden since Nov 26, 2026 (the user swipes the cards instead); still kept in step */
+function cur(){const m=tr.scrollLeft+tr.clientWidth/2;let b=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-m);if(d<bd){bd=d;b=i}});return b}
+function go(i){i=Math.max(0,Math.min(D.length-1,i));const f=figs[i];if(!f)return;tr.scrollTo({left:f.offsetLeft+f.offsetWidth/2-tr.clientWidth/2,behavior:'smooth'})}
+function upd(){const i=cur();sc.value=i;$('pos').textContent=D.length?(i+1)+' / '+D.length:'0 / 0'}
+tr.addEventListener('scroll',()=>requestAnimationFrame(upd));
+render();
+const fsel={sort:'f-sort',type:'f-type',col:'f-col',cost:'f-cost',kw:'f-kw',fav:'f-fav'};
+TYPES.forEach(t=>$('f-type').add(new Option(t,t)));
+[...new Set(EVERY.flatMap(c=>c.k))].sort().forEach(k=>$('f-kw').add(new Option(k,k)));
+function syncF(){const n=Object.keys(F).filter(k=>F[k]).length;$('fbtn').classList.toggle('on',n>0);$('f-reset').hidden=!n;$('fbtn').textContent=n?'Sort & filter · '+n:'Sort & filter'}
+for(const k in fsel)$(fsel[k]).onchange=e=>{F[k]=e.target.value;syncF();render()};
+$('f-reset').onclick=()=>{for(const k in fsel){F[k]='';$(fsel[k]).value=''}syncF();render()};
+/* Browsers keep storage per site, so picks made on the artifact don't reach the github.io page. A code carries them across. */
+const msg=m=>{$('f-msg').textContent=m};
+$('f-copy').onclick=()=>{const code=btoa(JSON.stringify({f:Object.keys(favs),b:Object.keys(mark).filter(k=>mark[k]=='bench'),t:Object.keys(mark).filter(k=>mark[k]=='trash')}));
+ $('f-code').value=code;$('f-code').select();
+ (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>msg('Copied. Paste it into Load on the other page.'),()=>msg('Select the code above and copy it.'))};
+$('f-load').onclick=()=>{try{const o=JSON.parse(atob($('f-code').value.trim())),ok=new Set(EVERY.map(c=>c.n));
+ favs={};mark={};(o.f||[]).forEach(n=>{if(ok.has(n))favs[n]=1});(o.b||[]).forEach(n=>{if(ok.has(n))mark[n]='bench'});(o.t||[]).forEach(n=>{if(ok.has(n))mark[n]='trash'});
+ saveFavs();saveMarks();render();msg('Loaded '+Object.keys(favs).length+' favorites, '+Object.keys(mark).length+' benched or trashed.')}catch(e){msg('That code did not work. Copy it again.')}};
+$('fbtn').onclick=()=>{const h=$('fpanel').hidden;$('fpanel').hidden=!h;$('fbtn').setAttribute('aria-expanded',h);fit();go(cur())};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{tab=b.dataset.v;render()});
+tr.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){const f=a.closest('figure'),i=+f.dataset.i,n=f.dataset.n;
+ if(a.dataset.a=='flip'){const c=D[i];flip[n]=!flip[n];f.querySelector('img').src=face(c);return}
+ if(a.dataset.a=='fav'||a.dataset.a=='unfav'){if(a.dataset.a=='fav')favs[n]=1;else delete favs[n];saveFavs();render(i);return}
+ if(a.dataset.a)mark[f.dataset.n]=a.dataset.a;else delete mark[f.dataset.n];saveMarks();render(i);return}
+ const z=e.target.closest('.zb');if(z)open(+z.closest('figure').dataset.i)});
+
+$('prev').onclick=()=>go(cur()-1);$('next').onclick=()=>go(cur()+1);
+sc.oninput=()=>{const f=figs[+sc.value];if(!f)return;tr.scrollTo({left:f.offsetLeft+f.offsetWidth/2-tr.clientWidth/2})};
+tr.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){go(cur()+1);e.preventDefault()}if(e.key=='ArrowLeft'){go(cur()-1);e.preventDefault()}});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+/* zoom viewer: scale + pan with pointer events (two pointers pinch) */
+const z=$('zoom'),zi=$('zimg'),st=$('stage');let zc=0,s=1,x=0,y=0;const ptrs=new Map();let pd=0;
+function clamp(){const mx=(s-1)*zi.offsetWidth/2,my=(s-1)*zi.offsetHeight/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y))}
+function apply(){if(s<=1.001){s=1;x=y=0}else clamp();zi.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+function setS(n,cx,cy){n=Math.max(1,Math.min(3,n));const r=st.getBoundingClientRect();const px=(cx??r.left+r.width/2)-(r.left+r.width/2),py=(cy??r.top+r.height/2)-(r.top+r.height/2);x=px-(px-x)*n/s;y=py-(py-y)*n/s;s=n;apply()}
+function show(i){zc=Math.max(0,Math.min(D.length-1,i));const c=D[zc];zi.src=face(c);zi.alt=c.n;$('zfl').hidden=!c.b;$('zt').textContent=c.n+' · '+money(c.p);s=1;apply()}
+function open(i){z.classList.add('on');show(i)}
+function close(){z.classList.remove('on');go(zc)}
+
+$('zx').onclick=close;$('zi').onclick=()=>setS(s*1.35);$('zo').onclick=()=>setS(s/1.35);$('zf').onclick=()=>setS(1);$('zfl').onclick=()=>{const c=D[zc];flip[c.n]=!flip[c.n];zi.src=face(c)};
+$('zp').onclick=()=>show(zc-1);$('zn').onclick=()=>show(zc+1);
+st.addEventListener('wheel',e=>{e.preventDefault();setS(s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
+let tapOk=false,t0=0,lastTap=0,sx=0,sy=0;
+const dist=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptrs.size==1){tapOk=true;t0=Date.now();sx=e.clientX;sy=e.clientY}else{tapOk=false;pd=dist()}});
+st.addEventListener('pointermove',e=>{const o=ptrs.get(e.pointerId);if(!o)return;
+ if(tapOk&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)tapOk=false;
+ ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptrs.size==2){const d=dist(),[a,b]=[...ptrs.values()];if(pd)setS(s*Math.pow(d/pd,.8),(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}
+ else if(ptrs.size==1&&s>1){x+=e.clientX-o[0];y+=e.clientY-o[1];apply()}});
+function up(e){const was=ptrs.size;ptrs.delete(e.pointerId);pd=0;
+ if(e.type=='pointerup'&&was==1&&tapOk&&Date.now()-t0<300){const n=Date.now();if(n-lastTap<350){lastTap=0;s>1?setS(1):setS(2,e.clientX,e.clientY)}else lastTap=n}
+ if(ptrs.size==1){const [k,v]=[...ptrs][0];ptrs.set(k,v)}}
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+document.addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')show(zc+1);if(e.key=='ArrowLeft')show(zc-1);if(e.key=='+'||e.key=='=')setS(s*1.35);if(e.key=='-')setS(s/1.35)});
+</script>
+
+</body></html>

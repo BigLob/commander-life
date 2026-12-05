@@ -1,0 +1,113 @@
+"""Build cutreview/<slug>.html: a cut review for the precons with the most picks on buylist.txt (the user's ask, Dec 4, 2026:
+"for the top 5, build me a cut review carousel by deck with the selections I put. Don't show me any of the top 15 most added").
+
+Each page holds that deck's yes and maybe picks from buylist.txt (its own lands are in the land bank section and stay out),
+minus the 15 adds the approver picked for it (theme/<slug>.json's first 15 adds). So what's left is the extra adds from More
+options, planeswalkers, tutors, Game Changers and wincons. Same carousel as cuts/ (cuts-template.html): Trash is shown as
+Cut and Bench as Unsure; the marks sync to tables/t7q2xm4k-picks like every carousel's. Maybes come first, then the
+approver's order (adds by score, planeswalkers, tutors, Game Changers, wincons).
+
+Run from the repo root:  python tools/carousel/cut_review.py
+"""
+import manacost
+import datetime, html, json, os, re, sys, urllib.parse
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
+sys.path.insert(0, HERE)
+from make import get, record
+OUT = os.path.join(ROOT, 'cutreview')
+
+# (slug, deck name on buylist.txt): the five precons with the most non-land picks on Dec 4, 2026
+DECKS = [('eternal-might', 'Eternal Might'), ('living-energy', 'Living Energy'), ('draconic-destruction', 'Draconic Destruction'),
+         ('silverquill-influence', 'Silverquill Influence'), ('grave-danger', 'Grave Danger')]
+TABS = [('adds', 'Add'), ('pws', 'Planeswalker'), ('tutors', 'Tutor'), ('gcs', 'Game Changer'), ('wins', 'Wincon')]
+KIND = {'add': 'Add', 'planeswalker': 'Planeswalker', 'tutor': 'Tutor', 'game changer': 'Game Changer', 'wincon': 'Wincon'}
+
+def picks(deck):
+    """{name: (kinds, maybe?)} for the deck's lines on buylist.txt, lands (land bank section) left out."""
+    out = {}
+    for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
+        p = [x.strip() for x in line.split('|')]
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or p[4] != deck: continue
+        m = re.search(r'\(([^()]*)\)\s*$', p[5])
+        ks = [x.strip() for x in m.group(1).split(',')] if m else []
+        out[re.sub(r'\s*\(.*$', '', p[1])] = ([KIND[k] for k in ks if k in KIND], 'maybe' in ks)
+    return out
+
+def scry(names):
+    cards = {}
+    for i in range(0, len(names), 75):
+        d = json.loads(get('https://api.scryfall.com/cards/collection',
+                           json.dumps({'identifiers': [{'name': n} for n in names[i:i + 75]]}).encode()))
+        for c in d['data']:
+            cards[c['name']] = c
+            if c.get('card_faces'): cards[c['card_faces'][0]['name']] = c
+        if d.get('not_found'): print('  not found:', d['not_found'])
+    return cards
+
+def build(slug, deck, today):
+    J = json.load(open(os.path.join(ROOT, 'theme', slug + '.json'), encoding='utf-8'))
+    top = {x['n'] for x in J['adds'][:15]}
+    P = picks(deck)
+    keep = {n: v for n, v in P.items() if n not in top}
+    order, info = {}, {}
+    for t, _ in TABS:   # the approver's order: adds by score, then the other tabs
+        for x in J.get(t) or []:
+            order.setdefault(x['n'], len(order)); info.setdefault(x['n'], x)
+    names = sorted(keep, key=lambda n: (not keep[n][1], order.get(n, 9999), n))
+    cards = scry(names)
+    ALL = []
+    for n in names:
+        c = cards.get(n)
+        if not c: print('  missing', n); continue
+        ks, maybe = keep[n]
+        x = info.get(n, {})
+        r = record(1, c)
+        r.update(k=ks + (['Maybe'] if maybe else ['Yes']), r=len(ALL) + 1, x=0,
+                 o=' · '.join(filter(None, ['Maybe' if maybe else 'Yes', ', '.join(ks), x.get('job'),
+                                            ('Fits: ' + x['theme']) if isinstance(x.get('theme'), str) else ''])),
+                 u=x.get('url') or 'https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"'))
+        ALL.append(r)
+    n, mb = len(ALL), sum(1 for r in ALL if 'Maybe' in r['k'])
+    gone = sorted(top & set(P))
+    srcs = (f'<p><b>What this is:</b> every card you said yes or maybe to for {html.escape(deck)} in Approve theme picks '
+            f'(as logged on the buy list, {today:%b} {today.day}, {today.year}), minus the 15 adds the approver picked for it, '
+            f'so only the extras are here: more add options, planeswalkers, tutors, Game Changers and wincons. '
+            f'The deck\'s lands are in the land bank and aren\'t shown. Maybes come first. Tap <b>Cut</b> to take a card off, '
+            f'<b>Unsure</b> to set it aside; what\'s left on the Deck tab stays. Your marks are saved to the shared table.</p>'
+            f'<p>Left out as part of the picked 15 ({len(gone)}): {html.escape(", ".join(gone))}.</p>')
+    cfg = {'slug': 'cutreview-' + slug, 'deck': f'{deck}: cut review', 'set': '', 'cmd': '', 'alt': '', 'decks': n,
+           'edh': '', 'srcs': srcs, 'sub': f'{n} picks beyond the 15 · {mb} maybe · cut down to what makes the deck'}
+    t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
+    t, k = re.subn(r"function why\(c\)\{return `.*?`\}",
+        lambda m: "function why(c){return `<p class=\"cite\">${c.o}<br><a href=\"${c.u}\" target=\"_blank\" rel=\"noopener\">card text</a></p>`}",
+        t, count=1, flags=re.S)
+    assert k == 1
+    # Trash reads as Cut and Bench as Unsure here; the stored mark names stay the template's, so syncing is unchanged.
+    for a, b in [(">Bench</button>", ">Unsure</button>"), (">Trash</button>", ">Cut</button>"),
+                 ("bench:'Bench',trash:'Trash'", "bench:'Unsure',trash:'Cut'"),
+                 ('Use the Fav, Bench and Trash buttons', 'Use the Fav, Unsure and Cut buttons'),
+                 ('<option value="">Most cut first</option>', '<option value="">Maybes first</option>')]:
+        assert a in t, a
+        t = t.replace(a, b)
+    t = (t.replace('__TITLE__', html.escape(deck) + ': cut review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
+          .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
+    open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
+    print(f'{deck}: {n} cards ({mb} maybe), {len(gone)} of the picked 15 left out')
+    return deck, slug, n, mb
+
+def index(rows):
+    head = open(os.path.join(ROOT, 'links.html'), encoding='utf-8').read()
+    head = head[:head.index('</style>') + len('</style>')].replace('<title>All Our Pages</title>', '<title>Cut review</title>')
+    li = ''.join(f'<li><a href="{s}.html"><span class="i">✂️</span><span class="t">{html.escape(d)}</span>'
+                 f'<span class="d">{n} picks beyond the 15 · {m} maybe</span><span class="go">›</span></a></li>' for d, s, n, m in rows)
+    body = ('</head><body>\n<h1>Cut review</h1>\n<p class="note">The five precons with the most picks. Each page shows only the '
+            'picks beyond the 15 adds the approver chose: cut what doesn\'t make the deck.</p>\n<ul>' + li +
+            '</ul>\n<p class="note"><a href="../links.html" style="display:inline;padding:0;color:var(--accent)">‹ All our pages</a></p>\n</body></html>\n')
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(head + body)
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    today = datetime.date.today()
+    index([build(s, d, today) for s, d in DECKS])
+
+main()
