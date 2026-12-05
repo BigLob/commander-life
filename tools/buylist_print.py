@@ -135,7 +135,7 @@ def main():
     want = []  # (name, copies, (set, number) or None, trek)
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside)\b', p[5], re.I):
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
             continue
         if 'Dandân Deck' in p[1] or 'token' in p[5]:
             continue  # listed from DANDAN and TOKENS

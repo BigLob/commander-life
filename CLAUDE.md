@@ -126,7 +126,14 @@ multi-page print layout must line up front to back:
 - **Star Trek rares and mythics** (the user, Dec 5, 2026): `buylist.txt` has 1 copy of every TRK rare and mythic (105, `e:trk r>=r`,
   about $347), deck "Star Trek rares and mythics", each naming its TRK main-set printing ("TRK #N nonfoil"), its own copies apart
   from the decks' and the shock-land piles. TRC (the commander precons' cards) left out: the group owns all four Star Trek precons.
-  In the art picker a card already shown under an earlier deck section stays there; the group filter shows all 105.
+  **Precon rares too, out by default** (same day, the user's ask): every TRC rare and mythic not already in the TRK set (246: 148 new
+  cards first, then 98 reprints), deck "Star Trek precon rares and mythics", status "left out (..., tap it in on the art picker)".
+  "left out" is skipped like cut/set aside (`buylist_print.py`, `proxy_master.py`, `buylist.html`). **In/out on the art picker**:
+  both groups have their own sections at the end (every Trek-set card sits there, except a precon card a deck already prints),
+  each tile a round button: ✕ takes a TRK card out, ＋ taps a precon card in (out tiles greyed, struck through; the sheet has the
+  same toggle), heading counts "n of N in". The tap is `s` (1 in, 0 out; null back to the group's default) on the card's key in
+  `tables/t7q2xm4k-art`. When the user says the picks are in, `art_picks.py` also rewrites those lines' status (`apply_trek()`,
+  `TREK_SETS` holds each group's default), then rerun the list builders and `art_picker.py`.
 - **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
   case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
   group, token copies with makers). Groups: Original Recipe Twobert's 180 (its basic land station, `BASICS`, was 10 of each until the user cut it,

@@ -45,6 +45,13 @@ h1{font-size:1.3rem;margin:0 0 2px}
 .t .fl{position:absolute;right:4px;top:4px;background:var(--no);color:#14161a;font:700 .62rem/1 var(--f);padding:3px 6px;border-radius:999px}
 .t.chg img{outline:3px solid var(--accent);outline-offset:1px}
 .t.chg .cap{color:var(--accent);font-weight:600}
+/* Star Trek rare sets (the user, Dec 5, 2026): a round button on each tile takes a TRK card out or taps a precon card in. */
+.t .ts{position:absolute;right:4px;bottom:22px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font:700 1rem/1 var(--f);background:rgba(0,0,0,.78);color:#fff;border:2px solid #fff}
+.t.out img{opacity:.32;filter:grayscale(1)}
+.t.out .ts{background:var(--ok);color:#14161a;border-color:var(--ok)}
+.t.out .cap{text-decoration:line-through}
+.g-head small{font-weight:400;color:var(--muted);font-size:.78rem}
 .g-head{grid-column:1/-1;font-weight:600;font-size:.92rem;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:3px}
 .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom)) ;background:var(--bg);border-top:1px solid var(--line);z-index:5}
 .foot .btn{flex:none}
@@ -90,6 +97,7 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
   <details class="help"><summary>How it works</summary>
     <p>Every card on the proxy print lists, at the art the rules picked: normal-bordered traditional art, the Star Trek printing for a Trek deck, old-school frames for the batch's Dandân deck. Tokens aren't here: they're set aside.</p>
     <p>Scroll and tap only what looks wrong. Anything you don't touch is approved. A tapped card shows its other arts: tap one to use it, or flag the card. The number in a card's corner is how many arts it has.</p>
+    <p><b>Star Trek rares and mythics</b> (main set): all in; tap a card's ✕ to take it out. <b>Star Trek precon rares and mythics</b>: all out (we own the precons); tap ＋ to add one in. Tap again to undo.</p>
     <p>Your picks save to the shared table as you tap (offline taps send later). When you're done, tell Claude "art picks are in", and every print list gets rebuilt with them.</p>
   </details>
   <div class="bar">
@@ -114,6 +122,7 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
     <div class="meta" id="shMeta"></div>
     <div class="big" id="shBig"></div>
     <div class="cur" id="shCur"></div>
+    <div class="flags" id="shTs"></div>
     <div class="flags">Flag:
       <button class="chip" data-flag="scan" aria-pressed="false">Bad scan</button>
       <button class="chip" data-flag="custom" aria-pressed="false">Want custom art</button>
@@ -166,24 +175,30 @@ addEventListener('online',flush);
 const pickOf=c=>{const p=(A[c.k]||{}).p;if(!p)return 0;const i=c.p.findIndex(r=>r[1]+' '+r[2]===p);return i<0?0:i};
 const nArts=c=>c.p.reduce((m,r)=>Math.max(m,r[5]),0)+1;
 const flagOf=c=>(A[c.k]||{}).f;
+// In or out of its Star Trek rare set: the tap on the table (s: 1 or 0), else the set's default (TRK in, precon out).
+const inOf=c=>{if(!c.ts)return true;const s=(A[c.k]||{}).s;return s==null?!!c.ts[1]:!!s};
+function toggleTs(c){const on=!inOf(c);send(c.k,{s:on===!!c.ts[1]?null:(on?1:0),at:Date.now()})}
 
 const F={many:false,chg:false,flag:false,real:false,big:false};
 let VIEW=[];
 function filtered(){const g=$('grp').value,q=$('q').value.trim().toLowerCase();
-  return D.cards.filter(c=>(F.real||!c.real)&&(!g||c.g.includes(g))&&(!q||c.n.toLowerCase().includes(q))
+  return D.cards.filter(c=>(F.real||!c.real||c.ts)&&(!g||c.g.includes(g))&&(!q||c.n.toLowerCase().includes(q))
     &&(!F.many||nArts(c)>1)&&(!F.chg||pickOf(c)>0)&&(!F.flag||flagOf(c)))}
 function tileHTML(c,i){const r=c.p[pickOf(c)],n=nArts(c),f=flagOf(c);
-  return `<button class="t${pickOf(c)?' chg':''}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
-    +(n>1?`<span class="arts">${n}</span>`:'')+(f?`<span class="fl">!</span>`:'')+`<span class="cap">${esc(c.n.split(' // ')[0])}</span></button>`}
+  const ts=c.ts?(inOf(c)?'<span class="ts" data-ts title="Take it out of the set" aria-label="Take out">✕</span>':'<span class="ts" data-ts title="Add it in" aria-label="Add in">＋</span>'):'';
+  return `<button class="t${pickOf(c)?' chg':''}${inOf(c)||c.M||c.B?'':' out'}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
+    +(n>1?`<span class="arts">${n}</span>`:'')+(f?`<span class="fl">!</span>`:'')+ts+`<span class="cap">${esc(c.n.split(' // ')[0])}</span></button>`}
 function render(){VIEW=filtered();const g=$('grp').value;let h='',last=null;
   // One deck or list picked: legendary cards first there too (the user's ask, Dec 5, 2026), then by name.
   if(g)VIEW.sort((a,b)=>(b.lg-a.lg)||a.n.localeCompare(b.n));
-  VIEW.forEach((c,i)=>{const head=g||c.g[0];if(head!==last&&!g){h+=`<div class="g-head">${esc(head)}</div>`;last=head}h+=tileHTML(c,i)});
+  VIEW.forEach((c,i)=>{const head=g||c.g[0];if(head!==last&&!g){h+=`<div class="g-head">${esc(head)}${tsNote(head)}</div>`;last=head}h+=tileHTML(c,i)});
   $('grid').innerHTML=h||'<p class="count">Nothing matches.</p>';$('grid').classList.toggle('big',F.big);
   $('count').textContent=VIEW.length+' card'+(VIEW.length===1?'':'s')+' shown';summary()}
-function summary(){const all=D.cards.filter(c=>!c.real),chg=D.cards.filter(c=>pickOf(c)>0).length,fl=D.cards.filter(c=>flagOf(c)).length;
+function tsNote(g){const set=D.cards.filter(c=>c.ts&&c.ts[0]===g);if(!set.length)return '';
+  const n=set.filter(inOf).length;return ` <small>${n} of ${set.length} in · ${set[0].ts[1]?'tap ✕ to take one out':'tap ＋ to add one in'}</small>`}
+function summary(){const live=D.cards.filter(c=>inOf(c)||c.M||c.B),all=live.filter(c=>!c.real),chg=D.cards.filter(c=>pickOf(c)>0).length,fl=D.cards.filter(c=>flagOf(c)).length;
   $('sum').textContent=`${chg} changed · ${fl} flagged`;
-  $('sub').textContent=`${all.length} proxied cards (${all.filter(c=>nArts(c)>1).length} with more than one art), plus ${D.cards.length-all.length} under $${D.cut.toFixed(2)} that are bought real (hidden). Tap only what looks wrong.`}
+  $('sub').textContent=`${all.length} proxied cards (${all.filter(c=>nArts(c)>1).length} with more than one art), plus ${live.length-all.length} under $${D.cut.toFixed(2)} that are bought real (hidden). Tap only what looks wrong.`}
 function paintTile(i){const el=$('grid').querySelector(`.t[data-i="${i}"]`);if(el)el.outerHTML=tileHTML(VIEW[i],i);summary()}
 
 // Sheet
@@ -197,6 +212,8 @@ function open(i){cur=i;const c=VIEW[i],k=pickOf(c),r=c.p[k];$('sheet').hidden=fa
   $('shBig').innerHTML=`<img alt="${esc(c.n)}" src="${img(r[0],'large')}">`+(r[6]?`<img alt="Back" src="${img(r[0],'large','back')}">`:'');
   $('shCur').innerHTML=label(r)+' · '+(k?'<span class="who">your pick</span>':'the rule\'s pick');
   const f=flagOf(c);document.querySelectorAll('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flag===f));
+  $('shTs').innerHTML=c.ts?`${esc(c.ts[0])}: <button class="chip" id="tsBtn" aria-pressed="${inOf(c)}">${inOf(c)?'In · tap to take out':'Out · tap to add in'}</button>`:'';
+  if(c.ts)$('tsBtn').onclick=()=>{toggleTs(c);open(cur);paintTile(cur);paintHeads()};
   $('reset').disabled=!k;$('pos').textContent=(i+1)+' / '+VIEW.length;alts();$('shIn').scrollTop=0}
 const label=r=>`${r[1]} ${esc(r[2])} · ${r[3]}`+(r[4]?' · '+r[4].split('').map(t=>TAG[t]).join(', '):'');
 function alts(){const c=VIEW[cur],k=pickOf(c),every=$('every').checked;
@@ -220,7 +237,10 @@ document.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{const c=VIEW[
   send(c.k,{f:flagOf(c)===f?null:f,at:Date.now()});open(cur);paintTile(cur)});
 addEventListener('keydown',e=>{if($('sheet').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='ArrowRight')$('next').click()});
 
-$('grid').addEventListener('click',e=>{const t=e.target.closest('.t');if(t)open(+t.dataset.i)});
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)return;const i=+t.dataset.i;
+  if(e.target.closest('[data-ts]')){toggleTs(VIEW[i]);paintTile(i);paintHeads()}else open(i)});
+// Repaint the Trek sections' "n of N in" counts after a tap, without rebuilding the grid (so it doesn't jump).
+function paintHeads(){$('grid').querySelectorAll('.g-head').forEach(h=>{const g=h.firstChild.textContent;const sm=h.querySelector('small');if(sm)sm.outerHTML=tsNote(g)})}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);render()});
 $('grp').innerHTML='<option value="">All decks and lists</option>'+D.groups.map(g=>`<option>${esc(g)}</option>`).join('');
 $('grp').onchange=render;$('q').oninput=render;

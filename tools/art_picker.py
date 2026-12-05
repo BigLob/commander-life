@@ -108,6 +108,22 @@ def main():
             order.append(p[4])
         m = re.search(r'about \$([\d,]+\.\d+)', p[2])
         prices[name].append(float(m.group(1).replace(',', '')) if m else None)
+    # The Star Trek rare groups (the user, Dec 5, 2026): every line, in or left out, gets a tile with an in/out button, so
+    # a TRK card can be taken out and a precon (TRC) card tapped in. art_picks.py turns the taps into buy-list statuses.
+    trek_usd = {}
+    for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
+        p = [x.strip() for x in line.split('|')]
+        if len(p) < 6 or p[4] not in art_picks.TREK_SETS:
+            continue
+        fx = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
+        t = tile(*fx.groups())
+        t['names'].append(re.sub(r'\s*\(.*$', '', p[1]))
+        t['ts'] = [p[4], 1 if art_picks.TREK_SETS[p[4]] else 0]
+        t['rp'] = 1 if 'reprint' in p[5] else 0
+        if p[4] not in t['groups']:
+            t['groups'].append(p[4])
+        m = re.search(r'about \$([\d,]+\.\d+)', p[2])
+        trek_usd[fx.groups()] = float(m.group(1).replace(',', '')) if m else None
     _, chat, inbox, sisko = gather()
     for n in sisko:
         decks[n].append('Sisko (proxy sheet)')
@@ -170,26 +186,39 @@ def main():
             sets[p['set'].upper()] = p.get('set_name', '')
             rows.append([p['id'], p['set'].upper(), p['collector_number'], p['released_at'][:4], tags(p),
                          arts[art], 1 if two else 0])
-        out.append({'k': '%s %s' % key, 'n': full, 'mc': manacost.mana(c), 'usd': usd, 'M': t['M'], 'B': t['B'],
+        if t.get('ts') and not t['M'] and not t['B']:  # only on a Trek rare list: bought real if that line is under the cut
+            real = trek_usd.get(key) is not None and trek_usd[key] < CUT
+            usd = trek_usd.get(key) if trek_usd.get(key) is not None else usd
+        extra = {'ts': t['ts'], 'rp': t['rp']} if t.get('ts') else {}
+        out.append({**extra, 'k': '%s %s' % key, 'n': full, 'mc': manacost.mana(c), 'usd': usd, 'M': t['M'], 'B': t['B'],
                     'g': t['groups'], 'real': bool(real),
                     'lg': 'Legendary' in (c.get('type_line') or (c.get('card_faces') or [{}])[0].get('type_line', '')).split(' // ')[0],
                     'nl': c.get('legalities', {}).get('commander') != 'legal', 'p': rows})
 
-    groups = batch_groups + [g for g in order if any(g in x['g'] for x in out)]
-    groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other')
+    groups = batch_groups + [g for g in order if any(g in x['g'] for x in out) and g not in art_picks.TREK_SETS]
+    groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other',
+                           *art_picks.TREK_SETS)
                if any(g in x['g'] for x in out)]
     rank = {g: i for i, g in enumerate(groups)}
     # Within each deck or batch section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
     for x in out:  # a card's first group is the section it's shown under, so it must be its earliest one
         x['g'].sort(key=rank.get)
-    out.sort(key=lambda x: (rank[x['g'][0]], not x['lg'], x['n']))
+        # A Trek-set card shows in its set's section, so the set sits together with its buttons (a precon card a deck
+        # already prints stays under that deck).
+        if x.get('ts') and (x['ts'][1] or not (x['M'] or x['B'])):
+            x['g'].remove(x['ts'][0])
+            x['g'].insert(0, x['ts'][0])
+    out.sort(key=lambda x: (rank[x['g'][0]], x.get('rp', 0), not x['lg'], x['n']))
     data = {'cut': CUT, 'groups': groups, 'sets': sets, 'cards': out}
     tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
     html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
     open(os.path.join(ROOT, 'art-picker.html'), 'w', encoding='utf-8', newline='\n').write(html)
     many = sum(1 for x in out if max(r[5] for r in x['p']) > 0)
-    print(f"{len(out)} cards ({sum(1 for x in out if not x['real'])} proxied, {sum(1 for x in out if x['real'])} bought real), "
-          f"{many} with more than one art, {sum(len(x['p']) for x in out)} printings; {len(html) // 1024} KB")
+    ts = [x for x in out if x.get('ts')]
+    print(f"Star Trek rare sets: {sum(1 for x in ts if x['ts'][1])} in, {sum(1 for x in ts if not x['ts'][1])} out")
+    live = [x for x in out if not x.get('ts') or x['ts'][1] or x['M'] or x['B']]
+    print(f"{len(live)} cards in ({sum(1 for x in live if not x['real'])} proxied, {sum(1 for x in live if x['real'])} bought real), "
+          f"{sum(1 for x in live if max(r[5] for r in x['p']) > 0)} with more than one art, {sum(len(x['p']) for x in out)} printings; {len(html) // 1024} KB")
 
 
 if __name__ == '__main__':

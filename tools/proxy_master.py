@@ -55,7 +55,7 @@ def gather():
     for f in ('buylist.txt', 'buylist-real.txt'):
         for line in rd(f).splitlines():
             p = [x.strip() for x in line.split('|')]
-            if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside)\b', p[5], re.I):
+            if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
                 continue
             if 'token' in p[5] or 'Dandân Deck' in p[1]:
                 continue  # the Xenagos token faces themselves; the Dandân deck is listed card by card below
