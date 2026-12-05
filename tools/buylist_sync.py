@@ -32,7 +32,9 @@ def main(only):
         p = [x.strip() for x in line.split('|')]
         if len(p) >= 6: have.append((re.sub(r'\s*\(.*$', '', p[1]), p[4]))
     # A deck's old lines may carry a longer label ("We Are the Borg (Star Trek)"), so match on the start.
-    logged = lambda n, deck: any(h == n and (d == deck or d.startswith(deck + ' (')) for h, d in have)
+    # A deck's own lands sit in the land bank section as "Land bank: <deck>" (moved Dec 4, 2026, the user's call).
+    logged = lambda n, deck: any(h == n and any(d == x or d.startswith(x + ' (') for x in (deck, 'Land bank: ' + deck))
+                                 for h, d in have)
     day = datetime.date.today().isoformat()
     add = []
     for d in json.load(open(os.path.join(ROOT, 'theme', 'index.json'), encoding='utf-8')):
@@ -65,7 +67,7 @@ def main(only):
         for n, c in rows:
             usd = (info.get(n) or {}).get('usd')
             price = f', about ${usd:.2f}' if usd else ''
-            add.append(f'{day} | {n} (Commander-legal) | any printing{price} | proxy or real | {d["name"]} | '
+            add.append(f'{day} | {n} (Commander-legal) | any printing{price} | proxy or real | {"Land bank: " if "land" in c["k"] else ""}{d["name"]} | '
                        f'to get ({", ".join(c["k"])}, {"yes" if c["a"] == "y" else "maybe"})')
         print(f'{d["name"]}: {len(rows)} new ({sum(c["a"] == "y" for _, c in rows)} yes)')
     if add:

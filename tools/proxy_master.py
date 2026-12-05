@@ -61,6 +61,10 @@ def gather():
                 continue  # the Xenagos token faces themselves; the Dandân deck is listed card by card below
             name = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*\)$', '', p[1])).strip()
             out.append((p[4], name))
+    # A precon's own lands sit in buylist.txt's land bank section as "Land bank: <deck>" (Dec 4, 2026): count them
+    # with their deck, so its tokens aren't asked for twice. The shared bank's groups ("Land bank: Azorius ...") stay.
+    named = {d for d, _ in out}
+    out = [(d[11:] if d.startswith('Land bank: ') and d[11:] in named else d, n) for d, n in out]
     out += [('Dandân (two-player format)', n) for n in dict.fromkeys(n for n, _, _ in BP.DANDAN)]
     out += [('Xenagos (group hug)', r['n']) for r in deck_cards('xenagos.html')]
     s = rd('tools/carousel/sisko_proxies.py')

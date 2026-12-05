@@ -207,7 +207,7 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 
 ## Lorehold Spirit
 
-Tokens: colorless Treasure (Artifact — Treasure); 1/1 white Zombie (Creature — Zombie); 3/2 red and white Spirit (Creature — Spirit); 1/1 colorless Spirit (Creature — Spirit); 0/0 colorless Construct (Artifact Creature — Construct).
+Tokens: colorless Treasure (Artifact — Treasure); 1/1 colorless Spirit (Creature — Spirit); 0/0 colorless Construct (Artifact Creature — Construct); 1/1 white Zombie (Creature — Zombie); 3/2 red and white Spirit (Creature — Spirit).
 
 | Card | Makes |
 | --- | --- |
@@ -240,7 +240,7 @@ Tokens: 1/1 red Officer (Creature — Officer).
 
 ## Landing Party
 
-Tokens: 0/1 green Plant (Creature — Plant); 2/2 black Zombie (Creature — Zombie).
+Tokens: 2/2 black Zombie (Creature — Zombie); 0/1 green Plant (Creature — Plant).
 
 | Card | Makes |
 | --- | --- |
@@ -266,7 +266,7 @@ Tokens: 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste); 1/1 red G
 
 ## Multiverse Reforged
 
-Tokens: 2/2 colorless Cadet (Creature — Wizard Soldier); 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying); blue Jace (Planeswalker — Jace, surveil); colorless Treasure (Artifact — Treasure); 1/1 blue Illusion (Creature — Illusion).
+Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 colorless Cadet (Creature — Wizard Soldier); 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying); colorless Treasure (Artifact — Treasure); 1/1 blue Illusion (Creature — Illusion).
 
 | Card | Makes |
 | --- | --- |
