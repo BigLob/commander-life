@@ -6,7 +6,7 @@ Officers and Spacecraft. **In deck** = in `sisko/deck.md` (Nov 27, 2026). Sisko 
 Why it matters for Sisko: his ability casts free spells up to the number of **Officers** you control (creature
 type, tokens or not), and Officer tokens are 1/1, so each one stations only 1 charge counter unless something pumps it.
 
-## Makes Officer tokens (19)
+## Makes Officer tokens (18)
 
 | Card | Cost | How | In deck |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ type, tokens or not), and Officer tokens are 1/1, so each one stations only 1 ch
 | Stray from History | {2}{B} | Returns two creature/Spacecraft cards, or strips a card from a hand | |
 | Võx, Child of the Collective | {4}{U} | Your next Spacecraft each turn costs {1} less per opponent | |
 
-## Spacecraft (40)
+## Spacecraft (35)
 
 Station = tap another creature, add counters equal to its power (sorcery speed). Low numbers are easiest with 1/1 Officers.
 
@@ -69,9 +69,9 @@ Station = tap another creature, add counters equal to its power (sorcery speed).
 
 **Easy to turn on (5 or less)**: U.S.S. Enterprise-C (3+, wheel your hand on enter or death), Transwarp Hub (3+: tap to make a creature unblockable; mills 5 for artifacts on entry), D-7 Battle Cruiser (3+: a hasty 2/1 each combat), K'Vort-Class Raider (4+, your team hexproof on your turn), K't'inga-Class Battle Cruiser (4+), U.S.S. Prometheus (4+, 8+ hits every opponent), U.S.S. Defiant, Tough Little Ship (5+, kills an artifact or enchantment on entry), Suurok-Class Science Vessel (5+, draws on entry).
 
-**Value on entry, station optional**: Class-F Shuttlecraft (mana of any color, **in deck**), U.S.S. Enterprise-E (destroy all tapped creatures), U.S.S. Excelsior (destroy a tapped creature), Enterprise NX-01 (stun a creature), Oberth-Class Starship (fetch a Plains), U.S.S. Voyager (two lands from the library), Borg Scout Sphere (draw), Class-4 Tactical Cube (two Borg tokens), U.S.S. Reliant (reanimate MV 4 or less), U.S.S. Farragut (landfall cheat creatures in), U.S.S. Enterprise-D (counters exile and play the top card), Type-03 Borg Vessel (artifacts cost {1} less), Queen's Diamond (mana per counter for your commander), Romulan Bird-of-Prey (counters from noncreature spells), Sarcophagus (counters from deaths, team +1/+0), Deep Space 9 ({9}, four cards a turn, 9+ team +3/+3).
+**Value on entry, station optional**: Class-F Shuttlecraft (mana of any color, **in deck**), U.S.S. Enterprise-E (destroy all tapped creatures), U.S.S. Excelsior (destroy a tapped creature), Enterprise NX-01 (stun a creature), Oberth-Class Starship (fetch a Plains), U.S.S. Voyager (two lands from the library), Borg Scout Sphere (draw), Class-4 Tactical Cube (two Borg tokens), U.S.S. Reliant (reanimate MV 4 or less), U.S.S. Farragut (landfall cheat creatures in), U.S.S. Enterprise-D (counters exile and play the top card), Type-03 Borg Vessel (artifacts cost {1} less), Queen's Diamond (mana per counter for your commander), Romulan Bird-of-Prey (counters from noncreature spells), Sarcophagus (counters from deaths, team +1/+0), Deep Space 9 ({9}, four cards a turn, 9+ team +3/+3), U.S.S. Discovery (discover 5 on entry and each attack, 6+ flying), U.S.S. Defiant, Mirror Migrant ({2}, flash, phases out a creature).
 
-**Big station, little else**: Starship Enterprise (16+, landfall adds 4), I.K.S. Negh'Var (10+), Borg Cube (12+), U.S.S. Stargazer (6+, a 4/3 attacker each attack), U.S.S. Defiant, Mirror Migrant, H.M.S. Bounty.
+**Big station, little else**: Starship Enterprise (16+, landfall adds 4), I.K.S. Negh'Var (10+), Borg Cube (12+), U.S.S. Stargazer (6+, a 4/3 attacker each attack), S.S. Botany Bay (8+, graveyard hate), H.M.S. Bounty (8+, fetches a Whale).
 
 ## Officer creatures (64, by mana value)
 
