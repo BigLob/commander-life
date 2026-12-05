@@ -84,15 +84,13 @@ Tokens: 0/0 colorless Construct (Artifact Creature — Construct); colorless Tre
 
 ## Silverquill Influence
 
-Tokens: 4/4 white Angel (Creature — Angel, flying); colorless Treasure (Artifact — Treasure); colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry).
+Tokens: 4/4 white Angel (Creature — Angel, flying); colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry).
 
 | Card | Makes |
 | --- | --- |
 | Adagia, Windswept Bastion | Copy |
-| Kaya, Intangible Slayer | Copy |
 | Ondu Spiritdancer | Copy |
 | Sigil of the Empty Throne | 4/4 white Angel (Creature — Angel, flying) |
-| Smothering Tithe | colorless Treasure (Artifact — Treasure) |
 | Spellbook Vendor | colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry) |
 | Tempest Technique | Copy |
 
@@ -140,13 +138,11 @@ Tokens: 2/1 red Elemental (Creature — Elemental, haste, trample); colorless Tr
 
 ## Draconic Destruction
 
-Tokens: colorless Treasure (Artifact — Treasure); 5/5 red Dragon (Creature — Dragon, flying); 6/6 red Dragon (Creature — Dragon, flying).
+Tokens: 5/5 red Dragon (Creature — Dragon, flying); 6/6 red Dragon (Creature — Dragon, flying).
 
 | Card | Makes |
 | --- | --- |
-| Ancient Copper Dragon | colorless Treasure (Artifact — Treasure) |
 | Lathliss, Dragon Queen | 5/5 red Dragon (Creature — Dragon, flying) |
-| Old Gnawbone | colorless Treasure (Artifact — Treasure) |
 | Sarkhan, Fireblood | 5/5 red Dragon (Creature — Dragon, flying) |
 | Skyline Despot | 5/5 red Dragon (Creature — Dragon, flying) |
 | Stormscale Scion | Copy |
@@ -172,7 +168,7 @@ Care about tokens but make none: Anointed Procession; Bennie Bracks, Zoologist; 
 
 ## Living Energy
 
-Tokens: */* black Aetherborn (Creature — Aetherborn); 3/3 colorless Phyrexian Golem (Artifact Creature — Phyrexian Golem); 1/1 colorless Thopter (Artifact Creature — Thopter, flying); 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr).
+Tokens: */* black Aetherborn (Creature — Aetherborn); 3/3 colorless Phyrexian Golem (Artifact Creature — Phyrexian Golem); 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr).
 
 | Card | Makes |
 | --- | --- |
@@ -180,7 +176,6 @@ Tokens: */* black Aetherborn (Creature — Aetherborn); 3/3 colorless Phyrexian 
 | Brudiclad, Telchor Engineer | 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr) |
 | Phyrexian Ironworks | 3/3 colorless Phyrexian Golem (Artifact Creature — Phyrexian Golem) |
 | Saheeli Rai | Copy |
-| Saheeli, Filigree Master | 1/1 colorless Thopter (Artifact Creature — Thopter, flying) |
 | Saheeli, the Sun's Brilliance | Copy |
 
 ## Eternal Might
@@ -190,8 +185,6 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 | Card | Makes |
 | --- | --- |
 | Bone Miser | 2/2 black Zombie (Creature — Zombie) |
-| Cleaver Skaab | Copy |
-| Cursecloth Wrappings | Copy |
 | Diregraf Colossus | 2/2 black Zombie (Creature — Zombie) |
 | Endless Ranks of the Dead | 2/2 black Zombie (Creature — Zombie) |
 | Field of the Dead | 2/2 black Zombie (Creature — Zombie) |
@@ -378,7 +371,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TAFR 15 | 11: Chaos Incarnate, Draconic Destruction, Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Lenn's Chatterfang (proxies), Lorehold Spirit, Multiverse Reforged, Silverquill Influence, Sisko (proxy sheet), Squirreled Away (Chatterfang) |
+| colorless Treasure (Artifact — Treasure) | TLTR 25 | 9: Chaos Incarnate, Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Lenn's Chatterfang (proxies), Lorehold Spirit, Multiverse Reforged, Sisko (proxy sheet), Squirreled Away (Chatterfang) |
 | 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Lorehold Spirit, Sheoldred, We Are the Borg |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
 | 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: Land bank: Colorless utility, Lenn's Chatterfang (proxies), Squirreled Away (Chatterfang) |
@@ -433,7 +426,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 red Survivor (Creature — Survivor) | TC18 12 | 1: Chaos Incarnate |
 | Teferi's Talent emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Tezzeret, Cruel Captain emblem | NONE (write it on a blank card) | 1: We Are the Borg |
-| 1/1 colorless Thopter (Artifact Creature — Thopter, flying) | TBRO 10 | 1: Living Energy |
 | Vraska, Golgari Queen emblem | NONE (write it on a blank card) | 1: Squirreled Away (Chatterfang) |
 | 1/1 red Warrior (Creature — Warrior) | TTDM 13 | 1: Klingon Fury |
 | 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink) | T2XM 30 | 1: Xenagos (group hug) |

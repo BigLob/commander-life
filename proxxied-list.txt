@@ -35,7 +35,6 @@
 5x Polluted Delta (MH3) 224
 5x Bloodstained Mire (MH3) 216
 5x Arid Mesa (MH2) 244
-5x Rhystic Study (J22) 114
 5x Demonic Tutor (CMM) 150
 5x Dandân (SLD) 2138
 5x Dandân (SLD) 2139
@@ -43,7 +42,6 @@
 5x Island (SLD) 2145
 5x Island (SLD) 2146
 5x Island (SLD) 2147
-5x Copy (TTDM) 1
 4x Sunbillow Verge (DFT) 264
 4x Morphic Pool (CLB) 357
 4x Shipwreck Marsh (FRA) 189
@@ -66,10 +64,7 @@
 4x Blood Crypt (ECL) 262
 4x Scalding Tarn (MH2) 254
 4x Sacred Foundry (EOE) 256
-4x Counterspell (FDC) 61
 4x Accumulated Knowledge (SLD) 2140
-4x Plant (TECC) 5
-4x Lightning Rager (TMKC) 13
 3x Sea of Clouds (CLB) 360
 3x Floodfarm Verge (DSK) 259
 3x Tainted Isle (DSC) 303
@@ -105,7 +100,7 @@
 3x Steam Vents (ECL) 267
 3x Field of the Dead (M20) 247
 3x Raffine's Tower (SNC) 254
-3x Smothering Tithe (CMM) 57
+3x Rhystic Study (J22) 114
 3x Jeska's Will (MKC) 156
 3x Craterhoof Behemoth (CMM) 280
 3x Brainstorm (SLD) 2148
@@ -172,7 +167,6 @@
 2x Kaya's Ghostform (WAR) 94
 2x Selfless Spirit (SOC) 167
 2x Buried Alive (MH3) 273
-2x Cleaver Skaab (MIC) 11
 2x Death Baron (FDC) 95
 2x Diregraf Colossus (FDC) 96
 2x Endless Ranks of the Dead (FDC) 97
@@ -183,12 +177,10 @@
 2x Rooftop Storm (INR) 83
 2x Undead Warchief (FDC) 131
 2x Wilhelt, the Rotcleaver (MIC) 2
-2x Grimgrin, Corpse-Born (INR) 239
 2x Gamble (DMR) 121
-2x Herald's Horn (FDC) 264
-2x Worldly Tutor (DMR) 185
 2x Etherium Sculptor (FDC) 62
 2x Joshua, Phoenix's Dominant (FIN) 229
+2x Counterspell (FDC) 61
 2x Primary Unimatrix Adjunct (TRK) 30
 2x Uthros Research Craft (EOC) 7
 2x Aurelia, the Warleader (FDN) 651
@@ -196,6 +188,7 @@
 2x Jace's Machinations (FRA) 32
 2x Loyal Tutor (FRA) 14
 2x Oath of Teferi (CMM) 934
+2x Smothering Tithe (CMM) 57
 2x Spark Double (RVR) 62
 2x The Theorist, Jace Beleren (FRA) 43
 2x Jace, the Mind Sculptor (2XM) 56
@@ -293,13 +286,10 @@
 1x Restless Cottage (WOE) 258
 1x Verdant Catacombs (MH2) 260
 1x All That Glitters (CMM) 9
-1x Ardenn, Intrepid Archaeologist (CMR) 10
-1x Blind Obedience (RVR) 9
 1x Boon of the Spirit Realm (CMM) 720
 1x Brilliant Wings (FIC) 454
 1x Greater Auramancy (SHM) 7
 1x Hero of Iroas (UMA) 20
-1x Idyllic Tutor (THB) 24
 1x Light-Paws, Emperor's Voice (NEO) 25
 1x Mantle of the Ancients (WOC) 70
 1x Mesa Enchantress (DSC) 68
@@ -328,6 +318,7 @@
 1x Windborn Muse (MKC) 92
 1x Unbreakable Formation (RVR) 32
 1x Wizard Class (BLC) 112
+1x Cleaver Skaab (MIC) 11
 1x Empty the Laboratory (MIC) 14
 1x Fierce Guardianship (CMM) 94
 1x Geralf, Visionary Stitcher (VOW) 61
@@ -340,6 +331,7 @@
 1x Zombie Master (DRC) 46
 1x Cryptbreaker (FDC) 94
 1x Ghoulcaller Gisa (CMM) 161
+1x Grimgrin, Corpse-Born (INR) 239
 1x Alexios, Deimos of Kosmos (ACR) 33
 1x Blood Artist (SOC) 209
 1x Bothersome Quasit (CLB) 674
@@ -353,21 +345,16 @@
 1x Vengeful Ancestor (MKC) 163
 1x Wound Reflection (2XM) 113
 1x Xantcha, Sleeper Agent (CMM) 362
-1x Ancient Copper Dragon (CLB) 161
 1x Balefire Dragon (CMM) 207
-1x Broodcaller Scourge (TDC) 44
 1x Dracogenesis (TDM) 105
 1x Dragonborn Champion (AFC) 45
 1x Earthquake Dragon (CLB) 228
-1x Goblin Anarchomancer (MH2) 200
 1x Hellkite Charger (FDC) 160
 1x Kilnmouth Dragon (DDG) 59
 1x Kodama's Reach (ECC) 113
 1x Mox Jasper (TDM) 246
 1x Nogi, Draco-Zealot (FDC) 167
-1x Old Gnawbone (AFR) 197
 1x Orb of Dragonkind (FDC) 168
-1x Parapet Thrasher (FDC) 170
 1x Return of the Wildspeaker (ECC) 115
 1x Rhythm of the Wild (RVR) 217
 1x Sarkhan's Triumph (DTK) 154
@@ -380,12 +367,10 @@
 1x Urza's Incubator (MH3) 297
 1x Utvara Hellkite (FDC) 185
 1x Wrathful Red Dragon (CLB) 207
-1x Ancient Bronze Dragon (CLB) 214
 1x Bloomvine Regent (TDM) 136
 1x Desolation of Smaug (HOB) 93
 1x Hellkite Tyrant (RVR) 111
 1x Herd Heirloom (TDM) 144
-1x The Great Henge (CMM) 294
 1x Anointed Procession (AKH) 2
 1x Aura Shards (CMD) 182
 1x Chord of Calling (RVR) 134
@@ -411,33 +396,25 @@
 1x Conversion Apparatus (M3C) 128
 1x Fabricate (M10) 52
 1x Saheeli Rai (KLD) 186
-1x Saheeli, Filigree Master (BRO) 219
 1x Volatile Stormdrake (MH3) 79
 1x Saheeli, the Sun's Brilliance (LCI) 239
 1x Bloodline Bidding (ECL) 91
 1x Champion of the Perished (FDC) 91
 1x Chronicle of Victory (ECL) 253
-1x Gisa and Geralf (INR) 237
 1x Gisa, the Hellraiser (OTJ) 89
-1x Gray Merchant of Asphodel (FDC) 105
+1x Herald's Horn (FDC) 264
 1x Liliana, Dreadhorde General (FDN) 176
 1x Mikaeus, the Unhallowed (CMM) 173
 1x Patchwork Banner (FDC) 279
 1x Ratadrabik of Urborg (DMU) 213
 1x Relentless Dead (SOI) 131
-1x Roaming Throne (LCI) 258
 1x Shepherd of Rot (ONS) 168
-1x Teferi's Ageless Insight (J25) 371
 1x Vanquisher's Banner (FDC) 294
 1x Varina, Lich Queen (2X2) 291
 1x Wand of Orcus (AFC) 28
 1x Zombie Apocalypse (SCD) 121
-1x Harmonized Crescendo (ECL) 54
 1x Kindred Dominance (WOC) 113
-1x Living Death (CM2) 68
-1x Noxious Ghoul (FDC) 120
 1x Raise the Palisade (MSC) 278
-1x Titan of Littjara (CMM) 728
 1x Akroma's Will (M3C) 165
 1x Brass's Tunnel-Grinder (LCI) 135
 1x Caretaker's Talent (BLB) 6
@@ -481,6 +458,7 @@
 1x Oracle of Mul Daya (EOC) 102
 1x Soulherder (KHC) 93
 1x Starfield Vocalist (EOE) 78
+1x Worldly Tutor (DMR) 185
 1x All-Out Assault (TDM) 167
 1x Boros Charm (FDN) 721
 1x Gornog, the Red Reaper (J25) 49
@@ -553,8 +531,3 @@
 1x Turbulent Shore (FRC) 17
 1x Turbulent Wetlands (FRC) 18
 1x Jace, Vryn's Prodigy (V17) 12
-1x Elephant (TC21) 13
-1x Wurm (T2XM) 29
-1x Wurm (T2XM) 30
-1x Beast (TTRC) 11
-1x Garruk, Caller of Beasts Emblem (TM14) 13
