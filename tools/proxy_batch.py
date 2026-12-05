@@ -248,8 +248,8 @@ def main():
             '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own '
             'basics, the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, '
             'listed at the end but not in the paste-in list (the user, Dec 5, 2026).' % (total, len(out)), '',
-            'Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the '
-            'Twobert maybeboard are fill-ins.', '']
+            'Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the '
+            'Twobert maybeboard are fill-ins); with the tokens set aside it is %d.' % total, '']
     with open(os.path.join(ROOT, 'proxy-batch.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(head + md) + '\n')
     print(total, 'cards,', len(out), 'lines')

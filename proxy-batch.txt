@@ -5,20 +5,12 @@
 10 Forest (FRA) 290
 10 Dandân (ARN) 12
 8 Memory Lapse (HML) 32a
-8 Soldier (TFRC) 3
 5 Island (2ED) 291
 5 Island (2ED) 292
 5 Island (2ED) 293
 5 Island (ICE) 368
 4 Accumulated Knowledge (NEM) 26
-4 Zombie (TECC) 3
-4 Insect (TDSC) 12
-4 Spirit (TFRC) 4
-4 Treasure (TCMM) 48
 3 Fabled Passage (FRC) 71
-3 Copy (TTRC) 8
-3 Beast (TTRC) 11
-3 Clue (TINR) 22
 2 Blood Crypt (ECL) 262
 2 Counterspell (FDC) 61
 2 Elspeth, Sun's Champion (FRC) 24
@@ -52,25 +44,6 @@
 2 Remote Isle (USG) 324
 2 The Surgical Bay (SLD) 2163
 2 Svyelunite Temple (FEM) 102
-2 Elspeth, Sun's Champion Emblem (TCMM) 80
-2 Treasure (TNEO) 17
-2 Knight Ally (TBFZ) 5
-2 Jace, Telepath Unbound Emblem (TORI) 12
-2 Thopter (TMOM) 19
-2 Elemental (T2X2) 13
-2 Map (TLCI) 17
-2 Vampire (TVOW) 7
-2 Samurai (TNEO) 3
-2 Dragon (TTDC) 14
-2 Illusion (TFRA) 4
-2 Copy (TCMM) 55
-2 Cadet (TFRA) 1
-2 Wizard (TCMM) 71
-2 Map (TFRC) 14
-2 Kobolds of Kher Keep (TFRC) 10
-2 Illusion (TXLN) 2
-2 Kor Ally (TCMM) 64
-2 Insect (TFRC) 2
 1 Ajani Vengeant (DDH) 1
 1 Baleful Strix (OTC) 215
 1 Birds of Paradise (FDC) 191
@@ -378,28 +351,3 @@
 1 Tekuthal, Inquiry Dominus (EOC) 78
 1 Tomik, Orzhov Lawmage (FRA) 206
 1 Way of the Necromancer (FRA) 239
-1 Phyrexian Golem (TMOC) 39
-1 Blood (TINR) 21
-1 Chandra, Torch of Defiance Emblem (TFRA) 18
-1 Dinosaur Dragon (TDFT) 4
-1 Goblin Shaman (TNEO) 8
-1 Gideon, Ally of Zendikar Emblem (TBFZ) 12
-1 Ragavan (TLCC) 7
-1 Kiora, the Crashing Wave Emblem (TBNG) 11
-1 Kraken (DDO) 67
-1 Mutavault (TECL) 11
-1 Ashaya, the Awoken World (TORI) 7
-1 Nissa, Who Shakes the World Emblem (TWAR) 19
-1 Professor Dellian Fel Emblem (TSOS) 13
-1 Food (TWOE) 13
-1 Illusion (TSOC) 7
-1 Teferi, Hero of Dominaria Emblem (TDOM) 16
-1 Spirit (TRNA) 10
-1 Knight (TWOE) 3
-1 Elemental (T2XM) 20
-1 Jace (TFRA) 5
-1 Jace, Unraveler of Secrets Emblem (TINR) 25
-1 Beast (TFRA) 8
-1 Incubator (TFRC) 13
-1 Phyrexian (TFRC) 13
-1 Teferi's Talent Emblem (TMOC) 44

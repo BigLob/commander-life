@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **564 cards** in all, 405 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck, the Jace deck (real basics; everything else proxied), and their tokens.
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **468 cards** in all, 353 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
 
-Over 500 on purpose: some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins.
+Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 468.
 
 ## Original Recipe Twobert: 180 cards
 
@@ -385,7 +385,9 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Watery Grave (EOE) 261
 - 1 Way of the Necromancer (FRA) 239
 
-## Twobert tokens: 61 tokens, 36 kinds
+## Set aside, not printed: Twobert tokens: 61 tokens, 36 kinds
+
+Tokens stay off the proxy print list (the user, Dec 5, 2026); kept here so the counts are ready when they're made.
 
 - 4 Insect (TDSC) 12 · from Hornet Queen
 - 4 Spirit (TFRC) 4 · from Lingering Souls, Occult Epiphany
@@ -424,7 +426,9 @@ Over 500 on purpose: some cards will end up bought as real cards, so the Jace ex
 - 1 Spirit (TRNA) 10 · from Tithe Taker
 - 1 Teferi, Hero of Dominaria Emblem (TDOM) 16 · from Teferi, Hero of Dominaria
 
-## Jace tokens: 34 tokens, 18 kinds
+## Set aside, not printed: Jace tokens: 34 tokens, 18 kinds
+
+Tokens stay off the proxy print list (the user, Dec 5, 2026); kept here so the counts are ready when they're made.
 
 - 5 Soldier (TFRC) 3 · from Elspeth, Sun's Champion, Martial Coup
 - 4 Treasure (TCMM) 48 · from Smothering Tithe

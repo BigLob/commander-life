@@ -96,8 +96,7 @@ multi-page print layout must line up front to back:
 - **Master proxy list and token map** (Dec 3, 2026, the user's ask): `python tools/proxy_master.py` (after `buylist_print.py`) writes
   `proxy-master.txt`, the one list for the proxy printer: `buylist-print.txt` plus the Sisko proxy sheet (`sisko_proxies.py`'s `CARDS`,
   Star Trek printings), Lenn's Chatterfang proxies (`brews/chatterfang-lenn-proxies.txt`, minus the 43 that are in the Squirreled Away
-  box: the user has that precon, Dec 3, 2026) and one copy of each token per deck that needs it (Xenagos's tokens are already in as its sheet; emblems Scryfall has no token
-  for are left off, to be written on a blank). It also writes `tokens-print.txt` (the master list's tokens only, one line per kind, most copies first, a short
+  box: the user has that precon, Dec 3, 2026) and, until Dec 5, 2026, one copy of each token per deck (tokens are set aside now, see below). It also writes `tokens-print.txt` (the set-aside tokens, one line per kind, most copies first, a short
   description after a dot; tokens merge by kind, not name) and `tokens-added.md`: every card we add that makes a token, by deck (the
   buy list, the whole Xenagos deck, the Sisko and Chatterfang proxies; cards stock in the precon they're for left out), tokens
   grouped by kind (one printing each, the one linked most), and each deck's token payoffs that make none (read by hand). The
@@ -122,7 +121,7 @@ multi-page print layout must line up front to back:
 - **Proxxied** (Dec 4, 2026, the user's ask): `python tools/proxxied_list.py [cutoff]` (after `buylist_print.py`) writes
   `proxxied-list.txt`, the buy list's proxy half (`buy_or_proxy.py`'s split at $0.50, the Dandân deck as its 80 cards; no tokens since
   Dec 5, 2026) as "Nx Name (SET) number" for proxxied.com's Proxy Builder (Decklist → Add Cards → Fetch Cards). It fetches at most
-  1,000 cards a time, so paste it in two halves; its Copy Decklist export confirmed every printing matched (Dec 4: 560 lines, 1,154 copies).
+  1,000 cards a time, so paste it in two halves; its Copy Decklist export confirmed every printing matched (Dec 4: 560 lines, 1,154 copies). Dec 5, after the cut review and with tokens off: 533 lines, 1,108 copies.
 
 - **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
   case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
@@ -131,8 +130,8 @@ multi-page print layout must line up front to back:
   Beta last; the box's retro-frame SLD printing where no old frame exists; four old Island arts), the Jace planeswalkers 100
   **without basic lands** (the user's ask) plus the 31 Jace extra picks outside the 100 (`buylist.txt`'s Jace lines), the
   Twobert maybeboard (30, added Dec 3, 2026 at the user's ask), and each group's tokens (copies set by hand in `COPIES`;
-  emblems printed). **Over 500 on purpose** (the user: some cards will end up bought as real cards, so fill-ins are
-  needed): 564 cards as built (two-sided cards counted once per side). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
+  emblems printed; set aside since Dec 5, 2026: listed in the .md, not printed). **Over 500 on purpose** (the user: some cards will end up bought as real cards, so fill-ins are
+  needed): 564 cards as built (two-sided cards counted once per side); 468 since the tokens were set aside (Dec 5, 2026). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
 
 ## Deploying
 
