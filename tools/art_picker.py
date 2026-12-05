@@ -165,13 +165,17 @@ def main():
                          arts[art], 1 if two else 0])
         out.append({'k': '%s %s' % key, 'n': full, 'mc': manacost.mana(c), 'usd': usd, 'M': t['M'], 'B': t['B'],
                     'g': t['groups'], 'real': bool(real),
+                    'lg': 'Legendary' in (c.get('type_line') or (c.get('card_faces') or [{}])[0].get('type_line', '')).split(' // ')[0],
                     'nl': c.get('legalities', {}).get('commander') != 'legal', 'p': rows})
 
     groups = batch_groups + [g for g in order if any(g in x['g'] for x in out)]
     groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other')
                if any(g in x['g'] for x in out)]
     rank = {g: i for i, g in enumerate(groups)}
-    out.sort(key=lambda x: (min(rank[g] for g in x['g']), x['n']))
+    # Within each deck or batch section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
+    for x in out:  # a card's first group is the section it's shown under, so it must be its earliest one
+        x['g'].sort(key=rank.get)
+    out.sort(key=lambda x: (rank[x['g'][0]], not x['lg'], x['n']))
     data = {'cut': CUT, 'groups': groups, 'sets': sets, 'cards': out}
     tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
     html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)

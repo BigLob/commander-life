@@ -176,6 +176,8 @@ function tileHTML(c,i){const r=c.p[pickOf(c)],n=nArts(c),f=flagOf(c);
   return `<button class="t${pickOf(c)?' chg':''}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
     +(n>1?`<span class="arts">${n}</span>`:'')+(f?`<span class="fl">!</span>`:'')+`<span class="cap">${esc(c.n.split(' // ')[0])}</span></button>`}
 function render(){VIEW=filtered();const g=$('grp').value;let h='',last=null;
+  // One deck or list picked: legendary cards first there too (the user's ask, Dec 5, 2026), then by name.
+  if(g)VIEW.sort((a,b)=>(b.lg-a.lg)||a.n.localeCompare(b.n));
   VIEW.forEach((c,i)=>{const head=g||c.g[0];if(head!==last&&!g){h+=`<div class="g-head">${esc(head)}</div>`;last=head}h+=tileHTML(c,i)});
   $('grid').innerHTML=h||'<p class="count">Nothing matches.</p>';$('grid').classList.toggle('big',F.big);
   $('count').textContent=VIEW.length+' card'+(VIEW.length===1?'':'s')+' shown';summary()}

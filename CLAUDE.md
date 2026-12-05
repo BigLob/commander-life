@@ -109,7 +109,7 @@ multi-page print layout must line up front to back:
   kept only for `tokens-print.txt`. The token sheets (`xenagos-tokens.pdf`, `tokens-custom.pdf`, the b/w ones) are unchanged.
 - **Art picker** (`art-picker.html`, live at https://biglob.github.io/commander-life/art-picker.html; the user's ask, Dec 5,
   2026: QC the art before printing). Every card on `proxy-master.txt` and the batch (`proxy-batch.md`), one tile per default
-  printing, grouped by deck or batch section, at the printing the rules picked; cards under the $0.50 line that are bought
+  printing, grouped by deck or batch section (each card under its earliest one), **legendary cards first in each section** (the user, Dec 5, 2026; also when one deck is picked), then by name, at the printing the rules picked; cards under the $0.50 line that are bought
   real are hidden behind a chip. Scroll and tap only what looks wrong (untouched = approved); a tapped card shows each of its
   arts (or every printing) from Scryfall's printings, tap one to pick it, and flags (bad scan, want custom art, other). Art
   only: the cards and cuts are settled in the other carousels (the user). Picks: Firebase `tables/t7q2xm4k-art/<default
