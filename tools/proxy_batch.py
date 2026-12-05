@@ -9,7 +9,7 @@ printed stock feels different from real cards it never matters. Writes:
 
 Groups:
 - Original Recipe Twobert, the 180-card mainboard (buylist-cubes.txt's yes lines) and its 30-card maybeboard (the
-  maybe lines: the designer's bonus sheet; the user asked for it, Dec 3, 2026, as more fill-ins). Plus a basic land station (BASICS of each), since the cube has
+  maybe lines: the designer's bonus sheet; the user asked for it, Dec 3, 2026, as more fill-ins). A basic land station (BASICS of each; 0 since the user cut it, Dec 5, 2026), since the cube has
   none of its own and a proxy cube drafted with real basics would mix the two.
 - The Secret Lair Dandân deck, 80 cards, at old-school art (the user's ask): each card's earliest printing in the
   1993 or 1997 frame, skipping Alpha and Beta (rounded corners) where a later printing has the same art, and the
@@ -31,7 +31,7 @@ ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, HERE)
 import buylist_print as BP
 
-BASICS = 10  # of each basic for the Twobert land station: two players, 40-card decks, about 8 basics each
+BASICS = 0  # of each basic for the Twobert land station (was 10; the user cut the station, Dec 5, 2026: 0 leaves it out)
 BASIC_NAMES = ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest')
 
 # Copies per token kind, by group and token name (a name that two kinds share adds its power/toughness or color).
@@ -185,8 +185,9 @@ def main():
     md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tb]
     md += ['', '## Twobert maybeboard (bonus sheet): %d cards' % len(tm), '']
     md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tm]
-    md += ['', '## Twobert basic land station: %d cards (%d of each)' % (BASICS * 5, BASICS), '']
-    md += ['- %d %s' % (BASICS, put(BP.pick(card(n), False), BASICS)) for n in BASIC_NAMES]
+    if BASICS:
+        md += ['', '## Twobert basic land station: %d cards (%d of each)' % (BASICS * 5, BASICS), '']
+        md += ['- %d %s' % (BASICS, put(BP.pick(card(n), False), BASICS)) for n in BASIC_NAMES]
 
     # Dandân, old-school art
     dcard = by_name([n for n, _, _ in BP.DANDAN])
@@ -245,8 +246,8 @@ def main():
         f.write(''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     head = ['# Proxy batch: cards that only play with each other', '',
             'Built by `python tools/proxy_batch.py` (Dec 3, 2026). **%d cards** in all, %d lines in `proxy-batch.txt` '
-            '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own '
-            'basics, the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, '
+            '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: '
+            'cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, '
             'listed at the end but not in the paste-in list (the user, Dec 5, 2026).' % (total, len(out)), '',
             'Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the '
             'Twobert maybeboard are fill-ins); with the tokens set aside it is %d.' % total, '']

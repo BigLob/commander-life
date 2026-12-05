@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **468 cards** in all, 353 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube with its own basics, the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **418 cards** in all, 348 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
 
-Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 468.
+Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 418.
 
 ## Original Recipe Twobert: 180 cards
 
@@ -219,14 +219,6 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Temple of Triumph (SOC) 417
 - 1 Untamed Kavu (DOM) 186
 - 1 Utopia Tree (9ED) 277★
-
-## Twobert basic land station: 50 cards (10 of each)
-
-- 10 Plains (FRA) 282
-- 10 Island (FRA) 284
-- 10 Swamp (FRA) 286
-- 10 Mountain (FRA) 288
-- 10 Forest (FRA) 290
 
 ## Secret Lair Dandân deck, old-school art: 80 cards
 

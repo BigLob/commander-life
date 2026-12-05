@@ -1,8 +1,3 @@
-10 Plains (FRA) 282
-10 Island (FRA) 284
-10 Swamp (FRA) 286
-10 Mountain (FRA) 288
-10 Forest (FRA) 290
 10 Dandân (ARN) 12
 8 Memory Lapse (HML) 32a
 5 Island (2ED) 291

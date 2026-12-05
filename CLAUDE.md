@@ -125,13 +125,13 @@ multi-page print layout must line up front to back:
 
 - **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
   case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
-  group, token copies with makers). Groups: Original Recipe Twobert's 180 plus a basic land station
-  (`BASICS`, 10 of each), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
+  group, token copies with makers). Groups: Original Recipe Twobert's 180 (its basic land station, `BASICS`, was 10 of each until the user cut it,
+  Dec 5, 2026: `BASICS = 0` leaves it out), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
   Beta last; the box's retro-frame SLD printing where no old frame exists; four old Island arts), the Jace planeswalkers 100
   **without basic lands** (the user's ask) plus the 31 Jace extra picks outside the 100 (`buylist.txt`'s Jace lines), the
   Twobert maybeboard (30, added Dec 3, 2026 at the user's ask), and each group's tokens (copies set by hand in `COPIES`;
   emblems printed; set aside since Dec 5, 2026: listed in the .md, not printed). **Over 500 on purpose** (the user: some cards will end up bought as real cards, so fill-ins are
-  needed): 564 cards as built (two-sided cards counted once per side); 468 since the tokens were set aside (Dec 5, 2026). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
+  needed): 564 cards as built (two-sided cards counted once per side); 468 once the tokens were set aside and 418 with the Twobert basics cut (both Dec 5, 2026). `proxy-batch.txt` is the mass-entry list ("N Name (SET) number").
 
 ## Deploying
 
