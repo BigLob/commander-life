@@ -318,6 +318,40 @@ Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 blue Illusion (Creature 
 | Way of the Pyromancer | blue Jace (Planeswalker — Jace, surveil) |
 | Way of the Warlord | blue Jace (Planeswalker — Jace, surveil) |
 
+## Star Trek rares and mythics
+
+Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creature — Officer); colorless Neuroflux Heirloom (Artifact — Equipment, equip); 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste); colorless Treasure (Artifact — Treasure); 2/2 black Romulan (Creature — Romulan); 1/1 green Porthos (Legendary Creature — Dog); 3/3 colorless Illusion (Artifact Creature — Illusion); 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible); colorless New Planet (Land — Planet); 0/1 white Human (Creature — Human); colorless Food (Artifact — Food).
+
+| Card | Makes |
+| --- | --- |
+| Antagonist Incorporator | 1/1 colorless Borg (Artifact Creature — Borg) |
+| Captain Benjamin Sisko | 1/1 red Officer (Creature — Officer) |
+| Captain James T. Kirk | 1/1 red Officer (Creature — Officer) |
+| Captain Jean-Luc Picard | 1/1 red Officer (Creature — Officer) |
+| Captain Jonathan Archer | 1/1 green Porthos (Legendary Creature — Dog) |
+| D-7 Battle Cruiser | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
+| Dominion Infiltration | Copy |
+| Excalbian Gamemaster | 1/1 red Officer (Creature — Officer) |
+| Georgiou, Terran Emperor | 1/1 red Officer (Creature — Officer) |
+| Grand Nagus Zek | colorless Treasure (Artifact — Treasure) |
+| Gwyndala, the Progeny | colorless Neuroflux Heirloom (Artifact — Equipment, equip) |
+| Holo-Engineer | 3/3 colorless Illusion (Artifact Creature — Illusion) |
+| Kobayashi Maru Scenario | 1/1 red Officer (Creature — Officer) |
+| MACO Strike Team | 1/1 red Officer (Creature — Officer) |
+| Mirror Universe Intrusion | Copy |
+| Q, Stacking the Deck | Copy |
+| Quark, Humble Proprietor | colorless Treasure (Artifact — Treasure) |
+| Replicator | colorless Food (Artifact — Food); Copy |
+| Rok-Tahk, Budding Scientist | 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible) |
+| Sela, Tal Shiar Paradox | 2/2 black Romulan (Creature — Romulan) |
+| Stable Wormhole | colorless New Planet (Land — Planet) |
+| Tasha Yar, Out of Time | Copy |
+| The City on the Edge of Forever | 0/1 white Human (Creature — Human) |
+| The Destruction of Praxis | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
+| The Inner Light | colorless Treasure (Artifact — Treasure) |
+| Troubling Tribbles | Copy |
+| U.S.S. Enterprise-A, Free Spirit | 1/1 red Officer (Creature — Officer) |
+
 ## Xenagos (group hug)
 
 Tokens: 3/3 green Elephant (Creature — Elephant); 0/1 green Plant (Creature — Plant); 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink); 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch); Garruk, Caller of Beasts emblem; 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn); 5/1 red Lightning Rager (Creature — Elemental, haste, trample); 3/3 green Beast (Creature — Beast).
@@ -371,11 +405,11 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TLTR 25 | 9: Chaos Incarnate, Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Lenn's Chatterfang (proxies), Lorehold Spirit, Multiverse Reforged, Sisko (proxy sheet), Squirreled Away (Chatterfang) |
+| colorless Treasure (Artifact — Treasure) | TTRK 26 | 10: Chaos Incarnate, Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Lenn's Chatterfang (proxies), Lorehold Spirit, Multiverse Reforged, Sisko (proxy sheet), Squirreled Away (Chatterfang), Star Trek rares and mythics |
 | 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Lorehold Spirit, Sheoldred, We Are the Borg |
+| colorless Food (Artifact — Food) | TLTR 24 | 4: Land bank: Green, Lenn's Chatterfang (proxies), Squirreled Away (Chatterfang), Star Trek rares and mythics |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
 | 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: Land bank: Colorless utility, Lenn's Chatterfang (proxies), Squirreled Away (Chatterfang) |
-| colorless Food (Artifact — Food) | TLTR 24 | 3: Land bank: Green, Lenn's Chatterfang (proxies), Squirreled Away (Chatterfang) |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 4/4 white Angel (Creature — Angel, flying) | TDSC 2 | 2: First Flight, Silverquill Influence |
@@ -384,6 +418,8 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 2/2 colorless Cadet (Creature — Wizard Soldier) | TFRA 1 | 2: Jace planeswalkers, Multiverse Reforged |
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: Lenn's Chatterfang (proxies), Multiverse Reforged |
 | 1/1 white Human (Creature — Human) | TTDC 5 | 2: Chaos Incarnate, Land bank: White |
+| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 2: Klingon Fury, Star Trek rares and mythics |
+| 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
 | 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Red, Lorehold Spirit |
 | 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: Lenn's Chatterfang (proxies), Squirreled Away (Chatterfang) |
@@ -391,6 +427,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
 | 4/4 green Beast (Creature — Beast, trample) | TFRA 8 | 1: Jace planeswalkers |
 | 1/1 blue and white Bird (Creature — Bird, flying) | TGK2 1 | 1: First Flight |
+| 1/1 colorless Borg (Artifact Creature — Borg) | TTRK 20 | 1: Star Trek rares and mythics |
 | 1/1 green and white Citizen (Creature — Citizen) | TSNC 12 | 1: Token Triumph |
 | 5/5 red Dragon (Creature — Dragon, flying) | TTDC 14 | 1: Draconic Destruction |
 | 6/6 red Dragon (Creature — Dragon, flying) | TRVR 7 | 1: Draconic Destruction |
@@ -400,23 +437,28 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 green and white Elf Warrior (Creature — Elf Warrior) | T2XM 21 | 1: Token Triumph |
 | Garruk, Caller of Beasts emblem | NONE (write it on a blank card) | 1: Xenagos (group hug) |
 | 1/1 red Goblin (Creature — Goblin) | TFRC 9 | 1: Klingon Fury |
+| 0/1 white Human (Creature — Human) | TTRK 1 | 1: Star Trek rares and mythics |
 | 2/2 blue Illusion (Creature — Illusion) | TXLN 2 | 1: Jace planeswalkers |
+| 3/3 colorless Illusion (Artifact Creature — Illusion) | TTRK 24 | 1: Star Trek rares and mythics |
 | 2/1 white Insect (Creature — Insect, flying) | TFRC 2 | 1: Jace planeswalkers |
 | 1/1 green Insect (Creature — Insect) | TTRC 12 | 1: Lenn's Chatterfang (proxies) |
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Jace, Vryn's Prodigy emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
-| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 1: Klingon Fury |
 | 0/1 red Kobolds of Kher Keep (Creature — Kobold) | TFRC 10 | 1: Jace planeswalkers |
 | 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 1: Jace planeswalkers |
 | 5/1 red Lightning Rager (Creature — Elemental, haste, trample) | TMKC 13 | 1: Xenagos (group hug) |
 | colorless Lotus (Artifact) | TFRA 12 | 1: Sell list cards |
 | colorless Map (Artifact — Map, explore) | TFRC 14 | 1: Jace planeswalkers |
 | colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry) | TWOE 15 | 1: Silverquill Influence |
+| 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible) | TTRK 16 | 1: Star Trek rares and mythics |
+| colorless Neuroflux Heirloom (Artifact — Equipment, equip) | TTRK 25 | 1: Star Trek rares and mythics |
+| colorless New Planet (Land — Planet) | TTRK 27 | 1: Star Trek rares and mythics |
 | Ob Nixilis Reignited emblem | NONE (write it on a blank card) | 1: Sheoldred |
-| 1/1 red Officer (Creature — Officer) | TTRK 15 | 1: Federation Fleet |
 | 1/1 black and green Pest (Creature — Pest) | TSOC 23 | 1: Lenn's Chatterfang (proxies) |
 | 3/3 colorless Phyrexian Golem (Artifact Creature — Phyrexian Golem) | TMH3 32 | 1: Living Energy |
 | 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr) | TSOC 8 | 1: Living Energy |
+| 1/1 green Porthos (Legendary Creature — Dog) | TTRK 17 | 1: Star Trek rares and mythics |
+| 2/2 black Romulan (Creature — Romulan) | TTRK 2 | 1: Star Trek rares and mythics |
 | 1/1 green Saproling (Creature — Saproling) | TSOC 18 | 1: Lenn's Chatterfang (proxies) |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 1: Lenn's Chatterfang (proxies) |
 | 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 1: Token Triumph |

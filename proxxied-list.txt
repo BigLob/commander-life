@@ -1,6 +1,11 @@
-13x Hallowed Fountain (TRK) 286
-12x Godless Shrine (TRK) 285
-12x Sacred Foundry (TRK) 295
+14x Hallowed Fountain (TRK) 286
+13x Godless Shrine (TRK) 285
+13x Sacred Foundry (TRK) 295
+12x Blood Crypt (TRK) 278
+12x Breeding Pool (TRK) 279
+12x Steam Vents (TRK) 298
+12x Temple Garden (TRK) 301
+12x Watery Grave (TRK) 306
 12x Tundra (3ED) 289
 12x Underground Sea (3ED) 290
 12x Badlands (3ED) 282
@@ -12,13 +17,8 @@
 12x Plateau (3ED) 284
 12x Tropical Island (3ED) 288
 11x Sol Ring (FRC) 21
-11x Blood Crypt (TRK) 278
-11x Breeding Pool (TRK) 279
-11x Steam Vents (TRK) 298
-11x Temple Garden (TRK) 301
-11x Watery Grave (TRK) 306
-10x Overgrown Tomb (TRK) 289
-10x Stomping Ground (TRK) 299
+11x Overgrown Tomb (TRK) 289
+11x Stomping Ground (TRK) 299
 8x Memory Lapse (SLD) 2142
 7x Reliquary Tower (SOC) 398
 7x Flooded Strand (MH3) 220
@@ -103,12 +103,13 @@
 3x Rhystic Study (J22) 114
 3x Jeska's Will (MKC) 156
 3x Craterhoof Behemoth (CMM) 280
+3x Primary Unimatrix Adjunct (TRK) 30
 3x Brainstorm (SLD) 2148
 2x Heroic Intervention (CMM) 295
 2x Parallel Lives (ISD) 199
-2x The Unicomplex (TRK) 337
 2x Wastewood Verge (DFT) 268
 2x Vault of Champions (TRC) 416
+2x Dr. Joseph M'Benga (TRK) 196
 2x Bone Miser (SPG) 87
 2x Overwrite the Multiverse (FRA) 445
 2x Samut, Hazoret's Champion (FRA) 311
@@ -160,7 +161,9 @@
 2x Misty Rainforest (MH2) 250
 2x Elegant Parlor (MKM) 260
 2x Sea of Clouds (TRC) 555
+2x The Unicomplex (TRK) 304
 2x Uthros, Titanic Godcore (EOE) 260
+2x Quark's Bar (TRK) 292
 2x Savai Triome (IKO) 253
 2x Sulfurous Springs (FRC) 85
 2x Enlightened Tutor (DMR) 6
@@ -180,9 +183,19 @@
 2x Gamble (DMR) 121
 2x Etherium Sculptor (FDC) 62
 2x Joshua, Phoenix's Dominant (FIN) 229
+2x Borg Cube (TRK) 227
 2x Counterspell (FDC) 61
-2x Primary Unimatrix Adjunct (TRK) 30
+2x Crystalline Entity (TRK) 261
+2x Death Is Irrelevant (TRK) 102
 2x Uthros Research Craft (EOC) 7
+2x Captain Jean-Luc Picard (TRK) 7
+2x Deep Space 9 (TRK) 263
+2x Lieutenant Commander Data (TRK) 69
+2x Mr. Spock, Science Officer (TRK) 74
+2x U.S.S. Enterprise-A, Free Spirit (TRK) 43
+2x U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
+2x Captain Kathryn Janeway (TRK) 187
+2x Genesis Device (TRK) 200
 2x Aurelia, the Warleader (FDN) 651
 2x Diabolic Intent (BRO) 89
 2x Jace's Machinations (FRA) 32
@@ -231,6 +244,7 @@
 1x Emrakul, the Exigent Doom (FRA) 423
 1x Seasoned Cryomancer (FRA) 324
 1x Loyal Tutor (FRA) 404
+1x The Unicomplex (TRK) 337
 1x Deanna Troi, Psychic Counsel (TRK) 499
 1x Bruvac the Grandiloquent (SDS) 8
 1x Bleachbone Verge (DFT) 501
@@ -238,7 +252,6 @@
 1x Hallowed Fountain (TRK) 392
 1x Darklight Phoenix (FRA) 444
 1x Watery Grave (TRK) 488
-1x Dr. Joseph M'Benga (TRK) 196
 1x Exploration (TRC) 301
 1x Avacyn, Angel of Horror (FRC) 92
 1x The Theorist, Jace Beleren (FRA) 405
@@ -278,7 +291,6 @@
 1x Academy Ruins (TRC) 512
 1x Raugrin Triome (IKO) 251
 1x Spara's Headquarters (SNC) 257
-1x Quark's Bar (TRK) 292
 1x Caves of Koilos (FRC) 66
 1x Raucous Theater (MKM) 266
 1x Darkbore Pathway (KHM) 254
@@ -422,39 +434,28 @@
 1x Ghost Vacuum (DSK) 248
 1x Monument to Endurance (DFT) 237
 1x Quintorius Kand (LCI) 238
-1x Borg Cube (TRK) 227
 1x Borg Queen, Perfection Manifest (TRC) 197
-1x Crystalline Entity (TRK) 261
 1x Cyberman Patrol (WHO) 779
-1x Death Is Irrelevant (TRK) 102
 1x Path to Exile (TRC) 425
 1x Tezzeret, Cruel Captain (EOE) 2
 1x Tezzeret, Master of the Bridge (SLD) 1701
 1x Thought Monitor (FDC) 80
 1x Urza, Chief Artificer (BRC) 2
-1x Captain Jean-Luc Picard (TRK) 7
 1x Darksteel Reactor (EOC) 134
 1x Dawnsire, Sunstar Dreadnought (EOE) 238
-1x Deep Space 9 (TRK) 263
 1x Inspirit, Flagship Vessel (EOC) 2
 1x Jhoira, Weatherlight Captain (EOC) 118
 1x Kilo, Apogee Mind (EOC) 3
-1x Lieutenant Commander Data (TRK) 69
-1x Mr. Spock, Science Officer (TRK) 74
 1x Starship Enterprise (TRC) 122
 1x The Eternity Elevator (EOE) 241
 1x The Seriema (EOE) 35
-1x U.S.S. Enterprise-A, Free Spirit (TRK) 43
-1x U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 1x Aesi, Tyrant of Gyre Strait (DSC) 210
 1x Avenger of Zendikar (ECC) 98
 1x Bristly Bill, Spine Sower (OTJ) 157
-1x Captain Kathryn Janeway (TRK) 187
 1x Crop Rotation (DMR) 154
 1x Ephemerate (MH1) 7
 1x Finale of Devastation (CMM) 289
 1x Flickering Hound (FRA) 7
-1x Genesis Device (TRK) 200
 1x Oracle of Mul Daya (EOC) 102
 1x Soulherder (KHC) 93
 1x Starfield Vocalist (EOE) 78
@@ -531,3 +532,34 @@
 1x Turbulent Shore (FRC) 17
 1x Turbulent Wetlands (FRC) 18
 1x Jace, Vryn's Prodigy (V17) 12
+1x Captain Benjamin Sisko (TRK) 6
+1x Deanna Troi, Psychic Counsel (TRK) 11
+1x Dr. Beverly Crusher (TRK) 13
+1x Excalbian Gamemaster (TRK) 16
+1x Federation Resupply (TRK) 18
+1x The Needs of the Many (TRK) 25
+1x Troubling Tribbles (TRK) 41
+1x Kobayashi Maru Scenario (TRK) 68
+1x Scotty, Miracle Worker (TRK) 79
+1x Seven of Nine, Unassimilated (TRK) 80
+1x Collation Trimatrix (TRK) 98
+1x Georgiou, Terran Emperor (TRK) 110
+1x Gul Dukat, Colonial Prefect (TRK) 113
+1x Khan, Vengeful Heart (TRK) 119
+1x Salt Vampire (TRK) 127
+1x Brazen Bluff (TRK) 140
+1x Captain James T. Kirk (TRK) 142
+1x Lwaxana Troi, Charming Guest (TRK) 157
+1x Q, Stacking the Deck (TRK) 165
+1x Quark, Humble Proprietor (TRK) 166
+1x Jadzia Dax, Living Legacy (TRK) 204
+1x Rok-Tahk, Budding Scientist (TRK) 211
+1x Stable Wormhole (TRK) 215
+1x U.S.S. Discovery, at Black Alert (TRK) 221
+1x Hit It! (TRK) 240
+1x The Holodeck (TRK) 265
+1x Replicator (TRK) 267
+1x Federation Outpost (TRK) 282
+1x Ni'Var Science Academy (TRK) 287
+1x Q Continuum (TRK) 290
+1x Starfleet Academy (TRK) 297

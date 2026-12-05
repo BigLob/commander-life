@@ -94,12 +94,16 @@ def main():
 
     # Who wants each name, for the master list's tiles: buy-list decks (with prices), Sisko, Chatterfang, Dandân.
     decks, prices, order = defaultdict(list), defaultdict(list), []
+    named = defaultdict(list)  # a printing a line names ("TRK #392", the sell list's sold ones) -> that line's decks
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
         if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or not p[5].lower().startswith('to get') or 'Dandân Deck' in p[1]:
             continue
         name = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*\)$', '', p[1])).strip()
         decks[name].append(p[4])
+        fx = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
+        if fx and p[4] not in named[fx.groups()]:
+            named[fx.groups()].append(p[4])
         if p[4] not in order:
             order.append(p[4])
         m = re.search(r'about \$([\d,]+\.\d+)', p[2])
@@ -133,6 +137,9 @@ def main():
             want = decks.get(full) or decks.get(front) or []
             trek = key[0] in TREK_SETS
             mine = [d for d in want if bool(BP.TREK_DECK.search(d)) == trek] or want
+            if key in named:  # a printing a line asked for by number belongs to that line's decks
+                mine = named[key] + [d for d in mine if d not in named[key] and not any(
+                    (s, n) != key and d in ds and s == key[0] for (s, n), ds in named.items())]
             if key in dandan:
                 mine = ['Dandân deck (Secret Lair art)']
             for d in mine:
