@@ -104,7 +104,7 @@ figure{gap:7px}
 </style>
 <header><h1 id="h1"></h1><span class="total" id="sub"></span></header>
 <details class="srcs"><summary>Sources and how this list was made</summary><div id="srcs"></div></details>
-<div class="seg" id="seg"><button data-v="deck" aria-pressed="true">Deck</button><button data-v="fav" aria-pressed="false">Fav</button><button data-v="bench" aria-pressed="false">Unsure</button><button data-v="trash" aria-pressed="false">Cut</button></div>
+<div class="seg" id="seg"><button data-v="deck" aria-pressed="true">Deck</button><button data-v="k0" aria-pressed="false">Off-theme</button><button data-v="k2" aria-pressed="false">Adds</button><button data-v="k3" aria-pressed="false">PWs</button><button data-v="k4" aria-pressed="false">Tutors</button><button data-v="k5" aria-pressed="false">GCs</button><button data-v="fav" aria-pressed="false">Fav</button><button data-v="bench" aria-pressed="false">Unsure</button><button data-v="trash" aria-pressed="false">Cut</button></div>
 <div class="bar"><button id="fbtn" aria-expanded="false" aria-controls="fpanel">Sort &amp; filter</button><button id="f-reset" hidden>Reset</button><span class="favtot" id="favtot" title="Favorites: count, their cost / whole deck cost"></span></div>
 <div id="fpanel" hidden>
 <label>Sort<select id="f-sort"><option value="">Off-theme, maybes, yeses</option><option value="cl">Cost, low to high</option><option value="ch">Cost, high to low</option><option value="ph">Price, high to low</option><option value="pl">Price, low to high</option><option value="n">Name A to Z</option><option value="t">Type</option><option value="c">Color</option></select></label>
@@ -146,8 +146,8 @@ function sortFilter(list){
  let r=list.filter(c=>(!F.type||c.t.includes(F.type))&&(!F.col||(F.col=='M'?c.c.length>1:F.col=='C'?!c.c.length:c.c.includes(F.col)))&&(!F.kw||c.k.includes(F.kw))&&(!F.fav||favs[c.n])&&(!F.cost||(F.cost=='6'?c.m>=6:F.cost=='0'?c.m<=1:c.m==+F.cost)));
  const S={cl:(a,b)=>a.m-b.m||pv(b)-pv(a),ch:(a,b)=>b.m-a.m||pv(b)-pv(a),ph:(a,b)=>pv(b)-pv(a),pl:(a,b)=>pv(a)-pv(b),n:(a,b)=>a.n.localeCompare(b.n),t:(a,b)=>typeOf(a)-typeOf(b)||b.m-a.m,c:(a,b)=>colOf(a)-colOf(b)||b.m-a.m}[F.sort];
  return S?r.slice().sort(S):r}
-const TABS={deck:'Deck',fav:'Fav',bench:'Unsure',trash:'Cut'};
-function view(k){if(k=='fav')return EVERY.filter(c=>favs[c.n]&&!mark[c.n]);if(k=='deck')return ALL.filter(c=>!mark[c.n]);
+const TABS={deck:'Deck',k0:'Off-theme',k2:'Adds',k3:'PWs',k4:'Tutors',k5:'GCs',fav:'Fav',bench:'Unsure',trash:'Cut'};
+function view(k){if(k=='fav')return EVERY.filter(c=>favs[c.n]&&!mark[c.n]);if(k=='deck')return ALL.filter(c=>!mark[c.n]);if(k=='k0')return ALL.filter(c=>!mark[c.n]&&c.k.includes("Off-theme"));if(k=='k2')return ALL.filter(c=>!mark[c.n]&&c.k.includes("Add"));if(k=='k3')return ALL.filter(c=>!mark[c.n]&&c.k.includes("Planeswalker"));if(k=='k4')return ALL.filter(c=>!mark[c.n]&&c.k.includes("Tutor"));if(k=='k5')return ALL.filter(c=>!mark[c.n]&&c.k.includes("Game Changer"));
  return EVERY.filter(c=>mark[c.n]==k).sort((a,b)=>b.m-a.m||pv(b)-pv(a))}
 const $=id=>document.getElementById(id), tr=$('track');
 $('h1').textContent=CFG.deck;

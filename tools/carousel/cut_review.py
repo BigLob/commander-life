@@ -20,6 +20,8 @@ OUT = os.path.join(ROOT, 'cutreview')
 DECKS = [('eternal-might', 'Eternal Might'), ('living-energy', 'Living Energy'), ('draconic-destruction', 'Draconic Destruction'),
          ('silverquill-influence', 'Silverquill Influence'), ('grave-danger', 'Grave Danger')]
 TABS = [('adds', 'Add'), ('pws', 'Planeswalker'), ('tutors', 'Tutor'), ('gcs', 'Game Changer'), ('wins', 'Wincon')]
+KTABS = [('Off-theme', 'Off-theme'), ('Maybe', 'Maybe'), ('Adds', 'Add'), ('PWs', 'Planeswalker'), ('Tutors', 'Tutor'),
+         ('GCs', 'Game Changer'), ('Wincons', 'Wincon')]
 KIND = {'add': 'Add', 'planeswalker': 'Planeswalker', 'tutor': 'Tutor', 'game changer': 'Game Changer', 'wincon': 'Wincon'}
 
 def picks(deck):
@@ -94,6 +96,16 @@ def build(slug, deck, today):
                  ('<option value="">Most cut first</option>', '<option value="">Off-theme, maybes, yeses</option>')]:
         assert a in t, a
         t = t.replace(a, b)
+    # Kind tabs after Deck (the user's ask, Dec 5, 2026: tabs for Game Changers, tutors, planeswalkers... to filter by), each the
+    # Deck tab's cards (not cut or unsure) carrying that kind; a tab only shows when the deck has a card for it.
+    kinds = [(f'k{i}', lab, kw) for i, (lab, kw) in enumerate(KTABS) if any(kw in r['k'] for r in ALL)]
+    for a, b in [("const TABS={deck:'Deck',", "const TABS={deck:'Deck'," + ''.join(f"{v}:'{lab}'," for v, lab, _ in kinds)),
+                 ("if(k=='deck')return ALL.filter(c=>!mark[c.n]);",
+                  "if(k=='deck')return ALL.filter(c=>!mark[c.n]);" + ''.join(f"if(k=='{v}')return ALL.filter(c=>!mark[c.n]&&c.k.includes({json.dumps(kw)}));" for v, _, kw in kinds)),
+                 ('<button data-v="deck" aria-pressed="true">Deck</button>',
+                  '<button data-v="deck" aria-pressed="true">Deck</button>' + ''.join(f'<button data-v="{v}" aria-pressed="false">{lab}</button>' for v, lab, _ in kinds))]:
+        assert a in t, a
+        t = t.replace(a, b, 1)
     t = (t.replace('__TITLE__', html.escape(deck) + ': cut review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
