@@ -42,6 +42,14 @@ asked for the **$0.50** line on decks and singles.
 **Cubes at $0.50** (`buylist-cubes.txt`): cube lists aren't priced (the user's call), so the cutoff only sorts the
 few old priced lines: 443 copies to buy (about $106), 2,775 copies from 2,016 images left, 2,292 of them unpriced.
 
+**The real cart, Dec 6, 2026.** The $0.50 line was a guess until real prices and shipping showed up. A TCGplayer cart
+of every precon, Dandân and other-deck card under it (360 copies, optimized) came to $126.47 in cards plus $42.43
+shipping across 32 packages: $168.90, about 47¢ a card, against $126 to proxy them at the shop's 35¢. Shipping is
+per seller ($1.49 a package, free over $5 at some, TCGplayer Direct free over $50 but every Direct card is at least
+$0.40), so the test is per package: buy a seller's cheapest cards only while cards plus shipping stay under 35¢ each.
+That leaves 127 copies from 8 sellers, about $36 with shipping, saving only about $8 over proxying them
+(`cheap-buys.txt`); the other 233 get proxied. So at 35¢ a proxy, buying real cards barely saves anything.
+
 The art to print for each card is in `buylist-print.txt` (`tools/buylist_print.py`); cards to buy as real cards,
 not proxies, are in `buylist-real.txt`.
 
