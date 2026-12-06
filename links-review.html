@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Review All Our Pages</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="own">
+/* Review page for links.html (the user's ask, Dec 6, 2026): a replica of the list, read from links.html itself at load so it
+   never drifts, with a checkbox on the left of every row and Delete buttons at the top and bottom. Delete (two taps) writes
+   each checked row to tables/t7q2xm4k-links/del/<href, %-escaped> = {t: title, d: description, at}; links.html drops those
+   rows at once, and `python tools/links_archive.py` (Claude, when the user says so) archives what they held into archive/
+   and takes the rows out of links.html for good. Until then a row can be restored here. */
+.rv-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.rv-bar button{font:600 .9rem var(--f-display);border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rv-bar button.del{background:#b3261e;border-color:#b3261e;color:#fff}
+.rv-bar button.del.sure{background:#7f1611;border-color:#ff8a80}
+.rv-bar button:disabled{opacity:.45;cursor:default}
+.rv-n{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.rv-msg{font-family:var(--f-mono);font-size:.72rem;min-height:1em;margin:0 0 4px;color:var(--accent)}
+li.rv{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center}
+li.rv>label{display:flex;justify-content:center;align-items:center;height:100%;cursor:pointer}
+li.rv input{width:20px;height:20px;accent-color:#b3261e;margin:0}
+li.rv.on{background:color-mix(in srgb,#b3261e 14%,transparent)}
+li.rv a{pointer-events:none}
+.sec-all{font:500 .66rem var(--f-mono);margin-left:8px;color:var(--accent);background:none;border:0;cursor:pointer;text-transform:none;letter-spacing:0}
+.pend li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px}
+.pend .t{font-weight:700;font-size:.95rem}.pend .d{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.pend button{font:600 .8rem var(--f-display);border-radius:999px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+</style></head><body>
+<h1>Review all our pages</h1>
+<p class="note" style="margin:-10px 0 4px">Check the rows to remove, then Delete. They leave All our pages right away; Claude archives what they held (archive/) and takes them out for good when you say "archive the deletions". <a href="links.html" style="display:inline;padding:0;color:var(--accent)">Back to All our pages</a></p>
+<div class="rv-bar" id="barTop"></div>
+<p class="rv-msg" id="msg"></p>
+<div id="list"><p class="note">Loading…</p></div>
+<div class="rv-bar" id="barBot"></div>
+<h2>Deleted, waiting to be archived</h2>
+<ul class="pend" id="pend"></ul>
+<p class="note" id="pendNone">Nothing waiting.</p>
+<script>
+const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-links/del';
+const key=h=>h.replace(/[%.$#\[\]\/]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+const $=id=>document.getElementById(id);
+let DEL={},sure=null;
+
+function bars(){const n=document.querySelectorAll('li.rv input:checked').length;
+  ['barTop','barBot'].forEach(id=>{$(id).innerHTML=`<button class="del${sure?' sure':''}" ${n?'':'disabled'}>${sure?'Tap again to delete '+n:'Delete '+n+' checked'}</button><button class="clr" ${n?'':'disabled'}>Clear</button><span class="rv-n">${n} checked</span>`;
+    $(id).querySelector('.del').onclick=del;$(id).querySelector('.clr').onclick=()=>{document.querySelectorAll('li.rv input:checked').forEach(i=>{i.checked=false;i.closest('li').classList.remove('on')});sure=null;bars()}})}
+
+// Two taps, like every destructive action here: the first arms both buttons for 4 s.
+async function del(){const boxes=[...document.querySelectorAll('li.rv input:checked')];if(!boxes.length)return;
+  if(!sure){sure=setTimeout(()=>{sure=null;bars()},4000);bars();return}
+  clearTimeout(sure);sure=null;const body={};
+  boxes.forEach(b=>{const li=b.closest('li'),a=li.querySelector('a');
+    body[key(a.getAttribute('href'))]={h:a.getAttribute('href'),t:(a.querySelector('.t')||a).textContent.trim(),d:(a.querySelector('.d')||{}).textContent||'',at:Date.now()}});
+  $('msg').textContent='Deleting…';
+  try{const r=await fetch(DB+'.json',{method:'PATCH',body:JSON.stringify(body)});if(!r.ok)throw r.status;
+    Object.assign(DEL,body);$('msg').textContent=boxes.length+' deleted. Tell Claude "archive the deletions" to archive and remove them for good.';paint()}
+  catch(e){$('msg').textContent="Couldn't reach the shared table, nothing deleted. Try again."}
+  bars()}
+
+async function restore(k){try{const r=await fetch(DB+'/'+encodeURIComponent(k)+'.json',{method:'DELETE'});if(!r.ok)throw r.status;delete DEL[k];paint();$('msg').textContent='Restored.'}
+  catch(e){$('msg').textContent="Couldn't reach the shared table. Try again."}}
+
+let SRC=null;
+function paint(){const list=$('list');list.textContent='';
+  // The replica: every section heading, note and list from links.html, skipping its Recent box.
+  SRC.body.querySelectorAll(':scope > h2, :scope > ul, :scope > p.note').forEach(el=>{
+    const c=el.cloneNode(true);
+    if(c.tagName==='UL'){c.querySelectorAll('li').forEach(li=>{const a=li.querySelector('a');if(!a)return;
+      if(DEL[key(a.getAttribute('href'))]){li.remove();return}
+      li.classList.add('rv');const lab=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';
+      cb.setAttribute('aria-label','Delete '+((a.querySelector('.t')||a).textContent.trim()));
+      cb.onchange=()=>{li.classList.toggle('on',cb.checked);sure=null;bars()};lab.appendChild(cb);li.prepend(lab);
+      li.onclick=e=>{if(e.target===cb||e.target===lab)return;cb.checked=!cb.checked;cb.onchange()}})}
+    if(c.tagName==='H2'){const b=document.createElement('button');b.className='sec-all';b.textContent='check all';
+      b.onclick=()=>{let v=c.nextElementSibling;  // this heading's list in the replicawhile(v&&v.tagName!=='UL')v=v.nextElementSibling;
+        if(v){const bs=[...v.querySelectorAll('input')],all=bs.every(x=>x.checked);bs.forEach(x=>{x.checked=!all;x.closest('li').classList.toggle('on',!all)});sure=null;bars()}};
+      c.appendChild(b)}
+    list.appendChild(c)});
+  const ks=Object.keys(DEL);$('pendNone').hidden=ks.length>0;
+  $('pend').innerHTML=ks.map(k=>`<li><span><span class="t"></span><span class="d"></span></span><button data-k="">Restore</button></li>`).join('');
+  [...$('pend').children].forEach((li,i)=>{const v=DEL[ks[i]];li.querySelector('.t').textContent=v.t||v.h;li.querySelector('.d').textContent=v.h;
+    const b=li.querySelector('button');b.onclick=()=>restore(ks[i])});
+  bars()}
+
+(async()=>{
+  const html=await (await fetch('links.html',{cache:'no-store'})).text();
+  SRC=new DOMParser().parseFromString(html,'text/html');
+  // Same look as links.html: take its style sheet and its mana symbols.
+  const st=SRC.querySelector('style');if(st)document.head.insertBefore(st.cloneNode(true),$('own'));
+  const sv=SRC.querySelector('body > svg');if(sv)document.body.prepend(sv.cloneNode(true));
+  try{DEL=(await (await fetch(DB+'.json',{cache:'no-store'})).json())||{}}catch(e){$('msg').textContent="Couldn't reach the shared table: deleted rows may still show."}
+  paint()})();
+</script>
+</body></html>

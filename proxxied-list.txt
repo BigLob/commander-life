@@ -19,7 +19,6 @@
 11x Sol Ring (FRC) 21
 11x Overgrown Tomb (TRK) 289
 11x Stomping Ground (TRK) 299
-8x Memory Lapse (SLD) 2142
 7x Reliquary Tower (SOC) 398
 7x Flooded Strand (MH3) 220
 6x Spectator Seating (CMM) 427
@@ -36,12 +35,6 @@
 5x Bloodstained Mire (MH3) 216
 5x Arid Mesa (MH2) 244
 5x Demonic Tutor (CMM) 150
-5x Dandân (SLD) 2138
-5x Dandân (SLD) 2139
-5x Island (SLD) 2144
-5x Island (SLD) 2145
-5x Island (SLD) 2146
-5x Island (SLD) 2147
 4x Sunbillow Verge (DFT) 264
 4x Morphic Pool (CLB) 357
 4x Shipwreck Marsh (FRA) 189
@@ -53,7 +46,6 @@
 4x Rejuvenating Springs (CMM) 424
 4x Dreamroot Cascade (SOS) 254
 4x Ancient Den (EOC) 148
-4x Mystic Sanctuary (SLD) 2143
 4x Phyrexian Tower (MH3) 303
 4x Great Furnace (EOC) 161
 4x Yavimaya, Cradle of Growth (M3C) 409
@@ -64,7 +56,6 @@
 4x Blood Crypt (ECL) 262
 4x Scalding Tarn (MH2) 254
 4x Sacred Foundry (EOE) 256
-4x Accumulated Knowledge (SLD) 2140
 3x Sea of Clouds (CLB) 360
 3x Floodfarm Verge (DSK) 259
 3x Tainted Isle (DSC) 303
@@ -104,7 +95,6 @@
 3x Jeska's Will (MKC) 156
 3x Craterhoof Behemoth (CMM) 280
 3x Primary Unimatrix Adjunct (TRK) 30
-3x Brainstorm (SLD) 2148
 2x Heroic Intervention (CMM) 295
 2x Parallel Lives (ISD) 199
 2x Wastewood Verge (DFT) 268
@@ -129,6 +119,7 @@
 2x Sejiri Shelter (ZNR) 37
 2x Otawara, Soaring City (NEO) 271
 2x Sink into Stupor (MH3) 241
+2x Mystic Sanctuary (SOC) 388
 2x Mistrise Village (TDM) 261
 2x Academy Ruins (DRC) 58
 2x Hydroelectric Specimen (MH3) 240
@@ -205,23 +196,6 @@
 2x Spark Double (RVR) 62
 2x The Theorist, Jace Beleren (FRA) 43
 2x Jace, the Mind Sculptor (2XM) 56
-2x Magical Hack (SLD) 2141
-2x Capture of Jingzhou (SLD) 2149
-2x Chart a Course (SLD) 2150
-2x Control Magic (SLD) 2151
-2x Crystal Spray (SLD) 2152
-2x Day's Undoing (SLD) 2153
-2x Mental Note (SLD) 2154
-2x Metamorphose (SLD) 2155
-2x Predict (SLD) 2156
-2x Telling Time (SLD) 2157
-2x Unsubstantiate (SLD) 2158
-2x Halimar Depths (SLD) 2159
-2x Haunted Fengraf (SLD) 2160
-2x Lonely Sandbar (SLD) 2161
-2x Remote Isle (SLD) 2162
-2x The Surgical Bay (SLD) 2163
-2x Svyelunite Temple (SLD) 2164
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
 1x Ashnod's Altar (CMM) 368
@@ -500,6 +474,7 @@
 1x Arcane Signet (FRC) 20
 1x Archfiend of Despair (FRC) 46
 1x Archon of Cruelty (FRC) 47
+1x Brainstorm (FRC) 39
 1x Chromatic Lantern (FRC) 54
 1x Comeuppance (MKC) 58
 1x Deepglow Skate (EOC) 70
