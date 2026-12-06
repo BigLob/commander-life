@@ -59,6 +59,30 @@ def tags(p):
     return ''.join(t)
 
 
+def is_land_group(g):
+    return g in ('Shock lands', 'Original dual lands') or g.startswith('Land bank: ')
+
+
+def arrange(out, groups):
+    """Put the land groups last (the user's ask, Dec 6, 2026: lands at the bottom of the deck list), then give each card
+    its sections in that order and sort the cards by section. Returns the groups in order."""
+    # A card keeps the section it had (its earliest group in the old order, so a land the land bank and a deck both
+    # want stays with the lands); only the order of the sections changes.
+    first = {g: i for i, g in enumerate(groups)}
+    groups = [g for g in groups if not is_land_group(g)] + [g for g in groups if is_land_group(g)]
+    rank = {g: i for i, g in enumerate(groups)}
+    # Within each deck or batch section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
+    for x in out:  # a card's first group is the section it's shown under
+        x['g'].sort(key=first.get)
+        # A Trek-set card shows in its set's section, so the set sits together with its buttons (a precon card a deck
+        # already prints stays under that deck).
+        if x.get('ts') and (x['ts'][1] or not (x['M'] or x['B'])):
+            x['g'].remove(x['ts'][0])
+            x['g'].insert(0, x['ts'][0])
+    out.sort(key=lambda x: (rank[x['g'][0]], x.get('rp', 0), not x['lg'], x['n']))
+    return groups
+
+
 def main():
     back = art_picks.original()
     tiles = OrderedDict()   # (SET, number) of the default printing -> info
@@ -199,16 +223,7 @@ def main():
     groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other',
                            *art_picks.TREK_SETS)
                if any(g in x['g'] for x in out)]
-    rank = {g: i for i, g in enumerate(groups)}
-    # Within each deck or batch section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
-    for x in out:  # a card's first group is the section it's shown under, so it must be its earliest one
-        x['g'].sort(key=rank.get)
-        # A Trek-set card shows in its set's section, so the set sits together with its buttons (a precon card a deck
-        # already prints stays under that deck).
-        if x.get('ts') and (x['ts'][1] or not (x['M'] or x['B'])):
-            x['g'].remove(x['ts'][0])
-            x['g'].insert(0, x['ts'][0])
-    out.sort(key=lambda x: (rank[x['g'][0]], x.get('rp', 0), not x['lg'], x['n']))
+    groups = arrange(out, groups)
     data = {'cut': CUT, 'groups': groups, 'sets': sets, 'cards': out}
     tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
     html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
