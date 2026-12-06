@@ -17,7 +17,7 @@ from make import get, record
 OUT = os.path.join(ROOT, 'cutreview')
 
 # (slug, deck name on buylist.txt): the five precons with the most non-land picks on Dec 4, 2026
-DECKS = [('eternal-might', 'Eternal Might'), ('living-energy', 'Living Energy'), ('draconic-destruction', 'Draconic Destruction'),
+DONE = [('eternal-might', 'Eternal Might'), ('living-energy', 'Living Energy'), ('draconic-destruction', 'Draconic Destruction'),
          ('silverquill-influence', 'Silverquill Influence'), ('grave-danger', 'Grave Danger')]
 TABS = [('adds', 'Add'), ('pws', 'Planeswalker'), ('tutors', 'Tutor'), ('gcs', 'Game Changer'), ('wins', 'Wincon')]
 KTABS = [('Off-theme', 'Off-theme'), ('Maybe', 'Maybe'), ('Adds', 'Add'), ('PWs', 'Planeswalker'), ('Tutors', 'Tutor'),
@@ -82,8 +82,15 @@ def build(slug, deck, today):
             f'The deck\'s lands are in the land bank and aren\'t shown. Off-theme cards come first (they pass none of the deck\'s theme tests), then maybes, then yeses. Tap <b>Cut</b> to take a card off, '
             f'<b>Unsure</b> to set it aside; what\'s left on the Deck tab stays. Your marks are saved to the shared table.</p>'
             f'<p>Left out as part of the picked 15 ({len(gone)}): {html.escape(", ".join(gone))}.</p>')
+    render(slug, deck, ALL, srcs, f'{n} picks beyond the 15 · {off} off-theme · {mb} maybe · off-theme first, then maybes, then yeses',
+           KTABS, '<option value="">Off-theme, maybes, yeses</option>')
+    print(f'{deck}: {n} cards ({off} off-theme, {mb} maybe), {len(gone)} of the picked 15 left out')
+    return deck, slug, n, mb, off, [[r['n'], int('Maybe' in r['k']), int('Off-theme' in r['k'])] for r in ALL]
+
+def render(slug, deck, ALL, srcs, sub, ktabs, order_opt, out=None):
+    n = len(ALL)
     cfg = {'slug': 'cutreview-' + slug, 'deck': f'{deck}: cut review', 'set': '', 'cmd': '', 'alt': '', 'decks': n,
-           'edh': '', 'srcs': srcs, 'sub': f'{n} picks beyond the 15 · {off} off-theme · {mb} maybe · off-theme first, then maybes, then yeses'}
+           'edh': '', 'srcs': srcs, 'sub': sub}
     t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
     t, k = re.subn(r"function why\(c\)\{return `.*?`\}",
         lambda m: "function why(c){return `<p class=\"cite\">${c.o}<br><a href=\"${c.u}\" target=\"_blank\" rel=\"noopener\">card text</a></p>`}",
@@ -93,12 +100,12 @@ def build(slug, deck, today):
     for a, b in [(">Bench</button>", ">Unsure</button>"), (">Trash</button>", ">Cut</button>"),
                  ("bench:'Bench',trash:'Trash'", "bench:'Unsure',trash:'Cut'"),
                  ('Use the Fav, Bench and Trash buttons', 'Use the Fav, Unsure and Cut buttons'),
-                 ('<option value="">Most cut first</option>', '<option value="">Off-theme, maybes, yeses</option>')]:
+                 ('<option value="">Most cut first</option>', order_opt)]:
         assert a in t, a
         t = t.replace(a, b)
     # Kind tabs after Deck (the user's ask, Dec 5, 2026: tabs for Game Changers, tutors, planeswalkers... to filter by), each the
     # Deck tab's cards (not cut or unsure) carrying that kind; a tab only shows when the deck has a card for it.
-    kinds = [(f'k{i}', lab, kw) for i, (lab, kw) in enumerate(KTABS) if any(kw in r['k'] for r in ALL)]
+    kinds = [(f'k{i}', lab, kw) for i, (lab, kw) in enumerate(ktabs) if any(kw in r['k'] for r in ALL)]
     for a, b in [("const TABS={deck:'Deck',", "const TABS={deck:'Deck'," + ''.join(f"{v}:'{lab}'," for v, lab, _ in kinds)),
                  ("if(k=='deck')return ALL.filter(c=>!mark[c.n]);",
                   "if(k=='deck')return ALL.filter(c=>!mark[c.n]);" + ''.join(f"if(k=='{v}')return ALL.filter(c=>!mark[c.n]&&c.k.includes({json.dumps(kw)}));" for v, _, kw in kinds)),
@@ -108,9 +115,53 @@ def build(slug, deck, today):
         t = t.replace(a, b, 1)
     t = (t.replace('__TITLE__', html.escape(deck) + ': cut review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
           .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
-    open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
-    print(f'{deck}: {n} cards ({off} off-theme, {mb} maybe), {len(gone)} of the picked 15 left out')
-    return deck, slug, n, mb, off, [[r['n'], int('Maybe' in r['k']), int('Off-theme' in r['k'])] for r in ALL]
+    open(out or os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8', newline='\n').write(t)
+
+# Deck builds (the user's ask, Dec 6, 2026: the precons' review is done and cleared; Sheoldred, Jace and FG next).
+# Every card the build prints, basics left out: its extra picks (outside the 100) first, then the 100.
+BUILDS = [('sheoldred', 'Sheoldred', 'Sheoldred'), ('jace', 'Jace', 'Jace planeswalkers')]
+BKIND = {'in the 100': 'In the 100', 'more options': 'Extra pick', 'land': 'Top land', 'planeswalker': 'Planeswalker',
+         'tutor': 'Tutor', 'game changer': 'Game Changer', 'wincon': 'Wincon'}
+BTABS = [('Extras', 'Extra'), ('The 100', 'In the 100'), ('Lands', 'Land'), ('PWs', 'Planeswalker'), ('Tutors', 'Tutor'),
+         ('GCs', 'Game Changer'), ('Wincons', 'Wincon')]
+
+def build_list(slug, deck, items, about, out=None):
+    """items: [(name, kinds)] in order. Cards tagged In the 100 or Extra, plus Land for lands, and their kinds."""
+    cards = scry([n for n, _ in items])
+    ALL = []
+    for nm, ks in items:
+        c = cards.get(nm) or scry([nm]).get(nm)  # a batch can drop a card (Sign in Blood, Dec 6, 2026): ask again alone
+        if not c: print('  missing', nm); continue
+        r = record(1, c)
+        if 'Basic Land' in r['t']: continue
+        side = 'In the 100' if 'In the 100' in ks else 'Extra'
+        ks = [k for k in ks if k not in ('In the 100', 'Extra pick')]
+        r.update(k=[side] + ks + (['Land'] if 'Land' in r['t'] else []), r=len(ALL) + 1, x=0,
+                 o=' · '.join(['<b>Extra pick</b>' if side == 'Extra' else 'In the 100'] + ks),
+                 u='https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{nm}"'))
+        ALL.append(r)
+    ALL.sort(key=lambda r: (r['k'][0] != 'Extra', r['r']))
+    for i, r in enumerate(ALL): r['r'] = i + 1
+    n, ex = len(ALL), sum(1 for r in ALL if r['k'][0] == 'Extra')
+    srcs = (f'<p><b>What this is:</b> {about} Basic lands are left out. Tap <b>Cut</b> to take a card off the print list, '
+            f'<b>Unsure</b> to set it aside; what\'s left on the Deck tab stays.</p>')
+    render(slug, deck, ALL, srcs, f'{n} cards · {ex} extra picks first, then the 100' if ex < n else f'{n} cards',
+           BTABS, '<option value="">Extras first, then the 100</option>', out)
+    print(f'{deck}: {n} cards ({ex} extra)')
+    return deck, slug, n, 0, 0, [[r['n'], 0, 0] for r in ALL]
+
+def buylist_items(deck):
+    out = {}
+    for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
+        p = [x.strip() for x in line.split('|')]
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or p[4] != deck: continue
+        if re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I) or 'token' in p[5]: continue
+        m = re.search(r'\(([^()]*)\)\s*$', p[5])
+        ks = [BKIND[k.strip()] for k in (m.group(1).split(',') if m else []) if k.strip() in BKIND]
+        if 'In the 100' not in ks: ks = ['Extra pick'] + ks
+        nm = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*$', '', p[1])).strip()
+        out.setdefault(nm, []).extend(k for k in ks if k not in out.get(nm, []))
+    return list(out.items())
 
 def index(rows):
     """The deck list. Its counts are worked out in the page from the user's Cut and Unsure marks (the user's ask, Dec 5, 2026:
@@ -118,7 +169,7 @@ def index(rows):
     head = open(os.path.join(ROOT, 'links.html'), encoding='utf-8').read()
     head = head[:head.index('</style>') + len('</style>')].replace('<title>All Our Pages</title>', '<title>Cut review</title>')
     li = ''.join(f'<li><a href="{s}.html"><span class="i">✂️</span><span class="t">{html.escape(d)}</span>'
-                 f'<span class="d" data-s="{s}">{n} picks beyond the 15 · {o} off-theme · {m} maybe</span><span class="go">›</span></a></li>'
+                 f'<span class="d" data-s="{s}">{n} cards</span><span class="go">›</span></a></li>'
                  for d, s, n, m, o, _ in rows)
     data = json.dumps({s: c for d, s, n, m, o, c in rows}, ensure_ascii=False, separators=(',', ':'))
     js = ('<script>\n/* Each deck\'s cards as [name, maybe, off-theme]; marks are pc-cutreview-<slug>-marks, {name: "trash" | "bench"} */\n'
@@ -131,7 +182,7 @@ function paint(){let all=0,cutAll=0;
  for(const el of document.querySelectorAll('.d[data-s]')){const s=el.dataset.s,c=CARDS[s],mk=marksOf(s);
   let cut=0,uns=0,off=0,mb=0;for(const [n,m,o] of c){const k=mk[n];if(k=='trash')cut++;else if(k=='bench')uns++;else{off+=o;mb+=m}}
   const left=c.length-cut-uns;all+=c.length;cutAll+=cut;
-  el.textContent=(cut||uns?`${left} left of ${c.length} · ${cut} cut`+(uns?` · ${uns} unsure`:''):`${c.length} picks beyond the 15`)+` · ${off} off-theme · ${mb} maybe`}
+  el.textContent=(cut||uns?`${left} left of ${c.length} · ${cut} cut`+(uns?` · ${uns} unsure`:''):`${c.length} cards`)}
  document.getElementById('tot').textContent=`Cut so far: ${cutAll} of ${all}.`}
 async function pull(){try{const got=await Promise.all(Object.keys(CARDS).map(s=>
   fetch(DB+'commander-life_cutreview_'+s+'_html.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
@@ -140,14 +191,24 @@ async function pull(){try{const got=await Promise.all(Object.keys(CARDS).map(s=>
 paint();pull();
 addEventListener('pageshow',()=>{paint();pull()});  /* coming Back from a carousel shows its new cuts */
 </script>\n""")
-    body = ('</head><body>\n<h1>Cut review</h1>\n<p class="note">The five precons with the most picks. Each page shows only the '
-            'picks beyond the 15 adds the approver chose: cut what doesn\'t make the deck. Counts follow your Cut and Unsure marks. <span id="tot"></span></p>\n<ul>' + li +
+    body = ('</head><body>\n<h1>Cut review</h1>\n<p class="note">The deck builds on the first print list (the precons\' review is done). '
+            'Cut what doesn\'t need printing. Counts follow your Cut and Unsure marks. <span id="tot"></span></p>\n<ul>' + li +
             '</ul>\n<p class="note"><a href="../links.html" style="display:inline;padding:0;color:var(--accent)">‹ All our pages</a></p>\n' + js + '</body></html>\n')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(head + body)
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     today = datetime.date.today()
-    index([build(s, d, today) for s, d in DECKS])
+    rows = [build_list(s, d, buylist_items(b), f'every card the {d} build puts on the first print list ({today:%b} {today.day}, {today.year}): '
+                       'the extra picks outside the 100 first, then the 100.') for s, d, b in BUILDS]
+    index(rows)
+    # FG never goes on the site (discretion): its review is a private claude.ai artifact, written to the path given.
+    if len(sys.argv) > 1:
+        from proxy_master import gather
+        _, chat, inbox, _ = gather()
+        build_list('fg', 'FG', [(n, ['In the 100']) for n in chat if n not in inbox],
+                   'every FG proxy on the first print list (the SA box\'s cards left out).', sys.argv[1])
 
-main()
+if __name__ == '__main__':
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    main()
