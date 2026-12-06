@@ -180,6 +180,12 @@ def main():
         for c in got['data']:
             cards[c['name'].lower()] = c
             cards[c['name'].split(' // ')[0].lower()] = c
+    # A name that is also a card's back face (Sign in Blood is Scheming Silvertongue's adventure, Dec 6, 2026) can come
+    # back as that card: ask for those by exact name.
+    for name, _, _, _ in loose:
+        k = name.split(' // ')[0].lower()
+        if k not in cards:
+            cards[k] = get('https://api.scryfall.com/cards/named?exact=' + urllib.parse.quote(name.split(' // ')[0]))
     for name, n, _, trek in loose:
         add(pick(cards[name.split(' // ')[0].lower()], trek), n)
     out = sorted(art_picks.remap(lines).items(), key=lambda kv: -kv[1])  # stable: same count keeps buylist.txt order
