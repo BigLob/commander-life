@@ -19,17 +19,10 @@
 11 Overgrown Tomb (TRK) 289
 11 Stomping Ground (TRK) 299
 11 Sol Ring (FRC) 21
-8 Memory Lapse (SLD) 2142
 7 Reliquary Tower (SOC) 398
 7 Flooded Strand (MH3) 220
 6 Spectator Seating (CMM) 427
 6 Marsh Flats (MH2) 248
-5 Dandân (SLD) 2138
-5 Dandân (SLD) 2139
-5 Island (SLD) 2144
-5 Island (SLD) 2145
-5 Island (SLD) 2146
-5 Island (SLD) 2147
 5 Deserted Beach (FRA) 176
 5 Luxury Suite (CLB) 355
 5 Vault of Champions (CMM) 436
@@ -44,7 +37,6 @@
 5 Arid Mesa (MH2) 244
 5 Demonic Tutor (CMM) 150
 4 Sunbillow Verge (DFT) 264
-4 Accumulated Knowledge (SLD) 2140
 4 Glacial Fortress (FRC) 73
 4 Drowned Catacomb (FRC) 69
 4 Morphic Pool (CLB) 357
@@ -155,25 +147,6 @@
 2 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 2 Quark's Bar (TRK) 292
 2 The Unicomplex (TRK) 304
-2 Magical Hack (SLD) 2141
-2 Mystic Sanctuary (SLD) 2143
-2 Brainstorm (SLD) 2148
-2 Capture of Jingzhou (SLD) 2149
-2 Chart a Course (SLD) 2150
-2 Control Magic (SLD) 2151
-2 Crystal Spray (SLD) 2152
-2 Day's Undoing (SLD) 2153
-2 Mental Note (SLD) 2154
-2 Metamorphose (SLD) 2155
-2 Predict (SLD) 2156
-2 Telling Time (SLD) 2157
-2 Unsubstantiate (SLD) 2158
-2 Halimar Depths (SLD) 2159
-2 Haunted Fengraf (SLD) 2160
-2 Lonely Sandbar (SLD) 2161
-2 Remote Isle (SLD) 2162
-2 The Surgical Bay (SLD) 2163
-2 Svyelunite Temple (SLD) 2164
 2 Heroic Intervention (CMM) 295
 2 Parallel Lives (ISD) 199
 2 Port Town (M3C) 364
