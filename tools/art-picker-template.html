@@ -59,7 +59,7 @@ h1{font-size:1.3rem;margin:0 0 2px}
 .foot .sum{font-family:var(--mono);font-size:.72rem;color:var(--muted);min-width:0}
 .btn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;text-decoration:none;color:var(--fg);font-size:.9rem}
 .btn.gold{background:var(--accent);border-color:var(--accent);color:#14161a}
-/* The card sheet: one card, its arts below. Controls at the bottom left (the user is left-handed). */
+/* The card sheet: just the card's art options (the user, Dec 6, 2026: no big preview of the current pick, the options grid shows it). Controls at the bottom left (the user is left-handed). */
 .sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
 .sh-in{flex:1;overflow-y:auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));max-width:900px;margin:0 auto;width:100%;box-sizing:border-box}
 .nl{display:flex;align-items:center;gap:8px}
@@ -68,9 +68,6 @@ h1{font-size:1.3rem;margin:0 0 2px}
 .mc{display:flex;gap:1px;align-items:center;height:1.25em;flex:none}.mc img{width:1em;height:1em;display:block}.mc b{font-weight:400;color:var(--muted);margin:0 2px;font-size:.8em}
 .meta{font-size:.8rem;color:var(--muted);margin:3px 0 8px}
 .red{display:inline-block;background:var(--no);color:#14161a;font-weight:700;font-size:.7rem;padding:2px 7px;border-radius:999px;margin-left:4px}
-.big{display:flex;gap:8px;justify-content:center}
-.big img{width:min(64vw,300px);max-height:42vh;aspect-ratio:488/680;object-fit:contain;border-radius:4.5%/3.3%;background:var(--surface)}
-.big img + img{width:min(38vw,170px)}
 .cur{text-align:center;font-size:.82rem;margin:6px 0 4px}
 .cur .who{font-weight:600;color:var(--accent)}
 .flags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0 4px;font-size:.82rem}
@@ -122,7 +119,6 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
   <div class="sh-in" id="shIn">
     <div class="nl"><b id="shName"></b><span class="rt" id="shRt"></span></div>
     <div class="meta" id="shMeta"></div>
-    <div class="big" id="shBig"></div>
     <div class="cur" id="shCur"></div>
     <div class="flags" id="shTs"></div>
     <div class="flags">Flag:
@@ -220,7 +216,6 @@ function open(i){cur=i;const c=VIEW[i],k=pickOf(c),r=c.p[k];$('sheet').hidden=fa
   const lists=[c.M?'master list ×'+c.M:'',c.B?'batch ×'+c.B:''].filter(Boolean).join(' · ');
   $('shMeta').innerHTML=esc(c.g.join(' · '))+(lists?' — '+esc(lists):'')+(c.real?' — bought real (under $'+D.cut.toFixed(2)+')':'')
     +(c.nl?'<span class="red">Not Commander-legal</span>':'');
-  $('shBig').innerHTML=`<img alt="${esc(c.n)}" src="${img(r[0],'large')}">`+(r[6]?`<img alt="Back" src="${img(r[0],'large','back')}">`:'');
   $('shCur').innerHTML=label(r)+' · '+(k?'<span class="who">your pick</span>':'the rule\'s pick');
   const f=flagOf(c);document.querySelectorAll('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flag===f));
   $('shTs').innerHTML=c.ts?`${esc(c.ts[0])}: <button class="chip" id="tsBtn" aria-pressed="${inOf(c)}">${inOf(c)?'In · tap to take out':'Out · tap to add in'}</button>`:'';
