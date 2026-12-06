@@ -93,7 +93,7 @@ def render(slug, deck, ALL, srcs, sub, ktabs, order_opt, out=None):
            'edh': '', 'srcs': srcs, 'sub': sub}
     t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
     t, k = re.subn(r"function why\(c\)\{return `.*?`\}",
-        lambda m: "function why(c){return `<p class=\"cite\">${c.o}<br><a href=\"${c.u}\" target=\"_blank\" rel=\"noopener\">card text</a></p>`}",
+        lambda m: "function why(c){return `<p class=\"cite\">${c.o?c.o+'<br>':''}<a href=\"${c.u}\" target=\"_blank\" rel=\"noopener\">card text</a></p>`}",
         t, count=1, flags=re.S)
     assert k == 1
     # Trash reads as Cut and Bench as Unsure here; the stored mark names stay the template's, so syncing is unchanged.
@@ -111,6 +111,17 @@ def render(slug, deck, ALL, srcs, sub, ktabs, order_opt, out=None):
                   "if(k=='deck')return ALL.filter(c=>!mark[c.n]);" + ''.join(f"if(k=='{v}')return ALL.filter(c=>!mark[c.n]&&c.k.includes({json.dumps(kw)}));" for v, _, kw in kinds)),
                  ('<button data-v="deck" aria-pressed="true">Deck</button>',
                   '<button data-v="deck" aria-pressed="true">Deck</button>' + ''.join(f'<button data-v="{v}" aria-pressed="false">{lab}</button>' for v, lab, _ in kinds))]:
+        assert a in t, a
+        t = t.replace(a, b, 1)
+    # Sleek top (the user, Dec 6, 2026, with a screenshot: "cut all the bullshit at the top"): no title, count line, sources
+    # or Fav tab; the tabs scroll in one row with Sort & filter beside them.
+    for a, b in [('<div class="seg" id="seg">', '<div class="top"><div class="seg" id="seg">'),
+                 ('title="Favorites: count, their cost / whole deck cost"></span></div>', 'title="Favorites: count, their cost / whole deck cost"></span></div></div>'),
+                 ('</style>\n<header>', 'header,.srcs,#favtot,.seg [data-v="fav"]{display:none}\n'
+                  '.top{display:flex;align-items:center;gap:6px;padding-top:max(8px,env(safe-area-inset-top,0px))}'
+                  '.top .seg{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:0}.top .seg::-webkit-scrollbar{display:none}'
+                  '.top .seg button{flex:none}.top .bar{padding:0;flex:none}\n'
+                  '@media (orientation:landscape) and (max-height:560px){.top{grid-column:1/-1;grid-row:1;padding-block:8px 4px}}\n</style>\n<header>')]:
         assert a in t, a
         t = t.replace(a, b, 1)
     t = (t.replace('__TITLE__', html.escape(deck) + ': cut review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
@@ -143,6 +154,9 @@ def build_list(slug, deck, items, about, out=None):
     ALL.sort(key=lambda r: (r['k'][0] != 'Extra', r['r']))
     for i, r in enumerate(ALL): r['r'] = i + 1
     n, ex = len(ALL), sum(1 for r in ALL if r['k'][0] == 'Extra')
+    if ex in (0, n):  # one list, no 100 (FG): no side tag or tab
+        for r in ALL:
+            r['k'] = r['k'][1:]; r['o'] = ' · '.join(r['o'].split(' · ')[1:])
     srcs = (f'<p><b>What this is:</b> {about} Basic lands are left out. Tap <b>Cut</b> to take a card off the print list, '
             f'<b>Unsure</b> to set it aside; what\'s left on the Deck tab stays.</p>')
     render(slug, deck, ALL, srcs, f'{n} cards · {ex} extra picks first, then the 100' if ex < n else f'{n} cards',
