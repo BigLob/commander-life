@@ -133,19 +133,24 @@ def pick(card, trek):
 
 def main():
     want = []  # (name, copies, (set, number) or None, trek)
+    dandan = False  # the Secret Lair copy is cut (Dec 6, 2026: only the old-school batch copy prints); its line says so
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
         if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
             continue
-        if 'Dandân Deck' in p[1] or 'token' in p[5]:
-            continue  # listed from DANDAN and TOKENS
+        if 'Dandân Deck' in p[1]:
+            dandan = True
+            continue  # listed from DANDAN
+        if 'token' in p[5]:
+            continue
         name = re.sub(r'\s*\(.*\)$', '', p[1]).strip()
         m = re.search(r'\s+x(\d+)\b', name)
         name = re.sub(r'\s+x\d+\b.*$', '', name).strip()
         fixed = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
         want.append((name, int(m.group(1)) if m else 1, fixed and (fixed.group(1).lower(), fixed.group(2)),
                      bool(TREK_DECK.search(p[4]))))
-    want += [(n, c, ('sld', num), False) for n, c, num in DANDAN]
+    if dandan:
+        want += [(n, c, ('sld', num), False) for n, c, num in DANDAN]
 
     # Fixed printings in one batch; the rest by name, then their printings one card at a time.
     lines, illegal = OrderedDict(), set()

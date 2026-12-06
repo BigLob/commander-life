@@ -51,21 +51,25 @@ def deck_cards(page):
 
 def gather():
     """[(deck, name)] for every card we add, and the Chatterfang proxies found in the Squirreled Away box."""
-    out = []
+    out, dandan = [], False
     for f in ('buylist.txt', 'buylist-real.txt'):
         for line in rd(f).splitlines():
             p = [x.strip() for x in line.split('|')]
             if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
                 continue
-            if 'token' in p[5] or 'Dandân Deck' in p[1]:
-                continue  # the Xenagos token faces themselves; the Dandân deck is listed card by card below
+            if 'Dandân Deck' in p[1]:
+                dandan = True
+                continue  # listed card by card below (only while its line is live; cut Dec 6, 2026)
+            if 'token' in p[5]:
+                continue  # the Xenagos token faces themselves
             name = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*\)$', '', p[1])).strip()
             out.append((p[4], name))
     # A precon's own lands sit in buylist.txt's land bank section as "Land bank: <deck>" (Dec 4, 2026): count them
     # with their deck, so its tokens aren't asked for twice. The shared bank's groups ("Land bank: Azorius ...") stay.
     named = {d for d, _ in out}
     out = [(d[11:] if d.startswith('Land bank: ') and d[11:] in named else d, n) for d, n in out]
-    out += [('Dandân (two-player format)', n) for n in dict.fromkeys(n for n, _, _ in BP.DANDAN)]
+    if dandan:
+        out += [('Dandân (two-player format)', n) for n in dict.fromkeys(n for n, _, _ in BP.DANDAN)]
     out += [('Xenagos (group hug)', r['n']) for r in deck_cards('xenagos.html')]
     s = rd('tools/carousel/sisko_proxies.py')
     i = s.index('CARDS = [') + len('CARDS = ')
