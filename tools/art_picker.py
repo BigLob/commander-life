@@ -63,22 +63,37 @@ def is_land_group(g):
     return g in ('Shock lands', 'Original dual lands') or g.startswith('Land bank: ')
 
 
+PRECONS = {d['name'] for d in json.load(open(os.path.join(ROOT, 'decks', 'decks.json'), encoding='utf-8')).values()}
+
+
+def tier(g):
+    """The print order for the first ~500 (the user, Dec 6, 2026: proxies can mix with real cards now, so the batch
+    no longer prints apart): precon decks, then Dandân, then Star Trek, then Twobert, then everything else; land groups
+    last of all (the user's ask the same day)."""
+    if is_land_group(g):
+        return 5
+    if re.sub(r' \(.*\)$', '', g) in PRECONS:
+        return 0
+    if 'Dandân' in g:
+        return 1
+    if g.startswith(('Star Trek', 'Sisko')):
+        return 2
+    if 'Twobert' in g:
+        return 3
+    return 4
+
+
 def arrange(out, groups):
-    """Put the land groups last (the user's ask, Dec 6, 2026: lands at the bottom of the deck list), then give each card
-    its sections in that order and sort the cards by section. Returns the groups in order."""
-    # A card keeps the section it had (its earliest group in the old order, so a land the land bank and a deck both
-    # want stays with the lands); only the order of the sections changes.
-    first = {g: i for i, g in enumerate(groups)}
-    groups = [g for g in groups if not is_land_group(g)] + [g for g in groups if is_land_group(g)]
+    """Order the groups by tier (stable inside a tier), show each card under its earliest group in that order (a card
+    in a land group under that land group, so every land sits at the bottom), and sort the cards by section.
+    Returns the groups in order."""
+    groups = sorted(groups, key=tier)
     rank = {g: i for i, g in enumerate(groups)}
-    # Within each deck or batch section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
+    # Within each section, legendary cards first (the user's ask, Dec 5, 2026), then by name.
+    # A Trek-set card a precon wants shows under that precon (it prints there first) and a Trek shock land under the
+    # lands; its ✕/＋ button goes with it, and the set's heading still counts the whole set.
     for x in out:  # a card's first group is the section it's shown under
-        x['g'].sort(key=first.get)
-        # A Trek-set card shows in its set's section, so the set sits together with its buttons (a precon card a deck
-        # already prints stays under that deck).
-        if x.get('ts') and (x['ts'][1] or not (x['M'] or x['B'])):
-            x['g'].remove(x['ts'][0])
-            x['g'].insert(0, x['ts'][0])
+        x['g'].sort(key=lambda g: (not is_land_group(g), rank[g]))
     out.sort(key=lambda x: (rank[x['g'][0]], x.get('rp', 0), not x['lg'], x['n']))
     return groups
 
@@ -103,7 +118,7 @@ def main():
         if line.startswith('## '):
             section = None if line.startswith('## Set aside') else re.sub(r':.*$', '', line[3:].strip())
             if section:
-                batch_groups.append('Batch: ' + section)
+                batch_groups.append(section)
             continue
         m = re.match(r'- (\d+) (.+)$', line.strip())
         if section and m:
@@ -113,8 +128,8 @@ def main():
                 t['names'].append(name.lstrip('+ ').strip())
                 if i == 0:
                     t['B'] += int(m.group(1))
-                if 'Batch: ' + section not in t['groups']:
-                    t['groups'].append('Batch: ' + section)
+                if section not in t['groups']:
+                    t['groups'].append(section)
 
     # Who wants each name, for the master list's tiles: buy-list decks (with prices), Sisko, Chatterfang, Dandân.
     decks, prices, order = defaultdict(list), defaultdict(list), []

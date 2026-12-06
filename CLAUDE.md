@@ -109,7 +109,7 @@ multi-page print layout must line up front to back:
   kept only for `tokens-print.txt`. The token sheets (`xenagos-tokens.pdf`, `tokens-custom.pdf`, the b/w ones) are unchanged.
 - **Art picker** (`art-picker.html`, live at https://biglob.github.io/commander-life/art-picker.html; the user's ask, Dec 5,
   2026: QC the art before printing). Every card on `proxy-master.txt` and the batch (`proxy-batch.md`), one tile per default
-  printing, grouped by deck or batch section (each card under its earliest one), **legendary cards first in each section** (the user, Dec 5, 2026; also when one deck is picked), **land groups (Shock lands, Land bank: ..., Original dual lands) last in the deck list and the grid** (the user, Dec 6, 2026; `arrange()` in `art_picker.py`; a card keeps the section it had), then by name, at the printing the rules picked; cards under the $0.50 line that are bought
+  printing, grouped by deck or batch section (each card under its earliest one), **legendary cards first in each section** (the user, Dec 5, 2026; also when one deck is picked), **sections in print order** (the user, Dec 6, 2026: the first ~500 print as precon decks, then Dandân, then Star Trek (Sisko and the two Trek rare sets), then Twobert, then everything else; land groups (Shock lands, Land bank: ..., Original dual lands) last of all; `tier()` and `arrange()` in `art_picker.py`; each card under its earliest section in that order, a card in a land group under the lands, a Trek rare a precon wants under that precon), each heading with its print count and running range ("cards 334–413"; copies of in, proxied cards, each side of a two-sided card counted) and the section holding card 500 marked; the batch sections lost their "Batch: " prefix, then by name, at the printing the rules picked; cards under the $0.50 line that are bought
   real are hidden behind a chip. Scroll and tap only what looks wrong (untouched = approved); a tapped card shows each of its
   arts (or every printing) from Scryfall's printings, tap one to pick it, and flags (bad scan, want custom art, other). Art
   only: the cards and cuts are settled in the other carousels (the user). Picks: Firebase `tables/t7q2xm4k-art/<default
@@ -134,7 +134,7 @@ multi-page print layout must line up front to back:
   same toggle), heading counts "n of N in". The tap is `s` (1 in, 0 out; null back to the group's default) on the card's key in
   `tables/t7q2xm4k-art`. When the user says the picks are in, `art_picks.py` also rewrites those lines' status (`apply_trek()`,
   `TREK_SETS` holds each group's default), then rerun the list builders and `art_picker.py`.
-- **Proxy batch** (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
+- **Proxy batch** (**retired as a separate print, Dec 6, 2026**: the user isn't worried about proxies mixing with real cards any more, they'll print fine; the first ~500 now follow the art picker's order above. Below is the history.) (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in
   case the stock feels different): `python tools/proxy_batch.py` writes `proxy-batch.txt` (paste-in list) and `proxy-batch.md` (by
   group, token copies with makers). Groups: Original Recipe Twobert's 180 (its basic land station, `BASICS`, was 10 of each until the user cut it,
   Dec 5, 2026: `BASICS = 0` leaves it out), the Dandân deck at **old-school art** (the user's ask: earliest 1993/1997-frame printing, Alpha and
