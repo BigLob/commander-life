@@ -17,8 +17,8 @@ Second list:
 - Dandân (old-school) and Twobert with its maybeboard, from proxy-batch.md.
 - Star Trek rares and mythics: buylist.txt's live lines, minus any the art picker took out (its in/out taps, read live
   from tables/t7q2xm4k-art, before art_picks.py writes them into buylist.txt). The precon rares stay out unless tapped in.
-- Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands). The shock
-  lands and the original duals are not in it.
+- Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands).
+- Shock lands and original dual lands (the user, Dec 6, 2026): buylist.txt's lines, 10 of each.
 Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side."""
 import json, os, re, sys
 from collections import OrderedDict
@@ -35,13 +35,15 @@ BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 
          'Jace planeswalkers, the 100': 'Jace', 'Jace extra picks': 'Jace'}
 
 
-SECOND = {'Dandân', 'Twobert', 'Star Trek rares', 'Land bank'}
+SECOND = {'Dandân', 'Twobert', 'Star Trek rares', 'Land bank', 'Shock lands', 'Original dual lands'}
 TREK = {'Star Trek rares and mythics': True, 'Star Trek precon rares and mythics': False}  # each group's default
 
 
 def section(deck):
     if deck.startswith('Land bank: '):
         return 'Land bank'
+    if deck in ('Shock lands', 'Original dual lands'):
+        return deck
     if re.sub(r' \(.*\)$', '', deck) in PRECONS:
         return 'Precons'
     if deck == 'Sheoldred':
