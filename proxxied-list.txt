@@ -1,6 +1,7 @@
 14x Hallowed Fountain (TRK) 286
 13x Godless Shrine (TRK) 285
 13x Sacred Foundry (TRK) 295
+12x Sol Ring (FRC) 21
 12x Blood Crypt (TRK) 278
 12x Breeding Pool (TRK) 279
 12x Steam Vents (TRK) 298
@@ -16,32 +17,24 @@
 12x Bayou (3ED) 283
 12x Plateau (3ED) 284
 12x Tropical Island (3ED) 288
-11x Sol Ring (FRC) 21
 11x Overgrown Tomb (TRK) 289
 11x Stomping Ground (TRK) 299
-8x Memory Lapse (SLD) 2142
-7x Reliquary Tower (SOC) 398
+8x Reliquary Tower (SOC) 398
 7x Flooded Strand (MH3) 220
 6x Spectator Seating (CMM) 427
+6x Urborg, Tomb of Yawgmoth (TSR) 287
 6x Marsh Flats (MH2) 248
+6x Demonic Tutor (CMM) 150
 5x Deserted Beach (FRA) 176
 5x Luxury Suite (CLB) 355
 5x Vault of Champions (CMM) 436
 5x Shattered Sanctum (SOS) 260
 5x Seat of the Synod (EOC) 176
-5x Urborg, Tomb of Yawgmoth (TSR) 287
 5x Urza's Saga (MH2) 259
 5x Godless Shrine (EOE) 254
 5x Polluted Delta (MH3) 224
 5x Bloodstained Mire (MH3) 216
 5x Arid Mesa (MH2) 244
-5x Demonic Tutor (CMM) 150
-5x Dandân (SLD) 2138
-5x Dandân (SLD) 2139
-5x Island (SLD) 2144
-5x Island (SLD) 2145
-5x Island (SLD) 2146
-5x Island (SLD) 2147
 4x Sunbillow Verge (DFT) 264
 4x Morphic Pool (CLB) 357
 4x Shipwreck Marsh (FRA) 189
@@ -53,18 +46,17 @@
 4x Rejuvenating Springs (CMM) 424
 4x Dreamroot Cascade (SOS) 254
 4x Ancient Den (EOC) 148
-4x Mystic Sanctuary (SLD) 2143
 4x Phyrexian Tower (MH3) 303
 4x Great Furnace (EOC) 161
 4x Yavimaya, Cradle of Growth (M3C) 409
 4x Three Tree City (BLB) 260
 4x Inventors' Fair (KLD) 247
 4x Hallowed Fountain (ECL) 265
+4x Bojuka Bog (FDC) 296
 4x Watery Grave (EOE) 261
 4x Blood Crypt (ECL) 262
 4x Scalding Tarn (MH2) 254
 4x Sacred Foundry (EOE) 256
-4x Accumulated Knowledge (SLD) 2140
 3x Sea of Clouds (CLB) 360
 3x Floodfarm Verge (DSK) 259
 3x Tainted Isle (DSC) 303
@@ -79,6 +71,8 @@
 3x Deathcap Glade (SOS) 253
 3x Hall of Heliod's Generosity (DSC) 283
 3x Serra's Sanctum (USG) 325
+3x Cabal Coffers (MH2) 301
+3x Malakir Rebirth (ZNR) 111
 3x Takenuma, Abandoned Mire (NEO) 278
 3x Vault of Whispers (J25) 780
 3x Shizo, Death's Storehouse (DMC) 233
@@ -90,13 +84,14 @@
 3x The Shire (LTR) 260
 3x City of Brass (2X2) 321
 3x Reflecting Pool (FRC) 23
+3x Nykthos, Shrine to Nyx (THS) 223
 3x Ancient Tomb (ZNE) 21
 3x War Room (FDC) 317
 3x Command Beacon (OTC) 279
 3x Karn's Bastion (EOC) 163
+3x Geier Reach Sanitarium (FDC) 303
 3x Treasure Vault (DRC) 180
 3x Fountainport (BLB) 253
-3x Bojuka Bog (FDC) 296
 3x Steam Vents (ECL) 267
 3x Field of the Dead (M20) 247
 3x Raffine's Tower (SNC) 254
@@ -104,7 +99,6 @@
 3x Jeska's Will (MKC) 156
 3x Craterhoof Behemoth (CMM) 280
 3x Primary Unimatrix Adjunct (TRK) 30
-3x Brainstorm (SLD) 2148
 2x Heroic Intervention (CMM) 295
 2x Parallel Lives (ISD) 199
 2x Wastewood Verge (DFT) 268
@@ -129,14 +123,13 @@
 2x Sejiri Shelter (ZNR) 37
 2x Otawara, Soaring City (NEO) 271
 2x Sink into Stupor (MH3) 241
+2x Mystic Sanctuary (SOC) 388
 2x Mistrise Village (TDM) 261
 2x Academy Ruins (DRC) 58
 2x Hydroelectric Specimen (MH3) 240
 2x Minamo, School at Water's Edge (CHK) 279
 2x Archway of Innovation (MH3) 214
 2x Fell the Profane (MH3) 244
-2x Cabal Coffers (MH2) 301
-2x Malakir Rebirth (ZNR) 111
 2x Arena of Glory (MH3) 215
 2x Valakut Awakening (ZNR) 174
 2x Sundering Eruption (MH3) 248
@@ -149,11 +142,9 @@
 2x Crystal Quarry (DMC) 206
 2x Cavern of Souls (LCI) 269
 2x Mana Confluence (JOU) 163
-2x Nykthos, Shrine to Nyx (THS) 223
 2x Gemstone Caverns (TSR) 280
 2x Lazotep Quarry (M3C) 131
 2x Darksteel Citadel (FDC) 300
-2x Geier Reach Sanitarium (FDC) 303
 2x Detection Tower (M19) 249
 2x Shadowy Backstreet (MKM) 268
 2x Stomping Ground (EOE) 258
@@ -205,23 +196,6 @@
 2x Spark Double (RVR) 62
 2x The Theorist, Jace Beleren (FRA) 43
 2x Jace, the Mind Sculptor (2XM) 56
-2x Magical Hack (SLD) 2141
-2x Capture of Jingzhou (SLD) 2149
-2x Chart a Course (SLD) 2150
-2x Control Magic (SLD) 2151
-2x Crystal Spray (SLD) 2152
-2x Day's Undoing (SLD) 2153
-2x Mental Note (SLD) 2154
-2x Metamorphose (SLD) 2155
-2x Predict (SLD) 2156
-2x Telling Time (SLD) 2157
-2x Unsubstantiate (SLD) 2158
-2x Halimar Depths (SLD) 2159
-2x Haunted Fengraf (SLD) 2160
-2x Lonely Sandbar (SLD) 2161
-2x Remote Isle (SLD) 2162
-2x The Surgical Bay (SLD) 2163
-2x Svyelunite Temple (SLD) 2164
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
 1x Ashnod's Altar (CMM) 368
@@ -497,9 +471,59 @@
 1x Torment of Hailfire (HOU) 77
 1x Urza's Cave (MH3) 234
 1x Witch's Cottage (FDC) 319
+1x Sheoldred, the Apocalypse (DMU) 107
+1x Seizan, Perverter of Truth (J22) 463
+1x Vito, Thorn of the Dusk Rose (J25) 71
+1x Crypt Ghast (RVR) 70
+1x Scrawling Crawler (FDC) 282
+1x Gray Merchant of Asphodel (FDC) 105
+1x Fate Unraveler (DSC) 141
+1x Master of the Feast (JOU) 75
+1x Psychosis Crawler (FDC) 280
+1x K'rrik, Son of Yawgmoth (MH3) 274
+1x Orcish Bowmasters (LTR) 103
+1x Enduring Tenacity (DSK) 95
+1x Vilis, Broker of Blood (J25) 70
+1x Rankle, Master of Pranks (OTC) 148
+1x Bloodletter of Aclazotz (LCI) 92
+1x Erebos, God of the Dead (THS) 85
+1x Dread Presence (J22) 403
+1x Elder Brain (CLB) 125
+1x Baleful Mastery (OTC) 126
+1x Deadly Rollick (CMM) 147
+1x Vampiric Tutor (DMR) 108
+1x Defile (MH1) 86
+1x Imp's Mischief (CMM) 167
+1x Sheoldred's Edict (ONE) 108
+1x Peer into the Abyss (M21) 117
+1x Dark Deal (FRF) 66
+1x Damnable Pact (NCC) 245
+1x Toxic Deluge (SOC) 120
+1x Damnation (2X2) 73
+1x Reanimate (DSC) 155
+1x Jet Medallion (MH3) 292
+1x Howling Mine (C16) 257
+1x Teferi's Puzzle Box (J22) 801
+1x Thought Vessel (FDC) 292
+1x Lightning Greaves (SOC) 350
+1x Swiftfoot Boots (FDC) 291
+1x Font of Mythos (CON) 136
+1x Temple Bell (C16) 277
+1x Alhammarret's Archive (C21) 233
+1x Phyrexian Arena (FDC) 123
+1x Underworld Dreams (THB) 121
+1x Sanguine Bond (C21) 153
+1x Black Market Connections (LCC) 181
+1x Bloodchief Ascension (CMM) 139
+1x No Mercy (DMR) 95
+1x Ob Nixilis, the Hate-Twisted (J22) 450
+1x Castle Locthwain (FDC) 299
+1x Mikokoro, Center of the Sea (DMC) 217
+1x Cabal Stronghold (DOM) 238
 1x Arcane Signet (FRC) 20
 1x Archfiend of Despair (FRC) 46
 1x Archon of Cruelty (FRC) 47
+1x Brainstorm (FRC) 39
 1x Chromatic Lantern (FRC) 54
 1x Comeuppance (MKC) 58
 1x Deepglow Skate (EOC) 70

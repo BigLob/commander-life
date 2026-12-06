@@ -133,19 +133,24 @@ def pick(card, trek):
 
 def main():
     want = []  # (name, copies, (set, number) or None, trek)
+    dandan = False  # the Secret Lair Dandân Deck line is still "to get" (the user cut it, Dec 6, 2026: its line is marked cut)
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
         if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
             continue
-        if 'Dandân Deck' in p[1] or 'token' in p[5]:
-            continue  # listed from DANDAN and TOKENS
+        if 'Dandân Deck' in p[1]:
+            dandan = True
+            continue  # listed from DANDAN
+        if 'token' in p[5]:
+            continue  # listed from TOKENS
         name = re.sub(r'\s*\(.*\)$', '', p[1]).strip()
         m = re.search(r'\s+x(\d+)\b', name)
         name = re.sub(r'\s+x\d+\b.*$', '', name).strip()
         fixed = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
         want.append((name, int(m.group(1)) if m else 1, fixed and (fixed.group(1).lower(), fixed.group(2)),
                      bool(TREK_DECK.search(p[4]))))
-    want += [(n, c, ('sld', num), False) for n, c, num in DANDAN]
+    if dandan:
+        want += [(n, c, ('sld', num), False) for n, c, num in DANDAN]
 
     # Fixed printings in one batch; the rest by name, then their printings one card at a time.
     lines, illegal = OrderedDict(), set()
@@ -175,6 +180,12 @@ def main():
         for c in got['data']:
             cards[c['name'].lower()] = c
             cards[c['name'].split(' // ')[0].lower()] = c
+    # A name that is also a card's back face (Sign in Blood is Scheming Silvertongue's adventure, Dec 6, 2026) can come
+    # back as that card: ask for those by exact name.
+    for name, _, _, _ in loose:
+        k = name.split(' // ')[0].lower()
+        if k not in cards:
+            cards[k] = get('https://api.scryfall.com/cards/named?exact=' + urllib.parse.quote(name.split(' // ')[0]))
     for name, n, _, trek in loose:
         add(pick(cards[name.split(' // ')[0].lower()], trek), n)
     out = sorted(art_picks.remap(lines).items(), key=lambda kv: -kv[1])  # stable: same count keeps buylist.txt order

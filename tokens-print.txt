@@ -1,4 +1,4 @@
-10 Treasure (TTRK) 26 · colorless artifact
+11 Treasure (TTRK) 26 · colorless artifact
 5 Copy (TTDM) 1 · colorless token
 5 Plant (TECC) 5 · 0/1 green creature · custom card ×1 on tokens-custom.pdf (Landing Party): art Plant (TECC 5) by Daren Bader, tokens-art/tecc5.jpg, crop 50% 30%
 4 Construct (TMH2) 16 · 0/0 colorless artifact creature · custom card ×3 on tokens-custom.pdf (Lorehold Spirit, We Are the Borg, Sheoldred): art Construct (TMH2 16) by Mark Behm, tokens-art/tmh216.jpg, crop 50% 30%
@@ -16,6 +16,7 @@
 2 Human (TTDC) 5 · 1/1 white creature
 2 Klingon Warrior (TTRK) 5 · 2/1 red creature, haste
 2 Officer (TTRK) 15 · 1/1 red creature
+2 Shapeshifter (TMSC) 18 · 3/2 colorless creature, changeling
 2 Spirit (TNEO) 2 · 1/1 colorless creature · custom card ×1 on tokens-custom.pdf (Lorehold Spirit): art Spirit (TNEO 2) by Brent Hollowell, tokens-art/tneo2.jpg, crop 50% 30%
 2 Squirrel (TMH2) 11 · 1/1 green creature · custom card ×2 on tokens-custom.pdf (Squirreled Away, Lenn's Chatterfang): art Squirrel (TMH2 11) by Daniel Ljunggren, tokens-art/tmh211.jpg, crop 50% 30%
 2 Zombie (TMID) 5 · 2/2 black creature, decayed · custom card ×2 on tokens-custom.pdf (Eternal Might, Grave Danger): art Zombie (TMID 5) by Sam White, tokens-art/tmid5.jpg, crop 50% 30%
@@ -44,13 +45,13 @@
 1 Murf (TTRK) 16 · 0/1 green legendary creature, indestructible
 1 Neuroflux Heirloom (TTRK) 25 · colorless artifact, equip
 1 New Planet (TTRK) 27 · colorless land
+1 Orc Army (TLTR) 19 · 0/0 black creature
 1 Pest (TSOC) 23 · 1/1 black and green creature · custom card ×1 on tokens-custom.pdf (Lenn's Chatterfang): art Pest (TSOC 23) by Nino Vecia, tokens-art/tsoc23.jpg, crop 50% 30%
 1 Phyrexian Golem (TMH3) 32 · 3/3 colorless artifact creature · custom card ×1 on tokens-custom.pdf (Living Energy): art Phyrexian Golem (TMH3 32) by Volkan Baǵa, tokens-art/tmh332.jpg, crop 50% 30%
 1 Phyrexian Myr (TSOC) 8 · 2/1 blue artifact creature · custom card ×1 on tokens-custom.pdf (Living Energy): art Phyrexian Myr (TSOC 8) by Samuel Perin, tokens-art/tsoc8.jpg, crop 50% 30%
 1 Porthos (TTRK) 17 · 1/1 green legendary creature
 1 Romulan (TTRK) 2 · 2/2 black creature
 1 Saproling (TSOC) 18 · 1/1 green creature · custom card ×1 on tokens-custom.pdf (Lenn's Chatterfang): art Saproling (TSOC 18) by Joseph Meehan, tokens-art/tsoc18.jpg, crop 62% 30%
-1 Shapeshifter (TMSC) 18 · 3/2 colorless creature, changeling
 1 Soldier (TDMU) 4 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Token Triumph): art Soldier (TDMU 4) by Justine Cruz, tokens-art/tdmu4.jpg, crop 50% 30%
 1 Spider (TDSC) 16 · 1/2 green creature, reach · custom card ×1 on tokens-custom.pdf (Lenn's Chatterfang): art Spider (TDSC 16) by Slawomir Maniak, tokens-art/tdsc16.jpg, crop 50% 30%
 1 Spirit (TCMR) 3 · 1/1 white creature, flying · custom card ×1 on tokens-custom.pdf (First Flight): art Spirit (TCMR 3) by Jason A. Engle, tokens-art/tcmr3.jpg, crop 50% 30%
