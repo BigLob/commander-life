@@ -8,3 +8,6 @@ tools/microcenter/state.json.tmp
 tools/microcenter/profile/
 tools/microcenter/debug/
 tools/microcenter/monitor.log
+# tokens_custom.py caches Scryfall lookups here; only custom-art.json is kept.
+tokens-art/*.json
+!tokens-art/custom-art.json
