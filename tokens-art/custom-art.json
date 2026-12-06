@@ -5,8 +5,8 @@
   "name": "Squirrel",
   "copies": 2,
   "decks": [
-   "Squirreled Away",
-   "Lenn's Chatterfang"
+   "SA",
+   "FG"
   ],
   "art": "Squirrel (TMH2 11)",
   "artist": "Daniel Ljunggren",
@@ -19,8 +19,8 @@
   "name": "Fish",
   "copies": 2,
   "decks": [
-   "Squirreled Away",
-   "Lenn's Chatterfang"
+   "SA",
+   "FG"
   ],
   "art": "Fish (TBLB 7)",
   "artist": "Rhonda Libbey",
@@ -33,7 +33,7 @@
   "name": "Spider",
   "copies": 1,
   "decks": [
-   "Lenn's Chatterfang"
+   "FG"
   ],
   "art": "Spider (TDSC 16)",
   "artist": "Slawomir Maniak",
@@ -46,7 +46,7 @@
   "name": "Pest",
   "copies": 1,
   "decks": [
-   "Lenn's Chatterfang"
+   "FG"
   ],
   "art": "Pest (TSOC 23)",
   "artist": "Nino Vecia",
@@ -59,7 +59,7 @@
   "name": "Saproling",
   "copies": 1,
   "decks": [
-   "Lenn's Chatterfang"
+   "FG"
   ],
   "art": "Saproling (TSOC 18)",
   "artist": "Joseph Meehan",

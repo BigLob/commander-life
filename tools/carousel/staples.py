@@ -39,12 +39,12 @@ def main():
     ALL = []; dropped = []
     for nm, (_, c) in zip(cand, cards):
         if c.get('color_identity') or c['legalities'].get('commander') != 'legal': continue
-        # the user's rules: nothing already in the Squirreled Away box or already picked to add to it, and no land that only
+        # the user's rules: nothing already in the SA box or already picked to add to it, and no land that only
         # makes colorless mana (a land that fetches other lands or can make colored mana stays)
         front = c['name'].split(' // ')[0]
         only_c = 'Land' in c['type_line'] and set(c.get('produced_mana', [])) <= {'C'} and 'search your library' not in (c.get('oracle_text') or '').lower()
         if front in box or front in picked or only_c:
-            dropped.append(front + (' (in the box)' if front in box else ' (picked for Squirreled Away)' if front in picked else ' (colorless land)')); continue
+            dropped.append(front + (' (in the box)' if front in box else ' (picked for SA)' if front in picked else ' (colorless land)')); continue
         v = seen[nm]
         r = record(1, c)
         r.update(k=['Land' if 'Land' in c['type_line'] else 'Spell'] + c.get('keywords', []), r=len(ALL) + 1,
@@ -55,7 +55,7 @@ def main():
     srcs = (f'<p><b>Source:</b> EDHREC\'s pages for {n_decks} precons (every one on its precons list), read {today:%b} {today.day}, {today.year}. Each lists the cards players most often '
             f'<i>add</i> that are not already in that box, with the share of decks that add them. A card ranks by how many of those precons list it, then by its average share. '
             f'Only cards with no color identity (so they go in any deck) and that are Commander-legal. A card already in a box can\'t show up for that box, so a card that most boxes already include ranks lower than it otherwise would. '
-            f'Left out on purpose: lands that only make colorless mana, and anything already in the Squirreled Away box or already picked to add to it. Card data and prices from Scryfall.</p>')
+            f'Left out on purpose: lands that only make colorless mana, and anything already in the SA box or already picked to add to it. Card data and prices from Scryfall.</p>')
     cfg = {'slug': 'staples', 'deck': 'Colorless staples', 'set': 'Added to many precons', 'cmd': 'Any precon', 'alt': '', 'decks': n_decks,
            'edh': 'https://edhrec.com/precons', 'srcs': srcs,
            'sub': f'Colorless and Commander-legal · {len(ALL)} cards added to the most of {n_decks} precons'}

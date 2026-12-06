@@ -8,7 +8,7 @@
 <link rel="manifest" href="/commander-life/app/manifest.json">
 <script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
 <style>
-/* Ranked-choice vote on the 14 precons we own (Squirreled Away left out). Each of the 4 players picks their order,
+/* Ranked-choice vote on the 14 precons we own (SA left out). Each of the 4 players picks their order,
    then Results tabulates every submitted ballot: instant runoff (full order by elimination), Borda points, head to
    head. Ballots live on the shared table (Firebase tables/t7q2xm4k-rank/<player>), so any phone sees the tally.
    Controls sit bottom-left (the user is left-handed). */
@@ -65,7 +65,7 @@ a{color:var(--accent)}
 </head>
 <body>
 <h1>Rank our precons</h1>
-<p class="sub">The 14 decks we own (Squirreled Away left out). Everyone ranks all 14, best first; Results tallies it.</p>
+<p class="sub">The 14 decks we own (SA left out). Everyone ranks all 14, best first; Results tallies it.</p>
 
 <section id="pick">
   <h2>Who are you?</h2>

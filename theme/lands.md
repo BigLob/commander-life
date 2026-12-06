@@ -247,9 +247,9 @@ Terra, Herald of Hope · Toolbox reanimator · box basics: 3 Swamp, 4 Plains, 3 
 | [Arena of Glory](https://scryfall.com/card/mh3/215/arena-of-glory) | Not answered |  |  | 9% of theme decks | $9.43 |
 | [Access Tunnel](https://scryfall.com/card/tdc/337/access-tunnel) | Not answered |  |  | 9% of theme decks | $0.57 |
 
-## Squirreled Away (Chatterfang)
+## SA
 
-Chatterfang, Squirrel General · All Squirrels with Chatterfang · box basics: 5 Swamp, 5 Forest
+Chatterfang, Squirrel General · All Squirrels with FG · box basics: 5 Swamp, 5 Forest
 
 | Land | Answer | In the 10 | On theme | Played by | Price |
 | --- | --- | --- | --- | --- | --- |

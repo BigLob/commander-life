@@ -1,7 +1,7 @@
 """Build boros/index.html: the 25 most-played red-white (Boros) commanders on EDHREC, each with a short gameplay synopsis.
 EDHREC's boros page (json.edhrec.com/pages/commanders/boros.json) gives the ranking and deck counts; Scryfall gives the card data.
 Only Commander-legal cards whose own color identity is exactly red-white (Ardenn alone is mono-white: it is a partner pairing). Synopses are hand-written (SYN).
-Same carousel as squirrels/ (cuts-template.html, caption swapped). Run from the repo root:  python3 tools/carousel/boros.py
+Same carousel as cuts/ (cuts-template.html, caption swapped). Run from the repo root:  python3 tools/carousel/boros.py
 """
 import manacost
 import datetime, html, json, os, sys, urllib.parse

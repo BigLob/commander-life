@@ -20,7 +20,6 @@ DECKS = [
     ('federation-fleet', 'Federation Fleet', 'Star Trek Commander (2026)', 'Jean-Luc Picard, Luminary', 'Captain Janeway, Endgame', ('wotc', 'Federation Fleet', 'trc')),
     ('landing-party', 'Landing Party', 'Star Trek Commander (2026)', 'Commander Spock', 'Captain Kirk, Boldly Going', ('wotc', 'Landing Party', 'trc')),
     ('klingon-fury', 'Klingon Fury', 'Star Trek Commander (2026)', 'Worf, Defiant Commander', 'Kor, Cause of Vengeance', ('wotc', 'Klingon Fury', 'trc')),
-    ('squirreled-away', 'Squirreled Away', 'Bloomburrow Commander (2024)', 'Hazel of the Rootbloom', 'Chatterfang, Squirrel General', ('mtgjson', 'SquirreledAway_BLC')),
     ('silverquill-influence', 'Silverquill Influence', 'Secrets of Strixhaven Commander (2026)', 'Killian, Decisive Mentor', 'Scriv, the Obligator', ('mtgjson', 'SilverquillInfluence_SOC')),
     ('lorehold-spirit', 'Lorehold Spirit', 'Secrets of Strixhaven Commander (2026)', 'Quintorius, History Chaser', 'Excava, the Risen Past', ('mtgjson', 'LoreholdSpirit_SOC')),
     ('living-energy', 'Living Energy', 'Aetherdrift Commander (2025)', 'Saheeli, Radiant Creator', 'Pia Nalaar, Chief Mechanic', ('mtgjson', 'LivingEnergy_DRC')),
@@ -127,8 +126,11 @@ def build(slug, name, product, cmd, alt, src):
             'price': round(sum((r['p'] or 0) * r['q'] for r in ALL), 2), 'img': next(r['i'] for r in ALL if r['n'] == cmd)}
 
 PREORDER = {'Star Trek Commander (2026)': 'Preordered, out Nov 13', 'Reality Fracture Commander (2026)': 'Not owned'}
-# Decks that have a page but aren't on the Our precons index (the user's call: Squirreled Away lives in the theme approver only).
-NOT_LISTED = {'squirreled-away'}
+# Decks that have a page but aren't on the Our precons index.
+NOT_LISTED = set()
+# Built as a page (proxy_master.py and exclude.py read its list) but kept out of DECKS, decks.json and every index or
+# carousel built from DECKS: a surprise deck is built from it (the user, Dec 6, 2026). Code name SA.
+HIDDEN = [('sa', 'SA', 'Bloomburrow Commander (2024)', 'Hazel of the Rootbloom', 'Chatterfang, Squirrel General', ('mtgjson', 'SquirreledAway_BLC'))]
 
 def index(meta):
     """decks/index.html: every deck, grouped by product in DECKS order, each linking to its carousel."""
@@ -150,5 +152,8 @@ if __name__ == '__main__':
     for d in DECKS:
         if not want or d[0] in want:
             meta[d[0]] = build(*d)
+    for d in HIDDEN:
+        if not want or d[0] in want:
+            build(*d)
     json.dump(meta, open(meta_path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     index(meta)

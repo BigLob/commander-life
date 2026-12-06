@@ -32,7 +32,7 @@ PAIRS = {'WU': 'Azorius', 'UB': 'Dimir', 'BR': 'Rakdos', 'RG': 'Gruul', 'WG': 'S
 COLOR = dict(zip('WUBRG', ['White', 'Blue', 'Black', 'Red', 'Green']))
 # Decks that aren't precons in decks.json but get played: (name, commander)
 EXTRA = [('Xenagos group hug', 'Xenagos, God of Revels'), ('Sisko', 'Captain Benjamin Sisko'),
-         ('Squirreled Away (Chatterfang)', 'Chatterfang, Squirrel General')]
+         ('SA', 'Chatterfang, Squirrel General')]
 
 def slow_land(c):
     """Shock lands and lands that always enter tapped (same test as theme_picks.py's slow_land)."""
@@ -110,7 +110,7 @@ def main():
 
     # Our decks' color identities, from their commanders on Scryfall.
     dj = json.load(open(os.path.join(ROOT, 'decks', 'decks.json')))
-    decks = [(v['name'], v['cmd']) for v in dj.values() if v['name'] != 'Squirreled Away'] + EXTRA
+    decks = [(v['name'], v['cmd']) for v in dj.values() if v['name'] != 'SA'] + EXTRA
     # One /cards/collection call for every commander (one call per name ran into Scryfall's 429s).
     req = urllib.request.Request('https://api.scryfall.com/cards/collection', method='POST', headers={**L.UA, 'Content-Type': 'application/json'},
                                  data=json.dumps({'identifiers': [{'name': cmd} for _, cmd in decks]}).encode())
@@ -133,7 +133,7 @@ def main():
     onlist = collections.defaultdict(list)
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        # our decks only (Squirreled Away and the like), not the cube lists or the sell list: those are other boxes
+        # our decks only (SA and the like), not the cube lists or the sell list: those are other boxes
         if len(p) >= 6 and re.match(r'\d{4}-', p[0]) and '(land' in p[5] and any(p[4].startswith(n.split(' (')[0]) for n in ident):
             onlist[re.sub(r'\s*\(.*$', '', p[1])].append(p[4])
 

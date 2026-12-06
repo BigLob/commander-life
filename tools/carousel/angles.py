@@ -111,8 +111,6 @@ SOURCES = {
  'ds-rt': ('Draftsim, "Revival Trance Upgrade Guide: 23 Easy Changes", May 20 2025', 'https://draftsim.com/revival-trance-upgrade-guide/', 'Swaps the commander to Celes, Rune Knight.'),
  'ub-rt': ('UNIVERSES BEYOND, "A Fun Upgrade for Revival Trance with Celes, Rune Knight: Bracket 3" (video)', V + 'NBMEctPBt2w', '15 in, 15 out with Celes as commander, read from the transcript; played four games with it.'),
  'cp-rt': ('The Commander Pod, "A Closer Look at Celes, Rune Knight Plus Budget Upgrades" (video)', V + 'yLvSGoWh81E', 'Played the box in a precon league, first with Terra, then with Celes; $27 of upgrades. Read from the transcript. List: https://moxfield.com/decks/bvf6K2Gre0KUIaa_6z44rQ'),
- # Squirreled Away
- 'tcg-sa': ('TCGplayer, "Squirreled Away MTG Commander Precon Deck Upgrade Guide", Drew Knapp, Jul 23 2024', 'https://www.tcgplayer.com/content/article/Squirreled-Away-MTG-Commander-Precon-Deck-Upgrade-Guide/b972815e-c856-49f6-b5ae-6269495d8be5/', 'Fifteen in, fifteen out, with The Odd Acorn Gang as commander. TCGplayer\'s "Upgraded Squirreled Away" deck page (https://www.tcgplayer.com/content/magic-the-gathering/deck/Upgraded-Squirreled-Away/498109) has no cards on it, so the lists are read from the article text.'),
 }
 
 DECKS = [
@@ -754,61 +752,12 @@ DECKS = [
   'also': ['mb-tt'],
   'videos': [('hTFSMMPmKFE', 'Tokens Triumph precon deck upgrade guide', 'Squirrel commander')],
  },
- {
-  'group': 'Other precons',
-  'slug': 'squirreled-away-chatterfang', 'precon': 'squirreled-away', 'mode': 'commander',
-  'name': 'Squirreled Away (Bloomburrow), with Chatterfang', 'cmd': 'Chatterfang, Squirrel General', 'colors': 'B/G',
-  'gist': 'We own this box and run Chatterfang, Squirrel General (the box\'s other commander) instead of Hazel. Chatterfang adds that many Squirrels whenever you make tokens, so every token maker is a Squirrel maker. The upgrade is "all Squirrels": cut the removal, wipes and off-type tokens, add Squirrel makers, token payoffs and Squirrel pumps.',
-  'themes': ['tokens', 'aristocrats'],
-  'angles': [
-   ('All Squirrels with Chatterfang (our pick)',
-    'Add Squirrel makers, token drains and Squirrel pumps; cut the removal, wipes and off-type tokens. Chosen from EDHREC\'s list of what Chatterfang decks from this box add (the most added cards that make Squirrels or pay off tokens), then checked against TCGplayer\'s guide. Left out on purpose: Pitiless Plunderer (loops with Chatterfang by itself), Ivy Lane Denizen with Scurry Oak and Earthcraft with Squirrel Nest (infinite Squirrels), Peregrin Took, Tippy-Toe (loops with Camellia) and Craterhoof (Game Changer).',
-    ['Camellia, the Seedmiser', 'The Unbeatable Squirrel Girl', 'Valley Rotcaller', 'Mirkwood Bats', 'Thornvault Forager', 'Squirrel Mob', 'Scurry Oak', 'Blood Artist', 'Nut Collector', 'Warren Soultrader', 'Parallel Lives', 'Vinereap Mentor', 'Chatter of the Squirrel', 'Drey Keeper', 'Squirrel Sanctuary'],
-    ['tcg-sa'],
-    'The top 8 are the top EDHREC adds for Chatterfang decks from this box (Camellia 68%, Squirrel Girl 64%, Valley Rotcaller 59%, Mirkwood Bats 59%, Thornvault Forager 51%, Squirrel Mob 39%), minus the loops above. TCGplayer\'s guide (written for The Odd Acorn Gang) also adds Camellia, Valley Rotcaller, Squirrel Mob, Drey Keeper, Nut Collector, Vinereap Mentor and Thornvault Forager. Parallel Lives ($36) and Warren Soultrader ($24) are the expensive picks.'),
-   ('TCGplayer\'s list (written for The Odd Acorn Gang)',
-    'Drew Knapp\'s 15 in and 15 out, built around the Acorn Gang\'s pump and card draw. About half carries over to Chatterfang; Roaming Throne ($49) and Cavern of Souls ($48) are the expensive ones.',
-    ['Valley Rotcaller', 'Camellia, the Seedmiser', 'Squirrel Mob', 'Drey Keeper', 'Deranged Hermit', 'Nut Collector', 'Vinereap Mentor', 'Thornvault Forager', 'Bloodroot Apothecary', 'Roaming Throne', "Vanquisher's Banner", 'Kindred Dominance', 'Cavern of Souls', 'Revitalizing Repast', 'Fell the Profane'],
-    ['tcg-sa'],
-    'Knapp calls Chatterfang "the actually most powerful option" but picks the Acorn Gang for card advantage. His cards were chosen for the Acorn Gang and not re-checked against Chatterfang.'),
-  ],
-  'avoid': [
-   ('Removal and wipes that kill your own Squirrels', ['Plaguecrafter', 'Decree of Pain', 'Casualties of War', 'Binding the Old Gods', 'Skyfisher Spider'],
-    'The plan is a wide board. Plaguecrafter (80%) and Skyfisher Spider (79%) are the two most-cut cards; Decree of Pain is a wipe.', ['tcg-sa']),
-   ('Slow or off-plan', ['Moonstone Eulogist', 'Wolfwillow Haven', 'Gourmand\'s Talent', 'End-Raze Forerunners', 'Haywire Mite', 'Cache Grab', 'Maskwood Nexus', 'Windgrace\'s Judgment', 'Beledros Witherbloom', 'Chittering Witch'],
-    'Cut by 40% to 78% of Chatterfang decks from this box. Knapp also cuts Moonstone Eulogist, Wolfwillow Haven, Cache Grab, Decree of Pain, Casualties of War and Beledros. Chittering Witch makes Rats, not Squirrels, though Chatterfang still adds Squirrels to them.', ['tcg-sa']),
-  ],
-  'split': [
-   'Kept on purpose: Insatiable Frugivore, Woe Strider, Ogre Slumlord, Nested Shambler, Arasta of the Endless Web and Gilded Goose all make tokens, and Chatterfang adds Squirrels to each, even though Knapp cuts several of them. Maelstrom Pulse (40% cut) stays as the deck\'s answer to a problem permanent.',
-   'Commander: we run Chatterfang. Knapp likes Hazel, picks The Odd Acorn Gang, and says Chatterfang may be the most powerful. EDHREC counts Hazel 6,550 decks, Chatterfang 4,682, Camellia 369, The Odd Acorn Gang 286.',
-  ],
-  'alts': 'This section is the Chatterfang build (4,682 EDHREC decks from this box); Hazel leads the count at 6,550.',
-  'also': [],
-  'videos': [],
- },
 ]
 
 # The direction we chose for each deck (Nov 16, 2026) and its 15 picks: (card, source keys that add it). EDHREC's add share is
 # fetched live and shown next to each; a pick with no keys is backed by EDHREC's share alone. Picks are never box cards.
 # Grave Danger gets "Value Zombies on a loop" because Eternal Might's pure-Zombie pick is the go-wide one.
 PICKS = {
- 'squirreled-away-chatterfang': ('All Squirrels with Chatterfang (our pick)', [
-   ('Camellia, the Seedmiser', ['tcg-sa']),
-   ('The Unbeatable Squirrel Girl', []),
-   ('Valley Rotcaller', ['tcg-sa']),
-   ('Mirkwood Bats', []),
-   ('Thornvault Forager', ['tcg-sa']),
-   ('Squirrel Mob', ['tcg-sa']),
-   ('Scurry Oak', []),
-   ('Blood Artist', []),
-   ('Nut Collector', ['tcg-sa']),
-   ('Warren Soultrader', []),
-   ('Parallel Lives', []),
-   ('Vinereap Mentor', ['tcg-sa']),
-   ('Chatter of the Squirrel', []),
-   ('Drey Keeper', ['tcg-sa']),
-   ('Squirrel Sanctuary', []),
-  ]),
  'silverquill-influence': ('All-in Auras ("Aura storm")', [
    ('Ethereal Armor', ['gf-sq', 'edh-sq', 'ds-sq', 'fs-sq', 'gtm-sq', 'sc-sq', 'dt-sq']),
    ('All That Glitters', ['gf-sq', 'edh-sq', 'ds-sq', 'fs-sq', 'jm-sq', 'dt-sq']),
@@ -961,7 +910,6 @@ CMDCALL = {
  'chaos-incarnate': ('some', 'Every source keeps Kardur, but about a third of EDHREC decks from this box lead with someone else, Kaervek the Merciless most often.'),
  'draconic-destruction': ('none', 'Every source keeps Atarka.'),
  'token-triumph': ('none', 'Every source keeps Emmara.'),
- 'squirreled-away-chatterfang': ('many', 'We run Chatterfang. The TCGplayer guide swaps Hazel for The Odd Acorn Gang and calls Chatterfang the other option; EDHREC shows nearly 4 in 10 decks from this box led by Chatterfang, not Hazel.'),
 }
 
 THEME_NAME = {'auras': 'Auras', 'enchantress': 'Enchantress', 'forced-combat': 'Forced combat', 'voltron': 'Voltron', 'pillow-fort': 'Pillow fort',

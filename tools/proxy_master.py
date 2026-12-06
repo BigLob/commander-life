@@ -5,9 +5,9 @@
 
 1. tokens-added.md: every card we add that makes a token, by deck, and the tokens each deck needs. "Cards we add":
    everything on buylist.txt (decks and singles, not done) and buylist-real.txt, the whole Xenagos deck (xenagos.html's
-   Deck tab, our own deck), the Sisko proxy sheet (sisko_proxies.py's CARDS) and Lenn's Chatterfang proxies
-   (brews/chatterfang-lenn-proxies.txt). A card that comes stock in the precon it's for is left out (its tokens come in
-   the box): for the Chatterfang proxies, that's the Squirreled Away box. A card's tokens come from Scryfall's all_parts
+   Deck tab, our own deck), the Sisko proxy sheet (sisko_proxies.py's CARDS) and FG proxies
+   (brews/fg-proxies.txt). A card that comes stock in the precon it's for is left out (its tokens come in
+   the box): for the FG proxies, that's the SA box. A card's tokens come from Scryfall's all_parts
    (component "token": tokens, emblems, the Monarch and other markers). Copy effects (Scryfall's "Copy" helper, embalm
    and eternalize tokens named after the card, replicate, populate, "token that's a copy") make a token that's whatever
    it copies, so they're listed apart. A card whose text mentions a token but that has no token on Scryfall is listed
@@ -15,8 +15,8 @@
    no token for gets a line saying to write it on a blank card.
 2. proxy-master.txt: one paste-in list for the proxy printer, "N Name (SET) number", most copies first: buylist-print.txt
    (the decks-and-singles buy list with its printings and the Dandân deck), the Sisko proxies (Star Trek printing where
-   one exists) and Lenn's Chatterfang proxies (traditional art). Printings are picked by buylist_print.py's rules, then
-   any swap from the art picker (art_picks.py). Lenn's Chatterfang proxies that are in the Squirreled Away box are left
+   one exists) and FG proxies (traditional art). Printings are picked by buylist_print.py's rules, then
+   any swap from the art picker (art_picks.py). FG proxies that are in the SA box are left
    off (the user has the precon, Dec 3, 2026). **No tokens** (the user, Dec 5, 2026): they're set aside in tokens-print.txt.
 3. tokens-print.txt: the tokens, set aside from the print list (Dec 5, 2026): the Xenagos sheet's faces and one copy of
    each token per deck that needs it, a token taking the printing Scryfall links from the card, one line per kind, most copies first, each with a short
@@ -50,30 +50,34 @@ def deck_cards(page):
 
 
 def gather():
-    """[(deck, name)] for every card we add, and the Chatterfang proxies found in the Squirreled Away box."""
-    out = []
+    """[(deck, name)] for every card we add, and the FG proxies found in the SA box."""
+    out, dandan = [], False
     for f in ('buylist.txt', 'buylist-real.txt'):
         for line in rd(f).splitlines():
             p = [x.strip() for x in line.split('|')]
             if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
                 continue
-            if 'token' in p[5] or 'Dandân Deck' in p[1]:
-                continue  # the Xenagos token faces themselves; the Dandân deck is listed card by card below
+            if 'Dandân Deck' in p[1]:
+                dandan = True
+                continue  # listed card by card below (only while its line is live; cut Dec 6, 2026)
+            if 'token' in p[5]:
+                continue  # the Xenagos token faces themselves
             name = re.sub(r'\s+x\d+\b.*$', '', re.sub(r'\s*\(.*\)$', '', p[1])).strip()
             out.append((p[4], name))
     # A precon's own lands sit in buylist.txt's land bank section as "Land bank: <deck>" (Dec 4, 2026): count them
     # with their deck, so its tokens aren't asked for twice. The shared bank's groups ("Land bank: Azorius ...") stay.
     named = {d for d, _ in out}
     out = [(d[11:] if d.startswith('Land bank: ') and d[11:] in named else d, n) for d, n in out]
-    out += [('Dandân (two-player format)', n) for n in dict.fromkeys(n for n, _, _ in BP.DANDAN)]
+    if dandan:
+        out += [('Dandân (two-player format)', n) for n in dict.fromkeys(n for n, _, _ in BP.DANDAN)]
     out += [('Xenagos (group hug)', r['n']) for r in deck_cards('xenagos.html')]
     s = rd('tools/carousel/sisko_proxies.py')
     i = s.index('CARDS = [') + len('CARDS = ')
     sisko = ast.literal_eval(s[i:s.index(']', i) + 1])
     out += [('Sisko (proxy sheet)', n) for n in sisko]
-    box = {r['n'] for r in deck_cards('decks/squirreled-away.html')}
+    box = {r['n'] for r in deck_cards('decks/sa.html')}
     chat, inbox = [], []
-    for line in rd('brews/chatterfang-lenn-proxies.txt').splitlines():
+    for line in rd('brews/fg-proxies.txt').splitlines():
         m = re.match(r'(\d+) (.+)$', line)
         if m and not line.endswith('.'):  # the header's "92 cards. Bracket 3 only: ..." line isn't a card
             n = m.group(2).strip()
@@ -81,7 +85,7 @@ def gather():
             if n in box:
                 inbox.append(n)
             else:
-                out.append(("Lenn's Chatterfang (proxies)", n))
+                out.append(("FG (proxies)", n))
     return out, chat, inbox, sisko
 
 
@@ -90,7 +94,7 @@ def text(c):
 
 
 def stats(t):
-    """'1/1 green Squirrel creature' style label for a token."""
+    """'1/1 white Spirit creature' style label for a token."""
     tl = t.get('type_line', '')
     if 'Emblem' in tl:
         return t['name']
@@ -158,7 +162,7 @@ def main():
             tid[t['id']] = t
 
     # One token per kind, not per printing: Scryfall links each card to its own set's token, so a deck can link five
-    # printings of the same 1/1 green Squirrel. Same name, stats, colors, type and text = same token; it takes the
+    # printings of the same 1/1 token. Same name, stats, colors, type and text = same token; it takes the
     # printing linked most often (ties: the first seen).
     links = defaultdict(int)
     for n in names:
@@ -201,8 +205,8 @@ def main():
     L = ['# Tokens for the cards we add',
          '',
          'Built by `python tools/proxy_master.py`. Every card we add that makes a token, emblem or marker, by deck: '
-         'everything on the buy list (theme picks and their 15 lands, Squirreled Away, singles, the land bank, the sell-list cards, real buys), '
-         'the whole Xenagos deck, the Sisko proxy sheet and Lenn\'s Chatterfang proxies. Cards that come stock in the precon they\'re for are left out '
+         'everything on the buy list (theme picks and their 15 lands, SA, singles, the land bank, the sell-list cards, real buys), '
+         'the whole Xenagos deck, the Sisko proxy sheet and FG proxies. Cards that come stock in the precon they\'re for are left out '
          '(their tokens come in the box). Tokens are Scryfall\'s links from each card. **Copy** means the token is a copy of something, so any card or a '
          'blank "Copy" token stands in. An emblem Scryfall has no token for says so: write it on any blank card. Under each deck, '
          '"Care about tokens but make none" lists the doublers, anthems and payoffs (each read by hand, Dec 3, 2026).',
@@ -240,7 +244,7 @@ def main():
     for i in sorted(allt, key=lambda i: (-len(allt[i]), tid[i]['name'])):
         t = tid[i]
         L.append(f"| {stats(t)} | {t['set'].upper()} {t['collector_number']} | {len(allt[i])}: {', '.join(sorted(allt[i]))} |")
-    L += ['', f"Squirreled Away box check: {len(inbox)} of Lenn's Chatterfang proxies ({len(chat)}) are in the Squirreled Away precon: "
+    L += ['', f"SA box check: {len(inbox)} of FG proxies ({len(chat)}) are in the SA precon: "
           + (', '.join(inbox) or 'none') + '. They\'re off the master list and their tokens aren\'t counted above: the user has the precon (Dec 3, 2026).', '']
     open(os.path.join(ROOT, 'tokens-added.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 
@@ -267,7 +271,7 @@ def main():
             for side in two.get(name, [name]):
                 out[(side, st, num)] = out.get((side, st, num), 0) + n
         return out
-    # Lenn's Chatterfang proxies minus the cards in the Squirreled Away box (the user has that precon, Dec 3, 2026).
+    # FG proxies minus the cards in the SA box (the user has that precon, Dec 3, 2026).
     more = [(n, True) for n in sisko] + [(n, False) for n in chat if n not in inbox]
     miss = [n for n, _ in more if not card(n)]
     for i in range(0, len(miss), 75):
@@ -312,7 +316,7 @@ def main():
         ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     print(f'{total_cards} token-making cards in {sum(1 for D in decks.values() if D["cards"])} decks, {len(allt)} distinct tokens; '
           f'master list {len(out)} lines, {sum(lines.values())} copies; tokens set aside: {len(toks)} lines, {sum(n for _, n in toks)} copies; '
-          f'Chatterfang proxies in the box: {len(inbox)} of {len(chat)}: {inbox}')
+          f'FG proxies in the box: {len(inbox)} of {len(chat)}: {inbox}')
 
 
 if __name__ == '__main__':

@@ -36,8 +36,8 @@ FOCUS = {
 }
 # (deck, deck art key (unused since the crests went), [(token, token or CREST), ...])
 DECKS = [
-    ('Squirreled Away', 'name:Chatterfang, Squirrel General', [('Squirrel', 'Fish')]),
-    ("Lenn's Chatterfang", 'name:Camellia, the Seedmiser', [('Squirrel', 'Fish'), ('Spider', 'Pest'), ('Saproling', CREST)]),
+    ('SA', 'name:Chatterfang, Squirrel General', [('Squirrel', 'Fish')]),
+    ("FG", 'name:Camellia, the Seedmiser', [('Squirrel', 'Fish'), ('Spider', 'Pest'), ('Saproling', CREST)]),
     ('First Flight', 'uw', [('Angel', 'Angel (vigilance)'), ('Spirit (flying)', 'Bird')]),
     ('Silverquill Influence', 'sq', [('Monster', 'Sorcerer'), ('Angel', CREST)]),
     ('Token Triumph', 'gw', [('Angel (vigilance)', 'Soldier')]),

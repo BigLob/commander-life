@@ -4,7 +4,7 @@ printing of it, so the user can QC the art before printing (the user's ask, Dec 
 
     python tools/art_picker.py      (BUYLIST_PRINTS_CACHE=<file> reuses buylist_print.py's printings cache)
 
-Reads the print lists as built: proxy-master.txt (the buy list, the Dandân deck, the Sisko and Chatterfang proxies)
+Reads the print lists as built: proxy-master.txt (the buy list, the Dandân deck, the Sisko and FG proxies)
 and proxy-batch.md (Twobert with its land station, Dandân at old-school art, Jace). Tokens are not on them (set aside,
 Dec 5, 2026). One tile per default printing: a card the rules print two ways (a Star Trek printing for a Trek deck,
 traditional elsewhere; Dandân's Secret Lair and old-school versions) gets a tile for each. Cards and cuts are settled
@@ -63,7 +63,7 @@ def is_land_group(g):
     return g in ('Shock lands', 'Original dual lands') or g.startswith('Land bank: ')
 
 
-PRECONS = {d['name'] for d in json.load(open(os.path.join(ROOT, 'decks', 'decks.json'), encoding='utf-8')).values()}
+PRECONS = {d['name'] for d in json.load(open(os.path.join(ROOT, 'decks', 'decks.json'), encoding='utf-8')).values()} | {'SA'}  # SA is kept out of decks.json
 
 
 def tier(g):
@@ -131,7 +131,7 @@ def main():
                 if section not in t['groups']:
                     t['groups'].append(section)
 
-    # Who wants each name, for the master list's tiles: buy-list decks (with prices), Sisko, Chatterfang, Dandân.
+    # Who wants each name, for the master list's tiles: buy-list decks (with prices), Sisko, FG, Dandân.
     decks, prices, order = defaultdict(list), defaultdict(list), []
     named = defaultdict(list)  # a printing a line names ("TRK #392", the sell list's sold ones) -> that line's decks
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
@@ -168,7 +168,7 @@ def main():
         decks[n].append('Sisko (proxy sheet)')
     for n in chat:
         if n not in inbox:
-            decks[n].append("Lenn's Chatterfang (proxies)")
+            decks[n].append("FG (proxies)")
     dandan = {('SLD', num) for _, _, num in BP.DANDAN}
 
     # The default printings' cards, 75 a request.
@@ -235,7 +235,7 @@ def main():
                     'nl': c.get('legalities', {}).get('commander') != 'legal', 'p': rows})
 
     groups = batch_groups + [g for g in order if any(g in x['g'] for x in out) and g not in art_picks.TREK_SETS]
-    groups += [g for g in ('Sisko (proxy sheet)', "Lenn's Chatterfang (proxies)", 'Dandân deck (Secret Lair art)', 'Other',
+    groups += [g for g in ('Sisko (proxy sheet)', "FG (proxies)", 'Dandân deck (Secret Lair art)', 'Other',
                            *art_picks.TREK_SETS)
                if any(g in x['g'] for x in out)]
     groups = arrange(out, groups)

@@ -133,7 +133,7 @@ def pick(card, trek):
 
 def main():
     want = []  # (name, copies, (set, number) or None, trek)
-    dandan = False  # the Secret Lair Dandân Deck line is still "to get" (the user cut it, Dec 6, 2026: its line is marked cut)
+    dandan = False  # the Secret Lair copy is cut (Dec 6, 2026: only the old-school batch copy prints); its line says so
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
         if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
@@ -142,7 +142,7 @@ def main():
             dandan = True
             continue  # listed from DANDAN
         if 'token' in p[5]:
-            continue  # listed from TOKENS
+            continue
         name = re.sub(r'\s*\(.*\)$', '', p[1]).strip()
         m = re.search(r'\s+x(\d+)\b', name)
         name = re.sub(r'\s+x\d+\b.*$', '', name).strip()
