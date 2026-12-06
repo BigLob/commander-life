@@ -20,9 +20,12 @@ html{background:#888}body{margin:0;font-family:Plantin,Georgia,serif}
 /* Promo: violet-black with a silver edge and a foil-like sheen across the frame */
 .s-promo{--f1:#3a2c5a;--f2:#0e0a18;--edge:#d3dae6;--n1:#3e3560;--n2:#1b1530;--nt:#f3f5fb;--bar:#f1f2f6;--bar2:#d4d8e2;--sym:#e9edf5;--ft:#c9cfe0;
   background:repeating-linear-gradient(118deg,#fff0 0 .18in,#ffffff14 .24in,#9fd8ff1c .3in,#ffc8f01a .36in,#fff0 .44in),radial-gradient(130% 120% at 30% 0,var(--f1),var(--f2))}
-/* Duskmourn Commander: murky green-black, bone edges, a thin blood-red line under the name */
-.s-dsc{--f1:#243430;--f2:#070b0a;--edge:#bdb59b;--n1:#2b3733;--n2:#141b19;--nt:#ece6d2;--bar:#e9e6d8;--bar2:#cbc7b3;--sym:#d9d0b2;--ft:#b9b49f}
-.s-dsc .nm{box-shadow:inset 0 -2px 0 #8e2a22}
+/* Duskmourn Commander: a light ash-grey frame with blood-red edges and a charcoal name bar (the user, Dec 6, 2026:
+   the first try, murky green-black, was too close to Archenemy's brown, so this one is light where both others are dark) */
+.s-dsc{--f1:#d3d5d6;--f2:#8a8e92;--edge:#8e2a22;--n1:#2c2f32;--n2:#131517;--nt:#efe9d6;--bar:#f3f1ea;--bar2:#d9d6cd;--sym:#1d1e20;--ft:#27292b}
+.s-dsc .nm{box-shadow:inset 0 -2px 0 #a3241b}
+.s-dsc .ty .sym svg{filter:none}
+.s-dsc.on .ty{color:#8a5a06;border-bottom-color:#8a5a06}
 .blank{background:#fff;outline:none}
 .nm{grid-area:nm;background:linear-gradient(var(--n1),var(--n2));border:1px solid var(--edge);border-radius:.06in;display:flex;align-items:center;padding:0 .08in;overflow:hidden}
 .nm span{font:.155in/1 Matrix,Georgia,serif;color:var(--nt);white-space:nowrap;transform-origin:left center}
