@@ -3,7 +3,8 @@ as our own LANDSCAPE cards at regular card size (3.5 x 2.5 in; the user, Dec 6, 
 much smaller, landscape, backs don't matter). Until Dec 6 this sheet was Scryfall's portrait scans shrunk to
 2.5 x 3.5 (v1.114, in git history).
 
-Each card: name bar across the top, the scheme's art (Scryfall art_crop, nearly square) in a block on the left,
+Each set looks different (SETS): frame colors, its Scryfall set symbol at the end of the type line, its name in the
+footer; the promos have a foil-like sheen. Each card: name bar across the top, the scheme's art (Scryfall art_crop, nearly square) in a block on the left,
 then on the right the type line ("Scheme", or "Ongoing scheme" in gold), the rules text with reminder text in
 italics, the archenemy's taunt (flavor text) under a hairline, and a footer with set, number and artist.
 Rules text shrinks card by card until it fits (fitAll() in the page; the PDF waits for body[data-fit]).
@@ -58,6 +59,27 @@ def rules(t):
     return ''.join(f'<p>{re.sub(r"[(]([^()]*)[)]", r"<i>(\1)</i>", symtext(line))}</p>' for line in t.split('\n') if line)
 
 
+# Each set has its own look (the user, Dec 6, 2026: tell the sets apart, the promos looking special): frame colors
+# (.s-<key> in CSS), its set symbol from Scryfall at the end of the type line, as on a real card, and its name in
+# the footer. The 5 DCI promos (2010, numbered 54 to 58 after the Archenemy set) get a foil-like sheen.
+SETS = {
+    'oarc': ('arc', 'Archenemy 2010', 'arc'),
+    'dci': ('promo', '★ Promo 2010', 'dci'),
+    'dsc': ('dsc', 'Duskmourn Commander 2024', 'dsc'),
+}
+
+
+def symbols():
+    # Scryfall's set icons, inlined so CSS can color them (fill: currentColor)
+    out = {}
+    for key, _, icon in SETS.values():
+        svg = get(f'https://svgs.scryfall.io/sets/{icon}.svg').decode('utf-8')
+        svg = re.sub(r'<\?xml[^>]*>', '', svg)
+        svg = re.sub(r'\sfill="[^"]*"', '', svg).replace('<svg ', '<svg fill="currentColor" aria-hidden="true" ', 1)
+        out[key] = svg
+    return out
+
+
 def quotes(t):
     # Curly quotes as printed, and Scryfall's *word* (a word set in roman inside italic flavor) as roman.
     t = re.sub(r'(^|[\s(—-])"', '\\1\u201c', t).replace('"', '\u201d')
@@ -66,17 +88,18 @@ def quotes(t):
     return re.sub(r'\*([^*]+)\*', r'<span class="rm">\1</span>', t).replace('\n', '<br>')
 
 
-def face(c, i, n):
+def face(c, i, n, syms):
+    key, label, _ = SETS[c['set']]
     ongoing = c['type_line'].startswith('Ongoing')
     flavor = c.get('flavor_text', '')
     fl = f'<p class="fl">{quotes(flavor)}</p>' if flavor else ''
     num = c['collector_number'].rstrip('★')
-    return (f'<div class="card{" on" if ongoing else ""}">'
+    return (f'<div class="card s-{key}{" on" if ongoing else ""}">'
             f'<div class="nm"><span>{html.escape(c["name"])}</span></div>'
             f'<div class="art" style="background-image:url({html.escape(c["image_uris"]["art_crop"])})"></div>'
-            f'<div class="side"><div class="ty">{"Ongoing scheme" if ongoing else "Scheme"}</div>'
+            f'<div class="side"><div class="ty"><span>{"Ongoing scheme" if ongoing else "Scheme"}</span><span class="sym">{syms[key]}</span></div>'
             f'<div class="tx"><div class="in">{rules(c["oracle_text"])}{fl}</div></div></div>'
-            f'<div class="ft"><span>{c["set"].upper()} {num} · {i}/{n}</span><span>Art: {html.escape(c.get("artist", ""))}</span></div></div>')
+            f'<div class="ft"><span><b>{label}</b> · {c["set"].upper()} {num} · {i}/{n}</span><span>Art: {html.escape(c.get("artist", ""))}</span></div></div>')
 
 
 CSS = '''@font-face{font-family:Matrix;src:url(fonts/Matrix-Bold.woff)}
@@ -88,17 +111,26 @@ html{background:#888}body{margin:0;font-family:Plantin,Georgia,serif}
 .pg{width:11in;height:8.5in;padding:.5in .25in;display:grid;grid-template-columns:repeat(3,3.5in);grid-template-rows:repeat(3,2.5in);
   background:#fff;margin:0 auto 10px;break-after:page}
 .card{position:relative;width:3.5in;height:2.5in;overflow:hidden;outline:.5px solid #999;padding:.09in;color:#1d1712;
-  background:radial-gradient(130% 120% at 30% 0,#3a2c24,#120d0b);display:grid;gap:.05in;
+  background:radial-gradient(130% 120% at 30% 0,var(--f1),var(--f2));display:grid;gap:.05in;
   grid-template-columns:1.42in 1fr;grid-template-rows:.27in 1fr .1in;grid-template-areas:"nm nm" "art side" "ft ft";
-  --edge:#a98247;--bar:#efe3c8}
-.card.on{--edge:#e2b84a}
+  --f1:#3a2c24;--f2:#120d0b;--edge:#a98247;--n1:#3b2d22;--n2:#211812;--nt:#f4e6c6;--bar:#efe3c8;--bar2:#dccfb2;--sym:#c99a52;--ft:#cdbb98}
+/* Archenemy 2010: warm bronze on brown-black */
+/* Promo: violet-black with a silver edge and a foil-like sheen across the frame */
+.s-promo{--f1:#3a2c5a;--f2:#0e0a18;--edge:#d3dae6;--n1:#3e3560;--n2:#1b1530;--nt:#f3f5fb;--bar:#f1f2f6;--bar2:#d4d8e2;--sym:#e9edf5;--ft:#c9cfe0;
+  background:repeating-linear-gradient(118deg,#fff0 0 .18in,#ffffff14 .24in,#9fd8ff1c .3in,#ffc8f01a .36in,#fff0 .44in),radial-gradient(130% 120% at 30% 0,var(--f1),var(--f2))}
+/* Duskmourn Commander: murky green-black, bone edges, a thin blood-red line under the name */
+.s-dsc{--f1:#243430;--f2:#070b0a;--edge:#bdb59b;--n1:#2b3733;--n2:#141b19;--nt:#ece6d2;--bar:#e9e6d8;--bar2:#cbc7b3;--sym:#d9d0b2;--ft:#b9b49f}
+.s-dsc .nm{box-shadow:inset 0 -2px 0 #8e2a22}
 .blank{background:#fff;outline:none}
-.nm{grid-area:nm;background:linear-gradient(#3b2d22,#211812);border:1px solid var(--edge);border-radius:.06in;display:flex;align-items:center;padding:0 .08in;overflow:hidden}
-.nm span{font:.155in/1 Matrix,Georgia,serif;color:#f4e6c6;white-space:nowrap;transform-origin:left center}
+.nm{grid-area:nm;background:linear-gradient(var(--n1),var(--n2));border:1px solid var(--edge);border-radius:.06in;display:flex;align-items:center;padding:0 .08in;overflow:hidden}
+.nm span{font:.155in/1 Matrix,Georgia,serif;color:var(--nt);white-space:nowrap;transform-origin:left center}
 .art{grid-area:art;border:1px solid var(--edge);border-radius:.03in;background-size:cover;background-position:50% 35%;background-repeat:no-repeat}
 .side{grid-area:side;display:flex;flex-direction:column;gap:.04in;min-height:0}
-.ty{font:.11in/1 Matrix,Georgia,serif;color:var(--edge);letter-spacing:.02em;padding:.02in .03in 0;border-bottom:.7px solid var(--edge);padding-bottom:.035in}
-.tx{flex:1;min-height:0;background:linear-gradient(var(--bar),#dccfb2);border:.7px solid #0008;border-radius:.04in;padding:.05in .06in;overflow:hidden;display:flex;align-items:center}
+.ty{display:flex;justify-content:space-between;align-items:center;height:.19in;font:.11in/1 Matrix,Georgia,serif;color:var(--edge);letter-spacing:.02em;padding:0 .02in .02in .03in;border-bottom:.7px solid var(--edge)}
+.ty .sym{display:flex;align-items:center;height:.165in;color:var(--sym)}.ty .sym svg{height:100%;width:auto;max-width:.36in;filter:drop-shadow(0 0 .6px #000)}
+/* ongoing: gold type line in every set */
+.on .ty{color:#e8bd4c;border-bottom:1.2px solid #e8bd4c}
+.tx{flex:1;min-height:0;background:linear-gradient(var(--bar),var(--bar2));border:.7px solid #0008;border-radius:.04in;padding:.05in .06in;overflow:hidden;display:flex;align-items:center}
 .in{width:100%;font-size:var(--fs,7.5pt);line-height:1.2}
 .in p{margin:0 0 .25em}.in p:last-child{margin-bottom:0}
 .in i{font-style:italic;color:#4a3b2b}
@@ -106,7 +138,8 @@ html{background:#888}body{margin:0;font-family:Plantin,Georgia,serif}
 .in .rm{font-style:normal}
 .ms{display:inline-block;min-width:1.15em;height:1.15em;line-height:1.05em;border:.6px solid #1d1712;border-radius:50%;text-align:center;font-size:.8em;vertical-align:.05em;margin:0 .05em}
 .ms.w{border-radius:.6em;padding:0 .2em}
-.ft{grid-area:ft;display:flex;justify-content:space-between;align-items:center;font:.062in/1 system-ui,sans-serif;color:#cdbb98}
+.ft{grid-area:ft;display:flex;justify-content:space-between;align-items:center;font:.062in/1 system-ui,sans-serif;color:var(--ft)}
+.ft b{font-weight:600;color:var(--sym)}
 @media print{html{background:#fff}.note{display:none}.pg{margin:0}.pg:last-child{break-after:auto}}'''
 
 JS = '''<script>
@@ -129,7 +162,8 @@ def build():
             pick[c['name']] = c
     cards = sorted(pick.values(), key=lambda c: (rank[c['set']], c['name']))
     n = len(cards)
-    faces = [face(c, i + 1, n) for i, c in enumerate(cards)]
+    syms = symbols()
+    faces = [face(c, i + 1, n, syms) for i, c in enumerate(cards)]
     pages = []
     for i in range(0, n, 9):
         p = faces[i:i + 9]
