@@ -1,3 +1,23 @@
+14 Hallowed Fountain (TRK) 286
+13 Godless Shrine (TRK) 285
+13 Sacred Foundry (TRK) 295
+12 Blood Crypt (TRK) 278
+12 Breeding Pool (TRK) 279
+12 Steam Vents (TRK) 298
+12 Temple Garden (TRK) 301
+12 Watery Grave (TRK) 306
+12 Tundra (3ED) 289
+12 Underground Sea (3ED) 290
+12 Badlands (3ED) 282
+12 Taiga (3ED) 287
+12 Savannah (3ED) 285
+12 Scrubland (3ED) 286
+12 Volcanic Island (3ED) 291
+12 Bayou (3ED) 283
+12 Plateau (3ED) 284
+12 Tropical Island (3ED) 288
+11 Overgrown Tomb (TRK) 289
+11 Stomping Ground (TRK) 299
 10 Dandân (ARN) 12
 8 Memory Lapse (HML) 32a
 7 Reliquary Tower (SOC) 398
@@ -16,7 +36,6 @@
 5 Island (2ED) 292
 5 Island (2ED) 293
 5 Island (ICE) 368
-4 Hallowed Fountain (TRK) 286
 4 Morphic Pool (CLB) 357
 4 Shipwreck Marsh (FRA) 189
 4 Haunted Ridge (FRA) 180
@@ -39,8 +58,6 @@
 4 Bloodstained Mire (MH3) 216
 4 Sacred Foundry (EOE) 256
 4 Accumulated Knowledge (NEM) 26
-3 Godless Shrine (TRK) 285
-3 Sacred Foundry (TRK) 295
 3 Glacial Fortress (FRC) 73
 3 Sea of Clouds (CLB) 360
 3 Skycloud Expanse (EOC) 181
@@ -89,39 +106,26 @@
 3 Scalding Tarn (MH2) 254
 3 Steam Vents (ECL) 267
 3 Raffine's Tower (SNC) 254
-2 Blood Crypt (TRK) 278
-2 Breeding Pool (TRK) 279
 2 Quark's Bar (TRK) 292
-2 Steam Vents (TRK) 298
-2 Temple Garden (TRK) 301
 2 The Unicomplex (TRK) 304
-2 Watery Grave (TRK) 306
 2 Port Town (M3C) 364
-2 Tundra (3ED) 289
 2 Choked Estuary (MKC) 254
-2 Underground Sea (3ED) 290
 2 Gloomlake Verge (DSK) 260
 2 Nephalia Drownyard (LCC) 344
 2 Foreboding Ruins (DSC) 277
-2 Badlands (3ED) 282
 2 Game Trail (BLC) 306
-2 Taiga (3ED) 287
 2 Thornspire Verge (DSK) 270
 2 Fortified Village (MKC) 262
-2 Savannah (3ED) 285
 2 Isolated Chapel (FRC) 74
-2 Scrubland (3ED) 286
 2 Shineshadow Snarl (SOC) 403
 2 Vault of the Archangel (OTC) 339
 2 Sulfur Falls (FRC) 84
 2 Stormcarved Coast (SOS) 263
 2 Frostboil Snarl (SOC) 374
-2 Volcanic Island (3ED) 291
 2 Ferrous Lake (SOC) 370
 2 Riverpyre Verge (DFT) 260
 2 Fiery Islet (MH1) 238
 2 Woodland Cemetery (SOC) 424
-2 Bayou (3ED) 283
 2 Tainted Wood (DSC) 305
 2 Necroblossom Snarl (SOC) 389
 2 Viridescent Bog (SOC) 421
@@ -129,10 +133,8 @@
 2 Old-Growth Grove (MH3) 256
 2 Clifftop Retreat (FRC) 67
 2 Furycalm Snarl (SOC) 375
-2 Plateau (3ED) 284
 2 Sunscorched Divide (SOC) 410
 2 Hinterland Harbor (SOC) 381
-2 Tropical Island (3ED) 288
 2 Vineglimmer Snarl (SOC) 420
 2 Overflowing Basin (SOC) 392
 2 Willowrush Verge (DFT) 270
@@ -335,10 +337,8 @@
 1 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 1 Federation Outpost (TRK) 282
 1 Ni'Var Science Academy (TRK) 287
-1 Overgrown Tomb (TRK) 289
 1 Q Continuum (TRK) 290
 1 Starfleet Academy (TRK) 297
-1 Stomping Ground (TRK) 299
 1 Adagia, Windswept Bastion (EOE) 250
 1 Brightclimb Pathway (ZNR) 259
 1 Grimclimb Pathway (ZNR) 259
