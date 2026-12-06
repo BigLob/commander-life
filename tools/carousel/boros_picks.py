@@ -64,7 +64,7 @@ def build(cmd, out=OUT, kin='Boros', pre='boros'):
     nm = cmd.split(',')[0]
     srcs = (f'<p><b>The list</b> is <a href="https://edhrec.com/average-decks/{s}" target="_blank" rel="noopener">EDHREC\'s average {html.escape(nm)} deck</a>: '
             f'the cards played most across the {decks:,} {html.escape(nm)} decks EDHREC has (pulled {time.strftime("%b %-d %Y")}), 100 cards. '
-            f'Same way as the <a href="../brews/camellia-lenn.html">brews</a>, but here the label under each card is its type, not a hand-written role.</p>'
+            f'Same way as the <a href="../brews/marrow-gnawer.html">brews</a>, but here the label under each card is its type, not a hand-written role.</p>'
             f'<p><b>Under each card</b>: EDHREC\'s share of {html.escape(nm)} decks that play it, and synergy (how much more often it is played here than in other {kin} decks; near 0% is a generic staple). '
             f'<a href="{s}-more.html">More options</a> lists the next most-played cards that are not in this list.</p><p><b>Prices</b> are the cheapest paper printing on Scryfall.</p>')
     cfg = {'slug': f'{pre}-{s}-deck', 'deck': f'{nm}: average deck', 'set': '', 'cmd': lst[0][0], 'alt': None, 'decks': decks, 'edh': edh_page, 'srcs': srcs,

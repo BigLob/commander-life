@@ -64,24 +64,6 @@ THEMES = {
    'cz738': ('Command Zone #738 list', 'archidekt:21970344'),
   },
  },
- 'squirreled-away': {
-  'cmd': 'Chatterfang, Squirrel General', 'id': 'bg', 'direction': 'All Squirrels with Chatterfang',
-  'precon': 'squirreled-away', 'edhrec_theme': 'squirrels', 'roles': {'piece': 'Squirrel makers and Squirrels'},
-  'why': 'Chatterfang adds that many Squirrels whenever we make tokens, so every token maker is a Squirrel maker; the deck wants '
-         'Squirrels, token makers, Food (sacrificed Food feeds Camellia and forage) and cards that pay off tokens or Squirrels.',
-  'tests': [
-   ('engine', 'Pays off tokens or Squirrels', r'whenever you (?:create|sacrifice)[^.]{0,30}(?:token|food)|squirrels? you control|for each squirrel|number of squirrels|other squirrels', None),
-   ('engine', 'Doubles or adds to tokens', r'would create one or more tokens|twice that many|that many (?:plus|of)', None),
-   ('piece', 'Makes Squirrels', r'create[^.]{0,80}squirrel', None),
-   ('piece', 'Squirrel', None, r'\bSquirrel\b'),
-   ('piece', 'Makes Food', r'create[^.]{0,40}\bfood\b', None),
-   ('support', 'Makes other tokens', r'create[^.]{0,80}\btokens?\b', None),
-   ('support', 'Sacrifices Food or creatures for value', r'sacrifice (?:a|an|another|one or more)[^.]{0,20}(?:food|creature|artifact)', None),
-  ],
-  'sources': {
-   'tcg-sa': ('TCGplayer upgrade guide (Drew Knapp)', 'https://www.tcgplayer.com/content/article/Squirreled-Away-MTG-Commander-Precon-Deck-Upgrade-Guide/b972815e-c856-49f6-b5ae-6269495d8be5/'),
-  },
- },
  'first-flight': {
   # Reworked Nov 24, 2026 (the user's ask): the direction is now card draw and flyers with anthems; cost reducers are
   # no longer a goal (a flyer that makes flyers cheaper still counts as a flyer payoff). The old answers were cleared.
@@ -777,7 +759,6 @@ DIRECTIONS = {
  'chaos-incarnate': 'Goad everything', 'draconic-destruction': 'More and better Dragons, some ramp',
  'token-triumph': 'Token doublers', 'lorehold-spirit': 'Discard engine',
  'revival-trance': 'Toolbox reanimator',
- 'squirreled-away': 'All Squirrels with Chatterfang',
  'borg': 'Artifact creature army', 'federation-fleet': 'Historic value', 'landing-party': 'Lands matter with ramp',
  'klingon-fury': 'Klingon and Warrior aggro, attack every opponent', 'revival-trance-celes': 'Big reanimator with +1/+1 counters',
  'multiverse-reforged': 'Polymorph: tokens into fatties',
@@ -786,7 +767,7 @@ DIRECTIONS = {
 # The user's queue (Nov 17, 2026): Silverquill, the five Starters, the rest, Revival Trance (Terra) last.
 ORDER = ['silverquill-influence', 'first-flight', 'grave-danger', 'chaos-incarnate', 'draconic-destruction', 'token-triumph',
          'living-energy', 'eternal-might', 'lorehold-spirit', 'borg', 'federation-fleet', 'landing-party', 'klingon-fury',
-         'revival-trance', 'squirreled-away', 'multiverse-reforged']
+         'revival-trance', 'multiverse-reforged']
 # Revival Trance (Celes) dropped from the approver (the user's call, Dec 3, 2026); its THEMES entry and page stay.
 
 def write_index():
@@ -794,9 +775,6 @@ def write_index():
     decks = json.load(open(os.path.join(ROOT, 'decks', 'decks.json')))
     rows = []
     decks['revival-trance'] = {**decks['revival-trance'], 'name': 'Revival Trance (Terra)'}
-    # We run Chatterfang, the box's other commander, not Hazel.
-    decks['squirreled-away'] = {**decks['squirreled-away'], 'name': 'Squirreled Away (Chatterfang)', 'cmd': 'Chatterfang, Squirrel General',
-                                'img': 'https://cards.scryfall.io/normal/front/1/7/1785cf85-1ac0-4246-9b89-1a8221a8e1b2.jpg?1783926835'}
     for slug, d in decks.items():
         ready = os.path.exists(os.path.join(ROOT, 'theme', slug + '.json'))
         rows.append({'slug': slug, 'name': d['name'], 'cmd': d['cmd'], 'img': d['img'], 'direction': DIRECTIONS.get(slug),

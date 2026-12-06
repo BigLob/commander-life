@@ -644,7 +644,7 @@ LUFS, mono 64 kbps MP3. They belong to their owners (Paramount, Firaxis / 2K), n
 | `xcom-losing-control` | I'm losing control of the situation! | [myinstants: Xcom - Losing control](https://www.myinstants.com/media/sounds/xcom-losingcontrol.mp3) |
 
 Every announcer line was remade (70 old ones removed, 60 new): each now starts with a player's name (the user's
-rule), none names a commander (the app doesn't know who plays what), and none hints at Lenn's gift deck. Trent gets
+rule), none names a commander (the app doesn't know who plays what), and none hints at the FG surprise. Trent gets
 the most. Since v1.58 they're spoken by Kokoro's female voices Heart and Bella (the user asked for female voices that sound
 more human), with a few contractions so they read like speech.
 
