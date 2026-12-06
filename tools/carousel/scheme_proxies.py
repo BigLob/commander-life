@@ -13,6 +13,7 @@ the paper's edge. Single-sided, no blank backs. Art loads from Scryfall's CDN.
 Printings: Archenemy (OARC) first, then DCI promos, then Duskmourn Commander (DSC); one copy per name.
 Run from the repo root:  python tools/carousel/scheme_proxies.py   (SCHEMES_CACHE=<file> reuses the download)
 Then print the PDF:      python tools/carousel/scheme_proxies.py --pdf   (serves the repo on localhost)
+And the card images:     python tools/carousel/scheme_proxies.py --art   (schemes-art/, for the print shop)
 """
 import html, json, os, re, sys, urllib.request, urllib.parse
 
@@ -94,7 +95,7 @@ def face(c, i, n, syms):
     flavor = c.get('flavor_text', '')
     fl = f'<p class="fl">{quotes(flavor)}</p>' if flavor else ''
     num = c['collector_number'].rstrip('★')
-    return (f'<div class="card s-{key}{" on" if ongoing else ""}">'
+    return (f'<div class="card s-{key}{" on" if ongoing else ""}" data-id="{c["set"].upper()}-{num}">'
             f'<div class="nm"><span>{html.escape(c["name"])}</span></div>'
             f'<div class="art" style="background-image:url({html.escape(c["image_uris"]["art_crop"])})"></div>'
             f'<div class="side"><div class="ty"><span>{"Ongoing scheme" if ongoing else "Scheme"}</span><span class="sym">{syms[key]}</span></div>'
@@ -143,9 +144,14 @@ html{background:#888}body{margin:0;font-family:Plantin,Georgia,serif}
 .ms.w{border-radius:.6em;padding:0 .2em}
 .ft{grid-area:ft;display:flex;justify-content:space-between;align-items:center;font:.062in/1 system-ui,sans-serif;color:var(--ft)}
 .ft b{font-weight:600;color:var(--sym)}
+/* ?one&bleed=0.125in: one card per tile with the frame run out past the trim (for schemes-art/ and the print shop) */
+.one .note,.one .blank{display:none}
+.one .pg{width:auto;height:auto;padding:20px;display:flex;flex-wrap:wrap;gap:20px;margin:0}
+.one .card{width:calc(3.5in + 2*var(--bl,0in));height:calc(2.5in + 2*var(--bl,0in));padding:calc(.09in + var(--bl,0in));outline:none}
 @media print{html{background:#fff}.note{display:none}.pg{margin:0}.pg:last-child{break-after:auto}}'''
 
 JS = '''<script>
+{const q=new URLSearchParams(location.search);if(q.has('one')){document.body.classList.add('one');document.body.style.setProperty('--bl',q.get('bleed')||'0in')}}
 function fitAll(){
  document.querySelectorAll('.nm span').forEach(s=>{const w=s.parentElement.clientWidth-14;if(s.scrollWidth>w)s.style.transform='scaleX('+(w/s.scrollWidth)+')'});
  document.querySelectorAll('.tx').forEach(b=>{const i=b.firstElementChild;let s=8;i.style.setProperty('--fs',s+'pt');
@@ -187,14 +193,51 @@ Print at 100% (Actual size), landscape, then cut on the outlines.</div>
     print(n, 'schemes,', len(pages), 'pages,', sum(1 for c in cards if c['type_line'].startswith('Ongoing')), 'ongoing')
 
 
-def pdf():
-    # Serve the repo over http so fonts/ loads (file:// blocks it), then print once every card's text fits.
+ART = 'schemes-art'
+BLEED = 0.125  # inches past the trim on each side: the usual print-shop bleed (Legacy Print Group's isn't known yet)
+DPI = 300
+
+
+def serve():
     import functools, http.server, threading
-    from playwright.sync_api import sync_playwright
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     h.log_message = lambda *a: None
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+def art():
+    """schemes-art/<SET>-<number>.jpg: each finished card, landscape, 300 dpi, with BLEED of frame past the trim
+    (3.75 x 2.75 in, 1125 x 825 px; the trim is the middle 3.5 x 2.5 in). The print file uses these for the schemes
+    on first-print-list.txt. A portrait layout turns them 90 degrees."""
+    from playwright.sync_api import sync_playwright
+    out = os.path.join(ROOT, ART)
+    os.makedirs(out, exist_ok=True)
+    srv = serve()
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(device_scale_factor=DPI / 96, viewport={'width': 1400, 'height': 1000})
+        pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/{OUT}.html?one&bleed={BLEED}in', wait_until='networkidle')
+        pg.wait_for_selector('body[data-fit]')
+        cards = pg.query_selector_all('.card[data-id]')
+        keep = set()
+        for c in cards:
+            f = c.get_attribute('data-id') + '.jpg'
+            keep.add(f)
+            c.screenshot(path=os.path.join(out, f), type='jpeg', quality=92)
+        b.close()
+    srv.shutdown()
+    for f in os.listdir(out):
+        if f.endswith('.jpg') and f not in keep:
+            os.remove(os.path.join(out, f))
+    print(len(keep), 'card images in', ART + '/')
+
+
+def pdf():
+    # Serve the repo over http so fonts/ loads (file:// blocks it), then print once every card's text fits.
+    from playwright.sync_api import sync_playwright
+    srv = serve()
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
@@ -210,4 +253,4 @@ def pdf():
 
 
 if __name__ == '__main__':
-    pdf() if '--pdf' in sys.argv else build()
+    art() if '--art' in sys.argv else pdf() if '--pdf' in sys.argv else build()
