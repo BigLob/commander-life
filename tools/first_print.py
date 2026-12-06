@@ -13,9 +13,8 @@ much).
   proxies minus the SA box (proxy_master.gather), and Twobert, its maybeboard and Jace (the 100 and the extra picks)
   as proxy-batch.md lists them. Jace's buylist.txt lines are the same cards, so they're read from the batch only.
 - Limit Break: the top 10 equipment on equipment/limit-break.html (the user's ask, Dec 6, 2026), one each.
-- Archenemy schemes: the 82 that aren't Nicol Bolas's, from archenemy-schemes-proxies.txt (the user's ask, Dec 6, 2026).
-  They print as OUR landscape design, not Scryfall's scans: their art is schemes-art/<SET>-<number>.jpg
-  (python tools/carousel/scheme_proxies.py --art), not the printing on the line.
+- Archenemy schemes: taken off again the same day (the user, Dec 6, 2026): they're played from the phone's scheme flip
+  board (archenemy-flip.html) instead of printed.
 Second list:
 - Dandân (old-school) and Twobert with its maybeboard, from proxy-batch.md.
 - Star Trek rares and mythics: buylist.txt's live lines, minus any the art picker took out (its in/out taps, read live
@@ -132,12 +131,6 @@ def main():
         c = BP.pick(cards[k], trek)
         for side in BP.sides(c):
             add(sec, (side, c['set'].upper(), c['collector_number']), n)
-
-    # Archenemy schemes, one each, as the scheme sheet lists them (custom art in schemes-art/, see above)
-    for line in open(os.path.join(ROOT, 'archenemy-schemes-proxies.txt'), encoding='utf-8'):
-        m = re.match(r'(\d+) (.+) \((\w+)\) (\S+)$', line.strip())
-        if m:
-            add('Archenemy schemes', (m.group(2), m.group(3), m.group(4)), int(m.group(1)))
 
     # Twobert, Jace and Dandân as the batch lists them (sides already split, printings already picked).
     sec = None

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scheme flip board</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;document.body.classList.add('inapp');var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
+<style>
+/* Built by tools/carousel/scheme_flip.py; edit the template, not archenemy-flip.html.
+   The archenemy's phone as the scheme deck while the iPad keeps the life totals. One screen, no scrolling:
+   the card on top, ongoing schemes in play under it, the buttons at the bottom (main one bottom-left: the user is left-handed). */
+@font-face{font-family:Matrix;src:url(fonts/Matrix-Bold.woff) format('woff');font-weight:700}
+:root{--gold:#c9a24a;--gold2:#f3e3b0;--bg:#0d0b0a;--panel:#1a1613;--muted:#9b9184}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#eee6d6;font:15px/1.35 system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:baseline;gap:10px;padding:10px 14px 4px}
+header h1{margin:0;font:700 22px Matrix,Georgia,serif;color:var(--gold2);letter-spacing:.02em}
+#status{color:var(--muted);font-size:13px;margin-left:auto}
+/* the card: landscape, fills the width, never taller than its share of the screen */
+#stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;gap:8px}
+#card{position:relative;width:min(100%, calc((100dvh - 300px) * 1.4));aspect-ratio:3.5/2.5;perspective:1400px;cursor:zoom-in}
+#flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+#flip.up{transform:rotateY(180deg)}
+#flip.still{transition:none}
+.face{position:absolute;inset:0;border-radius:4.5% / 6.3%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 30px rgba(0,0,0,.7)}
+.face img{width:100%;height:100%;display:block;object-fit:cover}
+.front{transform:rotateY(180deg);background:#222}
+/* our own scheme back: no real card's back, just gold on black */
+.back{background:radial-gradient(ellipse at 50% 45%,#3a1d12 0%,#1a0d08 55%,#070504 100%);border:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%}
+.back::before{content:"";position:absolute;inset:5%;border:1px solid rgba(201,162,74,.5);border-radius:3% / 4.2%}
+.back b{font:700 clamp(22px,8vw,46px) Matrix,Georgia,serif;color:var(--gold2);letter-spacing:.12em;text-shadow:0 0 18px rgba(255,140,40,.45)}
+.back span{color:var(--gold);font-size:clamp(11px,3.2vw,15px);letter-spacing:.3em;text-transform:uppercase}
+#cap{min-height:44px;display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:0 4px}
+#cap .tag{color:var(--gold2)}
+.btn{border:1px solid #4a4036;background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:600}
+.btn.red{border-color:#8c2b23;background:#3a120e;color:#ffd5cc}
+/* ongoing schemes in play */
+#playWrap{flex:0 0 auto;padding:0 12px 6px}
+#playWrap h2{margin:0 0 5px;font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#play{display:flex;gap:8px;overflow-x:auto;min-height:62px;padding-bottom:2px}
+#play:empty::after{content:"None. Ongoing schemes stay here until you abandon them.";color:#6d655b;font-size:13px;align-self:center}
+#play button{flex:0 0 auto;padding:0;border:2px solid transparent;border-radius:6px;background:none;width:86px;aspect-ratio:3.5/2.5;overflow:hidden}
+#play button.on{border-color:var(--gold2)}
+#play img{width:100%;height:100%;object-fit:cover;display:block}
+/* the bottom bar */
+nav{flex:0 0 auto;display:flex;gap:10px;align-items:center;padding:8px 12px 12px}
+body.inapp nav{padding-bottom:64px}
+#go{flex:1 1 auto;border:0;border-radius:16px;padding:18px 10px;background:linear-gradient(#e6c062,#a9802c);color:#1b1205;font:700 21px Matrix,Georgia,serif;letter-spacing:.04em;box-shadow:0 3px 14px rgba(201,162,74,.35)}
+#go:active{transform:translateY(1px)}
+#go:disabled{opacity:.4}
+nav .btn{padding:16px 16px}
+/* zoom: tap the card for a full-screen look, turned to fill a phone held upright */
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50}
+#zoom.show{display:flex}
+#zoom img{max-width:100vw;max-height:100dvh;border-radius:12px}
+@media (orientation:portrait){#zoom img{max-width:100dvh;max-height:100vw;transform:rotate(90deg)}}
+/* the deck sheet */
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:40;overflow-y:auto}
+#sheet.show{display:block}
+#sheet .pan{background:var(--panel);margin:max(16px,env(safe-area-inset-top)) 12px 16px;border-radius:16px;padding:16px;border:1px solid #3a3129}
+#sheet h3{margin:14px 0 8px;font:700 18px Matrix,Georgia,serif;color:var(--gold2)}
+#sheet h3:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #4a4036;background:#100d0b;border-radius:999px;padding:9px 14px}
+.chip.on{border-color:var(--gold);background:#3b2e14;color:var(--gold2)}
+.note{color:var(--muted);font-size:13px;margin:8px 0 0}
+#hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+#hist div{position:relative}
+#hist img{width:100%;display:block;border-radius:5px}
+#hist i{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.75);color:var(--gold2);font:600 11px system-ui;padding:1px 5px;border-radius:6px;font-style:normal}
+/* phone on its side: card left, in play and buttons right */
+@media (orientation:landscape) and (max-height:560px){
+  body{display:grid;grid-template-columns:1fr minmax(220px,34%);grid-template-rows:auto 1fr auto;grid-template-areas:"stage head" "stage play" "stage nav"}
+  header{grid-area:head}#stage{grid-area:stage}#playWrap{grid-area:play;overflow:hidden}nav{grid-area:nav}
+  #card{width:min(100%, calc((100dvh - 70px) * 1.4))}
+  #play{flex-wrap:wrap;overflow-y:auto;max-height:100%}
+}
+</style>
+</head>
+<body>
+<header><h1>Schemes</h1><span id="status"></span></header>
+<div id="stage">
+  <div id="card"><div id="flip"><div class="face back"><b>ARCHENEMY</b><span>Scheme</span></div><div class="face front"><img id="face" alt=""></div></div></div>
+  <div id="cap"></div>
+</div>
+<div id="playWrap"><h2>In play</h2><div id="play"></div></div>
+<nav><button id="go">Set in motion</button><button class="btn" id="undo">Undo</button><button class="btn" id="deckBtn">Deck</button></nav>
+<div id="zoom"><img alt=""></div>
+<div id="sheet"><div class="pan">
+  <h3>New scheme deck</h3>
+  <div class="row" id="sets"></div>
+  <div class="row" style="margin-top:8px" id="sizes"></div>
+  <p class="note" id="newNote"></p>
+  <div class="row" style="margin-top:10px"><button class="btn red" id="newDeck">Shuffle a new deck</button><button class="btn" id="closeSheet">Back</button></div>
+  <h3>Set in motion so far</h3>
+  <div id="hist"></div>
+  <p class="note">Rules: at the start of your first main phase, set the top scheme in motion. A plain scheme goes to the bottom once it's done; an ongoing one stays in play until it's abandoned, then goes to the bottom. On the iPad, set Menu → Schemes to Our cards so it only keeps the life totals.</p>
+</div></div>
+<script>
+'use strict';
+const CARDS = [{"id": "OARC-8", "n": "A Display of My Dark Power", "s": "OARC", "o": 0}, {"id": "OARC-2", "n": "All Shall Smolder in My Wake", "s": "OARC", "o": 0}, {"id": "OARC-1", "n": "All in Good Time", "s": "OARC", "o": 0}, {"id": "OARC-3", "n": "Approach My Molten Realm", "s": "OARC", "o": 0}, {"id": "OARC-4", "n": "Behold the Power of Destruction", "s": "OARC", "o": 0}, {"id": "OARC-5", "n": "Choose Your Champion", "s": "OARC", "o": 0}, {"id": "OARC-6", "n": "Dance, Pathetic Marionette", "s": "OARC", "o": 0}, {"id": "OARC-9", "n": "Embrace My Diabolical Vision", "s": "OARC", "o": 0}, {"id": "OARC-10", "n": "Every Hope Shall Vanish", "s": "OARC", "o": 0}, {"id": "OARC-11", "n": "Every Last Vestige Shall Rot", "s": "OARC", "o": 0}, {"id": "OARC-12", "n": "Evil Comes to Fruition", "s": "OARC", "o": 0}, {"id": "OARC-14", "n": "Feed the Machine", "s": "OARC", "o": 0}, {"id": "OARC-15", "n": "I Bask in Your Silent Awe", "s": "OARC", "o": 1}, {"id": "OARC-16", "n": "I Call on the Ancient Magics", "s": "OARC", "o": 0}, {"id": "OARC-17", "n": "I Delight in Your Convulsions", "s": "OARC", "o": 0}, {"id": "OARC-18", "n": "I Know All, I See All", "s": "OARC", "o": 1}, {"id": "OARC-19", "n": "Ignite the Cloneforge!", "s": "OARC", "o": 0}, {"id": "OARC-20", "n": "Into the Earthen Maw", "s": "OARC", "o": 0}, {"id": "OARC-21", "n": "Introductions Are in Order", "s": "OARC", "o": 0}, {"id": "OARC-23", "n": "Know Naught but Fire", "s": "OARC", "o": 0}, {"id": "OARC-24", "n": "Look Skyward and Despair", "s": "OARC", "o": 0}, {"id": "OARC-25", "n": "May Civilization Collapse", "s": "OARC", "o": 0}, {"id": "OARC-26", "n": "Mortal Flesh Is Weak", "s": "OARC", "o": 0}, {"id": "OARC-27", "n": "My Crushing Masterstroke", "s": "OARC", "o": 0}, {"id": "OARC-28", "n": "My Genius Knows No Bounds", "s": "OARC", "o": 0}, {"id": "OARC-29", "n": "My Undead Horde Awakens", "s": "OARC", "o": 1}, {"id": "OARC-30", "n": "My Wish Is Your Command", "s": "OARC", "o": 0}, {"id": "OARC-31", "n": "Nature Demands an Offering", "s": "OARC", "o": 0}, {"id": "OARC-32", "n": "Nature Shields Its Own", "s": "OARC", "o": 1}, {"id": "OARC-33", "n": "Nothing Can Stop Me Now", "s": "OARC", "o": 1}, {"id": "OARC-34", "n": "Only Blood Ends Your Nightmares", "s": "OARC", "o": 0}, {"id": "OARC-36", "n": "Realms Befitting My Majesty", "s": "OARC", "o": 0}, {"id": "OARC-37", "n": "Roots of All Evil", "s": "OARC", "o": 0}, {"id": "OARC-38", "n": "Rotted Ones, Lay Siege", "s": "OARC", "o": 0}, {"id": "OARC-39", "n": "Surrender Your Thoughts", "s": "OARC", "o": 0}, {"id": "OARC-7", "n": "The Dead Shall Serve", "s": "OARC", "o": 0}, {"id": "OARC-13", "n": "The Fate of the Flammable", "s": "OARC", "o": 0}, {"id": "OARC-22", "n": "The Iron Guardian Stirs", "s": "OARC", "o": 0}, {"id": "OARC-35", "n": "The Pieces Are Coming Together", "s": "OARC", "o": 0}, {"id": "OARC-41", "n": "The Very Soil Shall Shake", "s": "OARC", "o": 1}, {"id": "OARC-40", "n": "Tooth, Claw, and Tail", "s": "OARC", "o": 0}, {"id": "OARC-42", "n": "Which of You Burns Brightest?", "s": "OARC", "o": 0}, {"id": "OARC-43", "n": "Your Fate Is Thrice Sealed", "s": "OARC", "o": 0}, {"id": "OARC-44", "n": "Your Puny Minds Cannot Fathom", "s": "OARC", "o": 0}, {"id": "OARC-45", "n": "Your Will Is Not Your Own", "s": "OARC", "o": 0}, {"id": "DCI-57", "n": "Drench the Soil in Their Blood", "s": "DCI", "o": 0}, {"id": "DCI-58", "n": "Imprison This Insolent Wretch", "s": "DCI", "o": 1}, {"id": "DCI-55", "n": "Perhaps You've Met My Cohort", "s": "DCI", "o": 0}, {"id": "DCI-54", "n": "Plots That Span Centuries", "s": "DCI", "o": 0}, {"id": "DCI-56", "n": "Your Inescapable Doom", "s": "DCI", "o": 1}, {"id": "DSC-353", "n": "A Premonition of Your Demise", "s": "DSC", "o": 0}, {"id": "DSC-329", "n": "Chaos Is My Plaything", "s": "DSC", "o": 0}, {"id": "DSC-332", "n": "Dark Wings Bring Your Downfall", "s": "DSC", "o": 1}, {"id": "DSC-333", "n": "Fear My Authority", "s": "DSC", "o": 1}, {"id": "DSC-334", "n": "I Am Duskmourn", "s": "DSC", "o": 1}, {"id": "DSC-335", "n": "I Am Never Alone", "s": "DSC", "o": 0}, {"id": "DSC-336", "n": "I Am Untouchable", "s": "DSC", "o": 1}, {"id": "DSC-337", "n": "I Call for Slaughter", "s": "DSC", "o": 0}, {"id": "DSC-338", "n": "I Will Savor Your Agony", "s": "DSC", "o": 0}, {"id": "DSC-339", "n": "Kneel Before My Legions", "s": "DSC", "o": 0}, {"id": "DSC-340", "n": "Mine Is the Only Truth", "s": "DSC", "o": 1}, {"id": "DSC-341", "n": "My Champion Stands Supreme", "s": "DSC", "o": 1}, {"id": "DSC-343", "n": "My Followers Ascend", "s": "DSC", "o": 0}, {"id": "DSC-345", "n": "My Tendrils Run Deep", "s": "DSC", "o": 1}, {"id": "DSC-346", "n": "My Wealth Will Bury You", "s": "DSC", "o": 0}, {"id": "DSC-347", "n": "My Will Is Irresistible", "s": "DSC", "o": 0}, {"id": "DSC-348", "n": "My Wings Enfold All", "s": "DSC", "o": 0}, {"id": "DSC-349", "n": "No Secret Is Hidden from Me", "s": "DSC", "o": 0}, {"id": "DSC-350", "n": "Only I Know What Awaits", "s": "DSC", "o": 0}, {"id": "DSC-354", "n": "Reality Is Mine to Control", "s": "DSC", "o": 1}, {"id": "DSC-355", "n": "Rot Like the Scum You Are", "s": "DSC", "o": 0}, {"id": "DSC-356", "n": "Running Is Useless", "s": "DSC", "o": 0}, {"id": "DSC-357", "n": "Time Bends to My Will", "s": "DSC", "o": 0}, {"id": "DSC-359", "n": "You Are Unworthy of Mercy", "s": "DSC", "o": 0}, {"id": "DSC-360", "n": "You Cannot Hide from Me", "s": "DSC", "o": 1}, {"id": "DSC-361", "n": "You Exist Only to Amuse", "s": "DSC", "o": 0}, {"id": "DSC-362", "n": "You Live Only Because I Will It", "s": "DSC", "o": 0}, {"id": "DSC-363", "n": "You Will Know True Suffering", "s": "DSC", "o": 0}, {"id": "DSC-364", "n": "Your Mistake Is My Triumph", "s": "DSC", "o": 0}, {"id": "DSC-365", "n": "Your Nightmares Are Delicious", "s": "DSC", "o": 0}, {"id": "DSC-366", "n": "Your Own Face Mocks You", "s": "DSC", "o": 0}, {"id": "DSC-367", "n": "Your Plans Mean Nothing", "s": "DSC", "o": 0}];
+const SETS = {"OARC": "Archenemy 2010", "DCI": "Promos", "DSC": "Duskmourn Commander"};
+const BY = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const KEY = 'scheme-flip';
+const src = id => 'archenemy-flip/' + id + '.jpg';
+const $ = id => document.getElementById(id);
+
+// state: deck (top first; plain schemes go back under it), play (ongoing in play), shown (on the stage), log (every flip)
+let S = load();
+let hist = [];          // undo snapshots, this page load only
+let view = null;        // an in-play scheme picked to look at, else the last one set in motion
+let armed = 0;          // two taps for a new deck once one is going
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.deck && s.deck.every(id => BY[id])) return s; } catch (e) {}
+  return fresh(Object.keys(SETS), 20);
+}
+function fresh(sets, size) {
+  const pool = shuffle(CARDS.filter(c => sets.includes(c.s)).map(c => c.id));
+  return { sets, size, deck: size ? pool.slice(0, size) : pool, play: [], shown: null, log: [] };
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function snap() { hist.push(JSON.stringify(S)); if (hist.length > 60) hist.shift(); }
+
+function setInMotion() {
+  if (!S.deck.length) return;
+  snap();
+  const id = S.deck.shift();
+  (BY[id].o ? S.play : S.deck).push(id);   // ongoing stays out; a plain scheme is done and goes to the bottom
+  S.shown = id; S.log.push(id); view = null;
+  save(); paint(true);
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+function abandon(id) {
+  snap();
+  S.play = S.play.filter(x => x !== id); S.deck.push(id);
+  if (S.shown === id) S.shown = null;
+  view = null; save(); paint();
+}
+
+let faceId = null;
+function paint(flip) {
+  const id = view || S.shown;
+  const f = $('flip');
+  if (!id) { f.classList.remove('up'); faceId = null; }
+  else if (flip || id !== faceId) {
+    // turn face down without animating, swap the picture, then turn it over
+    f.classList.add('still'); f.classList.remove('up'); void f.offsetWidth; f.classList.remove('still');
+    $('face').src = src(id); $('face').alt = BY[id].n; faceId = id;
+    requestAnimationFrame(() => f.classList.add('up'));
+  }
+  const cap = $('cap'); cap.innerHTML = '';
+  if (!id) cap.textContent = S.log.length ? 'Nothing face up. Tap Set in motion on your turn.' : 'Deck shuffled. Tap Set in motion on your first turn.';
+  else if (S.play.includes(id)) {
+    const t = document.createElement('span'); t.innerHTML = '<span class="tag">Ongoing</span>, in play';
+    const b = document.createElement('button'); b.className = 'btn red'; b.textContent = 'Abandon'; b.onclick = () => abandon(id);
+    cap.append(t, b);
+  } else cap.innerHTML = '<span><span class="tag">Set in motion</span>. Done, it goes to the bottom.</span>';
+  const pl = $('play'); pl.innerHTML = '';
+  for (const p of S.play) {
+    const b = document.createElement('button'); b.className = p === id ? 'on' : '';
+    b.innerHTML = '<img loading="lazy" alt="">'; b.firstChild.src = src(p); b.firstChild.alt = BY[p].n;
+    b.onclick = () => { view = view === p ? null : p; paint(); };
+    pl.append(b);
+  }
+  $('status').textContent = `${S.log.length} set in motion · ${S.deck.length} in deck`;
+  $('go').disabled = !S.deck.length;
+  $('undo').disabled = !hist.length;
+  if (S.deck[0]) new Image().src = src(S.deck[0]);   // the next card, so the flip never waits on the network
+}
+
+function paintSheet() {
+  const sets = $('sets'); sets.innerHTML = '';
+  for (const [k, name] of Object.entries(SETS)) {
+    const b = document.createElement('button'); b.className = 'chip' + (pick.sets.includes(k) ? ' on' : '');
+    b.textContent = `${name} (${CARDS.filter(c => c.s === k).length})`;
+    b.onclick = () => { pick.sets = pick.sets.includes(k) ? pick.sets.filter(x => x !== k) : [...pick.sets, k]; armed = 0; paintSheet(); };
+    sets.append(b);
+  }
+  const n = CARDS.filter(c => pick.sets.includes(c.s)).length;
+  const sz = $('sizes'); sz.innerHTML = '';
+  for (const [v, label] of [[20, '20 at random'], [0, `All ${n}`]]) {
+    const b = document.createElement('button'); b.className = 'chip' + (pick.size === v ? ' on' : ''); b.textContent = label;
+    b.onclick = () => { pick.size = v; armed = 0; paintSheet(); };
+    sz.append(b);
+  }
+  $('newDeck').disabled = !n;
+  $('newDeck').textContent = armed ? 'Tap again to start over' : 'Shuffle a new deck';
+  $('newNote').textContent = n < 20 ? 'Archenemy wants at least 20 schemes.' : '';
+  const h = $('hist'); h.innerHTML = S.log.length ? '' : '<p class="note">Nothing yet.</p>';
+  S.log.forEach((id, i) => { const d = document.createElement('div'); d.innerHTML = `<img loading="lazy" alt=""><i>${i + 1}</i>`; d.firstChild.src = src(id); d.firstChild.alt = BY[id].n; h.prepend(d); });
+}
+let pick = { sets: [...S.sets], size: S.size };
+
+$('go').onclick = setInMotion;
+$('undo').onclick = () => { if (!hist.length) return; S = JSON.parse(hist.pop()); view = null; save(); paint(); };
+$('deckBtn').onclick = () => { pick = { sets: [...S.sets], size: S.size }; armed = 0; paintSheet(); $('sheet').classList.add('show'); };
+$('closeSheet').onclick = () => $('sheet').classList.remove('show');
+$('sheet').onclick = e => { if (e.target.id === 'sheet') $('sheet').classList.remove('show'); };
+$('newDeck').onclick = () => {
+  if (S.log.length && !armed) { armed = 1; paintSheet(); return; }
+  snap(); S = fresh(pick.sets, pick.size); view = null; armed = 0; save();
+  $('sheet').classList.remove('show'); paint();
+};
+$('card').onclick = () => { const id = view || S.shown; if (!id) return; $('zoom').querySelector('img').src = src(id); $('zoom').classList.add('show'); };
+$('zoom').onclick = () => $('zoom').classList.remove('show');
+
+// keep the screen on while the board is open
+let lock = null;
+async function wake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', wake); wake();
+
+paint();
+</script>
+</body>
+</html>
