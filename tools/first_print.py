@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""first-print-list.txt: the first print list (the user's ask, Dec 6, 2026). It holds the precons, the deck builds and
-Dandân in one paste-in list ("N Name (SET) number"), every card proxied, the cheap ones included (buying them real didn't save
+"""first-print-list.txt and second-print-list.txt: the print lists (the user's ask, Dec 6, 2026). The first holds the
+precons and the deck builds; the second (same day, the user's ask) Dandân, Twobert with its maybeboard, the Star Trek
+rares and mythics and the land bank. Each is one paste-in list ("N Name (SET) number"), every card proxied, the cheap ones included (buying them real didn't save
 much).
 
     python tools/first_print.py      (after buylist_print.py and proxy_batch.py; BUYLIST_PRINTS_CACHE=<file> reuses printings)
@@ -11,8 +12,13 @@ much).
 - Deck builds: Sheoldred (buylist.txt), the Sisko proxy sheet (sisko_proxies.py's CARDS, Star Trek printings), FG
   proxies minus the SA box (proxy_master.gather), and Twobert, its maybeboard and Jace (the 100 and the extra picks)
   as proxy-batch.md lists them. Jace's buylist.txt lines are the same cards, so they're read from the batch only.
-- Dandân: the old-school deck from proxy-batch.md.
 - Limit Break: the top 10 equipment on equipment/limit-break.html (the user's ask, Dec 6, 2026), one each.
+Second list:
+- Dandân (old-school) and Twobert with its maybeboard, from proxy-batch.md.
+- Star Trek rares and mythics: buylist.txt's live lines, minus any the art picker took out (its in/out taps, read live
+  from tables/t7q2xm4k-art, before art_picks.py writes them into buylist.txt). The precon rares stay out unless tapped in.
+- Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands). The shock
+  lands and the original duals are not in it.
 Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side."""
 import json, os, re, sys
 from collections import OrderedDict
@@ -29,22 +35,50 @@ BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 
          'Jace planeswalkers, the 100': 'Jace', 'Jace extra picks': 'Jace'}
 
 
+SECOND = {'Dandân', 'Twobert', 'Star Trek rares', 'Land bank'}
+TREK = {'Star Trek rares and mythics': True, 'Star Trek precon rares and mythics': False}  # each group's default
+
+
 def section(deck):
+    if deck.startswith('Land bank: '):
+        return 'Land bank'
     if re.sub(r' \(.*\)$', '', deck) in PRECONS:
         return 'Precons'
     if deck == 'Sheoldred':
         return 'Sheoldred'
+    if deck in TREK:
+        return 'Star Trek rares'
     return None
+
+
+def trek_taps():
+    """The art picker's in/out taps on Trek-set cards: {"SET n": 1|0}. Empty if the table can't be reached."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(BP.art_picks.DB, timeout=30) as r:
+            raw = json.load(r) or {}
+    except Exception as e:
+        print('Art picker taps not read (%s): Trek groups at their defaults' % e)
+        return {}
+    return {k: v['s'] for k, v in raw.items() if isinstance(v, dict) and v.get('s') is not None}
 
 
 def main():
     want = []  # (section, name, copies, (set, number) or None, trek)
+    taps = trek_taps()
     for line in open(os.path.join(ROOT, 'buylist.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or SKIP.search(p[5]) or 'token' in p[5]:
+        if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or 'token' in p[5]:
             continue
         sec = section(p[4])
         if not sec:
+            continue
+        if sec == 'Star Trek rares':
+            fx = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
+            key = '%s %s' % fx.groups() if fx else None
+            if not (bool(taps[key]) if key in taps else TREK[p[4]]) or re.search(r'\b(got|bought|have|done|cut|set aside)\b', p[5], re.I):
+                continue
+        elif SKIP.search(p[5]):
             continue
         name = re.sub(r'\s*\(.*\)$', '', p[1]).strip()
         m = re.search(r'\s+x(\d+)\b', name)
@@ -59,9 +93,11 @@ def main():
     top = sorted(json.loads(re.search(r'const ALL=(\[.*?\]);', page).group(1)), key=lambda c: c['r'])[:10]
     want += [('Limit Break equipment', c['n'], 1, None, False) for c in top]
 
-    lines, count = OrderedDict(), OrderedDict()
+    lists = {1: OrderedDict(), 2: OrderedDict()}
+    count = OrderedDict()
     def add(sec, key, n):
-        lines[key] = lines.get(key, 0) + n
+        d = lists[2 if sec in SECOND else 1]
+        d[key] = d.get(key, 0) + n
         count[sec] = count.get(sec, 0) + n
 
     fixed = [w for w in want if w[3]]
@@ -102,13 +138,14 @@ def main():
         if m and sec:
             add(sec, (m.group(2), m.group(3), m.group(4)), int(m.group(1)))
 
-    lines = BP.art_picks.remap(lines)
-    out = sorted(lines.items(), key=lambda kv: -kv[1])
-    open(os.path.join(ROOT, 'first-print-list.txt'), 'w', encoding='utf-8', newline='\n').write(
-        ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     for s, n in count.items():
-        print(n, s)
-    print(len(out), 'lines,', sum(lines.values()), 'copies')
+        print(n, s, '(second list)' if s in SECOND else '')
+    for i, fn in ((1, 'first-print-list.txt'), (2, 'second-print-list.txt')):
+        lines = BP.art_picks.remap(lists[i])
+        out = sorted(lines.items(), key=lambda kv: -kv[1])
+        open(os.path.join(ROOT, fn), 'w', encoding='utf-8', newline='\n').write(
+            ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
+        print(fn, len(out), 'lines,', sum(lines.values()), 'copies')
 
 
 if __name__ == '__main__':
