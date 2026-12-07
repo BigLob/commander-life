@@ -1,0 +1,553 @@
+# Print list 1: cheapest paper printing of each card (any set, foil counted), Scryfall prices, 2026-12-07
+# copies | card (cheapest printing) | price each | total | note
+1x Serra's Sanctum (USG) 325 | $516.67 | $516.67
+3x Rhystic Study (PCY) 45 | $63.19 | $189.57
+1x Ancient Tomb (UMA) 236 | $126.91 | $126.91
+2x Smothering Tithe (PRNA) 22p | $56.26 | $112.52
+2x Jeska's Will (CMR) 187 | $39.24 | $78.48
+2x The Theorist, Jace Beleren (FRA) 43 | $38.47 | $76.94
+2x Teferi's Protection (MAR) 51 | $38.25 | $76.50
+3x Craterhoof Behemoth (TDM) 138 | $24.31 | $72.93
+1x Sheoldred, the Apocalypse (SDS) 11 | $67.75 | $67.75
+2x Enlightened Tutor (DMR) 263 | $33.40 | $66.80
+1x Anointed Procession (AKH) 2 | $63.46 | $63.46
+1x Deep Space 9 (TRK) 263 | $58.31 | $58.31
+1x Fierce Guardianship (SLC) 55 | $56.30 | $56.30
+5x Demonic Tutor (SOS) 80 | $11.11 | $55.55
+1x Urborg, Tomb of Yawgmoth (M15) 248 | $54.72 | $54.72
+2x Parallel Lives (MAR) 36 | $26.12 | $52.24
+1x Nykthos, Shrine to Nyx (THS) 223 | $51.96 | $51.96
+1x Vampiric Tutor (EMA) 112 | $50.76 | $50.76
+1x Elspeth, Storm Slayer (PTDM) 11s | $47.95 | $47.95 | foil
+1x Buster Sword (FIN) 255 | $47.13 | $47.13
+2x Jace, the Mind Sculptor (A25) 62 | $22.99 | $45.98 | foil
+1x Avacyn, Angel of Hope (INR) 477 | $42.48 | $42.48
+1x Astral Dragon (CLB) 664 | $39.12 | $39.12
+1x Orcish Bowmasters (LTR) 103 | $38.08 | $38.08
+2x Inventors' Fair (KLD) 247 | $17.29 | $34.58
+1x Sword of Feast and Famine (ACR) 99 | $34.40 | $34.40
+1x Urza's Saga (MB2) 114 | $33.84 | $33.84
+1x Bloodletter of Aclazotz (LCI) 336 | $33.75 | $33.75
+1x Bone Miser (C19) 15 | $32.71 | $32.71
+1x Torment of Hailfire (PLST) HOU-77 | $32.45 | $32.45
+1x Bitterblossom (WOT) 72 | $31.12 | $31.12
+1x Doubling Season (PZA) 11 | $30.84 | $30.84
+1x Verdant Catacombs (MH2) 260 | $29.92 | $29.92
+1x Terror of the Peaks (SLD) 2650 | $29.36 | $29.36
+1x Three Tree City (BLB) 260 | $29.27 | $29.27
+1x Finale of Devastation (SLD) 2680 | $28.53 | $28.53 | foil
+1x Deadly Rollick (SLD) 1754 | $26.37 | $26.37
+1x Worldly Tutor (DMR) 353 | $25.69 | $25.69 | foil
+1x Field of the Dead (SLC) 6 | $25.17 | $25.17
+1x Tezzeret, Master of the Bridge (WAR) 275 | $24.89 | $24.89 | foil
+1x Twinflame Tyrant (PFDN) 97p | $24.79 | $24.79
+1x Brilliant Wings (FIC) 454 | $24.48 | $24.48 | foil
+1x Cabal Coffers (MB2) 106 | $23.78 | $23.78
+1x Consecrated Sphinx (PF26) 4 | $23.22 | $23.22 | foil
+1x Borg Cube (TRK) 227 | $23.09 | $23.09
+1x Shadowspear (PZA) 17 | $22.74 | $22.74
+1x Tezzeret, Cruel Captain (PEOE) 2p | $22.68 | $22.68 | foil
+1x The Reaver Cleaver (M3C) 217 | $21.81 | $21.81
+2x Captain Kathryn Janeway (TRK) 187 | $10.64 | $21.28
+1x Chronicle of Victory (ECL) 253 | $20.67 | $20.67
+1x Urza's Incubator (MH3) 297 | $20.13 | $20.13
+1x Cyberman Patrol (WHO) 550 | $19.52 | $19.52 | foil
+1x Bristly Bill, Spine Sower (SDS) 15 | $19.48 | $19.48
+1x Aetherflux Reservoir (KLD) 192 | $19.04 | $19.04
+1x Greater Auramancy (WOT) 4 | $18.69 | $18.69
+2x Wilhelt, the Rotcleaver (MIC) 2 | $9.31 | $18.62
+1x Mr. Spock, Science Officer (TRK) 74 | $18.61 | $18.61
+1x The Chain Veil (CMM) 943 | $18.38 | $18.38
+1x Excalibur, Sword of Eden (ACR) 72 | $18.10 | $18.10
+2x Heroic Intervention (TRC) 465 | $8.88 | $17.76
+1x Sigarda's Aid (CMR) 384 | $17.72 | $17.72
+1x Seedborn Muse (TDC) 268 | $17.71 | $17.71
+2x Birds of Paradise (PLST) CN2-176 | $8.82 | $17.64
+1x Death Is Irrelevant (TRK) 102 | $17.60 | $17.60
+1x Gamble (DMR) 321 | $17.27 | $17.27
+1x Aura Shards (PLST) CMD-182 | $17.21 | $17.21
+1x Ichormoon Gauntlet (PONE) 56p | $17.17 | $17.17
+1x Damnation (SLD) 2019 | $16.96 | $16.96
+1x Mystical Tutor (DMR) 289 | $16.71 | $16.71
+1x Balefire Dragon (INR) 479 | $16.60 | $16.60
+1x Jet Medallion (CMM) 395 | $16.60 | $16.60 | foil
+2x Oath of Teferi (DOM) 200 | $8.07 | $16.14
+1x Sheoldred, Whispering One (PLST) JMP-278 | $16.12 | $16.12
+1x Bloodchief Ascension (TLE) 23 | $15.73 | $15.73
+1x Dawnsire, Sunstar Dreadnought (PEOE) 238p | $15.48 | $15.48
+1x Mikaeus, the Unhallowed (PLST) DKA-70 | $14.69 | $14.69
+1x No Mercy (MAR) 68 | $14.55 | $14.55
+1x Crypt Ghast (C14) 139 | $14.46 | $14.46
+1x Font of Mythos (CON) 136 | $14.34 | $14.34
+1x Black Market Connections (MSC) 155 | $14.16 | $14.16
+1x Nicol Bolas, Dragon-God (PWAR) 207p | $13.99 | $13.99 | foil
+2x Ajani Unrelenting (FRA) 242 | $6.95 | $13.90
+1x Cabal Stronghold (DOM) 238 | $13.84 | $13.84
+2x Uthros Research Craft (EOC) 7 | $6.90 | $13.80
+1x Relentless Dead (SOI) 131 | $13.39 | $13.39
+1x Teferi's Puzzle Box (PLST) 8ED-316 | $13.38 | $13.38 | foil
+2x Necroduality (PVOW) 70s | $6.59 | $13.18 | foil
+1x Bloom Tender (2X2) 138 | $13.05 | $13.05
+1x Yavimaya, Cradle of Growth (PLST) M3C-409 | $12.74 | $12.74
+1x Wand of Orcus (AFC) 28 | $12.63 | $12.63
+1x Aesi, Tyrant of Gyre Strait (PLST) CMR-365 | $12.54 | $12.54
+1x Bennie Bracks, Zoologist (NCC) 86 | $12.49 | $12.49
+1x Ashnod's Altar (SLZ) 95 | $12.41 | $12.41
+1x Enduring Tenacity (DSK) 374 | $12.36 | $12.36
+1x Malakir Rebirth (ZNR) 111 | $12.03 | $12.03
+1x Malakir Mire (ZNR) 111 | $12.03 | $12.03
+2x Undead Warchief (FDC) 131 | $5.98 | $11.96
+1x Sister Hospitaller (40K) 141 | $11.93 | $11.93
+2x Spark Double (MSC) 279 | $5.90 | $11.80
+1x Dracogenesis (PTDM) 105p | $11.63 | $11.63 | foil
+1x Mox Jasper (PTDM) 246p | $11.61 | $11.61
+2x Hordewing Skaab (MIC) 15 | $5.61 | $11.22
+1x Liliana, Dreadhorde General (FDN) 176 | $11.12 | $11.12
+1x Erebos, God of the Dead (THS) 85 | $11.04 | $11.04
+1x Cryptolith Rite (SOI) 200 | $10.89 | $10.89 | foil
+2x Insatiable Avarice (POTJ) 91p | $5.40 | $10.80
+1x Sifa Grent (MBC) 51 | $10.75 | $10.75
+1x Jace, Cunning Castaway (XLN) 60 | $10.33 | $10.33
+1x Wrathful Red Dragon (PCLB) 207s | $10.25 | $10.25 | foil
+1x Crystalline Entity (TRK) 261 | $9.86 | $9.86 | foil
+1x Vilis, Broker of Blood (J25) 70 | $9.85 | $9.85
+1x Jace, Vryn's Prodigy (PLST) ORI-60 | $9.76 | $9.76
+1x Jace, Telepath Unbound (PLST) ORI-60 | $9.76 | $9.76
+1x Retether (WOC) 72 | $9.70 | $9.70
+1x Angel of Destiny (ZNR) 2 | $9.60 | $9.60 | foil
+1x Onakke Oathkeeper (CMM) 722 | $9.41 | $9.41
+1x Wound Reflection (WHO) 471 | $9.17 | $9.17 | foil
+1x Ripples of Undeath (MH3) 107 | $9.11 | $9.11
+1x Bothersome Quasit (PLST) CLB-674 | $8.75 | $8.75
+1x Captain Jean-Luc Picard (TRK) 7 | $8.75 | $8.75
+1x Azor, the Lawbringer (PRIX) 154s | $8.07 | $8.07 | foil
+1x Genji Glove (FIN) 258 | $7.98 | $7.98
+1x Jace, Wielder of Mysteries (WAR) 54★ | $7.90 | $7.90
+1x Vito, Thorn of the Dusk Rose (SLZ) 52 | $7.84 | $7.84
+1x Halo Fountain (SNC) 15 | $7.32 | $7.32
+1x Absolute Virtue (FIN) 212 | $7.25 | $7.25
+1x Ondu Spiritdancer (DSC) 101 | $7.15 | $7.15
+1x Jace's Archivist (C15) 95 | $7.10 | $7.10
+1x Fabricate (M10) 52 | $7.08 | $7.08
+1x Gisa, the Hellraiser (OTJ) 89 | $6.72 | $6.72
+1x Sidisi, Undead Vizier (DTK) 120 | $6.58 | $6.58
+1x Spirit Loop (TSP) 42 | $6.55 | $6.55
+1x Chord of Calling (M15) 172 | $6.37 | $6.37 | foil
+1x Borg Queen, Perfection Manifest (TRC) 197 | $6.35 | $6.35
+1x Gisela, Blade of Goldnight (A25) 204 | $6.20 | $6.20
+2x Aurelia, the Warleader (MAR) 86 | $3.05 | $6.10
+1x Genesis Device (TRK) 200 | $5.89 | $5.89
+1x Overgrown Tomb (TRK) 289 | $5.88 | $5.88
+1x Temple Bell (C13) 265 | $5.80 | $5.80
+1x Undergrowth Stadium (TMC) 80 | $5.52 | $5.52
+1x Jaheira, Friend of the Forest (CLB) 409 | $5.49 | $5.49
+2x Lord of the Undead (FDC) 112 | $2.69 | $5.38
+1x Boon of the Spirit Realm (CMM) 753 | $5.30 | $5.30
+1x Sanguine Bond (M14) 112 | $5.27 | $5.27
+1x Reflecting Pool (FRC) 23 | $5.26 | $5.26
+1x Scrawling Crawler (PFDN) 132p | $5.06 | $5.06
+1x Dragonborn Champion (AFC) 314 | $5.02 | $5.02
+1x Snuff Out (MB2) 187 | $5.02 | $5.02
+1x Imp's Mischief (SLZ) 45 | $5.02 | $5.02
+1x Ephemerate (MH1) 7 | $5.01 | $5.01
+1x Divergent Transformations (CMM) 216 | $5.01 | $5.01
+1x Vanquisher's Banner (FDC) 294 | $4.83 | $4.83
+1x Ripples of Potential (EOC) 77 | $4.81 | $4.81
+1x Ultima Weapon (FIN) 563 | $4.76 | $4.76
+1x Flickering Hound (FRA) 7 | $4.73 | $4.73
+2x Buried Alive (MH3) 273 | $2.31 | $4.62
+1x Raise the Palisade (MSC) 278 | $4.60 | $4.60
+1x Blade Historian (PSTX) 165p | $4.58 | $4.58
+1x Kindred Dominance (MSC) 156 | $4.52 | $4.52
+2x Rooftop Storm (ISD) 71 | $2.25 | $4.50
+1x Utvara Hellkite (FDC) 185 | $4.42 | $4.42
+1x Rhythm of the Wild (LCC) 287 | $4.39 | $4.39
+1x Skullclamp (TRC) 498 | $4.35 | $4.35
+1x Herd Heirloom (PTDM) 144p | $4.32 | $4.32 | foil
+1x Comeuppance (MAR) 1 | $4.30 | $4.30
+1x Toxic Deluge (TRC) 448 | $4.27 | $4.27
+2x Primary Unimatrix Adjunct (TRK) 30 | $2.12 | $4.24
+1x Mikokoro, Center of the Sea (PLST) SOK-162 | $4.19 | $4.19
+2x Counterspell (CMM) 630 | $2.07 | $4.14
+1x Boros Charm (GTC) 148 | $4.13 | $4.13
+1x Dauthi Voidwalker (MAR) 63 | $4.07 | $4.07
+1x Second Harvest (C19) 178 | $4.02 | $4.02
+1x Lieutenant Commander Data (TRK) 69 | $3.95 | $3.95 | foil
+1x Timeless Lotus (ECC) 143 | $3.79 | $3.79
+1x Varina, Lich Queen (2X2) 291 | $3.72 | $3.72
+1x Peer into the Abyss (PLST) M21-117 | $3.61 | $3.61
+1x Serra the Benevolent (PF25) 1 | $3.60 | $3.60 | foil
+1x Earthquake Dragon (CLB) 228 | $3.60 | $3.60
+1x Sarkhan's Triumph (DTK) 154 | $3.60 | $3.60
+2x Swiftfoot Boots (C14) 275 | $1.79 | $3.58
+1x Oracle of Mul Daya (EOC) 102 | $3.53 | $3.53
+1x Scute Swarm (TRC) 470 | $3.51 | $3.51
+1x Sphere of Safety (RTR) 24 | $3.49 | $3.49
+1x Jace, Unraveler of Secrets (SLD) 1590 | $3.49 | $3.49
+1x Master of the Feast (JOU) 75 | $3.45 | $3.45
+1x Lightning Greaves (MSC) 202 | $3.32 | $3.32
+1x Dread Presence (M20) 96 | $3.31 | $3.31
+1x Vraska, Betrayal's Sting (ONE) 326 | $3.30 | $3.30
+1x Crop Rotation (PLST) DDR-7 | $3.11 | $3.11
+1x Archfiend of Despair (FRC) 46 | $3.11 | $3.11
+1x The Eternity Elevator (PEOE) 241p | $3.08 | $3.08
+1x Hammer of Nazahn (MSC) 286 | $3.07 | $3.07
+1x Conjurer's Closet (INR) 441 | $3.03 | $3.03
+1x Braids, Arisen Nightmare (PLST) DMU-84 | $3.00 | $3.00
+1x Fear of Missing Out (PDSK) 136p | $3.00 | $3.00 | foil
+1x Karn's Bastion (MOC) 409 | $2.98 | $2.98
+1x Gornog, the Red Reaper (PLST) J25-49 | $2.97 | $2.97
+1x Twilight Diviner (PECL) 122p | $2.95 | $2.95
+1x Secret Arcade // Dusty Parlor (DSC) 10 | $2.89 | $2.89
+1x Fate Unraveler (C15) 126 | $2.82 | $2.82
+1x All-Out Assault (PTDM) 167p | $2.81 | $2.81
+1x Samut, Hazoret's Champion (FRA) 251 | $2.81 | $2.81
+1x Drumbellower (SOC) 143 | $2.76 | $2.76
+1x Turbulent Wetlands (FRC) 18 | $2.74 | $2.74
+1x Mantle of the Ancients (PIP) 165 | $2.68 | $2.68
+1x Reliquary Tower (TRC) 551 | $2.67 | $2.67
+1x Turbulent Shore (FRC) 102 | $2.66 | $2.66
+2x Endless Ranks of the Dead (FDC) 97 | $1.30 | $2.60
+1x Dovin's Veto (FCA) 51 | $2.59 | $2.59
+1x Blackblade Reforged (DMC) 178 | $2.59 | $2.59
+1x Wizard Class (BLC) 112 | $2.51 | $2.51
+1x Blood Artist (PLST) INR-97 | $2.51 | $2.51
+1x Polymorph (9ED) 90 | $2.51 | $2.51
+1x Phyrexian Arena (ONE) 283 | $2.51 | $2.51 | foil
+1x Zurgo Stormrender (TDC) 10 | $2.49 | $2.49 | foil
+1x Dark Deal (TLE) 161 | $2.49 | $2.49
+1x Camellia, the Seedmiser (PBLB) 207p | $2.49 | $2.49
+1x Alhammarret's Archive (TRC) 484 | $2.48 | $2.48
+1x Flux Channeler (PLST) WAR-52 | $2.48 | $2.48
+1x Relentless Assault (MB2) 132 | $2.45 | $2.45
+2x Sol Ring (FDC) 286 | $1.22 | $2.44
+1x Jace Reawakened (POTJ) 271p | $2.44 | $2.44 | foil
+1x Tomb Tyrant (MIC) 23 | $2.43 | $2.43
+1x Tippy-Toe, Terrific Partner (MSC) 734 | $2.43 | $2.43
+1x Grimgrin, Corpse-Born (MUL) 41 | $2.42 | $2.42
+2x Death Baron (FDC) 95 | $1.20 | $2.40
+2x Swords to Plowshares (FRC) 37 | $1.20 | $2.40
+1x Valley Rotcaller (BLB) 119 | $2.37 | $2.37
+1x Stormscale Scion (PTDM) 123p | $2.35 | $2.35
+1x Open the Armory (SOI) 32 | $2.33 | $2.33
+1x Spectacular Showdown (CLB) 634 | $2.31 | $2.31
+1x Welcoming Vampire (PVOW) 46★ | $2.28 | $2.28 | foil
+1x Propaganda (FIC) 268 | $2.27 | $2.27
+1x Lae'zel, Vlaakith's Champion (CLB) 378 | $2.26 | $2.26
+1x Underworld Dreams (THB) 121 | $2.23 | $2.23
+2x Kaya's Ghostform (PLST) WAR-94 | $1.10 | $2.20
+1x U.S.S. Enterprise-A, Free Spirit (TRK) 43 | $2.19 | $2.19
+1x Hellkite Tyrant (FIC) 295 | $2.15 | $2.15
+1x Turbulent Crater (FRC) 16 | $2.15 | $2.15
+1x Return of the Wildspeaker (C21) 205 | $2.14 | $2.14
+1x Cleaver Skaab (SLD) 834 | $2.13 | $2.13 | foil
+1x Bloodline Bidding (ECL) 91 | $2.12 | $2.12
+1x The Scarab God (PLST) HOU-145 | $2.10 | $2.10
+1x Ghoulcaller Gisa (PLST) CMM-161 | $2.08 | $2.08
+1x Archon of Cruelty (FRC) 47 | $2.02 | $2.02
+1x Herald's Horn (TRC) 493 | $2.00 | $2.00
+1x Tekuthal, Inquiry Dominus (EOC) 78 | $1.96 | $1.96
+1x Thought Vessel (TRC) 509 | $1.95 | $1.95
+1x Soulherder (KHC) 93 | $1.89 | $1.89
+1x Nature's Lore (TRC) 467 | $1.87 | $1.87
+2x Diregraf Colossus (FDC) 96 | $0.92 | $1.84
+1x Patchwork Banner (FDC) 279 | $1.81 | $1.81
+1x Howling Mine (TRC) 494 | $1.80 | $1.80
+1x War Room (FDC) 317 | $1.77 | $1.77
+2x Headless Rider (FDC) 106 | $0.88 | $1.76
+1x Kodama's Reach (PLST) MOC-306 | $1.75 | $1.75
+2x Loyal Tutor (FRA) 14 | $0.87 | $1.74
+1x Alesha, Who Laughs at Fate (PFDN) 115p | $1.72 | $1.72
+1x Reanimate (PSOS) 85p | $1.72 | $1.72
+1x Rhys the Redeemed (PLST) 2XM-213 | $1.71 | $1.71
+2x Fellwar Stone (MSC) 285 | $0.84 | $1.68
+1x Scurry Oak (PLST) MH2-172 | $1.68 | $1.68
+1x Starship Enterprise (TRC) 122 | $1.67 | $1.67
+1x Seizan, Perverter of Truth (MUL) 15 | $1.65 | $1.65
+1x Saheeli Rai (PLST) KLD-186 | $1.61 | $1.61
+1x Light-Paws, Emperor's Voice (NEO) 25 | $1.60 | $1.60
+1x Empty the Laboratory (MIC) 52 | $1.60 | $1.60
+1x Master Transmuter (FDC) 67 | $1.56 | $1.56
+1x The Unbeatable Squirrel Girl (MSH) 193 | $1.55 | $1.55
+1x Bojuka Bog (MB2) 105 | $1.53 | $1.53
+2x Elspeth, Sun's Champion (FRC) 24 | $0.75 | $1.50
+2x Etherium Sculptor (FDC) 62 | $0.74 | $1.48
+1x Baleful Mastery (STX) 64 | $1.47 | $1.47
+1x The Seriema (PEOE) 35p | $1.39 | $1.39 | foil
+1x Pride of the Clouds (GK2) 17 | $1.34 | $1.34
+1x Starfield Vocalist (PEOE) 78p | $1.31 | $1.31
+1x Urza, Chief Artificer (BRC) 40 | $1.30 | $1.30 | etched
+1x Scheming Silvertongue (PSOS) 99p | $1.30 | $1.30
+1x Defile (MH1) 86 | $1.28 | $1.28
+1x Pinnacle Monk (MH3) 246 | $1.25 | $1.25
+1x Mystic Peak (MH3) 246 | $1.25 | $1.25
+1x Assassin's Trophy (SOC) 294 | $1.25 | $1.25
+2x Jace's Machinations (FRA) 32 | $0.62 | $1.24
+1x Diabolic Tutor (PLST) ODY-129 | $1.23 | $1.23
+1x Varchild, Betrayer of Kjeldor (PLST) C18-28 | $1.23 | $1.23
+1x K'rrik, Son of Yawgmoth (MH3) 274 | $1.22 | $1.22
+1x Sol Ring (FDC) 286 | $1.22 | $1.22
+2x Selfless Spirit (SOC) 167 | $0.60 | $1.20
+1x Joshua, Phoenix's Dominant (FIN) 229 | $1.20 | $1.20
+1x Phoenix, Warden of Fire (FIN) 229 | $1.20 | $1.20
+1x Jace, Memory Adept (PMEI) 2024-2 | $1.14 | $1.14 | foil
+1x Overwrite the Multiverse (FRA) 341 | $1.14 | $1.14
+1x Geier Reach Sanitarium (FDC) 303 | $1.12 | $1.12
+2x Chromatic Lantern (FRC) 54 | $0.54 | $1.08
+1x Rankle, Master of Pranks (PLST) WOC-116 | $1.08 | $1.08
+1x Squall, SeeD Mercenary (FIN) 243 | $1.07 | $1.07
+1x Xantcha, Sleeper Agent (SLC) 24 | $1.06 | $1.06
+1x Court of Grace (FDC) 21 | $1.03 | $1.03
+1x Inspirit, Flagship Vessel (EOC) 2 | $1.03 | $1.03 | foil
+1x Castle Locthwain (FDC) 299 | $1.02 | $1.02
+1x Mirkwood Bats (LTR) 421 | $0.96 | $0.96
+1x Saheeli, the Sun's Brilliance (LCI) 239 | $0.91 | $0.91
+1x Psychosis Crawler (FDC) 280 | $0.91 | $0.91
+1x Unquestioned Authority (PLST) JUD-31 | $0.90 | $0.90
+1x Sheoldred's Edict (PLST) ONE-108 | $0.84 | $0.84
+1x Jace, Mirror Mage (ZNR) 63 | $0.84 | $0.84
+1x Sarkhan, Fireblood (MB2) 60 | $0.83 | $0.83
+2x Thought Monitor (EOC) 79 | $0.41 | $0.82
+1x Volatile Stormdrake (MH3) 79 | $0.81 | $0.81
+1x Path to Exile (TRC) 425 | $0.79 | $0.79
+1x Path to Exile (TRC) 425 | $0.79 | $0.79
+2x Arcane Signet (MSC) 194 | $0.39 | $0.78
+1x Jace Beleren (MB2) 29 | $0.77 | $0.77
+1x Unbreakable Formation (RNA) 29 | $0.76 | $0.76
+1x Ratadrabik of Urborg (DMU) 312 | $0.75 | $0.75
+1x Vampiric Link (PLST) PLC-92 | $0.73 | $0.73
+1x Zombie Apocalypse (SCD) 121 | $0.73 | $0.73
+2x Zul Ashur, Lich Lord (FDC) 135 | $0.36 | $0.72
+1x Deanna Troi, Psychic Counsel (TRK) 11 | $0.72 | $0.72
+1x Watcher of the Spheres (M21) 227 | $0.71 | $0.71
+1x Inexorable Tide (FIC) 265 | $0.71 | $0.71
+1x Gravecrawler (FDC) 104 | $0.68 | $0.68
+1x Disrupt Decorum (TRC) 452 | $0.68 | $0.68
+1x U.S.S. Enterprise-D, Galaxy-Class (TRK) 273 | $0.68 | $0.68
+1x Deepglow Skate (C16) 7 | $0.68 | $0.68
+1x Kilnmouth Dragon (ARC) 44 | $0.67 | $0.67
+1x Geralf, Visionary Stitcher (VOW) 319 | $0.66 | $0.66
+1x Gray Merchant of Asphodel (FDC) 105 | $0.65 | $0.65
+1x Sanctum Lurker (FRA) 342 | $0.65 | $0.65
+1x Elder Brain (CLB) 573 | $0.63 | $0.63 | foil
+1x Jace, Reality Sculptor (FRA) 216 | $0.63 | $0.63
+1x Fabled Passage (TRC) 529 | $0.61 | $0.61
+2x Vile Entomber (MH2) 108 | $0.30 | $0.60
+1x Hellkite Charger (FDC) 160 | $0.60 | $0.60
+1x Jace, Multiverse Architect (FRC) 1 | $0.60 | $0.60 | foil
+1x Commodore Guff (CMM) 781 | $0.60 | $0.60 | etched
+2x Bladestitched Skaab (MID) 212 | $0.29 | $0.58
+1x Hero of Iroas (BNG) 17 | $0.58 | $0.58
+1x Replenish (SOC) 13 | $0.58 | $0.58
+1x Desolation of Smaug (HOB) 93 | $0.58 | $0.58
+1x Archetype of Imagination (C18) 81 | $0.57 | $0.57
+1x Luminous Broodmoth (FIC) 246 | $0.56 | $0.56
+1x Spellbook Vendor (WOE) 31 | $0.55 | $0.55
+1x Kilo, Apogee Mind (EOC) 3 | $0.55 | $0.55 | foil
+1x Verdant Command (MH2) 359 | $0.55 | $0.55
+1x Bloomvine Regent (TDM) 136 | $0.54 | $0.54
+1x Shamanic Revelation (PLST) BLC-237 | $0.54 | $0.54
+1x Shepherd of Rot (PLST) ONS-168 | $0.54 | $0.54
+1x Divine Visitation (TDC) 113 | $0.53 | $0.53
+1x Damnable Pact (VOC) 126 | $0.53 | $0.53
+1x Jhoira, Weatherlight Captain (EOC) 118 | $0.52 | $0.52
+1x Mastermind's Acquisition (SCH) 52 | $0.52 | $0.52 | foil
+1x Teferi's Talent (MOC) 74 | $0.52 | $0.52 | foil
+1x Mesa Enchantress (DMR) 267 | $0.51 | $0.51
+1x Brainstorm (PLST) MKC-96 | $0.49 | $0.49
+1x Zombie Master (MB2) 188 | $0.48 | $0.48
+1x Sigil of the Empty Throne (DSC) 103 | $0.47 | $0.47
+1x All That Glitters (SLZ) 1 | $0.46 | $0.46
+1x Vengeful Ancestor (TDC) 242 | $0.46 | $0.46
+1x Avenger of Zendikar (M3C) 221 | $0.46 | $0.46
+1x Bloodgift Demon (J25) 408 | $0.46 | $0.46
+1x Q Continuum (TRK) 290 | $0.46 | $0.46
+1x Talisman of Indulgence (TRC) 507 | $0.46 | $0.46
+1x Windborn Muse (DMR) 278 | $0.45 | $0.45
+1x Secrets of the Dead (DKA) 48 | $0.45 | $0.45
+1x Dark Ritual (SUM) 99 | $0.44 | $0.44
+1x Donal, Herald of Wings (VOC) 3 | $0.43 | $0.43 | foil
+1x Lathliss, Dragon Queen (TDC) 219 | $0.43 | $0.43
+1x Scourge of the Throne (TDC) 230 | $0.43 | $0.43
+1x Darksteel Reactor (EOC) 134 | $0.43 | $0.43
+1x Beast Within (TRC) 459 | $0.43 | $0.43 | foil
+1x Talisman of Creativity (TRC) 504 | $0.43 | $0.43
+1x Sulfurous Springs (FRC) 85 | $0.43 | $0.43
+1x Slaughter Specialist (PMID) 122p | $0.42 | $0.42 | foil
+1x Organic Extinction (EOC) 66 | $0.42 | $0.42
+1x Witch of the Moors (SOC) 230 | $0.42 | $0.42
+1x Ob Nixilis, the Hate-Twisted (WAR) 100 | $0.42 | $0.42
+1x Supreme Verdict (TRC) 480 | $0.42 | $0.42
+1x Gala Greeters (SNC) 450 | $0.41 | $0.41 | foil
+1x Scour for Scrap (EOE) 73 | $0.41 | $0.41
+1x Mystic Gate (FRC) 76 | $0.41 | $0.41
+1x Bloodthirsty Blade (C19) 53 | $0.40 | $0.40
+1x Worf, Intelligence Contractor (TRK) 180 | $0.40 | $0.40
+1x Sunken Ruins (FRC) 86 | $0.40 | $0.40
+1x Ornithopter of Paradise (MH2) 232 | $0.39 | $0.39
+1x Prized Amalgam (SOI) 249 | $0.39 | $0.39
+1x Nogi, Draco-Zealot (FDC) 167 | $0.39 | $0.39
+1x Aether Refinery (M3C) 106 | $0.39 | $0.39
+1x Arcane Signet (MSC) 194 | $0.39 | $0.39
+1x Jace, Architect of Thought (NEC) 93 | $0.39 | $0.39
+1x Theorist's Sanctum (FRA) 191 | $0.39 | $0.39
+1x Plague Belcher (DRC) 97 | $0.38 | $0.38
+1x Aurora Shifter (M3C) 97 | $0.38 | $0.38
+1x Distant Melody (SCD) 48 | $0.38 | $0.38
+1x Overflow Submatrix (TRK) 122 | $0.38 | $0.38
+1x Faithless Looting (EMA) 128 | $0.38 | $0.38
+1x Karmic Guide (SOC) 151 | $0.38 | $0.38
+1x Exsanguinate (FIC) 276 | $0.38 | $0.38
+1x Tempest Technique (TDC) 16 | $0.37 | $0.37
+1x Liliana, Death's Majesty (M3C) 200 | $0.37 | $0.37
+1x Accursed Marauder (MH3) 80 | $0.37 | $0.37
+1x Underground River (FRC) 87 | $0.37 | $0.37
+1x Dream Trawler (THB) 214 | $0.36 | $0.36
+1x Rumor Gatherer (PLST) SNC-29 | $0.36 | $0.36
+1x Conversion Apparatus (M3C) 128 | $0.36 | $0.36
+1x Errant and Giada (MOM) 306 | $0.35 | $0.35
+1x Reconnaissance Mission (MSC) 153 | $0.35 | $0.35
+1x Blaster Hulk (M3C) 107 | $0.35 | $0.35
+1x Brudiclad, Telchor Engineer (C18) 39 | $0.35 | $0.35 | foil
+1x Lt. Cmdr. Geordi La Forge (TRK) 70 | $0.35 | $0.35
+1x Go for the Throat (ACR) 91 | $0.35 | $0.35
+1x Overlord of the Mistmoors (FRC) 29 | $0.35 | $0.35
+1x Cryptbreaker (FDC) 94 | $0.34 | $0.34
+1x Stitcher's Supplier (FIC) 287 | $0.34 | $0.34
+1x Windcrag Siege (FRC) 52 | $0.34 | $0.34
+1x Greed (MH2) 274 | $0.34 | $0.34
+1x Way of the Mentor (FRA) 208 | $0.34 | $0.34
+1x Talisman of Dominance (FRC) 62 | $0.34 | $0.34
+1x Danitha Capashen, Paragon (DOM) 12 | $0.33 | $0.33
+1x Skyline Despot (PLST) CMM-254 | $0.33 | $0.33
+1x Thrakkus the Butcher (CLB) 440 | $0.33 | $0.33
+1x Warp Speed (TRK) 223 | $0.33 | $0.33
+1x Identity Echo (FRA) 87 | $0.33 | $0.33
+1x Oath of Gideon (OGW) 30 | $0.33 | $0.33
+1x Eye of Nidhogg (FIC) 44 | $0.32 | $0.32
+1x Rampant Growth (SOS) 162 | $0.32 | $0.32
+1x King Darien XLVIII (DMU) 303 | $0.32 | $0.32
+1x Overclocked Electromancer (M3C) 110 | $0.32 | $0.32
+1x Foundry Inspector (CMM) 385 | $0.32 | $0.32
+1x U.S.S. Voyager, Lone Wanderer (TRK) 222 | $0.32 | $0.32
+1x D-7 Battle Cruiser (TRK) 145 | $0.32 | $0.32
+1x Peregrin Took (LTR) 315 | $0.32 | $0.32
+1x Call the Gatewatch (OGW) 16 | $0.32 | $0.32
+1x Despark (WAR) 190 | $0.32 | $0.32
+1x Caves of Koilos (FRC) 66 | $0.32 | $0.32
+1x Graf Harvest (EMN) 90 | $0.31 | $0.31
+1x Izzet Generatorium (MH3) 191 | $0.31 | $0.31
+1x Unstable Amulet (MH3) 142 | $0.31 | $0.31
+1x Diregraf Captain (DKA) 135 | $0.31 | $0.31
+1x Gowron, Eager for Battle (TRK) 237 | $0.31 | $0.31
+1x Countersculpt (FRA) 25 | $0.31 | $0.31 | foil
+1x Sunfall (FRC) 36 | $0.31 | $0.31
+1x Drowned Catacomb (FRC) 69 | $0.31 | $0.31
+1x Glasswing Grace (MH3) 254 | $0.30 | $0.30
+1x Age-Graced Chapel (MH3) 254 | $0.30 | $0.30
+1x Austere Command (TRC) 418 | $0.30 | $0.30
+1x Enthusiastic Mechanaut (NEO) 218 | $0.30 | $0.30
+1x Champion of the Perished (FDC) 91 | $0.30 | $0.30
+1x Branching Timeline (TRK) 185 | $0.30 | $0.30
+1x Deep Space Scan (TRK) 53 | $0.30 | $0.30
+1x Mindblade Render (TDC) 187 | $0.30 | $0.30
+1x Infernal Grasp (SOC) 216 | $0.30 | $0.30
+1x Fetid Heath (SOC) 372 | $0.30 | $0.30
+1x Way of the Necromancer (FRA) 239 | $0.30 | $0.30
+1x Silver Myr (PLST) MRD-241 | $0.29 | $0.29
+1x Alexios, Deimos of Kosmos (ACR) 134 | $0.29 | $0.29
+1x Filigree Racer (M3C) 108 | $0.29 | $0.29
+1x Vraska's Final Mercy (FRA) 71 | $0.29 | $0.29
+1x Shivan Reef (FRC) 83 | $0.29 | $0.29
+1x Reprobation (MH1) 23 | $0.28 | $0.28
+1x Starnheim Courser (KHM) 32 | $0.28 | $0.28
+1x Agitator Ant (C20) 49 | $0.28 | $0.28
+1x Scaled Nurturer (CLB) 252 | $0.28 | $0.28
+1x General Chang, Cold Warrior (TRK) 109 | $0.28 | $0.28
+1x Ob Nixilis Reignited (SCD) 96 | $0.28 | $0.28
+1x Drey Keeper (MH2) 194 | $0.28 | $0.28
+1x Way of the Pyromancer (FRA) 254 | $0.28 | $0.28
+1x Sulfur Falls (FRC) 84 | $0.28 | $0.28
+1x Isolated Chapel (PLST) OTC-301 | $0.28 | $0.28
+1x Spirit Link (8ED) 47 | $0.27 | $0.27
+1x Carnelian Orb of Dragonkind (FDC) 143 | $0.27 | $0.27
+1x Orb of Dragonkind (FDC) 168 | $0.27 | $0.27
+1x Amped Raptor (MH3) 114 | $0.27 | $0.27
+1x Behemoth of Vault 0 (PIP) 127 | $0.27 | $0.27
+1x Dynavolt Tower (KLD) 208 | $0.27 | $0.27
+1x Harnessed Lightning (KLD) 117 | $0.27 | $0.27
+1x Wheel of Potential (MH3) 144 | $0.27 | $0.27
+1x Mind Stone (FDC) 271 | $0.27 | $0.27
+1x Talisman of Progress (FRC) 64 | $0.27 | $0.27
+1x Grim Guardian (JOU) 73 | $0.26 | $0.26
+1x Aether Revolt (MH3) 113 | $0.26 | $0.26
+1x Assaultron Dominator (PIP) 54 | $0.26 | $0.26
+1x Electrosiphon (PIP) 104 | $0.26 | $0.26
+1x Myriad Landscape (CMM) 421 | $0.26 | $0.26
+1x Sign in Blood (M13) 110 | $0.26 | $0.26
+1x Theorist's Proxy (FRA) 44 | $0.26 | $0.26
+1x Whirlwind of Thought (MSC) 190 | $0.26 | $0.26
+1x Command Tower (FRC) 22 | $0.26 | $0.26
+1x Glacial Fortress (EOC) 160 | $0.26 | $0.26
+1x Dragonstorm Globe (TDM) 241 | $0.25 | $0.25
+1x Phyrexian Ironworks (MH3) 130 | $0.25 | $0.25
+1x Plasma Caster (PIP) 64 | $0.25 | $0.25
+1x Zefram Cochrane, Warp Pioneer (TRK) 90 | $0.25 | $0.25
+1x Restless Anchorage (FRC) 81 | $0.25 | $0.25
+1x Kher Keep (FRC) 75 | $0.25 | $0.25
+1x Ethereal Armor (PLST) Q06-2 | $0.24 | $0.24
+1x Loyal Drake (PLST) CMM-104 | $0.24 | $0.24
+1x Morbid Opportunist (PLST) MID-113 | $0.24 | $0.24
+1x Jade Orb of Dragonkind (CLB) 236 | $0.24 | $0.24
+1x Queen Allenal of Ruadach (DMU) 309 | $0.24 | $0.24
+1x Galvanic Discharge (MH3) 122 | $0.24 | $0.24 | foil
+1x Roil Cartographer (MH3) 67 | $0.24 | $0.24
+1x The Motherlode, Excavator (PIP) 62 | $0.24 | $0.24
+1x Tune the Narrative (MH3) 75 | $0.24 | $0.24
+1x Liliana's Mastery (MIC) 123 | $0.24 | $0.24
+1x Ensign Pavel Chekov (TRK) 57 | $0.24 | $0.24 | foil
+1x L'Rell, Fierce Visionary (TRK) 247 | $0.24 | $0.24
+1x Night's Whisper (FDC) 119 | $0.24 | $0.24
+1x Read the Bones (SCD) 101 | $0.24 | $0.24
+1x Rewrite Regrets (FRA) 62 | $0.24 | $0.24
+1x Encroaching Dragonstorm (TDM) 424 | $0.23 | $0.23 | foil
+1x Primal Prayers (MH3) 166 | $0.23 | $0.23
+1x Way of the Mind Sculptor (FRA) 224 | $0.23 | $0.23
+1x Fatehold Charm (FRA) 132 | $0.23 | $0.23
+1x Martial Coup (MSC) 138 | $0.23 | $0.23
+1x Azorius Signet (SCD) 259 | $0.23 | $0.23
+1x Clifftop Retreat (FRC) 67 | $0.23 | $0.23
+1x Tatyova, Benthic Druid (DOM) 206 | $0.22 | $0.22
+1x Marauding Blight-Priest (J22) 439 | $0.22 | $0.22
+1x Feed the Swarm (PLST) SCD-77 | $0.22 | $0.22
+1x Way of the Healer (FRA) 207 | $0.22 | $0.22
+1x Exotic Orchard (VOC) 173 | $0.22 | $0.22
+1x Lagomos, Hand of Hatred (DMU) 304 | $0.21 | $0.21
+1x Battlefield Forge (FRC) 65 | $0.21 | $0.21
+1x Tomik, Orzhov Lawmage (FRA) 206 | $0.21 | $0.21
+1x Aethersphere Harvester (AER) 142 | $0.20 | $0.20
+1x Way of the Cryomancer (FRA) 223 | $0.20 | $0.20
+1x Prairie Stream (SCD) 314 | $0.20 | $0.20
+1x Cyclops Superconductor (MH3) 182 | $0.19 | $0.19
+1x Way of the Warlord (FRA) 255 | $0.19 | $0.19
+1x Fact or Fiction (MH1) 50 | $0.19 | $0.19
+1x Way of the Deathbringer (FRA) 238 | $0.18 | $0.18
+1x Shiny Impetus (CLU) 147 | $0.17 | $0.17
+1x Fabrication Module (KLD) 211 | $0.17 | $0.17
+1x Worf, Honor-Bound Warrior (TRK) 256 | $0.17 | $0.17
+1x Tezzeret's Gambit (PLST) NPH-47 | $0.17 | $0.17
+1x Frenzied Saddlebrute (PLST) CMR-180 | $0.16 | $0.16
+1x Parasitic Impetus (CLB) 140 | $0.16 | $0.16
+1x The Traveler (TRK) 254 | $0.16 | $0.16
+1x Jace's Triumph (WAR) 55 | $0.16 | $0.16
+1x Intangible Virtue (PLST) ISD-19 | $0.15 | $0.15
+1x Sundering Growth (RTR) 223 | $0.14 | $0.14
+1x Blood Pact (PLST) MID-88 | $0.14 | $0.14
+1x Paradise Druid (AFC) 165 | $0.14 | $0.14
+1x Territorial Gorger (KLD) 136 | $0.13 | $0.13
+1x Angel of the Ruins (PLST) OTC-78 | $0.13 | $0.13
+1x Battle-Scarred Survivalist (TRK) 95 | $0.12 | $0.12
+1x Protege's Awakening (FRA) 37 | $0.12 | $0.12
+1x Empyreal Voyager (KLD) 180 | $0.10 | $0.10
+1x Mindseeker Oculus (FRA) 33 | $0.09 | $0.09
+# total (604 copies): $4432.17; 0 with no price
