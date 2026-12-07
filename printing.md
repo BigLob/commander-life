@@ -107,6 +107,6 @@ the cubes; if it falls toward 15¢, the shop wins at any size.
 
 ## Open
 
-- The shop's answers to the three questions above.
-- The print-ready PDF (one card per page at the shop's bleed, art from `buylist-print.txt`), once they say the bleed.
+- The shop's answers to questions 1 and 3 above. **Bleed answered** (Dec 7, 2026): 0.125 in on every side, no cut lines.
+- The print-ready PDF: one card per page, each page the card plus bleed (2.75 × 3.75 in), no cut lines.
 - Whether the cubes get proxied at all, and at what price line once they have prices.

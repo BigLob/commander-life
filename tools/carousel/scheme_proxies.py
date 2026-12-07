@@ -194,7 +194,7 @@ Print at 100% (Actual size), landscape, then cut on the outlines.</div>
 
 
 ART = 'schemes-art'
-BLEED = 0.125  # inches past the trim on each side: the usual print-shop bleed (Legacy Print Group's isn't known yet)
+BLEED = 0.125  # inches past the trim on each side: Legacy Print Group's bleed (Dec 7, 2026)
 DPI = 300
 
 
