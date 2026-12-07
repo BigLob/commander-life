@@ -1,10 +1,10 @@
 11 Treasure (TTRK) 26 · colorless artifact
 5 Copy (TTDM) 1 · colorless token
 5 Plant (TECC) 5 · 0/1 green creature · custom card ×1 on tokens-custom.pdf (Landing Party): art Plant (TECC 5) by Daren Bader, tokens-art/tecc5.jpg, crop 50% 30%
-4 Construct (TMH2) 16 · 0/0 colorless artifact creature · custom card ×3 on tokens-custom.pdf (Lorehold Spirit, We Are the Borg, Sheoldred): art Construct (TMH2 16) by Mark Behm, tokens-art/tmh216.jpg, crop 50% 30%
 4 Food (TLTR) 24 · colorless artifact
 4 Lightning Rager (TMKC) 13 · 5/1 red creature, haste, trample
 4 Zombie (TMIC) 5 · 2/2 black creature · custom card ×3 on tokens-custom.pdf (Eternal Might, Grave Danger, Landing Party): art Zombie (TMIC 5) by Anna Steinbauer, tokens-art/tmic5.jpg, crop 50% 30%
+3 Construct (TMH2) 16 · 0/0 colorless artifact creature · custom card ×3 on tokens-custom.pdf (Lorehold Spirit, We Are the Borg, Sheoldred): art Construct (TMH2 16) by Mark Behm, tokens-art/tmh216.jpg, crop 50% 30%
 3 Fish (TBLB) 7 · 1/1 blue creature · custom card ×2 on tokens-custom.pdf (SA, FG): art Fish (TBLB 7) by Rhonda Libbey, tokens-art/tblb7.jpg, crop 50% 30%
 3 Illusion (TFRA) 4 · 1/1 blue creature
 3 Jace (TFRA) 5 · blue planeswalker, surveil

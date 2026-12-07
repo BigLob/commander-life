@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **418 cards** in all, 348 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **403 cards** in all, 339 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
 
-Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 418.
+Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 403.
 
 ## Original Recipe Twobert: 180 cards
 
@@ -343,38 +343,23 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Restless Anchorage (FRC) 81
 - 1 Kher Keep (FRC) 75
 
-## Jace extra picks outside the 100 (fill-ins): 31 cards
+## Jace extra picks outside the 100 (fill-ins): 16 cards
 
 - 1 Archfiend of Despair (FRC) 46
 - 1 Archon of Cruelty (FRC) 47
-- 1 Blood Crypt (ECL) 262
-- 1 Bloodstained Mire (MH3) 216
 - 1 Comeuppance (MKC) 58
-- 1 Contaminated Landscape (FRC) 68
-- 1 Flooded Strand (MH3) 220
-- 1 Godless Shrine (EOE) 254
-- 1 Hallowed Fountain (ECL) 265
 - 1 Ichormoon Gauntlet (ONE) 56
 - 1 Jace Reawakened (OTJ) 271
 - 1 Jace, Cunning Castaway (XLN) 60
 - 1 Jace, Wielder of Mysteries (WAR) 54★
 - 1 Oath of Gideon (CMM) 830
 - 1 Overlord of the Mistmoors (FRC) 29
-- 1 Path of Ancestry (FRC) 77
-- 1 Perilous Landscape (FRC) 78
-- 1 Polluted Delta (MH3) 224
-- 1 Radiant Summit (FRC) 80
-- 1 Restless Spire (FRC) 82
 - 1 Rewrite Regrets (FRA) 62
 - 1 Rhystic Study (J22) 114
-- 1 Sacred Foundry (EOE) 256
-- 1 Scalding Tarn (MH2) 254
 - 1 Smothering Tithe (CMM) 57
-- 1 Steam Vents (ECL) 267
 - 1 Teferi's Talent (MOC) 74
 - 1 Tekuthal, Inquiry Dominus (EOC) 78
 - 1 Tomik, Orzhov Lawmage (FRA) 206
-- 1 Watery Grave (EOE) 261
 - 1 Way of the Necromancer (FRA) 239
 
 ## Set aside, not printed: Twobert tokens: 61 tokens, 36 kinds

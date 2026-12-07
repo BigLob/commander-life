@@ -613,14 +613,13 @@
 "names": [
 "Demonic Tutor"
 ],
-"n": 6,
+"n": 5,
 "g": [
 "Grave Danger",
 "Eternal Might",
 "Klingon Fury",
 "Multiverse Reforged",
-"Sheoldred",
-"FG (proxies)"
+"Sheoldred"
 ]
 },
 {
@@ -1655,10 +1654,9 @@
 "names": [
 "Seedborn Muse"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Token Triumph",
-"FG (proxies)"
+"Token Triumph"
 ]
 },
 {
@@ -1707,10 +1705,9 @@
 "names": [
 "Cryptolith Rite"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Token Triumph",
-"FG (proxies)"
+"Token Triumph"
 ]
 },
 {
@@ -2463,10 +2460,9 @@
 "names": [
 "Urza's Saga"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"We Are the Borg",
-"Sheoldred"
+"We Are the Borg"
 ]
 },
 {
@@ -3221,10 +3217,9 @@
 "names": [
 "Bitterblossom"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Multiverse Reforged",
-"FG (proxies)"
+"Multiverse Reforged"
 ]
 },
 {
@@ -3365,16 +3360,6 @@
 ]
 },
 {
-"k": "FDC 295",
-"names": [
-"Barren Moor"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
 "k": "J25 408",
 "names": [
 "Bloodgift Demon"
@@ -3385,40 +3370,9 @@
 ]
 },
 {
-"k": "OTC 279",
-"names": [
-"Command Beacon"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "FRC 22",
-"names": [
-"Command Tower"
-],
-"n": 2,
-"g": [
-"Sheoldred",
-"Jace planeswalkers, the 100 without basic lands"
-]
-},
-{
 "k": "MH2 81",
 "names": [
 "Dauthi Voidwalker"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "BRO 89",
-"names": [
-"Diabolic Intent"
 ],
 "n": 1,
 "g": [
@@ -3447,26 +3401,6 @@
 ]
 },
 {
-"k": "ALL 140",
-"names": [
-"Lake of the Dead"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "J22 817",
-"names": [
-"Mortuary Mire"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
 "k": "EOC 169",
 "names": [
 "Myriad Landscape"
@@ -3484,17 +3418,6 @@
 "n": 1,
 "g": [
 "Sheoldred"
-]
-},
-{
-"k": "MH3 303",
-"names": [
-"Phyrexian Tower"
-],
-"n": 2,
-"g": [
-"Sheoldred",
-"FG (proxies)"
 ]
 },
 {
@@ -3518,39 +3441,9 @@
 ]
 },
 {
-"k": "DMC 233",
-"names": [
-"Shizo, Death's Storehouse"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
 "k": "GVL 53",
 "names": [
 "Snuff Out"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "NEO 278",
-"names": [
-"Takenuma, Abandoned Mire"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "FDC 315",
-"names": [
-"Temple of the False God"
 ],
 "n": 1,
 "g": [
@@ -3568,29 +3461,9 @@
 ]
 },
 {
-"k": "MH3 234",
-"names": [
-"Urza's Cave"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
 "k": "FDC 317",
 "names": [
 "War Room"
-],
-"n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "FDC 319",
-"names": [
-"Witch's Cottage"
 ],
 "n": 1,
 "g": [
@@ -3822,10 +3695,9 @@
 "names": [
 "Deadly Rollick"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Sheoldred",
-"FG (proxies)"
+"Sheoldred"
 ]
 },
 {
@@ -4167,10 +4039,9 @@
 "names": [
 "Black Market Connections"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Sheoldred",
-"FG (proxies)"
+"Sheoldred"
 ]
 },
 {
@@ -4209,16 +4080,6 @@
 "Ob Nixilis, the Hate-Twisted"
 ],
 "n": 1,
-"g": [
-"Sheoldred"
-]
-},
-{
-"k": "FRA 286",
-"names": [
-"Swamp"
-],
-"n": 27,
 "g": [
 "Sheoldred"
 ]
@@ -4278,10 +4139,9 @@
 "names": [
 "Urborg, Tomb of Yawgmoth"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Sheoldred",
-"FG (proxies)"
+"Sheoldred"
 ]
 },
 {
@@ -4448,16 +4308,6 @@
 ]
 },
 {
-"k": "FDC 187",
-"names": [
-"Arachnogenesis"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
 "k": "CMM 368",
 "names": [
 "Ashnod's Altar"
@@ -4478,16 +4328,6 @@
 ]
 },
 {
-"k": "3ED 283",
-"names": [
-"Bayou"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
 "k": "FDC 190",
 "names": [
 "Beast Within"
@@ -4498,60 +4338,9 @@
 ]
 },
 {
-"k": "OTJ 266",
-"names": [
-"Blooming Marsh"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "NEO 266",
-"names": [
-"Boseiju, Who Endures"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
 "k": "BLB 207",
 "names": [
 "Camellia, the Seedmiser"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "MOC 293",
-"names": [
-"Champion of Lambholt"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "KHM 254",
-"names": [
-"Darkbore Pathway",
-"Slitherbore Pathway"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "ULG 101",
-"names": [
-"Deranged Hermit"
 ],
 "n": 1,
 "g": [
@@ -4579,36 +4368,6 @@
 ]
 },
 {
-"k": "BLB 253",
-"names": [
-"Fountainport"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "USG 321",
-"names": [
-"Gaea's Cradle"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "2X2 150",
-"names": [
-"Green Sun's Zenith"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
 "k": "CLB 237",
 "names": [
 "Jaheira, Friend of the Forest"
@@ -4622,16 +4381,6 @@
 "k": "LTR 95",
 "names": [
 "Mirkwood Bats"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "MH2 250",
-"names": [
-"Misty Rainforest"
 ],
 "n": 1,
 "g": [
@@ -4669,27 +4418,6 @@
 ]
 },
 {
-"k": "SOC 282",
-"names": [
-"Pest Infestation"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "MH3 224",
-"names": [
-"Polluted Delta"
-],
-"n": 2,
-"g": [
-"FG (proxies)",
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
 "k": "MH2 172",
 "names": [
 "Scurry Oak"
@@ -4703,36 +4431,6 @@
 "k": "DSC 197",
 "names": [
 "Scute Swarm"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "DMR 179",
-"names": [
-"Sylvan Library"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "SOC 125",
-"names": [
-"Tendershoot Dryad"
-],
-"n": 1,
-"g": [
-"FG (proxies)"
-]
-},
-{
-"k": "INR 122",
-"names": [
-"The Meathook Massacre"
 ],
 "n": 1,
 "g": [
@@ -5441,6 +5139,16 @@
 ]
 },
 {
+"k": "FRC 22",
+"names": [
+"Command Tower"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
 "k": "FRC 70",
 "names": [
 "Exotic Orchard"
@@ -5681,69 +5389,9 @@
 ]
 },
 {
-"k": "ECL 262",
-"names": [
-"Blood Crypt"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "MH3 216",
-"names": [
-"Bloodstained Mire"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
 "k": "MKC 58",
 "names": [
 "Comeuppance"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "FRC 68",
-"names": [
-"Contaminated Landscape"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "MH3 220",
-"names": [
-"Flooded Strand"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "EOE 254",
-"names": [
-"Godless Shrine"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "ECL 265",
-"names": [
-"Hallowed Fountain"
 ],
 "n": 1,
 "g": [
@@ -5811,79 +5459,9 @@
 ]
 },
 {
-"k": "FRC 77",
-"names": [
-"Path of Ancestry"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "FRC 78",
-"names": [
-"Perilous Landscape"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "FRC 80",
-"names": [
-"Radiant Summit"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "FRC 82",
-"names": [
-"Restless Spire"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
 "k": "FRA 62",
 "names": [
 "Rewrite Regrets"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "EOE 256",
-"names": [
-"Sacred Foundry"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "MH2 254",
-"names": [
-"Scalding Tarn"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "ECL 267",
-"names": [
-"Steam Vents"
 ],
 "n": 1,
 "g": [
@@ -5914,16 +5492,6 @@
 "k": "FRA 206",
 "names": [
 "Tomik, Orzhov Lawmage"
-],
-"n": 1,
-"g": [
-"Jace extra picks outside the 100 (fill-ins)"
-]
-},
-{
-"k": "EOE 261",
-"names": [
-"Watery Grave"
 ],
 "n": 1,
 "g": [

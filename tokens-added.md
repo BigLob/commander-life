@@ -254,14 +254,13 @@ Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 colorless Cadet (Creatur
 
 ## Sheoldred
 
-Tokens: Ob Nixilis Reignited emblem; 0/0 colorless Construct (Artifact Creature — Construct); 0/0 black Orc Army (Creature — Orc Army); colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling).
+Tokens: Ob Nixilis Reignited emblem; 0/0 black Orc Army (Creature — Orc Army); colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling).
 
 | Card | Makes |
 | --- | --- |
 | Black Market Connections | colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) |
 | Ob Nixilis Reignited | Ob Nixilis Reignited emblem |
 | Orcish Bowmasters | 0/0 black Orc Army (Creature — Orc Army) |
-| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 
 Care about tokens but make none: Sheoldred's Edict.
 
@@ -391,9 +390,9 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | Token | Printing | Decks |
 | --- | --- | --- |
 | colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Lorehold Spirit, Land bank: Red, Land bank: SA, Multiverse Reforged, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
-| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Land bank: Lorehold Spirit, Sheoldred, We Are the Borg |
 | colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, Land bank: SA, Star Trek rares and mythics |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
+| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 3: Land bank: Colorless utility, Land bank: Lorehold Spirit, We Are the Borg |
 | 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, Land bank: SA |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |

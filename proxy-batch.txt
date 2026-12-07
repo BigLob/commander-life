@@ -6,20 +6,14 @@
 5 Island (ICE) 368
 4 Accumulated Knowledge (NEM) 26
 3 Fabled Passage (FRC) 71
-2 Blood Crypt (ECL) 262
 2 Counterspell (FDC) 61
 2 Elspeth, Sun's Champion (FRC) 24
-2 Godless Shrine (EOE) 254
-2 Hallowed Fountain (ECL) 265
 2 Jace, Vryn's Prodigy (V17) 12
 2 Jace, Telepath Unbound (V17) 12
 2 Jace, the Mind Sculptor (2XM) 56
 2 Path to Exile (FRC) 30
-2 Sacred Foundry (EOE) 256
-2 Steam Vents (ECL) 267
 2 Supreme Verdict (CLU) 211
 2 Swords to Plowshares (FRC) 37
-2 Watery Grave (EOE) 261
 2 Magical Hack (2ED) 64
 2 Mystic Sanctuary (TSR) 408
 2 Brainstorm (ICE) 61
@@ -45,6 +39,7 @@
 1 Bitter Triumph (LCI) 91
 1 Blackcleave Cliffs (DSC) 263
 1 Blade Splicer (BLC) 136
+1 Blood Crypt (ECL) 262
 1 Bloodbraid Elf (J25) 743
 1 Bloodchief's Thirst (ZNR) 94
 1 Bloodtithe Harvester (INR) 233
@@ -96,11 +91,13 @@
 1 Glen Elendra Guardian (ECL) 51
 1 Glissa Sunslayer (ECC) 122
 1 Glorybringer (AKH) 134
+1 Godless Shrine (EOE) 254
 1 Gollum, Riddle Master (HOB) 70
 1 Grave Titan (FDC) 102
 1 Grim Lavamancer (DMR) 126
 1 Growth Spiral (DSC) 88
 1 Gruff Triplets (WOE) 172
+1 Hallowed Fountain (ECL) 265
 1 Harvester of Misery (BIG) 9
 1 Heartflame Duelist (WOE) 228
 1 Hexdrinker (MH1) 168
@@ -166,6 +163,7 @@
 1 Restoration Angel (INR) 38
 1 Rhys, the Evermore (ECL) 32
 1 Roaring Furnace // Steaming Sauna (DSK) 230
+1 Sacred Foundry (EOE) 256
 1 Scavenging Ooze (FDC) 227
 1 Scrapheap Scrounger (KLD) 231
 1 Scythecat Cub (J25) 24
@@ -185,6 +183,7 @@
 1 Spell Pierce (DFT) 64
 1 Sphinx of False Conclusions (FRA) 40
 1 Spirebluff Canal (OTJ) 270
+1 Steam Vents (ECL) 267
 1 Stern Scolding (HOC) 183
 1 Stingcaster Mage (FRA) 93
 1 Stirring Wildwood (UMA) 251
@@ -209,6 +208,7 @@
 1 Voice of Resurgence (2XM) 227
 1 Walking Ballista (J22) 806
 1 Wandering Fumarole (CLB) 928
+1 Watery Grave (EOE) 261
 1 Blink of an Eye (J25) 289
 1 Bushwhack (J25) 641
 1 Char (V13) 14
@@ -323,24 +323,15 @@
 1 Kher Keep (FRC) 75
 1 Archfiend of Despair (FRC) 46
 1 Archon of Cruelty (FRC) 47
-1 Bloodstained Mire (MH3) 216
 1 Comeuppance (MKC) 58
-1 Contaminated Landscape (FRC) 68
-1 Flooded Strand (MH3) 220
 1 Ichormoon Gauntlet (ONE) 56
 1 Jace Reawakened (OTJ) 271
 1 Jace, Cunning Castaway (XLN) 60
 1 Jace, Wielder of Mysteries (WAR) 54★
 1 Oath of Gideon (CMM) 830
 1 Overlord of the Mistmoors (FRC) 29
-1 Path of Ancestry (FRC) 77
-1 Perilous Landscape (FRC) 78
-1 Polluted Delta (MH3) 224
-1 Radiant Summit (FRC) 80
-1 Restless Spire (FRC) 82
 1 Rewrite Regrets (FRA) 62
 1 Rhystic Study (J22) 114
-1 Scalding Tarn (MH2) 254
 1 Smothering Tithe (CMM) 57
 1 Teferi's Talent (MOC) 74
 1 Tekuthal, Inquiry Dominus (EOC) 78

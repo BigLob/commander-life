@@ -20,19 +20,15 @@
 11x Overgrown Tomb (TRK) 289
 11x Stomping Ground (TRK) 299
 8x Reliquary Tower (SOC) 398
-7x Flooded Strand (MH3) 220
 6x Spectator Seating (CMM) 427
 6x Urborg, Tomb of Yawgmoth (TSR) 287
 6x Marsh Flats (MH2) 248
+6x Flooded Strand (MH3) 220
 5x Deserted Beach (FRA) 176
 5x Luxury Suite (CLB) 355
 5x Vault of Champions (CMM) 436
 5x Shattered Sanctum (SOS) 260
 5x Seat of the Synod (EOC) 176
-5x Urza's Saga (MH2) 259
-5x Godless Shrine (EOE) 254
-5x Polluted Delta (MH3) 224
-5x Bloodstained Mire (MH3) 216
 5x Arid Mesa (MH2) 244
 5x Demonic Tutor (CMM) 150
 4x Sunbillow Verge (DFT) 264
@@ -46,17 +42,15 @@
 4x Rejuvenating Springs (CMM) 424
 4x Dreamroot Cascade (SOS) 254
 4x Ancient Den (EOC) 148
-4x Phyrexian Tower (MH3) 303
 4x Great Furnace (EOC) 161
 4x Yavimaya, Cradle of Growth (M3C) 409
 4x Three Tree City (BLB) 260
+4x Urza's Saga (MH2) 259
 4x Inventors' Fair (KLD) 247
-4x Hallowed Fountain (ECL) 265
+4x Godless Shrine (EOE) 254
 4x Bojuka Bog (FDC) 296
-4x Watery Grave (EOE) 261
-4x Blood Crypt (ECL) 262
-4x Scalding Tarn (MH2) 254
-4x Sacred Foundry (EOE) 256
+4x Polluted Delta (MH3) 224
+4x Bloodstained Mire (MH3) 216
 3x Sea of Clouds (CLB) 360
 3x Floodfarm Verge (DSK) 259
 3x Tainted Isle (DSC) 303
@@ -71,11 +65,10 @@
 3x Deathcap Glade (SOS) 253
 3x Hall of Heliod's Generosity (DSC) 283
 3x Serra's Sanctum (USG) 325
+3x Phyrexian Tower (MH3) 303
 3x Cabal Coffers (MH2) 301
 3x Malakir Rebirth (ZNR) 111
-3x Takenuma, Abandoned Mire (NEO) 278
 3x Vault of Whispers (J25) 780
-3x Shizo, Death's Storehouse (DMC) 233
 3x Pinnacle Monk (MH3) 246
 3x Sokenzan, Crucible of Defiance (NEO) 276
 3x Mines of Moria (LTR) 257
@@ -86,14 +79,17 @@
 3x Nykthos, Shrine to Nyx (THS) 223
 3x Ancient Tomb (ZNE) 21
 3x War Room (FDC) 317
-3x Command Beacon (OTC) 279
 3x Karn's Bastion (EOC) 163
 3x Geier Reach Sanitarium (FDC) 303
 3x Treasure Vault (DRC) 180
 3x Fountainport (BLB) 253
-3x Steam Vents (ECL) 267
+3x Hallowed Fountain (ECL) 265
+3x Watery Grave (EOE) 261
+3x Blood Crypt (ECL) 262
+3x Scalding Tarn (MH2) 254
 3x Field of the Dead (M20) 247
 3x Raffine's Tower (SNC) 254
+3x Sacred Foundry (EOE) 256
 3x Rhystic Study (J22) 114
 3x Primary Unimatrix Adjunct (TRK) 30
 2x Wastewood Verge (DFT) 268
@@ -125,6 +121,8 @@
 2x Minamo, School at Water's Edge (CHK) 279
 2x Archway of Innovation (MH3) 214
 2x Fell the Profane (MH3) 244
+2x Takenuma, Abandoned Mire (NEO) 278
+2x Shizo, Death's Storehouse (DMC) 233
 2x Arena of Glory (MH3) 215
 2x Valakut Awakening (ZNR) 174
 2x Sundering Eruption (MH3) 248
@@ -140,12 +138,14 @@
 2x Mana Confluence (JOU) 163
 2x Gemstone Caverns (TSR) 280
 2x Lazotep Quarry (M3C) 131
+2x Command Beacon (OTC) 279
 2x Darksteel Citadel (FDC) 300
 2x Detection Tower (M19) 249
 2x Shadowy Backstreet (MKM) 268
 2x Stomping Ground (EOE) 258
 2x Windswept Heath (MH3) 235
 2x Misty Rainforest (MH2) 250
+2x Steam Vents (ECL) 267
 2x Elegant Parlor (MKM) 260
 2x Sea of Clouds (TRC) 555
 2x The Unicomplex (TRK) 304
@@ -434,18 +434,13 @@
 1x Gisela, Blade of Goldnight (MKC) 211
 1x Polymorph (M10) 67
 1x Aetherflux Reservoir (KLD) 192
-1x Barren Moor (FDC) 295
 1x Dauthi Voidwalker (MH2) 81
-1x Diabolic Intent (BRO) 89
 1x Insatiable Avarice (OTJ) 91
-1x Lake of the Dead (ALL) 140
 1x Ob Nixilis Reignited (DSC) 152
 1x Scheming Silvertongue (SOS) 99
 1x Sheoldred, Whispering One (JMP) 278
 1x Snuff Out (GVL) 53
 1x Torment of Hailfire (HOU) 77
-1x Urza's Cave (MH3) 234
-1x Witch's Cottage (FDC) 319
 1x Sheoldred, the Apocalypse (DMU) 107
 1x Seizan, Perverter of Truth (J22) 463
 1x Vito, Thorn of the Dusk Rose (J25) 71
