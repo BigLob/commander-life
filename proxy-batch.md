@@ -8,7 +8,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 
 - 1 Ajani Vengeant (DDH) 1
 - 1 Baleful Strix (OTC) 215
-- 1 Birds of Paradise (FDC) 191
+- 1 Birds of Paradise (SLD) 1148
 - 1 Bitter Triumph (LCI) 91
 - 1 Blackcleave Cliffs (DSC) 263
 - 1 Blade Splicer (BLC) 136
@@ -21,7 +21,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Botanical Sanctum (OTJ) 267
 - 1 Brazen Borrower (SOC) 190
 - 1 Breeding Pool (EOE) 251
-- 1 Bristly Bill, Spine Sower (OTJ) 157
+- 1 Bristly Bill, Spine Sower (SDS) 15
 - 1 Burst Lightning (FDN) 192
 - 1 Caustic Bronco (OTJ) 82
 - 1 Celestial Colonnade (ZNE) 23
@@ -44,7 +44,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Earthshaker Khenra (HOU) 90
 - 1 Electrolyze (IMA) 198
 - 1 Elite Spellbinder (STX) 17
-- 1 Elspeth, Sun's Champion (FRC) 24
+- 1 Elspeth, Sun's Champion (BLC) 97
 - 1 Elvish Mystic (FDC) 202
 - 1 Environmental Scientist (SOS) 147
 - 1 Erode (SOS) 15
@@ -82,7 +82,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Inti, Seneschal of the Sun (LCI) 156
 - 1 Izzet Charm (RVR) 190
 - 1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
-- 1 Jace, the Mind Sculptor (2XM) 56
+- 1 Jace, the Mind Sculptor (SLD) 8001
 - 1 Kari Zev, Skyship Raider (LCC) 227
 - 1 Kellan, Planar Trailblazer (FDN) 91
 - 1 Kiora, the Crashing Wave (DDO) 34
@@ -145,7 +145,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Seachrome Coast (BLC) 328
 - 1 Sear (ECL) 154
 - 1 Seasoned Pyromancer (2X2) 123
-- 1 Selfless Spirit (SOC) 167
+- 1 Selfless Spirit (PRCQ) 2
 - 1 Sentinel of the Nameless City (LCI) 211
 - 1 Shambling Vent (CLB) 914
 - 1 Sheoldred's Edict (ONE) 108
@@ -165,7 +165,7 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Stomping Ground (EOE) 258
 - 1 Student of Warfare (ROE) 47
 - 1 Supreme Verdict (CLU) 211
-- 1 Swords to Plowshares (FRC) 37
+- 1 Swords to Plowshares (SLD) 2663
 - 1 Tarmogoyf (FRA) 116
 - 1 Teferi, Hero of Dominaria (DOM) 207
 - 1 Temple Garden (ECL) 268
@@ -252,19 +252,19 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 ## Jace planeswalkers, the 100 without basic lands: 91 cards
 
 - 1 Jace, Multiverse Architect (FRC) 1
-- 1 Jace, Reality Sculptor (FRA) 216
-- 1 Jace, the Mind Sculptor (2XM) 56
-- 1 Jace Beleren (CMM) 850
+- 1 Jace, Reality Sculptor (FRA) 300
+- 1 Jace, the Mind Sculptor (SLD) 8001
+- 1 Jace Beleren (PSPL) 13
 - 1 Jace, Memory Adept (M14) 60
 - 1 Jace's Archivist (C15) 95
-- 1 The Theorist, Jace Beleren (FRA) 43
+- 1 The Theorist, Jace Beleren (FRA) 363
 - 1 Jace, Architect of Thought (CMM) 851
-- 1 Jace, Unraveler of Secrets (INR) 70
-- 1 Jace, Mirror Mage (CMM) 852
+- 1 Jace, Unraveler of Secrets (SLD) 1590
+- 1 Jace, Mirror Mage (ZNR) 281
 - 1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
-- 1 Jace's Machinations (FRA) 32
+- 1 Jace's Machinations (FRA) 337
 - 1 Protege's Awakening (FRA) 37
-- 1 Vraska's Final Mercy (FRA) 71
+- 1 Vraska's Final Mercy (FRA) 343
 - 1 Way of the Mind Sculptor (FRA) 224
 - 1 Way of the Cryomancer (FRA) 223
 - 1 Way of the Mentor (FRA) 208
@@ -279,47 +279,47 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Countersculpt (FRA) 25
 - 1 Deepglow Skate (EOC) 70
 - 1 Lae'zel, Vlaakith's Champion (CLB) 29
-- 1 Spark Double (RVR) 62
+- 1 Spark Double (RVR) 421
 - 1 Flux Channeler (CMM) 847
 - 1 Inexorable Tide (MM2) 49
 - 1 Ripples of Potential (EOC) 77
 - 1 Tezzeret's Gambit (EOC) 47
 - 1 Oath of Teferi (CMM) 934
 - 1 The Chain Veil (CMM) 943
-- 1 Nicol Bolas, Dragon-God (RVR) 205
-- 1 Ajani Unrelenting (FRA) 242
-- 1 Vraska, Betrayal's Sting (ECC) 88
-- 1 Elspeth, Sun's Champion (FRC) 24
+- 1 Nicol Bolas, Dragon-God (MED) WS6
+- 1 Ajani Unrelenting (FRA) 308
+- 1 Vraska, Betrayal's Sting (ONE) 442
+- 1 Elspeth, Sun's Champion (BLC) 97
 - 1 Commodore Guff (CMM) 706
-- 1 Loyal Tutor (FRA) 14
+- 1 Loyal Tutor (FRA) 414
 - 1 Call the Gatewatch (OGW) 16
-- 1 Teferi's Protection (2X2) 32
+- 1 Teferi's Protection (STA) 11
 - 1 Onakke Oathkeeper (CMM) 722
-- 1 Propaganda (FDC) 72
+- 1 Propaganda (SLD) 381
 - 1 Counterspell (FDC) 61
-- 1 Swords to Plowshares (FRC) 37
+- 1 Swords to Plowshares (SLD) 2663
 - 1 Path to Exile (FRC) 30
 - 1 Despark (FRC) 50
 - 1 Overwrite the Multiverse (FRA) 59
 - 1 Sunfall (FRC) 36
 - 1 Supreme Verdict (CLU) 211
 - 1 Martial Coup (FRC) 28
-- 1 Brainstorm (FRC) 39
+- 1 Brainstorm (CMD) 40
 - 1 Fact or Fiction (FRC) 41
 - 1 Whirlwind of Thought (FRC) 51
 - 1 Jace's Triumph (WAR) 55
-- 1 Sol Ring (FRC) 21
-- 1 Arcane Signet (FRC) 20
-- 1 Fellwar Stone (FRC) 57
+- 1 Sol Ring (SLD) 2330
+- 1 Arcane Signet (SOC) 127
+- 1 Fellwar Stone (SLD) 708
 - 1 Talisman of Dominance (FRC) 62
 - 1 Talisman of Progress (FRC) 64
 - 1 Talisman of Creativity (FRC) 61
 - 1 Talisman of Indulgence (FRC) 63
-- 1 Chromatic Lantern (FRC) 54
-- 1 Azorius Signet (FRC) 53
+- 1 Chromatic Lantern (MPS) 8
+- 1 Azorius Signet (SLD) 286
 - 1 Theorist's Sanctum (FRA) 191
 - 1 Karn's Bastion (EOC) 163
-- 1 Command Tower (FRC) 22
+- 1 Command Tower (ECC) 59
 - 1 Exotic Orchard (FRC) 70
 - 1 Reflecting Pool (FRC) 23
 - 1 Fabled Passage (FRC) 71
@@ -331,8 +331,8 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Clifftop Retreat (FRC) 67
 - 1 Underground River (FRC) 87
 - 1 Shivan Reef (FRC) 83
-- 1 Caves of Koilos (FRC) 66
-- 1 Battlefield Forge (FRC) 65
+- 1 Caves of Koilos (DMU) 378
+- 1 Battlefield Forge (BRO) 297
 - 1 Sulfurous Springs (FRC) 85
 - 1 Mystic Gate (FRC) 76
 - 1 Sunken Ruins (FRC) 86
@@ -348,17 +348,17 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Archfiend of Despair (FRC) 46
 - 1 Archon of Cruelty (FRC) 47
 - 1 Comeuppance (MKC) 58
-- 1 Ichormoon Gauntlet (ONE) 56
-- 1 Jace Reawakened (OTJ) 271
-- 1 Jace, Cunning Castaway (XLN) 60
-- 1 Jace, Wielder of Mysteries (WAR) 54★
+- 1 Ichormoon Gauntlet (ONE) 348
+- 1 Jace Reawakened (SCH) 53
+- 1 Jace, Cunning Castaway (PS18) 60
+- 1 Jace, Wielder of Mysteries (SLD) 506
 - 1 Oath of Gideon (CMM) 830
-- 1 Overlord of the Mistmoors (FRC) 29
+- 1 Overlord of the Mistmoors (DSK) 397
 - 1 Rewrite Regrets (FRA) 62
-- 1 Rhystic Study (J22) 114
-- 1 Smothering Tithe (CMM) 57
+- 1 Rhystic Study (WOT) 25
+- 1 Smothering Tithe (SLD) 7009
 - 1 Teferi's Talent (MOC) 74
-- 1 Tekuthal, Inquiry Dominus (EOC) 78
+- 1 Tekuthal, Inquiry Dominus (ONE) 431
 - 1 Tomik, Orzhov Lawmage (FRA) 206
 - 1 Way of the Necromancer (FRA) 239
 

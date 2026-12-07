@@ -315,7 +315,6 @@ Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creatu
 | Captain Jonathan Archer | 1/1 green Porthos (Legendary Creature — Dog) |
 | D-7 Battle Cruiser | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
 | Dominion Infiltration | Copy |
-| Excalbian Gamemaster | 1/1 red Officer (Creature — Officer) |
 | Georgiou, Terran Emperor | 1/1 red Officer (Creature — Officer) |
 | Grand Nagus Zek | colorless Treasure (Artifact — Treasure) |
 | Gwyndala, the Progeny | colorless Neuroflux Heirloom (Artifact — Equipment, equip) |
@@ -329,7 +328,6 @@ Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creatu
 | Rok-Tahk, Budding Scientist | 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible) |
 | Sela, Tal Shiar Paradox | 2/2 black Romulan (Creature — Romulan) |
 | Stable Wormhole | colorless New Planet (Land — Planet) |
-| Tasha Yar, Out of Time | Copy |
 | The City on the Edge of Forever | 0/1 white Human (Creature — Human) |
 | The Destruction of Praxis | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
 | The Inner Light | colorless Treasure (Artifact — Treasure) |

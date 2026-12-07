@@ -1,12 +1,12 @@
 14 Hallowed Fountain (TRK) 286
 13 Godless Shrine (TRK) 285
 13 Sacred Foundry (TRK) 295
-12 Blood Crypt (TRK) 278
+12 Blood Crypt (TRK) 489
 12 Breeding Pool (TRK) 279
 12 Steam Vents (TRK) 298
 12 Temple Garden (TRK) 301
 12 Watery Grave (TRK) 306
-12 Sol Ring (FRC) 21
+12 Sol Ring (SLD) 2330
 12 Tundra (3ED) 289
 12 Underground Sea (3ED) 290
 12 Badlands (3ED) 282
@@ -23,7 +23,7 @@
 6 Spectator Seating (CMM) 427
 6 Urborg, Tomb of Yawgmoth (TSR) 287
 6 Marsh Flats (MH2) 248
-6 Flooded Strand (MH3) 220
+6 Flooded Strand (ZNE) 1
 5 Deserted Beach (FRA) 176
 5 Luxury Suite (CLB) 355
 5 Vault of Champions (CMM) 436
@@ -31,7 +31,7 @@
 5 Seat of the Synod (EOC) 176
 5 Exotic Orchard (FRC) 70
 5 Arid Mesa (MH2) 244
-5 Demonic Tutor (CMM) 150
+5 Demonic Tutor (DVD) 49
 4 Sunbillow Verge (DFT) 264
 4 Glacial Fortress (FRC) 73
 4 Drowned Catacomb (FRC) 69
@@ -48,14 +48,15 @@
 4 Great Furnace (EOC) 161
 4 Yavimaya, Cradle of Growth (M3C) 409
 4 Three Tree City (BLB) 260
-4 Urza's Saga (MH2) 259
-4 Inventors' Fair (KLD) 247
+4 Urza's Saga (SLC) 48
+4 Inventors' Fair (EOS) 156
 4 Godless Shrine (EOE) 254
 4 Evolving Wilds (ECL) 264
 4 Bojuka Bog (FDC) 296
 4 Polluted Delta (MH3) 224
 4 Bloodstained Mire (MH3) 216
-3 Primary Unimatrix Adjunct (TRK) 30
+3 The Theorist, Jace Beleren (FRA) 363
+3 Primary Unimatrix Adjunct (TRK) 502
 3 Sea of Clouds (CLB) 360
 3 Skycloud Expanse (EOC) 181
 3 Floodfarm Verge (DSK) 259
@@ -83,7 +84,7 @@
 3 Clifftop Retreat (FRC) 67
 3 Hall of Heliod's Generosity (DSC) 283
 3 Serra's Sanctum (USG) 325
-3 Phyrexian Tower (MH3) 303
+3 Phyrexian Tower (MH3) 355
 3 Cabal Coffers (MH2) 301
 3 Malakir Rebirth (ZNR) 111
 3 Malakir Mire (ZNR) 111
@@ -97,16 +98,16 @@
 3 Boseiju, Who Endures (NEO) 266
 3 The Shire (LTR) 260
 3 Oakhollow Village (BLB) 258
-3 Command Tower (FRC) 22
+3 Command Tower (ECC) 59
 3 City of Brass (2X2) 321
 3 Reflecting Pool (FRC) 23
 3 Nykthos, Shrine to Nyx (THS) 223
 3 Rogue's Passage (FDC) 310
-3 Ancient Tomb (ZNE) 21
+3 Ancient Tomb (EOS) 136
 3 War Room (FDC) 317
 3 Buried Ruin (FDC) 298
 3 Karn's Bastion (EOC) 163
-3 Geier Reach Sanitarium (FDC) 303
+3 Geier Reach Sanitarium (SLD) 1408
 3 Treasure Vault (DRC) 180
 3 Fountainport (BLB) 253
 3 HELIOS One (PIP) 677
@@ -115,27 +116,28 @@
 3 Blood Crypt (ECL) 262
 3 Sulfurous Springs (FRC) 85
 3 Scalding Tarn (MH2) 254
-3 Field of the Dead (M20) 247
+3 Field of the Dead (SLD) 1356
 3 Raffine's Tower (SNC) 254
 3 Sacred Foundry (EOE) 256
-3 Caves of Koilos (FRC) 66
-3 Rhystic Study (J22) 114
+3 Caves of Koilos (DMU) 378
+3 Rhystic Study (WOT) 25
+2 Deanna Troi, Psychic Counsel (TRK) 499
 2 Wastewood Verge (DFT) 268
 2 Dr. Joseph M'Benga (TRK) 196
-2 Captain Jean-Luc Picard (TRK) 7
+2 Captain Jean-Luc Picard (TRK) 497
 2 U.S.S. Enterprise-A, Free Spirit (TRK) 43
-2 Deep Space Scan (TRK) 53
-2 Lieutenant Commander Data (TRK) 69
-2 Lt. Cmdr. Geordi La Forge (TRK) 70
-2 Mr. Spock, Science Officer (TRK) 74
-2 Death Is Irrelevant (TRK) 102
-2 General Chang, Cold Warrior (TRK) 109
-2 Overflow Submatrix (TRK) 122
+2 Deep Space Scan (TRK) 504
+2 Lieutenant Commander Data (TRK) 505
+2 Lt. Cmdr. Geordi La Forge (TRK) 506
+2 Mr. Spock, Science Officer (TRK) 535
+2 Death Is Irrelevant (TRK) 362
+2 General Chang, Cold Warrior (TRK) 539
+2 Overflow Submatrix (TRK) 511
 2 D-7 Battle Cruiser (TRK) 145
 2 Worf, Intelligence Contractor (TRK) 180
 2 Branching Timeline (TRK) 185
-2 Captain Kathryn Janeway (TRK) 187
-2 Genesis Device (TRK) 200
+2 Captain Kathryn Janeway (TRK) 520
+2 Genesis Device (TRK) 546
 2 Borg Cube (TRK) 227
 2 Gowron, Eager for Battle (TRK) 237
 2 Crystalline Entity (TRK) 261
@@ -143,6 +145,7 @@
 2 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 2 Quark's Bar (TRK) 292
 2 The Unicomplex (TRK) 304
+2 Starship Enterprise (TRC) 211
 2 Port Town (M3C) 364
 2 Choked Estuary (MKC) 254
 2 Gloomlake Verge (DSK) 260
@@ -192,8 +195,8 @@
 2 Archway of Innovation (MH3) 214
 2 Fell the Profane (MH3) 244
 2 Fell Mire (MH3) 244
-2 Takenuma, Abandoned Mire (NEO) 278
-2 Shizo, Death's Storehouse (DMC) 233
+2 Takenuma, Abandoned Mire (NEO) 416
+2 Shizo, Death's Storehouse (SDS) 30
 2 Witch's Cottage (FDC) 319
 2 Arena of Glory (MH3) 215
 2 Valakut Awakening (ZNR) 174
@@ -246,46 +249,44 @@
 2 Uthros, Titanic Godcore (EOE) 260
 2 Savai Triome (IKO) 253
 2 Theorist's Sanctum (FRA) 191
-2 Enlightened Tutor (DMR) 6
+2 Enlightened Tutor (DMR) 412
 2 Kaya's Ghostform (WAR) 94
-2 Selfless Spirit (SOC) 167
+2 Selfless Spirit (PRCQ) 2
 2 Bladestitched Skaab (INR) 231
-2 Buried Alive (MH3) 273
+2 Buried Alive (SLD) 1673
 2 Death Baron (FDC) 95
 2 Diregraf Colossus (FDC) 96
 2 Endless Ranks of the Dead (FDC) 97
 2 Headless Rider (FDC) 106
 2 Hordewing Skaab (MIC) 15
-2 Lord of the Undead (FDC) 112
-2 Necroduality (INR) 79
-2 Rooftop Storm (INR) 83
+2 Lord of the Undead (SPG) 98
+2 Necroduality (DBL) 337
+2 Rooftop Storm (INR) 306
 2 Undead Warchief (FDC) 131
 2 Vile Entomber (FDN) 616
-2 Wilhelt, the Rotcleaver (MIC) 2
+2 Wilhelt, the Rotcleaver (SLD) 2593
 2 Zul Ashur, Lich Lord (FDC) 135
-2 Jeska's Will (MKC) 156
-2 Craterhoof Behemoth (CMM) 280
-2 Etherium Sculptor (FDC) 62
-2 Thought Monitor (FDC) 80
+2 Jeska's Will (SOA) 44
+2 Craterhoof Behemoth (SLD) 376
+2 Etherium Sculptor (SLD) 443
+2 Thought Monitor (MH2) 341
 2 Counterspell (FDC) 61
 2 Uthros Research Craft (EOC) 7
-2 Aurelia, the Warleader (FDN) 651
-2 Jace's Machinations (FRA) 32
-2 Loyal Tutor (FRA) 14
+2 Aurelia, the Warleader (GK1) 77
+2 Jace's Machinations (FRA) 337
+2 Loyal Tutor (FRA) 414
 2 Oath of Teferi (CMM) 934
-2 Smothering Tithe (CMM) 57
-2 Spark Double (RVR) 62
-2 The Theorist, Jace Beleren (FRA) 43
-2 Jace, the Mind Sculptor (2XM) 56
-2 Arcane Signet (FRC) 20
+2 Smothering Tithe (SLD) 7009
+2 Spark Double (RVR) 421
+2 Jace, the Mind Sculptor (SLD) 8001
+2 Arcane Signet (SOC) 127
 1 Captain Kirk, Boldly Going (TRC) 206
 1 Emrakul, the Exigent Doom (FRA) 423
 1 Seasoned Cryomancer (FRA) 324
 1 Loyal Tutor (FRA) 404
 1 The Unicomplex (TRK) 337
-1 Deanna Troi, Psychic Counsel (TRK) 499
 1 Bruvac the Grandiloquent (SDS) 8
-1 Bleachbone Verge (DFT) 501
+1 Bleachbone Verge (DFT) 371
 1 Temple Garden (TRK) 396
 1 Hallowed Fountain (TRK) 392
 1 Darklight Phoenix (FRA) 444
@@ -293,7 +294,6 @@
 1 Vault of Champions (TRC) 416
 1 Exploration (TRC) 301
 1 Avacyn, Angel of Horror (FRC) 92
-1 The Theorist, Jace Beleren (FRA) 405
 1 Seasoned Cryomancer (FRA) 441
 1 Bone Miser (SPG) 87
 1 Hexhaven Invigorator (FRA) 330
@@ -305,26 +305,23 @@
 1 Overwrite the Multiverse (FRA) 445
 1 Samut, Hazoret's Champion (FRA) 311
 1 Antagonist Incorporator (TRK) 3
-1 Captain Benjamin Sisko (TRK) 6
-1 Deanna Troi, Psychic Counsel (TRK) 11
-1 Dr. Beverly Crusher (TRK) 13
-1 Excalbian Gamemaster (TRK) 16
-1 Federation Resupply (TRK) 18
+1 Captain Benjamin Sisko (TRK) 344
+1 Dr. Beverly Crusher (TRK) 500
+1 Federation Resupply (TRK) 528
 1 Miles O'Brien, Transporter Ops (TRK) 24
 1 The Needs of the Many (TRK) 25
 1 Peace in Our Time (TRK) 27
-1 Sulu, Space Swashbuckler (TRK) 37
+1 Sulu, Space Swashbuckler (TRK) 531
 1 Troubling Tribbles (TRK) 41
 1 The Caretaker (TRK) 47
 1 Gwyndala, the Progeny (TRK) 61
 1 H.M.S. Bounty, Unlikely Timeship (TRK) 63
 1 Kobayashi Maru Scenario (TRK) 68
-1 Nyota Uhura, Communications (TRK) 75
+1 Nyota Uhura, Communications (TRK) 536
 1 Romulan Bird-of-Prey (TRK) 77
-1 Scotty, Miracle Worker (TRK) 79
-1 Seven of Nine, Unassimilated (TRK) 80
+1 Scotty, Miracle Worker (TRK) 537
+1 Seven of Nine, Unassimilated (TRK) 507
 1 Subcommander T'Pol (TRK) 82
-1 Wesley Crusher, Starfleet Cadet (TRK) 89
 1 Armus, Skin of Evil (TRK) 91
 1 Collation Trimatrix (TRK) 98
 1 The Destruction of Praxis (TRK) 103
@@ -333,25 +330,24 @@
 1 Grand Nagus Zek (TRK) 112
 1 Gul Dukat, Colonial Prefect (TRK) 113
 1 Kai Winn, Faithless Leader (TRK) 118
-1 Khan, Vengeful Heart (TRK) 119
+1 Khan, Vengeful Heart (TRK) 540
 1 Salt Vampire (TRK) 127
-1 Sela, Tal Shiar Paradox (TRK) 128
+1 Sela, Tal Shiar Paradox (TRK) 513
 1 U.S.S. Reliant, From Hell's Heart (TRK) 135
 1 Brazen Bluff (TRK) 140
-1 Captain James T. Kirk (TRK) 142
-1 Dominion Infiltration (TRK) 147
-1 Encounter the Unknown (TRK) 148
+1 Captain James T. Kirk (TRK) 542
+1 Dominion Infiltration (TRK) 514
+1 Encounter the Unknown (TRK) 515
 1 Infinite Diversity (TRK) 153
 1 Lwaxana Troi, Charming Guest (TRK) 157
 1 Pah-Wraith (TRK) 160
-1 Q, Stacking the Deck (TRK) 165
-1 Quark, Humble Proprietor (TRK) 166
-1 Tasha Yar, Out of Time (TRK) 176
-1 Will Riker, First in the Field (TRK) 179
+1 Q, Stacking the Deck (TRK) 517
+1 Quark, Humble Proprietor (TRK) 347
+1 Will Riker, First in the Field (TRK) 519
 1 The Wrath of Khan (TRK) 181
 1 Captain Jonathan Archer (TRK) 186
 1 Captain Pike, Fullness of Time (TRK) 188
-1 Dr. Leonard "Bones" McCoy (TRK) 197
+1 Dr. Leonard "Bones" McCoy (TRK) 545
 1 Holo-Engineer (TRK) 201
 1 Jadzia Dax, Living Legacy (TRK) 204
 1 MACO Strike Team (TRK) 206
@@ -360,22 +356,21 @@
 1 U.S.S. Discovery, at Black Alert (TRK) 221
 1 All Good Things... (TRK) 226
 1 The City on the Edge of Forever (TRK) 228
-1 Dathon, His Heart Open (TRK) 233
+1 Dathon, His Heart Open (TRK) 522
 1 Hit It! (TRK) 240
 1 The Inner Light (TRK) 241
 1 Kira Nerys, Firebrand (TRK) 242
 1 Live Long and Prosper (TRK) 244
 1 Mirror Universe Intrusion (TRK) 248
-1 Nog, Ambitious Cadet (TRK) 249
+1 Nog, Ambitious Cadet (TRK) 351
 1 Sarek, Federation Ambassador (TRK) 251
 1 Year of Hell (TRK) 257
-1 Engineered Explosives (TRK) 264
-1 The Holodeck (TRK) 265
+1 The Holodeck (TRK) 346
 1 Replicator (TRK) 267
-1 Federation Outpost (TRK) 282
+1 Federation Outpost (TRK) 332
 1 Ni'Var Science Academy (TRK) 287
-1 Q Continuum (TRK) 290
-1 Starfleet Academy (TRK) 297
+1 Q Continuum (TRK) 334
+1 Starfleet Academy (TRK) 336
 1 Master Transmuter (FDC) 67
 1 Silver Myr (FDC) 284
 1 Adagia, Windswept Bastion (EOE) 250
@@ -430,7 +425,7 @@
 1 Overgrown Tomb (ECL) 266
 1 Restless Cottage (WOE) 258
 1 Verdant Catacombs (MH2) 260
-1 All That Glitters (CMM) 9
+1 All That Glitters (PIP) 683
 1 Boon of the Spirit Realm (CMM) 720
 1 Brilliant Wings (FIC) 454
 1 Danitha Capashen, Paragon (J25) 59
@@ -438,22 +433,22 @@
 1 Eye of Nidhogg (FIC) 44
 1 Glasswing Grace (MH3) 254
 1 Age-Graced Chapel (MH3) 254
-1 Greater Auramancy (SHM) 7
+1 Greater Auramancy (P22) 1
 1 Grim Guardian (JOU) 73
 1 Hero of Iroas (UMA) 20
-1 Light-Paws, Emperor's Voice (NEO) 25
-1 Mantle of the Ancients (WOC) 70
-1 Mesa Enchantress (DSC) 68
+1 Light-Paws, Emperor's Voice (SLD) 1877
+1 Mantle of the Ancients (AFC) 8
+1 Mesa Enchantress (SLD) 282
 1 Ondu Spiritdancer (DSC) 101
-1 Open the Armory (CMR) 34
+1 Open the Armory (SLD) 2089
 1 Replenish (UDS) 15
 1 Reprobation (MH1) 23
 1 Retether (WOC) 72
 1 Secret Arcade // Dusty Parlor (DSC) 10
-1 Sigarda's Aid (CMR) 384
+1 Sigarda's Aid (SLD) 731
 1 Sigil of the Empty Throne (DSC) 103
 1 Spellbook Vendor (WOE) 31
-1 Sphere of Safety (DSC) 104
+1 Sphere of Safety (SLD) 280
 1 Spirit Link (DMR) 29
 1 Spirit Loop (TSP) 42
 1 Starnheim Courser (J25) 261
@@ -464,118 +459,118 @@
 1 Archetype of Imagination (DSC) 111
 1 Austere Command (SPG) 160
 1 Azor, the Lawbringer (RIX) 154
-1 Consecrated Sphinx (2X2) 43
-1 Court of Grace (FDC) 21
+1 Consecrated Sphinx (2X2) 345
+1 Court of Grace (SLD) 2685
 1 Donal, Herald of Wings (VOC) 3
-1 Dovin's Veto (WAR) 193
+1 Dovin's Veto (P30A) 27
 1 Dream Trawler (THB) 214
 1 Errant and Giada (MOM) 224
 1 Loyal Drake (CMM) 104
-1 Mystical Tutor (DMR) 60
-1 Ornithopter of Paradise (FDC) 277
+1 Mystical Tutor (PLST) SS1-6
+1 Ornithopter of Paradise (J25) 153
 1 Pride of the Clouds (DIS) 125
-1 Serra the Benevolent (MH1) 26
+1 Serra the Benevolent (SLD) 1252
 1 Watcher of the Spheres (M21) 227
-1 Windborn Muse (MKC) 92
+1 Windborn Muse (SLD) 2687
 1 Reconnaissance Mission (WOC) 105
-1 Unbreakable Formation (RVR) 32
+1 Unbreakable Formation (SLD) 2827
 1 Wizard Class (BLC) 112
 1 Cleaver Skaab (MIC) 11
 1 Empty the Laboratory (MIC) 14
-1 Fierce Guardianship (CMM) 94
-1 Geralf, Visionary Stitcher (VOW) 61
+1 Fierce Guardianship (SLD) 1823
+1 Geralf, Visionary Stitcher (VOW) 319
 1 Graf Harvest (J22) 421
-1 Gravecrawler (FDC) 104
+1 Gravecrawler (SLD) 231
 1 Liliana, Death's Majesty (DRC) 94
 1 Plague Belcher (DRC) 97
 1 Prized Amalgam (2X2) 264
-1 Secrets of the Dead (C19) 95
+1 Secrets of the Dead (SLD) 7099
 1 Sidisi, Undead Vizier (DTK) 120
 1 The Scarab God (DRC) 120
 1 Tomb Tyrant (MIC) 23
 1 Zombie Master (DRC) 46
-1 Cryptbreaker (FDC) 94
-1 Ghoulcaller Gisa (CMM) 161
-1 Grimgrin, Corpse-Born (INR) 239
+1 Cryptbreaker (DRC) 41
+1 Ghoulcaller Gisa (FDC) 6
+1 Grimgrin, Corpse-Born (MUL) 106
 1 Stitcher's Supplier (DSC) 157
 1 Agitator Ant (MKC) 145
-1 Alexios, Deimos of Kosmos (ACR) 33
-1 Blood Artist (SOC) 209
+1 Alexios, Deimos of Kosmos (ACR) 134
+1 Blood Artist (SLD) 42
 1 Bothersome Quasit (CLB) 674
-1 Conjurer's Closet (DRC) 126
-1 Diabolic Tutor (CMA) 54
+1 Conjurer's Closet (PW21) 6
+1 Diabolic Tutor (SLD) 721
 1 Disrupt Decorum (MKC) 151
 1 Frenzied Saddlebrute (CMR) 180
-1 Gamble (DMR) 121
+1 Gamble (DMR) 433
 1 Lagomos, Hand of Hatred (DMU) 205
 1 Morbid Opportunist (SOC) 219
 1 Parasitic Impetus (SOC) 222
 1 Shiny Impetus (OTC) 180
 1 Sifa Grent (MBC) 51
 1 Slaughter Specialist (MID) 122
-1 Spectacular Showdown (MKC) 162
+1 Spectacular Showdown (CLB) 679
 1 Varchild, Betrayer of Kjeldor (C18) 28
 1 Vengeful Ancestor (MKC) 163
 1 Wound Reflection (2XM) 113
-1 Xantcha, Sleeper Agent (CMM) 362
+1 Xantcha, Sleeper Agent (SLD) 1271
 1 Bloodthirsty Blade (MKC) 225
-1 Balefire Dragon (CMM) 207
+1 Balefire Dragon (SLD) 2902
 1 Carnelian Orb of Dragonkind (FDC) 143
-1 Dracogenesis (TDM) 105
-1 Dragonborn Champion (AFC) 45
+1 Dracogenesis (TDM) 300
+1 Dragonborn Champion (SLD) 2498
 1 Dragonstorm Globe (FDC) 254
 1 Earthquake Dragon (CLB) 228
 1 Encroaching Dragonstorm (TDM) 142
 1 Hellkite Charger (FDC) 160
 1 Kilnmouth Dragon (DDG) 59
-1 Kodama's Reach (ECC) 113
+1 Kodama's Reach (SLD) 2294
 1 Lathliss, Dragon Queen (J25) 74
-1 Mox Jasper (TDM) 246
+1 Mox Jasper (TDM) 325
 1 Nogi, Draco-Zealot (FDC) 167
 1 Orb of Dragonkind (FDC) 168
-1 Return of the Wildspeaker (ECC) 115
+1 Return of the Wildspeaker (SLD) 921
 1 Rhythm of the Wild (RVR) 217
 1 Sarkhan's Triumph (DTK) 154
 1 Sarkhan, Fireblood (J25) 593
 1 Scaled Nurturer (CLB) 252
 1 Scourge of the Throne (FDC) 173
-1 Skyline Despot (FDC) 176
-1 Stormscale Scion (TDM) 123
-1 Terror of the Peaks (OTJ) 149
+1 Skyline Despot (SLD) 1529
+1 Stormscale Scion (TDM) 303
+1 Terror of the Peaks (PSPL) 1
 1 Thrakkus the Butcher (CLB) 295
 1 Twinflame Tyrant (FDN) 97
-1 Urza's Incubator (MH3) 297
-1 Utvara Hellkite (FDC) 185
+1 Urza's Incubator (CM2) 228
+1 Utvara Hellkite (RVR) 431
 1 Wrathful Red Dragon (CLB) 207
-1 Bloomvine Regent (TDM) 136
+1 Bloomvine Regent (TDM) 381
 1 Desolation of Smaug (HOB) 93
-1 Hellkite Tyrant (RVR) 111
-1 Herd Heirloom (TDM) 144
+1 Hellkite Tyrant (RVR) 428
+1 Herd Heirloom (TDM) 347
 1 Jade Orb of Dragonkind (CLB) 236
 1 Rampant Growth (J25) 704
 1 Anointed Procession (AKH) 2
-1 Aura Shards (CMD) 182
+1 Aura Shards (SLD) 2694
 1 Chord of Calling (RVR) 134
 1 Divine Visitation (RVR) 16
 1 Drumbellower (SOC) 143
-1 Elspeth, Storm Slayer (TDM) 11
-1 Elspeth, Sun's Champion (FRC) 24
-1 Halo Fountain (SNC) 15
-1 Heroic Intervention (CMM) 295
+1 Elspeth, Storm Slayer (SLP) 55
+1 Elspeth, Sun's Champion (BLC) 97
+1 Halo Fountain (SLD) 2926
+1 Heroic Intervention (AFC) 161
 1 Intangible Virtue (INR) 29
-1 King Darien XLVIII (DMU) 204
-1 Parallel Lives (ISD) 199
+1 King Darien XLVIII (DMU) 344
+1 Parallel Lives (WOT) 58
 1 Queen Allenal of Ruadach (DMU) 210
 1 Rhys the Redeemed (2XM) 213
 1 Rumor Gatherer (CLB) 705
-1 Seedborn Muse (MKC) 186
-1 Shamanic Revelation (FDC) 229
+1 Seedborn Muse (SLD) 907
+1 Shamanic Revelation (SOA) 57
 1 Sundering Growth (C19) 203
-1 Swords to Plowshares (FRC) 37
+1 Swords to Plowshares (SLD) 2663
 1 Bennie Bracks, Zoologist (MKC) 57
-1 Cryptolith Rite (INR) 189
-1 Second Harvest (INR) 213
-1 Skullclamp (BLC) 283
+1 Cryptolith Rite (INR) 316
+1 Second Harvest (BLC) 123
+1 Skullclamp (SLD) 2416
 1 Welcoming Vampire (MKC) 91
 1 Aether Refinery (M3C) 106
 1 Aether Revolt (MH3) 113
@@ -606,116 +601,115 @@
 1 The Motherlode, Excavator (PIP) 590
 1 Tune the Narrative (MH3) 75
 1 Unstable Amulet (MH3) 514
-1 Volatile Stormdrake (MH3) 79
+1 Volatile Stormdrake (MH3) 329
 1 Wheel of Potential (MH3) 144
 1 Brudiclad, Telchor Engineer (SOC) 299
 1 Enthusiastic Mechanaut (EOC) 114
-1 Saheeli, the Sun's Brilliance (LCI) 239
-1 Bloodline Bidding (ECL) 91
+1 Saheeli, the Sun's Brilliance (LCI) 308
+1 Bloodline Bidding (ECL) 395
 1 Champion of the Perished (FDC) 91
-1 Chronicle of Victory (ECL) 253
+1 Chronicle of Victory (ECL) 346
 1 Diregraf Captain (SCD) 224
-1 Gisa, the Hellraiser (OTJ) 89
-1 Herald's Horn (FDC) 264
+1 Gisa, the Hellraiser (OTJ) 288
+1 Herald's Horn (FIC) 228
 1 Liliana's Mastery (FDC) 109
-1 Liliana, Dreadhorde General (FDN) 176
-1 Mikaeus, the Unhallowed (CMM) 173
-1 Patchwork Banner (FDC) 279
-1 Ratadrabik of Urborg (DMU) 213
+1 Liliana, Dreadhorde General (FDN) 359
+1 Mikaeus, the Unhallowed (CMM) 1061
+1 Patchwork Banner (SLD) 2466
+1 Ratadrabik of Urborg (DMU) 353
 1 Relentless Dead (SOI) 131
 1 Shepherd of Rot (ONS) 168
 1 Vanquisher's Banner (FDC) 294
 1 Varina, Lich Queen (2X2) 291
 1 Wand of Orcus (AFC) 28
-1 Zombie Apocalypse (SCD) 121
+1 Zombie Apocalypse (DKA) 80
 1 Bone Miser (C19) 15
 1 Distant Melody (ECC) 45
-1 Kindred Dominance (WOC) 113
-1 Raise the Palisade (MSC) 278
+1 Kindred Dominance (CMM) 640
+1 Raise the Palisade (SLD) 1897
 1 Borg Queen, Perfection Manifest (TRC) 197
-1 Cyberman Patrol (WHO) 779
+1 Cyberman Patrol (WHO) 1141
 1 Foundry Inspector (FDC) 259
 1 Organic Extinction (EOC) 66
-1 Path to Exile (TRC) 425
+1 Path to Exile (SLZ) 7
 1 Tezzeret, Cruel Captain (EOE) 2
-1 Tezzeret, Master of the Bridge (SLD) 1701
+1 Tezzeret, Master of the Bridge (WAR) 275
 1 Urza, Chief Artificer (BRC) 2
 1 Darksteel Reactor (EOC) 134
 1 Dawnsire, Sunstar Dreadnought (EOE) 238
 1 Inspirit, Flagship Vessel (EOC) 2
-1 Jhoira, Weatherlight Captain (EOC) 118
+1 Jhoira, Weatherlight Captain (SDS) 21
 1 Kilo, Apogee Mind (EOC) 3
-1 Starship Enterprise (TRC) 122
 1 The Eternity Elevator (EOE) 241
 1 The Seriema (EOE) 35
 1 Zefram Cochrane, Warp Pioneer (TRK) 90
 1 Aesi, Tyrant of Gyre Strait (DSC) 210
-1 Avenger of Zendikar (ECC) 98
-1 Bristly Bill, Spine Sower (OTJ) 157
-1 Crop Rotation (DMR) 154
+1 Avenger of Zendikar (SLD) 1900
+1 Bristly Bill, Spine Sower (SDS) 15
+1 Crop Rotation (SLD) 2809
 1 Ensign Pavel Chekov (TRK) 57
-1 Ephemerate (MH1) 7
-1 Finale of Devastation (CMM) 289
-1 Flickering Hound (FRA) 7
-1 Oracle of Mul Daya (EOC) 102
-1 Soulherder (KHC) 93
-1 Starfield Vocalist (EOE) 78
+1 Ephemerate (MAR) 44
+1 Finale of Devastation (SLD) 2438
+1 Flickering Hound (FRA) 359
+1 Oracle of Mul Daya (2X2) 370
+1 Soulherder (SLD) 2174
+1 Starfield Vocalist (EOE) 385
 1 Tatyova, Benthic Druid (FDN) 247
 1 The Traveler (TRK) 254
 1 U.S.S. Voyager, Lone Wanderer (TRK) 222
 1 Warp Speed (TRK) 223
-1 Worldly Tutor (DMR) 185
-1 All-Out Assault (TDM) 167
+1 Worldly Tutor (DMR) 442
+1 All-Out Assault (TDM) 415
 1 Battle-Scarred Survivalist (TRK) 95
-1 Boros Charm (FDN) 721
+1 Boros Charm (SLD) 217
 1 Gornog, the Red Reaper (J25) 49
 1 L'Rell, Fierce Visionary (TRK) 247
 1 Mindblade Render (CLB) 762
-1 Relentless Assault (CMR) 416
+1 Relentless Assault (10E) 225
 1 Samut, Hazoret's Champion (FRA) 251
 1 Windcrag Siege (FRC) 52
 1 Worf, Honor-Bound Warrior (TRK) 256
 1 Zurgo Stormrender (TDC) 10
 1 Accursed Marauder (MH3) 512
-1 Alesha, Who Laughs at Fate (FDN) 115
+1 Alesha, Who Laughs at Fate (FDN) 404
 1 Blade Historian (STX) 165
-1 Braids, Arisen Nightmare (EOC) 82
+1 Braids, Arisen Nightmare (DMU) 329
 1 Faithless Looting (SOC) 244
-1 Fear of Missing Out (DSK) 136
-1 Joshua, Phoenix's Dominant (FIN) 229
-1 Phoenix, Warden of Fire (FIN) 229
+1 Fear of Missing Out (DSK) 316
+1 Joshua, Phoenix's Dominant (FIN) 542
+1 Phoenix, Warden of Fire (FIN) 542
 1 Karmic Guide (SOC) 151
-1 Luminous Broodmoth (BLC) 144
+1 Luminous Broodmoth (BLC) 74
 1 Ripples of Undeath (MH3) 107
 1 Sister Hospitaller (40K) 141★
-1 Squall, SeeD Mercenary (FIN) 243
-1 Teferi's Protection (2X2) 32
-1 Twilight Diviner (ECL) 122
+1 Squall, SeeD Mercenary (FIN) 547
+1 Teferi's Protection (STA) 11
+1 Twilight Diviner (ECL) 315
 1 Absolute Virtue (FIN) 212
-1 Ajani Unrelenting (FRA) 242
+1 Ajani Unrelenting (FRA) 308
 1 Angel of the Ruins (FDC) 12
 1 Astral Dragon (CLB) 664
-1 Avacyn, Angel of Hope (CMM) 14
+1 Avacyn, Angel of Hope (2XM) 335
 1 Bitterblossom (2X2) 69
 1 Divergent Transformations (CMM) 216
 1 Gisela, Blade of Goldnight (MKC) 211
 1 Identity Echo (FRA) 87
 1 Polymorph (M10) 67
-1 Aetherflux Reservoir (KLD) 192
+1 Aetherflux Reservoir (BRR) 65z
 1 Bloodgift Demon (J25) 408
 1 Dauthi Voidwalker (MH2) 81
-1 Go for the Throat (FDC) 100
+1 Go for the Throat (LTC) 201
 1 Insatiable Avarice (OTJ) 91
 1 Myriad Landscape (EOC) 169
-1 Ob Nixilis Reignited (DSC) 152
+1 Ob Nixilis Reignited (SLD) 274
 1 Scheming Silvertongue (SOS) 99
-1 Sheoldred, Whispering One (JMP) 278
-1 Snuff Out (GVL) 53
+1 Sheoldred, Whispering One (PNPH) 73★
+1 Snuff Out (MMQ) 162
 1 Torment of Hailfire (HOU) 77
-1 Sheoldred, the Apocalypse (DMU) 107
-1 Seizan, Perverter of Truth (J22) 463
+1 Sheoldred, the Apocalypse (DMU) 331
+1 Seizan, Perverter of Truth (MUL) 145z
 1 Vito, Thorn of the Dusk Rose (J25) 71
-1 Crypt Ghast (RVR) 70
+1 Crypt Ghast (SLD) 169
 1 Scrawling Crawler (FDC) 282
 1 Gray Merchant of Asphodel (FDC) 105
 1 Fate Unraveler (DSC) 141
@@ -728,35 +722,35 @@
 1 Vilis, Broker of Blood (J25) 70
 1 Rankle, Master of Pranks (OTC) 148
 1 Bloodletter of Aclazotz (LCI) 92
-1 Erebos, God of the Dead (THS) 85
+1 Erebos, God of the Dead (SLD) 74
 1 Dread Presence (J22) 403
 1 Witch of the Moors (SOC) 230
-1 Elder Brain (CLB) 125
-1 Dark Ritual (A25) 82
+1 Elder Brain (CLB) 936
+1 Dark Ritual (MMQ) 129
 1 Baleful Mastery (OTC) 126
-1 Deadly Rollick (CMM) 147
+1 Deadly Rollick (TLE) 309
 1 Infernal Grasp (SOC) 216
 1 Blood Pact (DSC) 76
 1 Vampiric Tutor (DMR) 108
 1 Defile (MH1) 86
-1 Imp's Mischief (CMM) 167
+1 Imp's Mischief (SLD) 2555
 1 Sheoldred's Edict (ONE) 108
 1 Peer into the Abyss (M21) 117
 1 Sign in Blood (FDC) 125
-1 Dark Deal (FRF) 66
+1 Dark Deal (TLE) 161
 1 Damnable Pact (NCC) 245
-1 Feed the Swarm (FDN) 712
+1 Feed the Swarm (SOA) 29
 1 Toxic Deluge (SOC) 120
 1 Night's Whisper (FDC) 119
-1 Damnation (2X2) 73
+1 Damnation (SLD) 121
 1 Reanimate (DSC) 155
 1 Exsanguinate (J25) 437
 1 Read the Bones (J25) 479
-1 Jet Medallion (MH3) 292
-1 Howling Mine (C16) 257
+1 Jet Medallion (MH3) 346
+1 Howling Mine (TRC) 494
 1 Teferi's Puzzle Box (J22) 801
 1 Thought Vessel (FDC) 292
-1 Lightning Greaves (SOC) 350
+1 Lightning Greaves (OTC) 260
 1 Swiftfoot Boots (FDC) 291
 1 Font of Mythos (CON) 136
 1 Temple Bell (C16) 277
@@ -766,48 +760,48 @@
 1 Underworld Dreams (THB) 121
 1 Sanguine Bond (C21) 153
 1 Black Market Connections (LCC) 181
-1 Greed (MH2) 274
+1 Greed (7ED) 140★
 1 Bloodchief Ascension (CMM) 139
 1 No Mercy (DMR) 95
 1 Ob Nixilis, the Hate-Twisted (J22) 450
 1 Castle Locthwain (FDC) 299
 1 Mikokoro, Center of the Sea (DMC) 217
-1 Cabal Stronghold (DOM) 238
+1 Cabal Stronghold (SLD) 1443
 1 Archfiend of Despair (FRC) 46
 1 Archon of Cruelty (FRC) 47
-1 Battlefield Forge (FRC) 65
-1 Brainstorm (FRC) 39
+1 Battlefield Forge (BRO) 297
+1 Brainstorm (CMD) 40
 1 Call the Gatewatch (OGW) 16
-1 Chromatic Lantern (FRC) 54
+1 Chromatic Lantern (MPS) 8
 1 Comeuppance (MKC) 58
 1 Countersculpt (FRA) 25
 1 Deepglow Skate (EOC) 70
 1 Fabled Passage (FRC) 71
 1 Fatehold Charm (FRA) 132
-1 Fellwar Stone (FRC) 57
+1 Fellwar Stone (SLD) 708
 1 Fetid Heath (FRC) 72
 1 Flux Channeler (CMM) 847
-1 Ichormoon Gauntlet (ONE) 56
+1 Ichormoon Gauntlet (ONE) 348
 1 Inexorable Tide (MM2) 49
-1 Jace Beleren (CMM) 850
-1 Jace Reawakened (OTJ) 271
+1 Jace Beleren (PSPL) 13
+1 Jace Reawakened (SCH) 53
 1 Jace's Archivist (C15) 95
 1 Jace's Triumph (WAR) 55
-1 Jace, Cunning Castaway (XLN) 60
+1 Jace, Cunning Castaway (PS18) 60
 1 Jace, Memory Adept (M14) 60
-1 Jace, Mirror Mage (CMM) 852
-1 Jace, Reality Sculptor (FRA) 216
-1 Jace, Unraveler of Secrets (INR) 70
-1 Jace, Wielder of Mysteries (WAR) 54★
+1 Jace, Mirror Mage (ZNR) 281
+1 Jace, Reality Sculptor (FRA) 300
+1 Jace, Unraveler of Secrets (SLD) 1590
+1 Jace, Wielder of Mysteries (SLD) 506
 1 Kher Keep (FRC) 75
 1 Lae'zel, Vlaakith's Champion (CLB) 29
 1 Mindseeker Oculus (FRA) 33
 1 Oath of Gideon (CMM) 830
 1 Onakke Oathkeeper (CMM) 722
-1 Overlord of the Mistmoors (FRC) 29
+1 Overlord of the Mistmoors (DSK) 397
 1 Overwrite the Multiverse (FRA) 59
 1 Prairie Stream (FRC) 79
-1 Propaganda (FDC) 72
+1 Propaganda (SLD) 381
 1 Protege's Awakening (FRA) 37
 1 Restless Anchorage (FRC) 81
 1 Rewrite Regrets (FRA) 62
@@ -819,7 +813,7 @@
 1 Talisman of Dominance (FRC) 62
 1 Talisman of Progress (FRC) 64
 1 Teferi's Talent (MOC) 74
-1 Tekuthal, Inquiry Dominus (EOC) 78
+1 Tekuthal, Inquiry Dominus (ONE) 431
 1 Tezzeret's Gambit (EOC) 47
 1 The Chain Veil (CMM) 943
 1 Theorist's Proxy (FRA) 44
@@ -827,7 +821,7 @@
 1 Turbulent Crater (FRC) 16
 1 Turbulent Shore (FRC) 17
 1 Turbulent Wetlands (FRC) 18
-1 Vraska's Final Mercy (FRA) 71
+1 Vraska's Final Mercy (FRA) 343
 1 Way of the Cryomancer (FRA) 223
 1 Way of the Deathbringer (FRA) 238
 1 Way of the Healer (FRA) 207

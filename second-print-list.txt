@@ -1,7 +1,7 @@
 14 Hallowed Fountain (TRK) 286
 13 Godless Shrine (TRK) 285
 13 Sacred Foundry (TRK) 295
-12 Blood Crypt (TRK) 278
+12 Blood Crypt (TRK) 489
 12 Breeding Pool (TRK) 279
 12 Steam Vents (TRK) 298
 12 Temple Garden (TRK) 301
@@ -23,7 +23,7 @@
 7 Reliquary Tower (SOC) 398
 6 Spectator Seating (CMM) 427
 6 Marsh Flats (MH2) 248
-6 Flooded Strand (MH3) 220
+6 Flooded Strand (ZNE) 1
 5 Deserted Beach (FRA) 176
 5 Luxury Suite (CLB) 355
 5 Vault of Champions (CMM) 436
@@ -84,7 +84,7 @@
 3 Deathcap Glade (SOS) 253
 3 Sunbillow Verge (DFT) 264
 3 Hall of Heliod's Generosity (DSC) 283
-3 Phyrexian Tower (MH3) 303
+3 Phyrexian Tower (MH3) 355
 3 Fell the Profane (MH3) 244
 3 Fell Mire (MH3) 244
 3 Vault of Whispers (J25) 780
@@ -98,7 +98,7 @@
 3 City of Brass (2X2) 321
 3 Mana Confluence (JOU) 163
 3 Rogue's Passage (FDC) 310
-3 Urza's Saga (MH2) 259
+3 Urza's Saga (SLC) 48
 3 Buried Ruin (FDC) 298
 3 Treasure Vault (DRC) 180
 3 Fountainport (BLB) 253
@@ -164,8 +164,8 @@
 2 Cabal Coffers (MH2) 301
 2 Malakir Rebirth (ZNR) 111
 2 Malakir Mire (ZNR) 111
-2 Takenuma, Abandoned Mire (NEO) 278
-2 Shizo, Death's Storehouse (DMC) 233
+2 Takenuma, Abandoned Mire (NEO) 416
+2 Shizo, Death's Storehouse (SDS) 30
 2 Witch's Cottage (FDC) 319
 2 Arena of Glory (MH3) 215
 2 Valakut Awakening (ZNR) 174
@@ -193,7 +193,7 @@
 2 Treva's Ruins (DMR) 260
 2 Darigaaz's Caldera (DMR) 243
 2 Crypt of the Eternals (HOU) 169
-2 Command Tower (FRC) 22
+2 Command Tower (ECC) 59
 2 Cavern of Souls (LCI) 269
 2 Reflecting Pool (FRC) 23
 2 Nykthos, Shrine to Nyx (THS) 223
@@ -202,16 +202,16 @@
 2 Secluded Courtyard (ECC) 62
 2 Unclaimed Territory (ECC) 175
 2 Lazotep Quarry (M3C) 131
-2 Ancient Tomb (ZNE) 21
+2 Ancient Tomb (EOS) 136
 2 Temple of the False God (FDC) 315
 2 War Room (FDC) 317
 2 Command Beacon (OTC) 279
 2 Karn's Bastion (EOC) 163
-2 Inventors' Fair (KLD) 247
+2 Inventors' Fair (EOS) 156
 2 Darksteel Citadel (FDC) 300
 2 Scavenger Grounds (FDC) 311
 2 High Market (SOC) 380
-2 Geier Reach Sanitarium (FDC) 303
+2 Geier Reach Sanitarium (SLD) 1408
 2 Bonders' Enclave (FDC) 297
 2 Detection Tower (M19) 249
 2 Concealed Courtyard (OTJ) 268
@@ -222,11 +222,11 @@
 2 Windswept Heath (MH3) 235
 2 Breeding Pool (EOE) 251
 2 Misty Rainforest (MH2) 250
-2 Field of the Dead (M20) 247
+2 Field of the Dead (SLD) 1356
 2 Elegant Parlor (MKM) 260
 2 Sea of Clouds (TRC) 555
 2 Uthros, Titanic Godcore (EOE) 260
-2 Caves of Koilos (FRC) 66
+2 Caves of Koilos (DMU) 378
 2 Savai Triome (IKO) 253
 2 Overgrown Tomb (ECL) 266
 2 Restless Cottage (WOE) 258
@@ -251,66 +251,66 @@
 2 The Surgical Bay (SLD) 2163
 2 Svyelunite Temple (FEM) 102
 1 Antagonist Incorporator (TRK) 3
-1 Captain Benjamin Sisko (TRK) 6
-1 Captain Jean-Luc Picard (TRK) 7
-1 Deanna Troi, Psychic Counsel (TRK) 11
-1 Dr. Beverly Crusher (TRK) 13
-1 Federation Resupply (TRK) 18
+1 Captain Benjamin Sisko (TRK) 344
+1 Captain Jean-Luc Picard (TRK) 497
+1 Deanna Troi, Psychic Counsel (TRK) 499
+1 Dr. Beverly Crusher (TRK) 500
+1 Federation Resupply (TRK) 528
 1 Miles O'Brien, Transporter Ops (TRK) 24
 1 The Needs of the Many (TRK) 25
 1 Peace in Our Time (TRK) 27
-1 Primary Unimatrix Adjunct (TRK) 30
-1 Sulu, Space Swashbuckler (TRK) 37
+1 Primary Unimatrix Adjunct (TRK) 502
+1 Sulu, Space Swashbuckler (TRK) 531
 1 Troubling Tribbles (TRK) 41
 1 U.S.S. Enterprise-A, Free Spirit (TRK) 43
 1 The Caretaker (TRK) 47
-1 Deep Space Scan (TRK) 53
+1 Deep Space Scan (TRK) 504
 1 Gwyndala, the Progeny (TRK) 61
 1 H.M.S. Bounty, Unlikely Timeship (TRK) 63
 1 Kobayashi Maru Scenario (TRK) 68
-1 Lieutenant Commander Data (TRK) 69
-1 Lt. Cmdr. Geordi La Forge (TRK) 70
-1 Mr. Spock, Science Officer (TRK) 74
-1 Nyota Uhura, Communications (TRK) 75
+1 Lieutenant Commander Data (TRK) 505
+1 Lt. Cmdr. Geordi La Forge (TRK) 506
+1 Mr. Spock, Science Officer (TRK) 535
+1 Nyota Uhura, Communications (TRK) 536
 1 Romulan Bird-of-Prey (TRK) 77
-1 Scotty, Miracle Worker (TRK) 79
-1 Seven of Nine, Unassimilated (TRK) 80
+1 Scotty, Miracle Worker (TRK) 537
+1 Seven of Nine, Unassimilated (TRK) 507
 1 Subcommander T'Pol (TRK) 82
 1 Armus, Skin of Evil (TRK) 91
 1 Collation Trimatrix (TRK) 98
-1 Death Is Irrelevant (TRK) 102
+1 Death Is Irrelevant (TRK) 362
 1 The Destruction of Praxis (TRK) 103
 1 Elim Garak, Simple Tailor (TRK) 106
-1 General Chang, Cold Warrior (TRK) 109
+1 General Chang, Cold Warrior (TRK) 539
 1 Georgiou, Terran Emperor (TRK) 110
 1 Grand Nagus Zek (TRK) 112
 1 Gul Dukat, Colonial Prefect (TRK) 113
 1 Kai Winn, Faithless Leader (TRK) 118
-1 Khan, Vengeful Heart (TRK) 119
-1 Overflow Submatrix (TRK) 122
+1 Khan, Vengeful Heart (TRK) 540
+1 Overflow Submatrix (TRK) 511
 1 Salt Vampire (TRK) 127
-1 Sela, Tal Shiar Paradox (TRK) 128
+1 Sela, Tal Shiar Paradox (TRK) 513
 1 U.S.S. Reliant, From Hell's Heart (TRK) 135
 1 Brazen Bluff (TRK) 140
-1 Captain James T. Kirk (TRK) 142
+1 Captain James T. Kirk (TRK) 542
 1 D-7 Battle Cruiser (TRK) 145
-1 Dominion Infiltration (TRK) 147
-1 Encounter the Unknown (TRK) 148
+1 Dominion Infiltration (TRK) 514
+1 Encounter the Unknown (TRK) 515
 1 Infinite Diversity (TRK) 153
 1 Lwaxana Troi, Charming Guest (TRK) 157
 1 Pah-Wraith (TRK) 160
-1 Q, Stacking the Deck (TRK) 165
-1 Quark, Humble Proprietor (TRK) 166
-1 Will Riker, First in the Field (TRK) 179
+1 Q, Stacking the Deck (TRK) 517
+1 Quark, Humble Proprietor (TRK) 347
+1 Will Riker, First in the Field (TRK) 519
 1 Worf, Intelligence Contractor (TRK) 180
 1 The Wrath of Khan (TRK) 181
 1 Branching Timeline (TRK) 185
 1 Captain Jonathan Archer (TRK) 186
-1 Captain Kathryn Janeway (TRK) 187
+1 Captain Kathryn Janeway (TRK) 520
 1 Captain Pike, Fullness of Time (TRK) 188
 1 Dr. Joseph M'Benga (TRK) 196
-1 Dr. Leonard "Bones" McCoy (TRK) 197
-1 Genesis Device (TRK) 200
+1 Dr. Leonard "Bones" McCoy (TRK) 545
+1 Genesis Device (TRK) 546
 1 Holo-Engineer (TRK) 201
 1 Jadzia Dax, Living Legacy (TRK) 204
 1 MACO Strike Team (TRK) 206
@@ -320,26 +320,26 @@
 1 All Good Things... (TRK) 226
 1 Borg Cube (TRK) 227
 1 The City on the Edge of Forever (TRK) 228
-1 Dathon, His Heart Open (TRK) 233
+1 Dathon, His Heart Open (TRK) 522
 1 Gowron, Eager for Battle (TRK) 237
 1 Hit It! (TRK) 240
 1 The Inner Light (TRK) 241
 1 Kira Nerys, Firebrand (TRK) 242
 1 Live Long and Prosper (TRK) 244
 1 Mirror Universe Intrusion (TRK) 248
-1 Nog, Ambitious Cadet (TRK) 249
+1 Nog, Ambitious Cadet (TRK) 351
 1 Sarek, Federation Ambassador (TRK) 251
 1 Year of Hell (TRK) 257
 1 Crystalline Entity (TRK) 261
 1 Deep Space 9 (TRK) 263
-1 The Holodeck (TRK) 265
+1 The Holodeck (TRK) 346
 1 Replicator (TRK) 267
 1 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
-1 Federation Outpost (TRK) 282
+1 Federation Outpost (TRK) 332
 1 Ni'Var Science Academy (TRK) 287
-1 Q Continuum (TRK) 290
-1 Starfleet Academy (TRK) 297
-1 Starship Enterprise (TRC) 122
+1 Q Continuum (TRK) 334
+1 Starfleet Academy (TRK) 336
+1 Starship Enterprise (TRC) 211
 1 Adagia, Windswept Bastion (EOE) 250
 1 Brightclimb Pathway (ZNR) 259
 1 Grimclimb Pathway (ZNR) 259
@@ -393,7 +393,7 @@
 1 Theorist's Sanctum (FRA) 191
 1 Ajani Vengeant (DDH) 1
 1 Baleful Strix (OTC) 215
-1 Birds of Paradise (FDC) 191
+1 Birds of Paradise (SLD) 1148
 1 Bitter Triumph (LCI) 91
 1 Blackcleave Cliffs (DSC) 263
 1 Blade Splicer (BLC) 136
@@ -404,7 +404,7 @@
 1 Bonecrusher Giant (CLB) 781
 1 Botanical Sanctum (OTJ) 267
 1 Brazen Borrower (SOC) 190
-1 Bristly Bill, Spine Sower (OTJ) 157
+1 Bristly Bill, Spine Sower (SDS) 15
 1 Burst Lightning (FDN) 192
 1 Caustic Bronco (OTJ) 82
 1 Celestial Colonnade (ZNE) 23
@@ -426,7 +426,7 @@
 1 Earthshaker Khenra (HOU) 90
 1 Electrolyze (IMA) 198
 1 Elite Spellbinder (STX) 17
-1 Elspeth, Sun's Champion (FRC) 24
+1 Elspeth, Sun's Champion (BLC) 97
 1 Elvish Mystic (FDC) 202
 1 Environmental Scientist (SOS) 147
 1 Erode (SOS) 15
@@ -462,7 +462,7 @@
 1 Izzet Charm (RVR) 190
 1 Jace, Vryn's Prodigy (V17) 12
 1 Jace, Telepath Unbound (V17) 12
-1 Jace, the Mind Sculptor (2XM) 56
+1 Jace, the Mind Sculptor (SLD) 8001
 1 Kari Zev, Skyship Raider (LCC) 227
 1 Kellan, Planar Trailblazer (FDN) 91
 1 Kiora, the Crashing Wave (DDO) 34
@@ -523,7 +523,7 @@
 1 Seachrome Coast (BLC) 328
 1 Sear (ECL) 154
 1 Seasoned Pyromancer (2X2) 123
-1 Selfless Spirit (SOC) 167
+1 Selfless Spirit (PRCQ) 2
 1 Sentinel of the Nameless City (LCI) 211
 1 Shambling Vent (CLB) 914
 1 Sheoldred's Edict (ONE) 108
@@ -541,7 +541,7 @@
 1 Stirring Wildwood (UMA) 251
 1 Student of Warfare (ROE) 47
 1 Supreme Verdict (CLU) 211
-1 Swords to Plowshares (FRC) 37
+1 Swords to Plowshares (SLD) 2663
 1 Tarmogoyf (FRA) 116
 1 Teferi, Hero of Dominaria (DOM) 207
 1 Tenacious Underdog (SNC) 97
