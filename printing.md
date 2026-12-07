@@ -109,5 +109,5 @@ the cubes; if it falls toward 15¢, the shop wins at any size.
 
 - The shop's answers to questions 1 and 3 above. **Bleed answered** (Dec 7, 2026): 0.125 in on every side, no cut lines.
 - The print-ready PDF: one card per page, each page the card plus bleed (2.75 × 3.75 in), no cut lines. **Built Dec 7, 2026**
-  from `first-print-list.txt`: 605 pages (a print-specs page 1, then 604 cards), 170 MB, pages 2–21 a mix of art styles (`tools/print_shop/`).
+  from `first-print-list.txt`: 604 pages, 170 MB, pages 1–20 a mix of art styles (no specs page: the specs go in the message to the shop) (`tools/print_shop/`).
 - Whether the cubes get proxied at all, and at what price line once they have prices.
