@@ -85,6 +85,8 @@
 3 Sunbillow Verge (DFT) 264
 3 Hall of Heliod's Generosity (DSC) 283
 3 Phyrexian Tower (MH3) 303
+3 Fell the Profane (MH3) 244
+3 Fell Mire (MH3) 244
 3 Vault of Whispers (J25) 780
 3 Unholy Grotto (DRC) 182
 3 Mudflat Village (BLB) 257
@@ -159,8 +161,6 @@
 2 Hydroelectric Laboratory (MH3) 240
 2 Minamo, School at Water's Edge (CHK) 279
 2 Archway of Innovation (MH3) 214
-2 Fell the Profane (MH3) 244
-2 Fell Mire (MH3) 244
 2 Cabal Coffers (MH2) 301
 2 Malakir Rebirth (ZNR) 111
 2 Malakir Mire (ZNR) 111
@@ -339,6 +339,7 @@
 1 Ni'Var Science Academy (TRK) 287
 1 Q Continuum (TRK) 290
 1 Starfleet Academy (TRK) 297
+1 Starship Enterprise (TRC) 122
 1 Adagia, Windswept Bastion (EOE) 250
 1 Brightclimb Pathway (ZNR) 259
 1 Grimclimb Pathway (ZNR) 259
@@ -431,10 +432,10 @@
 1 Erode (SOS) 15
 1 Ertai Resurrected (DMU) 199
 1 Evolved Sleeper (DMU) 93
-1 Fable of the Mirror-Breaker (NEO) 141 + Reflection of Kiki-Jiki (NEO) 141
+1 Fable of the Mirror-Breaker (NEO) 141
+1 Reflection of Kiki-Jiki (NEO) 141
 1 Fading Hope (J25) 310
 1 Fatal Push (2XM) 93
-1 Fell the Profane (MH3) 244 + Fell Mire (MH3) 244
 1 Figure of Destiny (2X2) 213
 1 Figure of Fable (ECL) 224
 1 Flame Slash (CN2) 157
@@ -459,7 +460,8 @@
 1 Inspiring Vantage (OTJ) 269
 1 Inti, Seneschal of the Sun (LCI) 156
 1 Izzet Charm (RVR) 190
-1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
+1 Jace, Vryn's Prodigy (V17) 12
+1 Jace, Telepath Unbound (V17) 12
 1 Jace, the Mind Sculptor (2XM) 56
 1 Kari Zev, Skyship Raider (LCC) 227
 1 Kellan, Planar Trailblazer (FDN) 91
@@ -482,7 +484,8 @@
 1 Multiversal Passage (SPM) 180
 1 Murderous Rider (DRC) 45
 1 Mutable Explorer (ECL) 186
-1 Nissa, Vastwood Seer (V17) 15 + Nissa, Sage Animist (V17) 15
+1 Nissa, Vastwood Seer (V17) 15
+1 Nissa, Sage Animist (V17) 15
 1 Nissa, Who Shakes the World (WAR) 169★
 1 No More Lies (MKM) 221
 1 Nova Hellkite (EOE) 148
@@ -505,7 +508,8 @@
 1 Questing Beast (ELD) 171
 1 Raging Ravine (ECC) 160
 1 Ravenous Chupacabra (MKC) 136
-1 Razorgrass Ambush (MH3) 238 + Razorgrass Field (MH3) 238
+1 Razorgrass Ambush (MH3) 238
+1 Razorgrass Field (MH3) 238
 1 Razorverge Thicket (BLC) 325
 1 Reprieve (LTR) 26
 1 Restless Bivouac (WOE) 257

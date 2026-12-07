@@ -27,6 +27,7 @@ button{cursor:pointer;touch-action:manipulation}
 .page{max-width:1100px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 90px max(12px,env(safe-area-inset-left,0px))}
 h1{font-size:1.3rem;margin:0 0 2px}
 .sub{font-size:.8rem;color:var(--muted);margin:0 0 6px;text-wrap:pretty}
+.other{color:var(--accent);font-weight:600;text-decoration:none}
 .sync{font-family:var(--mono);font-size:.66rem;color:var(--ok);min-height:1em;margin:0 0 8px}
 .sync.off{color:var(--no)}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
@@ -89,14 +90,16 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
 </head>
 <body>
 <div class="page">
-  <h1>Art picker</h1>
+  <h1 id="title">Art picker</h1>
   <p class="sub" id="sub"></p>
+  <p class="sub"><a id="other" class="other"></a></p>
   <p class="sync" id="sync"></p>
   <details class="help"><summary>How it works</summary>
-    <p>Every card on the proxy print lists, at the art the rules picked: normal-bordered traditional art, the Star Trek printing for a Trek deck, old-school frames for the Dandân deck. Tokens aren't here: they're set aside.</p>
-    <p>Sections run in print order for the first 500 or so: the precon decks, then Dandân, then Star Trek, then Twobert, then everything else, lands last. Each heading says how many cards it prints and where they fall in the count (each side of a two-sided card counts, bought-real cards don't).</p>
+    <p class="p1">Exactly the cards on the first print list (first-print-list.txt), the ones going to the printer first: the precon decks, Sheoldred, the Sisko sheet, FG, Jace and the top 10 Limit Break equipment. Every one is proxied, cheap ones too. Each heading says how many copies it prints and where they fall in the count (each side of a two-sided card counts). If a card here shouldn't print, or one is missing, tell Claude.</p>
+    <p class="p2">Everything that isn't on the first print list: the second print list (Dandân, Twobert and its maybeboard, the Star Trek rares and mythics, the land bank, shock lands and original duals) and every other card on the proxy lists. Each heading says how many copies it prints.</p>
+    <p>Cards are at the art the rules picked: normal-bordered traditional art, the Star Trek printing for a Trek deck, old-school frames for the Dandân deck. Tokens aren't here: they're set aside. A pick on either picker counts on every list.</p>
     <p>Scroll and tap only what looks wrong. Anything you don't touch is approved. A tapped card shows its other arts: tap one to use it, or flag the card. The number in a card's corner is how many arts it has.</p>
-    <p><b>Star Trek rares and mythics</b> (main set): all in; tap a card's ✕ to take it out. <b>Star Trek precon rares and mythics</b>: all out (we own the precons); tap ＋ to add one in. Tap again to undo.</p>
+    <p class="p2"><b>Star Trek rares and mythics</b> (main set): all in; tap a card's ✕ to take it out. <b>Star Trek precon rares and mythics</b>: all out (we own the precons); tap ＋ to add one in. Tap again to undo.</p>
     <p>Your picks save to the shared table as you tap (offline taps send later). When you're done, tell Claude "art picks are in", and every print list gets rebuilt with them.</p>
   </details>
   <div class="bar">
@@ -140,6 +143,12 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
 
 <script>
 const D=/*DATA*/null;
+// Two pickers from one template (the user, Dec 7, 2026): page 1 is the first print list, page 2 everything else.
+document.title=$id('title').textContent=D.title;
+document.querySelectorAll('.p1,.p2').forEach(e=>{if(!e.classList.contains('p'+D.page))e.remove()});
+$id('other').href=D.other[0];$id('other').textContent=D.other[1]+' ›';
+if(!D.cards.some(c=>c.real))document.querySelector('[data-f="real"]').remove();
+function $id(i){return document.getElementById(i)}
 /*MANAJS*/
 const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-art';
 const $=id=>document.getElementById(id);
@@ -194,7 +203,7 @@ function render(){VIEW=filtered();RUN=runs();const g=$('grp').value;let h='',las
   $('count').textContent=VIEW.length+' card'+(VIEW.length===1?'':'s')+' shown';summary()}
 // Print count per section, in page order (the user, Dec 6, 2026: the first ~500 print in this order). Counts the copies
 // of every card that's in and proxied (bought-real ones aren't printed), each side of a two-sided card as a card.
-const PRINT_GOAL=500;
+const PRINT_GOAL=D.goal||0;
 function runs(){const per={};D.cards.forEach(c=>{if(c.real||!(inOf(c)||c.M||c.B))return;
     per[c.g[0]]=(per[c.g[0]]||0)+Math.max(c.M,c.B,1)*(c.p[pickOf(c)][6]?2:1)});
   const r={};let t=0;D.groups.forEach(g=>{const n=per[g]||0;r[g]={n,from:t+1,to:t+n};t+=n});return r}
@@ -205,6 +214,8 @@ function tsNote(g){const set=D.cards.filter(c=>c.ts&&c.ts[0]===g);if(!set.length
   const n=set.filter(inOf).length;return ` <small>${n} of ${set.length} in · ${set[0].ts[1]?'tap ✕ to take one out':'tap ＋ to add one in'}</small>`}
 function summary(){const live=D.cards.filter(c=>inOf(c)||c.M||c.B),all=live.filter(c=>!c.real),chg=D.cards.filter(c=>pickOf(c)>0).length,fl=D.cards.filter(c=>flagOf(c)).length;
   $('sum').textContent=`${chg} changed · ${fl} flagged`;
+  if(D.page===1){const n=Object.values(RUN).reduce((t,r)=>t+r.n,0);
+    $('sub').textContent=`${all.length} cards, ${n.toLocaleString()} copies to print (each side of a two-sided card counts). Tap only what looks wrong.`;return}
   $('sub').textContent=`${all.length} proxied cards (${all.filter(c=>nArts(c)>1).length} with more than one art), plus ${live.length-all.length} under $${D.cut.toFixed(2)} that are bought real (hidden). Tap only what looks wrong.`}
 function paintTile(i){const el=$('grid').querySelector(`.t[data-i="${i}"]`);if(el)el.outerHTML=tileHTML(VIEW[i],i);summary()}
 
@@ -213,7 +224,7 @@ let cur=-1;
 function open(i){cur=i;const c=VIEW[i],k=pickOf(c),r=c.p[k];$('sheet').hidden=false;document.body.style.overflow='hidden';
   $('shName').textContent=c.n;
   $('shRt').innerHTML=manaCost(c.mc)+(c.usd!=null?'<span>$'+c.usd.toFixed(2)+'</span>':'');
-  const lists=[c.M?'master list ×'+c.M:'',c.B?'batch ×'+c.B:''].filter(Boolean).join(' · ');
+  const lists=D.page===1?'prints ×'+c.M:[c.M?'master list ×'+c.M:'',c.B?'batch ×'+c.B:''].filter(Boolean).join(' · ');
   $('shMeta').innerHTML=esc(c.g.join(' · '))+(lists?' — '+esc(lists):'')+(c.real?' — bought real (under $'+D.cut.toFixed(2)+')':'')
     +(c.nl?'<span class="red">Not Commander-legal</span>':'');
   $('shCur').innerHTML=label(r)+' · '+(k?'<span class="who">your pick</span>':'the rule\'s pick');

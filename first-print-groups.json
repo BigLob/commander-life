@@ -1,0 +1,6225 @@
+[
+{
+"k": "FDC 67",
+"names": [
+"Master Transmuter"
+],
+"n": 1,
+"g": [
+"We Are the Borg (Star Trek)"
+]
+},
+{
+"k": "FDC 284",
+"names": [
+"Silver Myr"
+],
+"n": 1,
+"g": [
+"We Are the Borg (Star Trek)"
+]
+},
+{
+"k": "CMM 368",
+"names": [
+"Ashnod's Altar"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 207",
+"names": [
+"Camellia, the Seedmiser"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "2XM 157",
+"names": [
+"Chatter of the Squirrel"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "FDN 216",
+"names": [
+"Doubling Season"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 172",
+"names": [
+"For the Common Good"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "CMM 295",
+"names": [
+"Heroic Intervention"
+],
+"n": 3,
+"g": [
+"SA",
+"Token Triumph",
+"FG (proxies)"
+]
+},
+{
+"k": "DMR 171",
+"names": [
+"Nut Collector"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "ISD 199",
+"names": [
+"Parallel Lives"
+],
+"n": 3,
+"g": [
+"SA",
+"Token Triumph",
+"FG (proxies)"
+]
+},
+{
+"k": "LTR 181",
+"names": [
+"Peregrin Took"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 286",
+"names": [
+"Squirrel Mob"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "MH2 174",
+"names": [
+"Squirrel Sanctuary"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "MSH 193",
+"names": [
+"The Unbeatable Squirrel Girl"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 197",
+"names": [
+"Thornvault Forager"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "MSC 734",
+"names": [
+"Tippy-Toe, Terrific Partner"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 119",
+"names": [
+"Valley Rotcaller"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 182",
+"names": [
+"Verdant Command"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 194",
+"names": [
+"Drey Keeper"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "J25 674",
+"names": [
+"Ivy Lane Denizen"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "CLB 237",
+"names": [
+"Jaheira, Friend of the Forest"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "LTR 95",
+"names": [
+"Mirkwood Bats"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 172",
+"names": [
+"Scurry Oak"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "MBC 32",
+"names": [
+"Meatsqueak, Hoard Lord"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "CMM 9",
+"names": [
+"All That Glitters"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "CMM 720",
+"names": [
+"Boon of the Spirit Realm"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "FIC 454",
+"names": [
+"Brilliant Wings"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "J25 59",
+"names": [
+"Danitha Capashen, Paragon"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DMR 6",
+"names": [
+"Enlightened Tutor"
+],
+"n": 2,
+"g": [
+"Silverquill Influence",
+"We Are the Borg"
+]
+},
+{
+"k": "DSK 7",
+"names": [
+"Ethereal Armor"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "FIC 44",
+"names": [
+"Eye of Nidhogg"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "MH3 254",
+"names": [
+"Glasswing Grace",
+"Age-Graced Chapel"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "SHM 7",
+"names": [
+"Greater Auramancy"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "JOU 73",
+"names": [
+"Grim Guardian"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "UMA 20",
+"names": [
+"Hero of Iroas"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "WAR 94",
+"names": [
+"Kaya's Ghostform"
+],
+"n": 2,
+"g": [
+"Silverquill Influence",
+"Sheoldred"
+]
+},
+{
+"k": "NEO 25",
+"names": [
+"Light-Paws, Emperor's Voice"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "WOC 70",
+"names": [
+"Mantle of the Ancients"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DSC 68",
+"names": [
+"Mesa Enchantress"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DSC 101",
+"names": [
+"Ondu Spiritdancer"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "CMR 34",
+"names": [
+"Open the Armory"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "UDS 15",
+"names": [
+"Replenish"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "MH1 23",
+"names": [
+"Reprobation"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "WOC 72",
+"names": [
+"Retether"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DSC 10",
+"names": [
+"Secret Arcade // Dusty Parlor"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "USG 325",
+"names": [
+"Serra's Sanctum"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "CMR 384",
+"names": [
+"Sigarda's Aid"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DSC 103",
+"names": [
+"Sigil of the Empty Throne"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "WOE 31",
+"names": [
+"Spellbook Vendor"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DSC 104",
+"names": [
+"Sphere of Safety"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "DMR 29",
+"names": [
+"Spirit Link"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "TSP 42",
+"names": [
+"Spirit Loop"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "J25 261",
+"names": [
+"Starnheim Courser"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "TDC 16",
+"names": [
+"Tempest Technique"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "J22 260",
+"names": [
+"Unquestioned Authority"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "PLST PLC-92",
+"names": [
+"Vampiric Link"
+],
+"n": 1,
+"g": [
+"Silverquill Influence"
+]
+},
+{
+"k": "ZNR 2",
+"names": [
+"Angel of Destiny"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "DSC 111",
+"names": [
+"Archetype of Imagination"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "SPG 160",
+"names": [
+"Austere Command"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "RIX 154",
+"names": [
+"Azor, the Lawbringer"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "2X2 43",
+"names": [
+"Consecrated Sphinx"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "FDC 21",
+"names": [
+"Court of Grace"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "VOC 3",
+"names": [
+"Donal, Herald of Wings"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "WAR 193",
+"names": [
+"Dovin's Veto"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "THB 214",
+"names": [
+"Dream Trawler"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "MOM 224",
+"names": [
+"Errant and Giada"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "CMM 104",
+"names": [
+"Loyal Drake"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "DMR 60",
+"names": [
+"Mystical Tutor"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "FDC 277",
+"names": [
+"Ornithopter of Paradise"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "DIS 125",
+"names": [
+"Pride of the Clouds"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "J22 114",
+"names": [
+"Rhystic Study"
+],
+"n": 3,
+"g": [
+"First Flight",
+"We Are the Borg",
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "SOC 167",
+"names": [
+"Selfless Spirit"
+],
+"n": 2,
+"g": [
+"First Flight",
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "MH1 26",
+"names": [
+"Serra the Benevolent"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "M21 227",
+"names": [
+"Watcher of the Spheres"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "MKC 92",
+"names": [
+"Windborn Muse"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "WOC 105",
+"names": [
+"Reconnaissance Mission"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "RVR 32",
+"names": [
+"Unbreakable Formation"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "BLC 112",
+"names": [
+"Wizard Class"
+],
+"n": 1,
+"g": [
+"First Flight"
+]
+},
+{
+"k": "INR 231",
+"names": [
+"Bladestitched Skaab"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "MH3 273",
+"names": [
+"Buried Alive"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "MIC 11",
+"names": [
+"Cleaver Skaab"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 95",
+"names": [
+"Death Baron"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "CMM 150",
+"names": [
+"Demonic Tutor"
+],
+"n": 7,
+"g": [
+"Grave Danger",
+"Eternal Might",
+"Klingon Fury",
+"SA",
+"Multiverse Reforged",
+"Sheoldred",
+"FG (proxies)"
+]
+},
+{
+"k": "FDC 96",
+"names": [
+"Diregraf Colossus"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "MIC 14",
+"names": [
+"Empty the Laboratory"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 97",
+"names": [
+"Endless Ranks of the Dead"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "M20 247",
+"names": [
+"Field of the Dead"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "CMM 94",
+"names": [
+"Fierce Guardianship"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "VOW 61",
+"names": [
+"Geralf, Visionary Stitcher"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "J22 421",
+"names": [
+"Graf Harvest"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 104",
+"names": [
+"Gravecrawler"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 106",
+"names": [
+"Headless Rider"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "MIC 15",
+"names": [
+"Hordewing Skaab"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "DRC 94",
+"names": [
+"Liliana, Death's Majesty"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 112",
+"names": [
+"Lord of the Undead"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "INR 79",
+"names": [
+"Necroduality"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "DRC 97",
+"names": [
+"Plague Belcher"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "2X2 264",
+"names": [
+"Prized Amalgam"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "INR 83",
+"names": [
+"Rooftop Storm"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "C19 95",
+"names": [
+"Secrets of the Dead"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "DTK 120",
+"names": [
+"Sidisi, Undead Vizier"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "DRC 120",
+"names": [
+"The Scarab God"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "MIC 23",
+"names": [
+"Tomb Tyrant"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 131",
+"names": [
+"Undead Warchief"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "FDN 616",
+"names": [
+"Vile Entomber"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "MIC 2",
+"names": [
+"Wilhelt, the Rotcleaver"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "DRC 46",
+"names": [
+"Zombie Master"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "FDC 135",
+"names": [
+"Zul Ashur, Lich Lord"
+],
+"n": 2,
+"g": [
+"Grave Danger",
+"Eternal Might"
+]
+},
+{
+"k": "FDC 94",
+"names": [
+"Cryptbreaker"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "CMM 161",
+"names": [
+"Ghoulcaller Gisa"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "INR 239",
+"names": [
+"Grimgrin, Corpse-Born"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "DSC 157",
+"names": [
+"Stitcher's Supplier"
+],
+"n": 1,
+"g": [
+"Grave Danger"
+]
+},
+{
+"k": "MKC 145",
+"names": [
+"Agitator Ant"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "ACR 33",
+"names": [
+"Alexios, Deimos of Kosmos"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "SOC 209",
+"names": [
+"Blood Artist"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "CLB 674",
+"names": [
+"Bothersome Quasit"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "DRC 126",
+"names": [
+"Conjurer's Closet"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "CMA 54",
+"names": [
+"Diabolic Tutor"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MKC 151",
+"names": [
+"Disrupt Decorum"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "CMR 180",
+"names": [
+"Frenzied Saddlebrute"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "DMR 121",
+"names": [
+"Gamble"
+],
+"n": 2,
+"g": [
+"Chaos Incarnate",
+"Lorehold Spirit"
+]
+},
+{
+"k": "MKC 156",
+"names": [
+"Jeska's Will"
+],
+"n": 3,
+"g": [
+"Chaos Incarnate",
+"Lorehold Spirit",
+"Klingon Fury"
+]
+},
+{
+"k": "DMU 205",
+"names": [
+"Lagomos, Hand of Hatred"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "SOC 219",
+"names": [
+"Morbid Opportunist"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "SOC 222",
+"names": [
+"Parasitic Impetus"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "OTC 180",
+"names": [
+"Shiny Impetus"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MBC 51",
+"names": [
+"Sifa Grent"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MID 122",
+"names": [
+"Slaughter Specialist"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MKC 162",
+"names": [
+"Spectacular Showdown"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "C18 28",
+"names": [
+"Varchild, Betrayer of Kjeldor"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MKC 163",
+"names": [
+"Vengeful Ancestor"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "2XM 113",
+"names": [
+"Wound Reflection"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "CMM 362",
+"names": [
+"Xantcha, Sleeper Agent"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "MKC 225",
+"names": [
+"Bloodthirsty Blade"
+],
+"n": 1,
+"g": [
+"Chaos Incarnate"
+]
+},
+{
+"k": "CMM 207",
+"names": [
+"Balefire Dragon"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 143",
+"names": [
+"Carnelian Orb of Dragonkind"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 105",
+"names": [
+"Dracogenesis"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "AFC 45",
+"names": [
+"Dragonborn Champion"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 254",
+"names": [
+"Dragonstorm Globe"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "CLB 228",
+"names": [
+"Earthquake Dragon"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 142",
+"names": [
+"Encroaching Dragonstorm"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 160",
+"names": [
+"Hellkite Charger"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "DDG 59",
+"names": [
+"Kilnmouth Dragon"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "ECC 113",
+"names": [
+"Kodama's Reach"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "J25 74",
+"names": [
+"Lathliss, Dragon Queen"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 246",
+"names": [
+"Mox Jasper"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 167",
+"names": [
+"Nogi, Draco-Zealot"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 168",
+"names": [
+"Orb of Dragonkind"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "ECC 115",
+"names": [
+"Return of the Wildspeaker"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "RVR 217",
+"names": [
+"Rhythm of the Wild"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "DTK 154",
+"names": [
+"Sarkhan's Triumph"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "J25 593",
+"names": [
+"Sarkhan, Fireblood"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "CLB 252",
+"names": [
+"Scaled Nurturer"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 173",
+"names": [
+"Scourge of the Throne"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 176",
+"names": [
+"Skyline Despot"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 123",
+"names": [
+"Stormscale Scion"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "OTJ 149",
+"names": [
+"Terror of the Peaks"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "CLB 295",
+"names": [
+"Thrakkus the Butcher"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDN 97",
+"names": [
+"Twinflame Tyrant"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "MH3 297",
+"names": [
+"Urza's Incubator"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "FDC 185",
+"names": [
+"Utvara Hellkite"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "CLB 207",
+"names": [
+"Wrathful Red Dragon"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 136",
+"names": [
+"Bloomvine Regent"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "HOB 93",
+"names": [
+"Desolation of Smaug"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "RVR 111",
+"names": [
+"Hellkite Tyrant"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "TDM 144",
+"names": [
+"Herd Heirloom"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "CLB 236",
+"names": [
+"Jade Orb of Dragonkind"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "J25 704",
+"names": [
+"Rampant Growth"
+],
+"n": 1,
+"g": [
+"Draconic Destruction"
+]
+},
+{
+"k": "AKH 2",
+"names": [
+"Anointed Procession"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "CMD 182",
+"names": [
+"Aura Shards"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "RVR 134",
+"names": [
+"Chord of Calling"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "CMM 280",
+"names": [
+"Craterhoof Behemoth"
+],
+"n": 4,
+"g": [
+"Token Triumph",
+"Landing Party",
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "RVR 16",
+"names": [
+"Divine Visitation"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "SOC 143",
+"names": [
+"Drumbellower"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "TDM 11",
+"names": [
+"Elspeth, Storm Slayer"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "FRC 24",
+"names": [
+"Elspeth, Sun's Champion"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "SNC 15",
+"names": [
+"Halo Fountain"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "INR 29",
+"names": [
+"Intangible Virtue"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "DMU 204",
+"names": [
+"King Darien XLVIII"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "DMU 210",
+"names": [
+"Queen Allenal of Ruadach"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "2XM 213",
+"names": [
+"Rhys the Redeemed"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "CLB 705",
+"names": [
+"Rumor Gatherer"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "MKC 186",
+"names": [
+"Seedborn Muse"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"FG (proxies)"
+]
+},
+{
+"k": "FDC 229",
+"names": [
+"Shamanic Revelation"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "C19 203",
+"names": [
+"Sundering Growth"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "FRC 37",
+"names": [
+"Swords to Plowshares"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "MKC 57",
+"names": [
+"Bennie Bracks, Zoologist"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "INR 189",
+"names": [
+"Cryptolith Rite"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"FG (proxies)"
+]
+},
+{
+"k": "INR 213",
+"names": [
+"Second Harvest"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "BLC 283",
+"names": [
+"Skullclamp"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "MKC 91",
+"names": [
+"Welcoming Vampire"
+],
+"n": 1,
+"g": [
+"Token Triumph"
+]
+},
+{
+"k": "M3C 106",
+"names": [
+"Aether Refinery"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 113",
+"names": [
+"Aether Revolt"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 280",
+"names": [
+"Aethersphere Harvester"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 513",
+"names": [
+"Amped Raptor"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "PIP 582",
+"names": [
+"Assaultron Dominator"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 97",
+"names": [
+"Aurora Shifter"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "PIP 655",
+"names": [
+"Behemoth of Vault 0"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 107",
+"names": [
+"Blaster Hulk"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 128",
+"names": [
+"Conversion Apparatus"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 182",
+"names": [
+"Cyclops Superconductor"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 208",
+"names": [
+"Dynavolt Tower"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "PIP 632",
+"names": [
+"Electrosiphon"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 180",
+"names": [
+"Empyreal Voyager"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M10 52",
+"names": [
+"Fabricate"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 211",
+"names": [
+"Fabrication Module"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 108",
+"names": [
+"Filigree Racer"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 122",
+"names": [
+"Galvanic Discharge"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 117",
+"names": [
+"Harnessed Lightning"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 247",
+"names": [
+"Inventors' Fair"
+],
+"n": 2,
+"g": [
+"Living Energy",
+"We Are the Borg"
+]
+},
+{
+"k": "MH3 515",
+"names": [
+"Izzet Generatorium"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "M3C 110",
+"names": [
+"Overclocked Electromancer"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 130",
+"names": [
+"Phyrexian Ironworks"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "PIP 592",
+"names": [
+"Plasma Caster"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 166",
+"names": [
+"Primal Prayers"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 511",
+"names": [
+"Roil Cartographer"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 186",
+"names": [
+"Saheeli Rai"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "KLD 136",
+"names": [
+"Territorial Gorger"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "PIP 590",
+"names": [
+"The Motherlode, Excavator"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 75",
+"names": [
+"Tune the Narrative"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 514",
+"names": [
+"Unstable Amulet"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 79",
+"names": [
+"Volatile Stormdrake"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "MH3 144",
+"names": [
+"Wheel of Potential"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "SOC 299",
+"names": [
+"Brudiclad, Telchor Engineer"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "EOC 114",
+"names": [
+"Enthusiastic Mechanaut"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "FDC 62",
+"names": [
+"Etherium Sculptor"
+],
+"n": 2,
+"g": [
+"Living Energy",
+"We Are the Borg"
+]
+},
+{
+"k": "LCI 239",
+"names": [
+"Saheeli, the Sun's Brilliance"
+],
+"n": 1,
+"g": [
+"Living Energy"
+]
+},
+{
+"k": "FDC 80",
+"names": [
+"Thought Monitor"
+],
+"n": 2,
+"g": [
+"Living Energy",
+"We Are the Borg"
+]
+},
+{
+"k": "ECL 91",
+"names": [
+"Bloodline Bidding"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDC 91",
+"names": [
+"Champion of the Perished"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "ECL 253",
+"names": [
+"Chronicle of Victory"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "SCD 224",
+"names": [
+"Diregraf Captain"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "OTJ 89",
+"names": [
+"Gisa, the Hellraiser"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDC 264",
+"names": [
+"Herald's Horn"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDC 109",
+"names": [
+"Liliana's Mastery"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDN 176",
+"names": [
+"Liliana, Dreadhorde General"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "CMM 173",
+"names": [
+"Mikaeus, the Unhallowed"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDC 279",
+"names": [
+"Patchwork Banner"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "DMU 213",
+"names": [
+"Ratadrabik of Urborg"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "SOI 131",
+"names": [
+"Relentless Dead"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "ONS 168",
+"names": [
+"Shepherd of Rot"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "FDC 294",
+"names": [
+"Vanquisher's Banner"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "2X2 291",
+"names": [
+"Varina, Lich Queen"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "AFC 28",
+"names": [
+"Wand of Orcus"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "SCD 121",
+"names": [
+"Zombie Apocalypse"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "C19 15",
+"names": [
+"Bone Miser"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "ECC 45",
+"names": [
+"Distant Melody"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "WOC 113",
+"names": [
+"Kindred Dominance"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "MSC 278",
+"names": [
+"Raise the Palisade"
+],
+"n": 1,
+"g": [
+"Eternal Might"
+]
+},
+{
+"k": "M3C 165",
+"names": [
+"Akroma's Will"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "SOS 173",
+"names": [
+"Ark of Hunger"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "J22 756",
+"names": [
+"Bag of Holding"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "FIC 78",
+"names": [
+"Banon, the Returners' Leader"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "LCI 135",
+"names": [
+"Brass's Tunnel-Grinder",
+"Tecutlan, the Searing Rift"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "BLB 6",
+"names": [
+"Caretaker's Talent"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "TMT 89",
+"names": [
+"Cool but Rude"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "DSK 248",
+"names": [
+"Ghost Vacuum"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "SOS 194",
+"names": [
+"Hardened Academic"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "FIN 229",
+"names": [
+"Joshua, Phoenix's Dominant",
+"Phoenix, Warden of Fire"
+],
+"n": 2,
+"g": [
+"Lorehold Spirit",
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "DFT 237",
+"names": [
+"Monument to Endurance"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "DRC 5",
+"names": [
+"On Wings of Gold"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "SOS 216",
+"names": [
+"Pursue the Past"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "LCI 238",
+"names": [
+"Quintorius Kand"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "MH1 146",
+"names": [
+"Shenanigans"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "M3C 307",
+"names": [
+"Talisman of Conviction"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "OTC 245",
+"names": [
+"Thrilling Discovery"
+],
+"n": 1,
+"g": [
+"Lorehold Spirit"
+]
+},
+{
+"k": "TRK 227",
+"names": [
+"Borg Cube"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "TRC 197",
+"names": [
+"Borg Queen, Perfection Manifest"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "FDC 61",
+"names": [
+"Counterspell"
+],
+"n": 2,
+"g": [
+"We Are the Borg",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "TRK 261",
+"names": [
+"Crystalline Entity"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "WHO 779",
+"names": [
+"Cyberman Patrol"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "TRK 102",
+"names": [
+"Death Is Irrelevant"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "FDC 259",
+"names": [
+"Foundry Inspector"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "EOC 66",
+"names": [
+"Organic Extinction"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "TRK 122",
+"names": [
+"Overflow Submatrix"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "TRC 425",
+"names": [
+"Path to Exile"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "TRK 30",
+"names": [
+"Primary Unimatrix Adjunct"
+],
+"n": 2,
+"g": [
+"We Are the Borg",
+"Federation Fleet"
+]
+},
+{
+"k": "EOE 2",
+"names": [
+"Tezzeret, Cruel Captain"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "SLD 1701",
+"names": [
+"Tezzeret, Master of the Bridge"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "MH2 259",
+"names": [
+"Urza's Saga"
+],
+"n": 2,
+"g": [
+"We Are the Borg",
+"Sheoldred"
+]
+},
+{
+"k": "BRC 2",
+"names": [
+"Urza, Chief Artificer"
+],
+"n": 1,
+"g": [
+"We Are the Borg"
+]
+},
+{
+"k": "EOC 7",
+"names": [
+"Uthros Research Craft"
+],
+"n": 2,
+"g": [
+"We Are the Borg",
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 7",
+"names": [
+"Captain Jean-Luc Picard"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOC 134",
+"names": [
+"Darksteel Reactor"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOE 238",
+"names": [
+"Dawnsire, Sunstar Dreadnought"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 263",
+"names": [
+"Deep Space 9"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOC 2",
+"names": [
+"Inspirit, Flagship Vessel"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOC 118",
+"names": [
+"Jhoira, Weatherlight Captain"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOC 3",
+"names": [
+"Kilo, Apogee Mind"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 69",
+"names": [
+"Lieutenant Commander Data"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 70",
+"names": [
+"Lt. Cmdr. Geordi La Forge"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 74",
+"names": [
+"Mr. Spock, Science Officer"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRC 122",
+"names": [
+"Starship Enterprise"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOE 241",
+"names": [
+"The Eternity Elevator"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "EOE 35",
+"names": [
+"The Seriema"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 43",
+"names": [
+"U.S.S. Enterprise-A, Free Spirit"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 273",
+"names": [
+"U.S.S. Enterprise-D, Galaxy-Class"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "TRK 90",
+"names": [
+"Zefram Cochrane, Warp Pioneer"
+],
+"n": 1,
+"g": [
+"Federation Fleet"
+]
+},
+{
+"k": "DSC 210",
+"names": [
+"Aesi, Tyrant of Gyre Strait"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "ECC 98",
+"names": [
+"Avenger of Zendikar"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 185",
+"names": [
+"Branching Timeline"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "OTJ 157",
+"names": [
+"Bristly Bill, Spine Sower"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 187",
+"names": [
+"Captain Kathryn Janeway"
+],
+"n": 2,
+"g": [
+"Landing Party",
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "DMR 154",
+"names": [
+"Crop Rotation"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 53",
+"names": [
+"Deep Space Scan"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 57",
+"names": [
+"Ensign Pavel Chekov"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "MH1 7",
+"names": [
+"Ephemerate"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "CMM 289",
+"names": [
+"Finale of Devastation"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "FRA 7",
+"names": [
+"Flickering Hound"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 200",
+"names": [
+"Genesis Device"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "EOC 102",
+"names": [
+"Oracle of Mul Daya"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "KHC 93",
+"names": [
+"Soulherder"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "EOE 78",
+"names": [
+"Starfield Vocalist"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "FDN 247",
+"names": [
+"Tatyova, Benthic Druid"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 254",
+"names": [
+"The Traveler"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 222",
+"names": [
+"U.S.S. Voyager, Lone Wanderer"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TRK 223",
+"names": [
+"Warp Speed"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "DMR 185",
+"names": [
+"Worldly Tutor"
+],
+"n": 1,
+"g": [
+"Landing Party"
+]
+},
+{
+"k": "TDM 167",
+"names": [
+"All-Out Assault"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 95",
+"names": [
+"Battle-Scarred Survivalist"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "FDN 721",
+"names": [
+"Boros Charm"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 145",
+"names": [
+"D-7 Battle Cruiser"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 109",
+"names": [
+"General Chang, Cold Warrior"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "J25 49",
+"names": [
+"Gornog, the Red Reaper"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 237",
+"names": [
+"Gowron, Eager for Battle"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 247",
+"names": [
+"L'Rell, Fierce Visionary"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "CLB 762",
+"names": [
+"Mindblade Render"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "CMR 416",
+"names": [
+"Relentless Assault"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "FRA 251",
+"names": [
+"Samut, Hazoret's Champion"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "FRC 52",
+"names": [
+"Windcrag Siege"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 256",
+"names": [
+"Worf, Honor-Bound Warrior"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TRK 180",
+"names": [
+"Worf, Intelligence Contractor"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "TDC 10",
+"names": [
+"Zurgo Stormrender"
+],
+"n": 1,
+"g": [
+"Klingon Fury"
+]
+},
+{
+"k": "MH3 512",
+"names": [
+"Accursed Marauder"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "FDN 115",
+"names": [
+"Alesha, Who Laughs at Fate"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "FDN 651",
+"names": [
+"Aurelia, the Warleader"
+],
+"n": 2,
+"g": [
+"Revival Trance (Terra)",
+"Multiverse Reforged"
+]
+},
+{
+"k": "STX 165",
+"names": [
+"Blade Historian"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "EOC 82",
+"names": [
+"Braids, Arisen Nightmare"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "SOC 244",
+"names": [
+"Faithless Looting"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "DSK 136",
+"names": [
+"Fear of Missing Out"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "SOC 151",
+"names": [
+"Karmic Guide"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "BLC 144",
+"names": [
+"Luminous Broodmoth"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "MH3 246",
+"names": [
+"Pinnacle Monk",
+"Mystic Peak"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "MH3 107",
+"names": [
+"Ripples of Undeath"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "40K 141★",
+"names": [
+"Sister Hospitaller"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "FIN 243",
+"names": [
+"Squall, SeeD Mercenary"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "2X2 32",
+"names": [
+"Teferi's Protection"
+],
+"n": 2,
+"g": [
+"Revival Trance (Terra)",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "ECL 122",
+"names": [
+"Twilight Diviner"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "BRO 89",
+"names": [
+"Diabolic Intent"
+],
+"n": 2,
+"g": [
+"SA",
+"Sheoldred"
+]
+},
+{
+"k": "USG 321",
+"names": [
+"Gaea's Cradle"
+],
+"n": 2,
+"g": [
+"SA",
+"FG (proxies)"
+]
+},
+{
+"k": "FDN 109",
+"names": [
+"Preposterous Proportions"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "GRN 213",
+"names": [
+"Vraska, Golgari Queen"
+],
+"n": 1,
+"g": [
+"SA"
+]
+},
+{
+"k": "FIN 212",
+"names": [
+"Absolute Virtue"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "FRA 242",
+"names": [
+"Ajani Unrelenting"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FDC 12",
+"names": [
+"Angel of the Ruins"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "CLB 664",
+"names": [
+"Astral Dragon"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "CMM 14",
+"names": [
+"Avacyn, Angel of Hope"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "2X2 69",
+"names": [
+"Bitterblossom"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"FG (proxies)"
+]
+},
+{
+"k": "CMM 216",
+"names": [
+"Divergent Transformations"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "MKC 211",
+"names": [
+"Gisela, Blade of Goldnight"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "FRA 87",
+"names": [
+"Identity Echo"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "FRA 32",
+"names": [
+"Jace's Machinations"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 14",
+"names": [
+"Loyal Tutor"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 934",
+"names": [
+"Oath of Teferi"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "M10 67",
+"names": [
+"Polymorph"
+],
+"n": 1,
+"g": [
+"Multiverse Reforged"
+]
+},
+{
+"k": "CMM 57",
+"names": [
+"Smothering Tithe"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "RVR 62",
+"names": [
+"Spark Double"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 43",
+"names": [
+"The Theorist, Jace Beleren"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "2XM 56",
+"names": [
+"Jace, the Mind Sculptor"
+],
+"n": 2,
+"g": [
+"Multiverse Reforged",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "KLD 192",
+"names": [
+"Aetherflux Reservoir"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "ZNE 21",
+"names": [
+"Ancient Tomb"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 295",
+"names": [
+"Barren Moor"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J25 408",
+"names": [
+"Bloodgift Demon"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "OTC 279",
+"names": [
+"Command Beacon"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FRC 22",
+"names": [
+"Command Tower"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "MH2 81",
+"names": [
+"Dauthi Voidwalker"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 100",
+"names": [
+"Go for the Throat"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "OTJ 91",
+"names": [
+"Insatiable Avarice"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "ALL 140",
+"names": [
+"Lake of the Dead"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J22 817",
+"names": [
+"Mortuary Mire"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "EOC 169",
+"names": [
+"Myriad Landscape"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DSC 152",
+"names": [
+"Ob Nixilis Reignited"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "MH3 303",
+"names": [
+"Phyrexian Tower"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"FG (proxies)"
+]
+},
+{
+"k": "SOS 99",
+"names": [
+"Scheming Silvertongue"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "JMP 278",
+"names": [
+"Sheoldred, Whispering One"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DMC 233",
+"names": [
+"Shizo, Death's Storehouse"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "GVL 53",
+"names": [
+"Snuff Out"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "NEO 278",
+"names": [
+"Takenuma, Abandoned Mire"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 315",
+"names": [
+"Temple of the False God"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "HOU 77",
+"names": [
+"Torment of Hailfire"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "MH3 234",
+"names": [
+"Urza's Cave"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 317",
+"names": [
+"War Room"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 319",
+"names": [
+"Witch's Cottage"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DMU 107",
+"names": [
+"Sheoldred, the Apocalypse"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J22 463",
+"names": [
+"Seizan, Perverter of Truth"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J25 71",
+"names": [
+"Vito, Thorn of the Dusk Rose"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "RVR 70",
+"names": [
+"Crypt Ghast"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 282",
+"names": [
+"Scrawling Crawler"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 105",
+"names": [
+"Gray Merchant of Asphodel"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DSC 141",
+"names": [
+"Fate Unraveler"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDN 178",
+"names": [
+"Marauding Blight-Priest"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "JOU 75",
+"names": [
+"Master of the Feast"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 280",
+"names": [
+"Psychosis Crawler"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "MH3 274",
+"names": [
+"K'rrik, Son of Yawgmoth"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "LTR 103",
+"names": [
+"Orcish Bowmasters"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DSK 95",
+"names": [
+"Enduring Tenacity"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J25 70",
+"names": [
+"Vilis, Broker of Blood"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "OTC 148",
+"names": [
+"Rankle, Master of Pranks"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "LCI 92",
+"names": [
+"Bloodletter of Aclazotz"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "THS 85",
+"names": [
+"Erebos, God of the Dead"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J22 403",
+"names": [
+"Dread Presence"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "SOC 230",
+"names": [
+"Witch of the Moors"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "CLB 125",
+"names": [
+"Elder Brain"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "A25 82",
+"names": [
+"Dark Ritual"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "OTC 126",
+"names": [
+"Baleful Mastery"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "CMM 147",
+"names": [
+"Deadly Rollick"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"FG (proxies)"
+]
+},
+{
+"k": "SOC 216",
+"names": [
+"Infernal Grasp"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DSC 76",
+"names": [
+"Blood Pact"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DMR 108",
+"names": [
+"Vampiric Tutor"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "MH1 86",
+"names": [
+"Defile"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "CMM 167",
+"names": [
+"Imp's Mischief"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "ZNR 111",
+"names": [
+"Malakir Rebirth",
+"Malakir Mire"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "ONE 108",
+"names": [
+"Sheoldred's Edict"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "M21 117",
+"names": [
+"Peer into the Abyss"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 125",
+"names": [
+"Sign in Blood"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FRF 66",
+"names": [
+"Dark Deal"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "NCC 245",
+"names": [
+"Damnable Pact"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDN 712",
+"names": [
+"Feed the Swarm"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "SOC 120",
+"names": [
+"Toxic Deluge"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 119",
+"names": [
+"Night's Whisper"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "2X2 73",
+"names": [
+"Damnation"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DSC 155",
+"names": [
+"Reanimate"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J25 437",
+"names": [
+"Exsanguinate"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J25 479",
+"names": [
+"Read the Bones"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FRC 21",
+"names": [
+"Sol Ring"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "MH3 292",
+"names": [
+"Jet Medallion"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "C16 257",
+"names": [
+"Howling Mine"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J22 801",
+"names": [
+"Teferi's Puzzle Box"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FRC 20",
+"names": [
+"Arcane Signet"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FDC 292",
+"names": [
+"Thought Vessel"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "SOC 350",
+"names": [
+"Lightning Greaves"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 291",
+"names": [
+"Swiftfoot Boots"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"Limit Break equipment"
+]
+},
+{
+"k": "CON 136",
+"names": [
+"Font of Mythos"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "C16 277",
+"names": [
+"Temple Bell"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "C21 233",
+"names": [
+"Alhammarret's Archive"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 271",
+"names": [
+"Mind Stone"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 123",
+"names": [
+"Phyrexian Arena"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "THB 121",
+"names": [
+"Underworld Dreams"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "C21 153",
+"names": [
+"Sanguine Bond"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "LCC 181",
+"names": [
+"Black Market Connections"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 274",
+"names": [
+"Greed"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "CMM 139",
+"names": [
+"Bloodchief Ascension"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DMR 95",
+"names": [
+"No Mercy"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "J22 450",
+"names": [
+"Ob Nixilis, the Hate-Twisted"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FRA 286",
+"names": [
+"Swamp"
+],
+"n": 27,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "SOC 398",
+"names": [
+"Reliquary Tower"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 299",
+"names": [
+"Castle Locthwain"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "MH2 301",
+"names": [
+"Cabal Coffers"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 296",
+"names": [
+"Bojuka Bog"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "FDC 303",
+"names": [
+"Geier Reach Sanitarium"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "TSR 287",
+"names": [
+"Urborg, Tomb of Yawgmoth"
+],
+"n": 2,
+"g": [
+"Sheoldred",
+"FG (proxies)"
+]
+},
+{
+"k": "DMC 217",
+"names": [
+"Mikokoro, Center of the Sea"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "DOM 238",
+"names": [
+"Cabal Stronghold"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "THS 223",
+"names": [
+"Nykthos, Shrine to Nyx"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "TRK 290",
+"names": [
+"Q Continuum"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "TRK 11",
+"names": [
+"Deanna Troi, Psychic Counsel"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "FDC 191",
+"names": [
+"Birds of Paradise"
+],
+"n": 2,
+"g": [
+"Sisko (proxy sheet)",
+"FG (proxies)"
+]
+},
+{
+"k": "ECL 166",
+"names": [
+"Bloom Tender"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "SNC 148",
+"names": [
+"Gala Greeters"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "FDC 219",
+"names": [
+"Paradise Druid"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "TRC 499",
+"names": [
+"Sol Ring"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "TRC 485",
+"names": [
+"Arcane Signet"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "FRC 54",
+"names": [
+"Chromatic Lantern"
+],
+"n": 2,
+"g": [
+"Sisko (proxy sheet)",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 57",
+"names": [
+"Fellwar Stone"
+],
+"n": 2,
+"g": [
+"Sisko (proxy sheet)",
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "ECC 143",
+"names": [
+"Timeless Lotus"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "EOE 73",
+"names": [
+"Scour for Scrap"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "RIX 77",
+"names": [
+"Mastermind's Acquisition"
+],
+"n": 1,
+"g": [
+"Sisko (proxy sheet)"
+]
+},
+{
+"k": "FDC 187",
+"names": [
+"Arachnogenesis"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "SOC 294",
+"names": [
+"Assassin's Trophy"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "3ED 283",
+"names": [
+"Bayou"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "FDC 190",
+"names": [
+"Beast Within"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "OTJ 266",
+"names": [
+"Blooming Marsh"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "NEO 266",
+"names": [
+"Boseiju, Who Endures"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MOC 293",
+"names": [
+"Champion of Lambholt"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "KHM 254",
+"names": [
+"Darkbore Pathway",
+"Slitherbore Pathway"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "ULG 101",
+"names": [
+"Deranged Hermit"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 253",
+"names": [
+"Fountainport"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "2X2 150",
+"names": [
+"Green Sun's Zenith"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 250",
+"names": [
+"Misty Rainforest"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "SOC 278",
+"names": [
+"Nature's Lore"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "ECL 266",
+"names": [
+"Overgrown Tomb"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "SOC 282",
+"names": [
+"Pest Infestation"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MH3 224",
+"names": [
+"Polluted Delta"
+],
+"n": 2,
+"g": [
+"FG (proxies)",
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "DSC 197",
+"names": [
+"Scute Swarm"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "DMR 179",
+"names": [
+"Sylvan Library"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "SOC 125",
+"names": [
+"Tendershoot Dryad"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "INR 122",
+"names": [
+"The Meathook Massacre"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "BLB 260",
+"names": [
+"Three Tree City"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "CMM 435",
+"names": [
+"Undergrowth Stadium"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 260",
+"names": [
+"Verdant Catacombs"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "M3C 409",
+"names": [
+"Yavimaya, Cradle of Growth"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "FIN 255",
+"names": [
+"Buster Sword"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "FIN 258",
+"names": [
+"Genji Glove"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "M3C 217",
+"names": [
+"The Reaver Cleaver"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "2XM 296",
+"names": [
+"Sword of Feast and Famine"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "CMM 388",
+"names": [
+"Hammer of Nazahn"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "DMC 178",
+"names": [
+"Blackblade Reforged"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "THB 236",
+"names": [
+"Shadowspear"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "ACR 72",
+"names": [
+"Excalibur, Sword of Eden"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "FIN 563",
+"names": [
+"Ultima Weapon"
+],
+"n": 1,
+"g": [
+"Limit Break equipment"
+]
+},
+{
+"k": "FRC 1",
+"names": [
+"Jace, Multiverse Architect"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 216",
+"names": [
+"Jace, Reality Sculptor"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 850",
+"names": [
+"Jace Beleren"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "M14 60",
+"names": [
+"Jace, Memory Adept"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "C15 95",
+"names": [
+"Jace's Archivist"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 851",
+"names": [
+"Jace, Architect of Thought"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "INR 70",
+"names": [
+"Jace, Unraveler of Secrets"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 852",
+"names": [
+"Jace, Mirror Mage"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "V17 12",
+"names": [
+"Jace, Vryn's Prodigy",
+"Jace, Telepath Unbound"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 37",
+"names": [
+"Protege's Awakening"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 71",
+"names": [
+"Vraska's Final Mercy"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 224",
+"names": [
+"Way of the Mind Sculptor"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 223",
+"names": [
+"Way of the Cryomancer"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 208",
+"names": [
+"Way of the Mentor"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 207",
+"names": [
+"Way of the Healer"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 238",
+"names": [
+"Way of the Deathbringer"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 255",
+"names": [
+"Way of the Warlord"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 254",
+"names": [
+"Way of the Pyromancer"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 33",
+"names": [
+"Mindseeker Oculus"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 44",
+"names": [
+"Theorist's Proxy"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 64",
+"names": [
+"Sanctum Lurker"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 132",
+"names": [
+"Fatehold Charm"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 25",
+"names": [
+"Countersculpt"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "EOC 70",
+"names": [
+"Deepglow Skate"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CLB 29",
+"names": [
+"Lae'zel, Vlaakith's Champion"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 847",
+"names": [
+"Flux Channeler"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "MM2 49",
+"names": [
+"Inexorable Tide"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "EOC 77",
+"names": [
+"Ripples of Potential"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "EOC 47",
+"names": [
+"Tezzeret's Gambit"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 943",
+"names": [
+"The Chain Veil"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "RVR 205",
+"names": [
+"Nicol Bolas, Dragon-God"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "ECC 88",
+"names": [
+"Vraska, Betrayal's Sting"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 706",
+"names": [
+"Commodore Guff"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "OGW 16",
+"names": [
+"Call the Gatewatch"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CMM 722",
+"names": [
+"Onakke Oathkeeper"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FDC 72",
+"names": [
+"Propaganda"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 30",
+"names": [
+"Path to Exile"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 50",
+"names": [
+"Despark"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 59",
+"names": [
+"Overwrite the Multiverse"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 36",
+"names": [
+"Sunfall"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "CLU 211",
+"names": [
+"Supreme Verdict"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 28",
+"names": [
+"Martial Coup"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 39",
+"names": [
+"Brainstorm"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 41",
+"names": [
+"Fact or Fiction"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 51",
+"names": [
+"Whirlwind of Thought"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "WAR 55",
+"names": [
+"Jace's Triumph"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 62",
+"names": [
+"Talisman of Dominance"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 64",
+"names": [
+"Talisman of Progress"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 61",
+"names": [
+"Talisman of Creativity"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 63",
+"names": [
+"Talisman of Indulgence"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 53",
+"names": [
+"Azorius Signet"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRA 191",
+"names": [
+"Theorist's Sanctum"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "EOC 163",
+"names": [
+"Karn's Bastion"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 70",
+"names": [
+"Exotic Orchard"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 23",
+"names": [
+"Reflecting Pool"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 71",
+"names": [
+"Fabled Passage"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 79",
+"names": [
+"Prairie Stream"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 73",
+"names": [
+"Glacial Fortress"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 69",
+"names": [
+"Drowned Catacomb"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 84",
+"names": [
+"Sulfur Falls"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 74",
+"names": [
+"Isolated Chapel"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 67",
+"names": [
+"Clifftop Retreat"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 87",
+"names": [
+"Underground River"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 83",
+"names": [
+"Shivan Reef"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 66",
+"names": [
+"Caves of Koilos"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 65",
+"names": [
+"Battlefield Forge"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 85",
+"names": [
+"Sulfurous Springs"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 76",
+"names": [
+"Mystic Gate"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 86",
+"names": [
+"Sunken Ruins"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 72",
+"names": [
+"Fetid Heath"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 18",
+"names": [
+"Turbulent Wetlands"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 17",
+"names": [
+"Turbulent Shore"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 16",
+"names": [
+"Turbulent Crater"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 81",
+"names": [
+"Restless Anchorage"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 75",
+"names": [
+"Kher Keep"
+],
+"n": 1,
+"g": [
+"Jace planeswalkers, the 100 without basic lands"
+]
+},
+{
+"k": "FRC 46",
+"names": [
+"Archfiend of Despair"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 47",
+"names": [
+"Archon of Cruelty"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "ECL 262",
+"names": [
+"Blood Crypt"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MH3 216",
+"names": [
+"Bloodstained Mire"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MKC 58",
+"names": [
+"Comeuppance"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 68",
+"names": [
+"Contaminated Landscape"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MH3 220",
+"names": [
+"Flooded Strand"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "EOE 254",
+"names": [
+"Godless Shrine"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "ECL 265",
+"names": [
+"Hallowed Fountain"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "ONE 56",
+"names": [
+"Ichormoon Gauntlet"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "OTJ 271",
+"names": [
+"Jace Reawakened"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "XLN 60",
+"names": [
+"Jace, Cunning Castaway"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "WAR 54★",
+"names": [
+"Jace, Wielder of Mysteries"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "CMM 830",
+"names": [
+"Oath of Gideon"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 29",
+"names": [
+"Overlord of the Mistmoors"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 77",
+"names": [
+"Path of Ancestry"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 78",
+"names": [
+"Perilous Landscape"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 80",
+"names": [
+"Radiant Summit"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRC 82",
+"names": [
+"Restless Spire"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRA 62",
+"names": [
+"Rewrite Regrets"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "EOE 256",
+"names": [
+"Sacred Foundry"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MH2 254",
+"names": [
+"Scalding Tarn"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "ECL 267",
+"names": [
+"Steam Vents"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MOC 74",
+"names": [
+"Teferi's Talent"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "EOC 78",
+"names": [
+"Tekuthal, Inquiry Dominus"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRA 206",
+"names": [
+"Tomik, Orzhov Lawmage"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "EOE 261",
+"names": [
+"Watery Grave"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "FRA 239",
+"names": [
+"Way of the Necromancer"
+],
+"n": 1,
+"g": [
+"Jace extra picks outside the 100 (fill-ins)"
+]
+}
+]

@@ -522,7 +522,8 @@
 1 Jace, Architect of Thought (CMM) 851
 1 Jace, Unraveler of Secrets (INR) 70
 1 Jace, Mirror Mage (CMM) 852
-1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
+1 Jace, Vryn's Prodigy (V17) 12
+1 Jace, Telepath Unbound (V17) 12
 1 Protege's Awakening (FRA) 37
 1 Vraska's Final Mercy (FRA) 71
 1 Way of the Mind Sculptor (FRA) 224

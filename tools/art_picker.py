@@ -10,7 +10,10 @@ Dec 5, 2026). One tile per default printing: a card the rules print two ways (a 
 traditional elsewhere; Dandân's Secret Lair and old-school versions) gets a tile for each. Cards and cuts are settled
 in the other carousels; this page only changes art. Picks and flags go to tables/t7q2xm4k-art (see art_picks.py),
 then `python tools/art_picks.py` and the list builders put them on every list.
-Run it after the list builders whenever buylist.txt or the batch changes."""
+Two pages (the user, Dec 7, 2026: one just for the first printing, to confirm which cards go to the printer):
+art-picker.html is exactly first-print-list.txt (first_print.py's first-print-groups.json: its cards, copies and
+decks), and art-picker-rest.html is every other card. Both share the picks table, keyed on the rule's printing.
+Run it after the list builders (first_print.py last) whenever buylist.txt or the batch changes."""
 import json, os, re, sys, urllib.parse
 from collections import OrderedDict, defaultdict
 
@@ -105,6 +108,11 @@ def main():
     def tile(s, num):
         s, num = back.get((s, num), (s, num))
         return tiles.setdefault((s, num), {'names': [], 'M': 0, 'B': 0, 'groups': []})
+
+    first = {tuple(r['k'].split(' ', 1)): r
+             for r in json.load(open(os.path.join(ROOT, 'first-print-groups.json'), encoding='utf-8'))}
+    for (s, num), r in first.items():  # the first list has cards the master list hasn't (Limit Break's equipment)
+        tile(s, num)['names'].extend(r['names'])
 
     for line in open(os.path.join(ROOT, 'proxy-master.txt'), encoding='utf-8'):
         m = re.match(r'(\d+) (.+) \((\w+)\) (\S+)$', line.strip())
@@ -234,15 +242,34 @@ def main():
                     'lg': 'Legendary' in (c.get('type_line') or (c.get('card_faces') or [{}])[0].get('type_line', '')).split(' // ')[0],
                     'nl': c.get('legalities', {}).get('commander') != 'legal', 'p': rows})
 
+    # Split: the first print list's cards, as that list prints them (every one proxied, its copies, its decks), and the rest.
+    one = []
+    for x in out:
+        r = first.get(tuple(x['k'].split(' ', 1)))
+        if r:
+            one.append({**{k: v for k, v in x.items() if k not in ('ts', 'rp')}, 'M': r['n'], 'B': 0, 'real': False,
+                        'g': list(r['g'])})
+    out = [x for x in out if tuple(x['k'].split(' ', 1)) not in first]
+    missing = set(first) - {tuple(x['k'].split(' ', 1)) for x in one}
+    if missing:
+        print('First list cards with no tile:', sorted(missing))
+    g1 = arrange(one, list(OrderedDict.fromkeys(g for r in first.values() for g in r['g'])))
+
     groups = batch_groups + [g for g in order if any(g in x['g'] for x in out) and g not in art_picks.TREK_SETS]
     groups += [g for g in ('Sisko (proxy sheet)', "FG (proxies)", 'Dandân deck (Secret Lair art)', 'Other',
                            *art_picks.TREK_SETS)
                if any(g in x['g'] for x in out)]
-    groups = arrange(out, groups)
-    data = {'cut': CUT, 'groups': groups, 'sets': sets, 'cards': out}
+    groups = arrange(out, [g for g in OrderedDict.fromkeys(groups) if any(g in x['g'] for x in out)])
     tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
-    html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
-    open(os.path.join(ROOT, 'art-picker.html'), 'w', encoding='utf-8', newline='\n').write(html)
+    for fn, data in (('art-picker.html', {'page': 1, 'title': 'Art picker: first print', 'groups': g1, 'cards': one,
+                                          'other': ['art-picker-rest.html', 'Everything else (art picker 2)']}),
+                     ('art-picker-rest.html', {'page': 2, 'title': 'Art picker: everything else', 'groups': groups,
+                                               'cards': out, 'other': ['art-picker.html', 'First print (art picker 1)']})):
+        data.update(cut=CUT, sets=sets)
+        html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
+        open(os.path.join(ROOT, fn), 'w', encoding='utf-8', newline='\n').write(html)
+        print(fn, len(data['cards']), 'cards,', len(html) // 1024, 'KB')
+    print(f"First print: {len(one)} cards, {sum(x['M'] * (2 if x['p'][0][6] else 1) for x in one)} copies")
     many = sum(1 for x in out if max(r[5] for r in x['p']) > 0)
     ts = [x for x in out if x.get('ts')]
     print(f"Star Trek rare sets: {sum(1 for x in ts if x['ts'][1])} in, {sum(1 for x in ts if not x['ts'][1])} out")

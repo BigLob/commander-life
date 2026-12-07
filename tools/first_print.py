@@ -21,7 +21,8 @@ Second list:
   from tables/t7q2xm4k-art, before art_picks.py writes them into buylist.txt). The precon rares stay out unless tapped in.
 - Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands).
 - Shock lands and original dual lands (the user, Dec 6, 2026): buylist.txt's lines, 10 of each.
-Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side."""
+Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side.
+Also writes first-print-groups.json (each first-list card at the rule's printing, its copies and decks) for the first art picker."""
 import json, os, re, sys
 from collections import OrderedDict
 
@@ -89,32 +90,40 @@ def main():
         name = re.sub(r'\s+x\d+\b.*$', '', name).strip()
         fixed = re.search(r'\b([A-Z0-9]{2,5}) #(\w+)', p[2])
         want.append((sec, name, int(m.group(1)) if m else 1, fixed and (fixed.group(1).lower(), fixed.group(2)),
-                     bool(BP.TREK_DECK.search(p[4]))))
+                     bool(BP.TREK_DECK.search(p[4])), p[4]))
     added, chat, inbox, sisko = gather()
-    want += [('Sisko', n, 1, None, True) for n in sisko]
-    want += [('FG', n, 1, None, False) for n in chat if n not in inbox]
+    want += [('Sisko', n, 1, None, True, 'Sisko (proxy sheet)') for n in sisko]
+    want += [('FG', n, 1, None, False, 'FG (proxies)') for n in chat if n not in inbox]
     page = open(os.path.join(ROOT, 'equipment', 'limit-break.html'), encoding='utf-8').read()
     top = sorted(json.loads(re.search(r'const ALL=(\[.*?\]);', page).group(1)), key=lambda c: c['r'])[:10]
-    want += [('Limit Break equipment', c['n'], 1, None, False) for c in top]
+    want += [('Limit Break equipment', c['n'], 1, None, False, 'Limit Break equipment') for c in top]
 
     lists = {1: OrderedDict(), 2: OrderedDict()}
     count = OrderedDict()
-    def add(sec, key, n):
+    groups = OrderedDict()  # first list only: (SET, number) of the rule's printing -> {names, copies, decks}, for the art picker
+    def add(sec, key, n, grp):
         d = lists[2 if sec in SECOND else 1]
         d[key] = d.get(key, 0) + n
         count[sec] = count.get(sec, 0) + n
+        if sec not in SECOND:
+            g = groups.setdefault(key[1:], {'names': [], 'n': 0, 'g': []})
+            if key[0] not in g['names']:
+                g['names'].append(key[0])
+            g['n'] = max(g['n'], d[key])  # copies per side: a two-sided card's sides each have a line
+            if grp not in g['g']:
+                g['g'].append(grp)
 
     fixed = [w for w in want if w[3]]
     for i in range(0, len(fixed), 75):
         got = BP.get('https://api.scryfall.com/cards/collection',
-                     {'identifiers': [{'set': s, 'collector_number': n} for *_, (s, n), _ in fixed[i:i + 75]]})
+                     {'identifiers': [{'set': s, 'collector_number': n} for _, _, _, (s, n), _, _ in fixed[i:i + 75]]})
         if got['not_found']:
             raise SystemExit('Not on Scryfall: %s' % got['not_found'])
         found = {(c['set'], c['collector_number']): c for c in got['data']}
-        for sec, _, n, sn, _ in fixed[i:i + 75]:
+        for sec, _, n, sn, _, grp in fixed[i:i + 75]:
             c = found[sn]
             for side in BP.sides(c):
-                add(sec, (side, c['set'].upper(), c['collector_number']), n)
+                add(sec, (side, c['set'].upper(), c['collector_number']), n, grp)
     loose = [w for w in want if not w[3]]
     cards = {}
     for i in range(0, len(loose), 75):
@@ -123,24 +132,28 @@ def main():
         for c in got['data']:
             cards[c['name'].lower()] = c
             cards[c['name'].split(' // ')[0].lower()] = c
-    for sec, name, n, _, trek in loose:
+    for sec, name, n, _, trek, grp in loose:
         k = name.split(' // ')[0].lower()
         if k not in cards:  # a name that is also another card's back face: ask by exact name
             import urllib.parse
             cards[k] = BP.get('https://api.scryfall.com/cards/named?exact=' + urllib.parse.quote(name.split(' // ')[0]))
         c = BP.pick(cards[k], trek)
         for side in BP.sides(c):
-            add(sec, (side, c['set'].upper(), c['collector_number']), n)
+            add(sec, (side, c['set'].upper(), c['collector_number']), n, grp)
 
     # Twobert, Jace and Dandân as the batch lists them (sides already split, printings already picked).
-    sec = None
+    sec = grp = None
+    back = BP.art_picks.original()  # the batch is already remapped: key the art picker's groups on the rule's printing
     for line in open(os.path.join(ROOT, 'proxy-batch.md'), encoding='utf-8'):
         if line.startswith('## '):
             sec = next((v for k, v in BATCH.items() if line[3:].startswith(k)), None)
+            grp = re.sub(r':.*$', '', line[3:].strip())
             continue
-        m = re.match(r'- (\d+) (.+) \((\w+)\) (\S+)$', line.strip())
-        if m and sec:
-            add(sec, (m.group(2), m.group(3), m.group(4)), int(m.group(1)))
+        m = re.match(r'- (\d+) (.+)$', line.strip())
+        if m and sec:  # a two-sided card is "Front (SET) n + Back (SET) n": a line for each side
+            for name, s, num in re.findall(r'(.+?) \((\w+)\) (\S+?)(?: \+ |$)', m.group(2)):
+                s, num = back.get((s, num), (s, num))
+                add(sec, (name, s, num), int(m.group(1)), grp)
 
     for s, n in count.items():
         print(n, s, '(second list)' if s in SECOND else '')
@@ -150,6 +163,10 @@ def main():
         open(os.path.join(ROOT, fn), 'w', encoding='utf-8', newline='\n').write(
             ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
         print(fn, len(out), 'lines,', sum(lines.values()), 'copies')
+    # The first art picker (art_picker.py) shows exactly these cards, so the user can check what goes to the printer.
+    json.dump([{'k': '%s %s' % k, **v} for k, v in groups.items()],
+              open(os.path.join(ROOT, 'first-print-groups.json'), 'w', encoding='utf-8', newline='\n'),
+              ensure_ascii=False, indent=0)
 
 
 if __name__ == '__main__':
