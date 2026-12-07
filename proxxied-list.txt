@@ -1,5 +1,5 @@
-14x Hallowed Fountain (TRK) 286
 13x Godless Shrine (TRK) 285
+13x Hallowed Fountain (ECL) 265
 13x Sacred Foundry (TRK) 295
 12x Sol Ring (SLD) 2330
 12x Blood Crypt (TRK) 489
@@ -24,6 +24,7 @@
 6x Urborg, Tomb of Yawgmoth (TSR) 287
 6x Marsh Flats (MH2) 248
 6x Flooded Strand (ZNE) 1
+5x Hallowed Fountain (TRK) 286
 5x Deserted Beach (FRA) 176
 5x Luxury Suite (CLB) 355
 5x Vault of Champions (CMM) 436
@@ -84,7 +85,6 @@
 3x Geier Reach Sanitarium (SLD) 1408
 3x Treasure Vault (DRC) 180
 3x Fountainport (BLB) 253
-3x Hallowed Fountain (ECL) 265
 3x Watery Grave (EOE) 261
 3x Blood Crypt (ECL) 262
 3x Scalding Tarn (MH2) 254
@@ -203,7 +203,6 @@
 1x Bruvac the Grandiloquent (SDS) 8
 1x Bleachbone Verge (DFT) 371
 1x Temple Garden (TRK) 396
-1x Hallowed Fountain (TRK) 392
 1x Darklight Phoenix (FRA) 444
 1x Watery Grave (TRK) 488
 1x Exploration (TRC) 301

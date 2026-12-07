@@ -1,4 +1,4 @@
-14 Hallowed Fountain (TRK) 286
+15 Hallowed Fountain (TRK) 286
 13 Godless Shrine (TRK) 285
 13 Sacred Foundry (TRK) 295
 12 Blood Crypt (TRK) 489
@@ -288,7 +288,6 @@
 1 Bruvac the Grandiloquent (SDS) 8
 1 Bleachbone Verge (DFT) 371
 1 Temple Garden (TRK) 396
-1 Hallowed Fountain (TRK) 392
 1 Darklight Phoenix (FRA) 444
 1 Watery Grave (TRK) 488
 1 Vault of Champions (TRC) 416
