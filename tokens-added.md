@@ -2,31 +2,15 @@
 
 Built by `python tools/proxy_master.py`. Every card we add that makes a token, emblem or marker, by deck: everything on the buy list (theme picks and their 15 lands, SA, singles, the land bank, the sell-list cards, real buys), the whole Xenagos deck, the Sisko proxy sheet and FG proxies. Cards that come stock in the precon they're for are left out (their tokens come in the box). Tokens are Scryfall's links from each card. **Copy** means the token is a copy of something, so any card or a blank "Copy" token stands in. An emblem Scryfall has no token for says so: write it on any blank card. Under each deck, "Care about tokens but make none" lists the doublers, anthems and payoffs (each read by hand, Dec 3, 2026).
 
-## SA
+## We Are the Borg
 
-Tokens: 1/1 green Squirrel (Creature — Squirrel); colorless Food (Artifact — Food); colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish); Vraska, Golgari Queen emblem.
+Tokens: Tezzeret, Cruel Captain emblem; 0/0 colorless Construct (Artifact Creature — Construct).
 
 | Card | Makes |
 | --- | --- |
-| Camellia, the Seedmiser | 1/1 green Squirrel (Creature — Squirrel) |
-| Chatter of the Squirrel | 1/1 green Squirrel (Creature — Squirrel) |
-| Drey Keeper | 1/1 green Squirrel (Creature — Squirrel) |
-| For the Common Good | Copy |
-| Fountainport | colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish) |
-| Meatsqueak, Hoard Lord | colorless Food (Artifact — Food) |
-| Nut Collector | 1/1 green Squirrel (Creature — Squirrel) |
-| Peregrin Took | colorless Food (Artifact — Food) |
-| Restless Cottage | colorless Food (Artifact — Food) |
-| Scurry Oak | 1/1 green Squirrel (Creature — Squirrel) |
-| Squirrel Sanctuary | 1/1 green Squirrel (Creature — Squirrel) |
-| The Shire | colorless Food (Artifact — Food) |
-| The Unbeatable Squirrel Girl | 1/1 green Squirrel (Creature — Squirrel) |
-| Tippy-Toe, Terrific Partner | colorless Food (Artifact — Food) |
-| Treasure Vault | colorless Treasure (Artifact — Treasure) |
-| Verdant Command | 1/1 green Squirrel (Creature — Squirrel) |
-| Vraska, Golgari Queen | Vraska, Golgari Queen emblem |
-
-Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest; Mirkwood Bats; Parallel Lives.
+| Tezzeret, Cruel Captain | Tezzeret, Cruel Captain emblem |
+| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
+| Urza, Chief Artificer | 0/0 colorless Construct (Artifact Creature — Construct) |
 
 ## Sell list cards
 
@@ -212,16 +196,6 @@ Tokens: colorless Treasure (Artifact — Treasure); 1/1 colorless Spirit (Creatu
 | Sokenzan, Crucible of Defiance | 1/1 colorless Spirit (Creature — Spirit) |
 | Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 
-## We Are the Borg
-
-Tokens: Tezzeret, Cruel Captain emblem; 0/0 colorless Construct (Artifact Creature — Construct).
-
-| Card | Makes |
-| --- | --- |
-| Tezzeret, Cruel Captain | Tezzeret, Cruel Captain emblem |
-| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
-| Urza, Chief Artificer | 0/0 colorless Construct (Artifact Creature — Construct) |
-
 ## Federation Fleet
 
 Tokens: 1/1 red Officer (Creature — Officer).
@@ -256,6 +230,17 @@ Tokens: 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste); 1/1 red G
 | Card | Makes |
 | --- | --- |
 | Twilight Diviner | Copy |
+
+## Land bank: SA
+
+Tokens: colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish); colorless Food (Artifact — Food).
+
+| Card | Makes |
+| --- | --- |
+| Fountainport | colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish) |
+| Restless Cottage | colorless Food (Artifact — Food) |
+| The Shire | colorless Food (Artifact — Food) |
+| Treasure Vault | colorless Treasure (Artifact — Treasure) |
 
 ## Multiverse Reforged
 
@@ -409,11 +394,11 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Lorehold Spirit, Multiverse Reforged, SA, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
+| colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Land bank: SA, Lorehold Spirit, Multiverse Reforged, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
 | 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Lorehold Spirit, Sheoldred, We Are the Borg |
-| colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, SA, Star Trek rares and mythics |
+| colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, Land bank: SA, Star Trek rares and mythics |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
-| 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, SA |
+| 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, Land bank: SA |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 4/4 white Angel (Creature — Angel, flying) | TDSC 2 | 2: First Flight, Silverquill Influence |
@@ -427,7 +412,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 2: FG (proxies), Sheoldred |
 | 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Red, Lorehold Spirit |
-| 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: FG (proxies), SA |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
 | 4/4 green Beast (Creature — Beast, trample) | TFRA 8 | 1: Jace planeswalkers |
@@ -470,10 +454,10 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
 | 1/1 white Spirit (Creature — Spirit, flying) | TCMR 3 | 1: First Flight |
 | 3/2 red and white Spirit (Creature — Spirit) | TLCI 14 | 1: Lorehold Spirit |
+| 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 1: FG (proxies) |
 | 1/1 red Survivor (Creature — Survivor) | TC18 12 | 1: Chaos Incarnate |
 | Teferi's Talent emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Tezzeret, Cruel Captain emblem | NONE (write it on a blank card) | 1: We Are the Borg |
-| Vraska, Golgari Queen emblem | NONE (write it on a blank card) | 1: SA |
 | 1/1 red Warrior (Creature — Warrior) | TTDM 13 | 1: Klingon Fury |
 | 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink) | T2XM 30 | 1: Xenagos (group hug) |
 | 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch) | T2XM 29 | 1: Xenagos (group hug) |

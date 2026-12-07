@@ -24,7 +24,6 @@
 6x Spectator Seating (CMM) 427
 6x Urborg, Tomb of Yawgmoth (TSR) 287
 6x Marsh Flats (MH2) 248
-6x Demonic Tutor (CMM) 150
 5x Deserted Beach (FRA) 176
 5x Luxury Suite (CLB) 355
 5x Vault of Champions (CMM) 436
@@ -35,6 +34,7 @@
 5x Polluted Delta (MH3) 224
 5x Bloodstained Mire (MH3) 216
 5x Arid Mesa (MH2) 244
+5x Demonic Tutor (CMM) 150
 4x Sunbillow Verge (DFT) 264
 4x Morphic Pool (CLB) 357
 4x Shipwreck Marsh (FRA) 189
@@ -80,7 +80,6 @@
 3x Sokenzan, Crucible of Defiance (NEO) 276
 3x Mines of Moria (LTR) 257
 3x Boseiju, Who Endures (NEO) 266
-3x Gaea's Cradle (USG) 321
 3x The Shire (LTR) 260
 3x City of Brass (2X2) 321
 3x Reflecting Pool (FRC) 23
@@ -97,10 +96,7 @@
 3x Raffine's Tower (SNC) 254
 3x Rhystic Study (J22) 114
 3x Jeska's Will (MKC) 156
-3x Craterhoof Behemoth (CMM) 280
 3x Primary Unimatrix Adjunct (TRK) 30
-2x Heroic Intervention (CMM) 295
-2x Parallel Lives (ISD) 199
 2x Wastewood Verge (DFT) 268
 2x Vault of Champions (TRC) 416
 2x Dr. Joseph M'Benga (TRK) 196
@@ -135,6 +131,7 @@
 2x Sundering Eruption (MH3) 248
 2x Bala Ged Recovery (ZNR) 180
 2x Shifting Woodland (MH3) 228
+2x Gaea's Cradle (USG) 321
 2x Disciple of Freyalise (MH3) 250
 2x Growing Rites of Itlimoc (LCI) 188
 2x Bridgeworks Battle (MH3) 249
@@ -172,6 +169,7 @@
 2x Undead Warchief (FDC) 131
 2x Wilhelt, the Rotcleaver (MIC) 2
 2x Gamble (DMR) 121
+2x Craterhoof Behemoth (CMM) 280
 2x Etherium Sculptor (FDC) 62
 2x Joshua, Phoenix's Dominant (FIN) 229
 2x Borg Cube (TRK) 227
@@ -188,7 +186,6 @@
 2x Captain Kathryn Janeway (TRK) 187
 2x Genesis Device (TRK) 200
 2x Aurelia, the Warleader (FDN) 651
-2x Diabolic Intent (BRO) 89
 2x Jace's Machinations (FRA) 32
 2x Loyal Tutor (FRA) 14
 2x Oath of Teferi (CMM) 934
@@ -198,22 +195,6 @@
 2x Jace, the Mind Sculptor (2XM) 56
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
-1x Ashnod's Altar (CMM) 368
-1x Camellia, the Seedmiser (BLB) 207
-1x Doubling Season (FDN) 216
-1x For the Common Good (BLB) 172
-1x Nut Collector (DMR) 171
-1x Peregrin Took (LTR) 181
-1x Squirrel Mob (MH2) 286
-1x The Unbeatable Squirrel Girl (MSH) 193
-1x Thornvault Forager (BLB) 197
-1x Tippy-Toe, Terrific Partner (MSC) 734
-1x Valley Rotcaller (BLB) 119
-1x Verdant Command (MH2) 182
-1x Jaheira, Friend of the Forest (CLB) 237
-1x Mirkwood Bats (LTR) 95
-1x Scurry Oak (MH2) 172
-1x Meatsqueak, Hoard Lord (MBC) 32
 1x Captain Kirk, Boldly Going (TRC) 206
 1x Emrakul, the Exigent Doom (FRA) 423
 1x Seasoned Cryomancer (FRA) 324
@@ -364,7 +345,9 @@
 1x Drumbellower (SOC) 143
 1x Elspeth, Storm Slayer (TDM) 11
 1x Halo Fountain (SNC) 15
+1x Heroic Intervention (CMM) 295
 1x King Darien XLVIII (DMU) 204
+1x Parallel Lives (ISD) 199
 1x Rhys the Redeemed (2XM) 213
 1x Rumor Gatherer (CLB) 705
 1x Seedborn Muse (MKC) 186
@@ -449,8 +432,6 @@
 1x Squall, SeeD Mercenary (FIN) 243
 1x Teferi's Protection (2X2) 32
 1x Twilight Diviner (ECL) 122
-1x Preposterous Proportions (FDN) 109
-1x Vraska, Golgari Queen (GRN) 213
 1x Absolute Virtue (FIN) 212
 1x Ajani Unrelenting (FRA) 242
 1x Astral Dragon (CLB) 664
@@ -462,6 +443,7 @@
 1x Aetherflux Reservoir (KLD) 192
 1x Barren Moor (FDC) 295
 1x Dauthi Voidwalker (MH2) 81
+1x Diabolic Intent (BRO) 89
 1x Insatiable Avarice (OTJ) 91
 1x Lake of the Dead (ALL) 140
 1x Ob Nixilis Reignited (DSC) 152

@@ -1,22 +1,8 @@
 27 Swamp (FRA) 286
-7 Demonic Tutor (CMM) 150
-4 Craterhoof Behemoth (CMM) 280
-3 Heroic Intervention (CMM) 295
-3 Parallel Lives (ISD) 199
+6 Demonic Tutor (CMM) 150
 3 Rhystic Study (J22) 114
 3 Jeska's Will (MKC) 156
-2 Ashnod's Altar (CMM) 368
-2 Camellia, the Seedmiser (BLB) 207
-2 Doubling Season (FDN) 216
-2 Peregrin Took (LTR) 181
-2 The Unbeatable Squirrel Girl (MSH) 193
-2 Tippy-Toe, Terrific Partner (MSC) 734
-2 Valley Rotcaller (BLB) 119
-2 Verdant Command (MH2) 182
-2 Drey Keeper (MH2) 194
-2 Jaheira, Friend of the Forest (CLB) 237
-2 Mirkwood Bats (LTR) 95
-2 Scurry Oak (MH2) 172
+3 Craterhoof Behemoth (CMM) 280
 2 Enlightened Tutor (DMR) 6
 2 Kaya's Ghostform (WAR) 94
 2 Selfless Spirit (SOC) 167
@@ -36,6 +22,8 @@
 2 Zul Ashur, Lich Lord (FDC) 135
 2 Gamble (DMR) 121
 2 Elspeth, Sun's Champion (FRC) 24
+2 Heroic Intervention (CMM) 295
+2 Parallel Lives (ISD) 199
 2 Seedborn Muse (MKC) 186
 2 Swords to Plowshares (FRC) 37
 2 Cryptolith Rite (INR) 189
@@ -51,8 +39,6 @@
 2 Captain Kathryn Janeway (TRK) 187
 2 Aurelia, the Warleader (FDN) 651
 2 Teferi's Protection (2X2) 32
-2 Diabolic Intent (BRO) 89
-2 Gaea's Cradle (USG) 321
 2 Ajani Unrelenting (FRA) 242
 2 Bitterblossom (2X2) 69
 2 Jace's Machinations (FRA) 32
@@ -77,14 +63,6 @@
 2 Polluted Delta (MH3) 224
 1 Master Transmuter (FDC) 67
 1 Silver Myr (FDC) 284
-1 Chatter of the Squirrel (2XM) 157
-1 For the Common Good (BLB) 172
-1 Nut Collector (DMR) 171
-1 Squirrel Mob (MH2) 286
-1 Squirrel Sanctuary (MH2) 174
-1 Thornvault Forager (BLB) 197
-1 Ivy Lane Denizen (J25) 674
-1 Meatsqueak, Hoard Lord (MBC) 32
 1 All That Glitters (CMM) 9
 1 Boon of the Spirit Realm (CMM) 720
 1 Brilliant Wings (FIC) 454
@@ -375,8 +353,6 @@
 1 Sister Hospitaller (40K) 141★
 1 Squall, SeeD Mercenary (FIN) 243
 1 Twilight Diviner (ECL) 122
-1 Preposterous Proportions (FDN) 109
-1 Vraska, Golgari Queen (GRN) 213
 1 Absolute Virtue (FIN) 212
 1 Angel of the Ruins (FDC) 12
 1 Astral Dragon (CLB) 664
@@ -391,6 +367,7 @@
 1 Bloodgift Demon (J25) 408
 1 Command Beacon (OTC) 279
 1 Dauthi Voidwalker (MH2) 81
+1 Diabolic Intent (BRO) 89
 1 Go for the Throat (FDC) 100
 1 Lake of the Dead (ALL) 140
 1 Mortuary Mire (J22) 817
@@ -482,28 +459,41 @@
 1 Scour for Scrap (EOE) 73
 1 Mastermind's Acquisition (RIX) 77
 1 Arachnogenesis (FDC) 187
+1 Ashnod's Altar (CMM) 368
 1 Assassin's Trophy (SOC) 294
 1 Bayou (3ED) 283
 1 Beast Within (FDC) 190
 1 Blooming Marsh (OTJ) 266
 1 Boseiju, Who Endures (NEO) 266
+1 Camellia, the Seedmiser (BLB) 207
 1 Champion of Lambholt (MOC) 293
 1 Darkbore Pathway (KHM) 254
 1 Slitherbore Pathway (KHM) 254
 1 Deranged Hermit (ULG) 101
+1 Doubling Season (FDN) 216
+1 Drey Keeper (MH2) 194
 1 Fountainport (BLB) 253
+1 Gaea's Cradle (USG) 321
 1 Green Sun's Zenith (2X2) 150
+1 Jaheira, Friend of the Forest (CLB) 237
+1 Mirkwood Bats (LTR) 95
 1 Misty Rainforest (MH2) 250
 1 Nature's Lore (SOC) 278
 1 Overgrown Tomb (ECL) 266
+1 Peregrin Took (LTR) 181
 1 Pest Infestation (SOC) 282
+1 Scurry Oak (MH2) 172
 1 Scute Swarm (DSC) 197
 1 Sylvan Library (DMR) 179
 1 Tendershoot Dryad (SOC) 125
 1 The Meathook Massacre (INR) 122
+1 The Unbeatable Squirrel Girl (MSH) 193
 1 Three Tree City (BLB) 260
+1 Tippy-Toe, Terrific Partner (MSC) 734
 1 Undergrowth Stadium (CMM) 435
+1 Valley Rotcaller (BLB) 119
 1 Verdant Catacombs (MH2) 260
+1 Verdant Command (MH2) 182
 1 Yavimaya, Cradle of Growth (M3C) 409
 1 Buster Sword (FIN) 255
 1 Genji Glove (FIN) 258

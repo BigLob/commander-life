@@ -18,7 +18,6 @@
 2 Officer (TTRK) 15 · 1/1 red creature
 2 Shapeshifter (TMSC) 18 · 3/2 colorless creature, changeling
 2 Spirit (TNEO) 2 · 1/1 colorless creature · custom card ×1 on tokens-custom.pdf (Lorehold Spirit): art Spirit (TNEO 2) by Brent Hollowell, tokens-art/tneo2.jpg, crop 50% 30%
-2 Squirrel (TMH2) 11 · 1/1 green creature · custom card ×2 on tokens-custom.pdf (SA, FG): art Squirrel (TMH2 11) by Daniel Ljunggren, tokens-art/tmh211.jpg, crop 50% 30%
 2 Zombie (TMID) 5 · 2/2 black creature, decayed · custom card ×2 on tokens-custom.pdf (Eternal Might, Grave Danger): art Zombie (TMID 5) by Sam White, tokens-art/tmid5.jpg, crop 50% 30%
 1 Aetherborn (TM3C) 9 · */* black creature · custom card ×1 on tokens-custom.pdf (Living Energy): art Aetherborn (TM3C 9) by Yeong-Hao Han, tokens-art/tm3c9.jpg, crop 50% 30%
 1 Beast (TFRA) 8 · 4/4 green creature, trample
@@ -56,6 +55,7 @@
 1 Spider (TDSC) 16 · 1/2 green creature, reach · custom card ×1 on tokens-custom.pdf (FG): art Spider (TDSC 16) by Slawomir Maniak, tokens-art/tdsc16.jpg, crop 50% 30%
 1 Spirit (TCMR) 3 · 1/1 white creature, flying · custom card ×1 on tokens-custom.pdf (First Flight): art Spirit (TCMR 3) by Jason A. Engle, tokens-art/tcmr3.jpg, crop 50% 30%
 1 Spirit (TLCI) 14 · 3/2 red and white creature · custom card ×1 on tokens-custom.pdf (Lorehold Spirit): art Spirit (TLCI 14) by Milivoj Ćeran, tokens-art/tlci14.jpg, crop 50% 30%
+1 Squirrel (TMH2) 11 · 1/1 green creature · custom card ×2 on tokens-custom.pdf (SA, FG): art Squirrel (TMH2 11) by Daniel Ljunggren, tokens-art/tmh211.jpg, crop 50% 30%
 1 Survivor (TC18) 12 · 1/1 red creature · custom card ×1 on tokens-custom.pdf (Chaos Incarnate): art Survivor (TC18 12) by Johannes Voss, tokens-art/tc1812.jpg, crop 50% 8% 166%
 1 Warrior (TTDM) 13 · 1/1 red creature
 1 Wurm (T2XM) 29 · 3/3 colorless artifact creature, deathtouch

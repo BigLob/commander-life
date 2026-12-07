@@ -6,7 +6,7 @@
 ],
 "n": 1,
 "g": [
-"We Are the Borg (Star Trek)"
+"We Are the Borg"
 ]
 },
 {
@@ -16,243 +16,7 @@
 ],
 "n": 1,
 "g": [
-"We Are the Borg (Star Trek)"
-]
-},
-{
-"k": "CMM 368",
-"names": [
-"Ashnod's Altar"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "BLB 207",
-"names": [
-"Camellia, the Seedmiser"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "2XM 157",
-"names": [
-"Chatter of the Squirrel"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "FDN 216",
-"names": [
-"Doubling Season"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "BLB 172",
-"names": [
-"For the Common Good"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "CMM 295",
-"names": [
-"Heroic Intervention"
-],
-"n": 3,
-"g": [
-"SA",
-"Token Triumph",
-"FG (proxies)"
-]
-},
-{
-"k": "DMR 171",
-"names": [
-"Nut Collector"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "ISD 199",
-"names": [
-"Parallel Lives"
-],
-"n": 3,
-"g": [
-"SA",
-"Token Triumph",
-"FG (proxies)"
-]
-},
-{
-"k": "LTR 181",
-"names": [
-"Peregrin Took"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "MH2 286",
-"names": [
-"Squirrel Mob"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "MH2 174",
-"names": [
-"Squirrel Sanctuary"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "MSH 193",
-"names": [
-"The Unbeatable Squirrel Girl"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "BLB 197",
-"names": [
-"Thornvault Forager"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "MSC 734",
-"names": [
-"Tippy-Toe, Terrific Partner"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "BLB 119",
-"names": [
-"Valley Rotcaller"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "MH2 182",
-"names": [
-"Verdant Command"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "MH2 194",
-"names": [
-"Drey Keeper"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "J25 674",
-"names": [
-"Ivy Lane Denizen"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "CLB 237",
-"names": [
-"Jaheira, Friend of the Forest"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "LTR 95",
-"names": [
-"Mirkwood Bats"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "MH2 172",
-"names": [
-"Scurry Oak"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "MBC 32",
-"names": [
-"Meatsqueak, Hoard Lord"
-],
-"n": 1,
-"g": [
-"SA"
+"We Are the Borg"
 ]
 },
 {
@@ -849,12 +613,11 @@
 "names": [
 "Demonic Tutor"
 ],
-"n": 7,
+"n": 6,
 "g": [
 "Grave Danger",
 "Eternal Might",
 "Klingon Fury",
-"SA",
 "Multiverse Reforged",
 "Sheoldred",
 "FG (proxies)"
@@ -1759,11 +1522,10 @@
 "names": [
 "Craterhoof Behemoth"
 ],
-"n": 4,
+"n": 3,
 "g": [
 "Token Triumph",
 "Landing Party",
-"SA",
 "FG (proxies)"
 ]
 },
@@ -1819,6 +1581,17 @@
 ]
 },
 {
+"k": "CMM 295",
+"names": [
+"Heroic Intervention"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"FG (proxies)"
+]
+},
+{
 "k": "INR 29",
 "names": [
 "Intangible Virtue"
@@ -1836,6 +1609,17 @@
 "n": 1,
 "g": [
 "Token Triumph"
+]
+},
+{
+"k": "ISD 199",
+"names": [
+"Parallel Lives"
+],
+"n": 2,
+"g": [
+"Token Triumph",
+"FG (proxies)"
 ]
 },
 {
@@ -3546,48 +3330,6 @@
 ]
 },
 {
-"k": "BRO 89",
-"names": [
-"Diabolic Intent"
-],
-"n": 2,
-"g": [
-"SA",
-"Sheoldred"
-]
-},
-{
-"k": "USG 321",
-"names": [
-"Gaea's Cradle"
-],
-"n": 2,
-"g": [
-"SA",
-"FG (proxies)"
-]
-},
-{
-"k": "FDN 109",
-"names": [
-"Preposterous Proportions"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
-"k": "GRN 213",
-"names": [
-"Vraska, Golgari Queen"
-],
-"n": 1,
-"g": [
-"SA"
-]
-},
-{
 "k": "FIN 212",
 "names": [
 "Absolute Virtue"
@@ -3831,6 +3573,16 @@
 "k": "MH2 81",
 "names": [
 "Dauthi Voidwalker"
+],
+"n": 1,
+"g": [
+"Sheoldred"
+]
+},
+{
+"k": "BRO 89",
+"names": [
+"Diabolic Intent"
 ],
 "n": 1,
 "g": [
@@ -4870,6 +4622,16 @@
 ]
 },
 {
+"k": "CMM 368",
+"names": [
+"Ashnod's Altar"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "SOC 294",
 "names": [
 "Assassin's Trophy"
@@ -4920,6 +4682,16 @@
 ]
 },
 {
+"k": "BLB 207",
+"names": [
+"Camellia, the Seedmiser"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "MOC 293",
 "names": [
 "Champion of Lambholt"
@@ -4951,6 +4723,26 @@
 ]
 },
 {
+"k": "FDN 216",
+"names": [
+"Doubling Season"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 194",
+"names": [
+"Drey Keeper"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "BLB 253",
 "names": [
 "Fountainport"
@@ -4961,9 +4753,39 @@
 ]
 },
 {
+"k": "USG 321",
+"names": [
+"Gaea's Cradle"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "2X2 150",
 "names": [
 "Green Sun's Zenith"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "CLB 237",
+"names": [
+"Jaheira, Friend of the Forest"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "LTR 95",
+"names": [
+"Mirkwood Bats"
 ],
 "n": 1,
 "g": [
@@ -5001,6 +4823,16 @@
 ]
 },
 {
+"k": "LTR 181",
+"names": [
+"Peregrin Took"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "SOC 282",
 "names": [
 "Pest Infestation"
@@ -5019,6 +4851,16 @@
 "g": [
 "FG (proxies)",
 "Jace extra picks outside the 100 (fill-ins)"
+]
+},
+{
+"k": "MH2 172",
+"names": [
+"Scurry Oak"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
 ]
 },
 {
@@ -5062,9 +4904,29 @@
 ]
 },
 {
+"k": "MSH 193",
+"names": [
+"The Unbeatable Squirrel Girl"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "BLB 260",
 "names": [
 "Three Tree City"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MSC 734",
+"names": [
+"Tippy-Toe, Terrific Partner"
 ],
 "n": 1,
 "g": [
@@ -5082,9 +4944,29 @@
 ]
 },
 {
+"k": "BLB 119",
+"names": [
+"Valley Rotcaller"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
 "k": "MH2 260",
 "names": [
 "Verdant Catacombs"
+],
+"n": 1,
+"g": [
+"FG (proxies)"
+]
+},
+{
+"k": "MH2 182",
+"names": [
+"Verdant Command"
 ],
 "n": 1,
 "g": [
