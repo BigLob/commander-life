@@ -54,12 +54,10 @@
 1 Soldier (TDMU) 4 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Token Triumph): art Soldier (TDMU 4) by Justine Cruz, tokens-art/tdmu4.jpg, crop 50% 30%
 1 Spider (TDSC) 16 · 1/2 green creature, reach · custom card ×1 on tokens-custom.pdf (FG): art Spider (TDSC 16) by Slawomir Maniak, tokens-art/tdsc16.jpg, crop 50% 30%
 1 Spirit (TCMR) 3 · 1/1 white creature, flying · custom card ×1 on tokens-custom.pdf (First Flight): art Spirit (TCMR 3) by Jason A. Engle, tokens-art/tcmr3.jpg, crop 50% 30%
-1 Spirit (TLCI) 14 · 3/2 red and white creature · custom card ×1 on tokens-custom.pdf (Lorehold Spirit): art Spirit (TLCI 14) by Milivoj Ćeran, tokens-art/tlci14.jpg, crop 50% 30%
 1 Squirrel (TMH2) 11 · 1/1 green creature · custom card ×2 on tokens-custom.pdf (SA, FG): art Squirrel (TMH2 11) by Daniel Ljunggren, tokens-art/tmh211.jpg, crop 50% 30%
 1 Survivor (TC18) 12 · 1/1 red creature · custom card ×1 on tokens-custom.pdf (Chaos Incarnate): art Survivor (TC18 12) by Johannes Voss, tokens-art/tc1812.jpg, crop 50% 8% 166%
 1 Warrior (TTDM) 13 · 1/1 red creature
 1 Wurm (T2XM) 29 · 3/3 colorless artifact creature, deathtouch
 1 Wurm (T2XM) 30 · 3/3 colorless artifact creature, lifelink
 1 Zombie (TVOW) 5 · */* blue creature · custom card ×1 on tokens-custom.pdf (Grave Danger): art Zombie (TVOW 5) by Dave Kendall, tokens-art/tvow5.jpg, crop 50% 30%
-1 Zombie (TDRC) 3 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Lorehold Spirit): art Zombie (TDRC 3) by Bram Sels, tokens-art/tdrc3.jpg, crop 50% 30%
 1 Zombie Rogue (TOTJ) 15 · 2/2 black and blue creature · custom card ×1 on tokens-custom.pdf (Eternal Might): art Zombie Rogue (TOTJ 15) by Caio E Santos, tokens-art/totj15.jpg, crop 50% 30%

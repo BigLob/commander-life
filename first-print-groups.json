@@ -1009,10 +1009,9 @@
 "names": [
 "Gamble"
 ],
-"n": 2,
+"n": 1,
 "g": [
-"Chaos Incarnate",
-"Lorehold Spirit"
+"Chaos Incarnate"
 ]
 },
 {
@@ -1020,10 +1019,9 @@
 "names": [
 "Jeska's Will"
 ],
-"n": 3,
+"n": 2,
 "g": [
 "Chaos Incarnate",
-"Lorehold Spirit",
 "Klingon Fury"
 ]
 },
@@ -2329,179 +2327,6 @@
 ]
 },
 {
-"k": "M3C 165",
-"names": [
-"Akroma's Will"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "SOS 173",
-"names": [
-"Ark of Hunger"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "J22 756",
-"names": [
-"Bag of Holding"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "FIC 78",
-"names": [
-"Banon, the Returners' Leader"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "LCI 135",
-"names": [
-"Brass's Tunnel-Grinder",
-"Tecutlan, the Searing Rift"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "BLB 6",
-"names": [
-"Caretaker's Talent"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "TMT 89",
-"names": [
-"Cool but Rude"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "DSK 248",
-"names": [
-"Ghost Vacuum"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "SOS 194",
-"names": [
-"Hardened Academic"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "FIN 229",
-"names": [
-"Joshua, Phoenix's Dominant",
-"Phoenix, Warden of Fire"
-],
-"n": 2,
-"g": [
-"Lorehold Spirit",
-"Revival Trance (Terra)"
-]
-},
-{
-"k": "DFT 237",
-"names": [
-"Monument to Endurance"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "DRC 5",
-"names": [
-"On Wings of Gold"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "SOS 216",
-"names": [
-"Pursue the Past"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "LCI 238",
-"names": [
-"Quintorius Kand"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "MH1 146",
-"names": [
-"Shenanigans"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "M3C 307",
-"names": [
-"Talisman of Conviction"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
-"k": "OTC 245",
-"names": [
-"Thrilling Discovery"
-],
-"n": 1,
-"g": [
-"Lorehold Spirit"
-]
-},
-{
 "k": "TRK 227",
 "names": [
 "Borg Cube"
@@ -3241,6 +3066,17 @@
 "k": "DSK 136",
 "names": [
 "Fear of Missing Out"
+],
+"n": 1,
+"g": [
+"Revival Trance (Terra)"
+]
+},
+{
+"k": "FIN 229",
+"names": [
+"Joshua, Phoenix's Dominant",
+"Phoenix, Warden of Fire"
 ],
 "n": 1,
 "g": [

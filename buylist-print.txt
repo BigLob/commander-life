@@ -127,7 +127,6 @@
 3 Raffine's Tower (SNC) 254
 3 Caves of Koilos (FRC) 66
 3 Rhystic Study (J22) 114
-3 Jeska's Will (MKC) 156
 2 Wastewood Verge (DFT) 268
 2 Dr. Joseph M'Benga (TRK) 196
 2 Captain Jean-Luc Picard (TRK) 7
@@ -266,12 +265,10 @@
 2 Vile Entomber (FDN) 616
 2 Wilhelt, the Rotcleaver (MIC) 2
 2 Zul Ashur, Lich Lord (FDC) 135
-2 Gamble (DMR) 121
+2 Jeska's Will (MKC) 156
 2 Craterhoof Behemoth (CMM) 280
 2 Etherium Sculptor (FDC) 62
 2 Thought Monitor (FDC) 80
-2 Joshua, Phoenix's Dominant (FIN) 229
-2 Phoenix, Warden of Fire (FIN) 229
 2 Counterspell (FDC) 61
 2 Uthros Research Craft (EOC) 7
 2 Aurelia, the Warleader (FDN) 651
@@ -510,6 +507,7 @@
 1 Diabolic Tutor (CMA) 54
 1 Disrupt Decorum (MKC) 151
 1 Frenzied Saddlebrute (CMR) 180
+1 Gamble (DMR) 121
 1 Lagomos, Hand of Hatred (DMU) 205
 1 Morbid Opportunist (SOC) 219
 1 Parasitic Impetus (SOC) 222
@@ -635,23 +633,6 @@
 1 Distant Melody (ECC) 45
 1 Kindred Dominance (WOC) 113
 1 Raise the Palisade (MSC) 278
-1 Akroma's Will (M3C) 165
-1 Ark of Hunger (SOS) 173
-1 Bag of Holding (J22) 756
-1 Banon, the Returners' Leader (FIC) 78
-1 Brass's Tunnel-Grinder (LCI) 135
-1 Tecutlan, the Searing Rift (LCI) 135
-1 Caretaker's Talent (BLB) 6
-1 Cool but Rude (TMT) 89
-1 Ghost Vacuum (DSK) 248
-1 Hardened Academic (SOS) 194
-1 Monument to Endurance (DFT) 237
-1 On Wings of Gold (DRC) 5
-1 Pursue the Past (SOS) 216
-1 Quintorius Kand (LCI) 238
-1 Shenanigans (MH1) 146
-1 Talisman of Conviction (M3C) 307
-1 Thrilling Discovery (OTC) 245
 1 Borg Queen, Perfection Manifest (TRC) 197
 1 Cyberman Patrol (WHO) 779
 1 Foundry Inspector (FDC) 259
@@ -702,6 +683,8 @@
 1 Braids, Arisen Nightmare (EOC) 82
 1 Faithless Looting (SOC) 244
 1 Fear of Missing Out (DSK) 136
+1 Joshua, Phoenix's Dominant (FIN) 229
+1 Phoenix, Warden of Fire (FIN) 229
 1 Karmic Guide (SOC) 151
 1 Luminous Broodmoth (BLC) 144
 1 Ripples of Undeath (MH3) 107

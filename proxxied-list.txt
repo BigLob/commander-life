@@ -95,7 +95,6 @@
 3x Field of the Dead (M20) 247
 3x Raffine's Tower (SNC) 254
 3x Rhystic Study (J22) 114
-3x Jeska's Will (MKC) 156
 3x Primary Unimatrix Adjunct (TRK) 30
 2x Wastewood Verge (DFT) 268
 2x Vault of Champions (TRC) 416
@@ -168,10 +167,9 @@
 2x Rooftop Storm (INR) 83
 2x Undead Warchief (FDC) 131
 2x Wilhelt, the Rotcleaver (MIC) 2
-2x Gamble (DMR) 121
+2x Jeska's Will (MKC) 156
 2x Craterhoof Behemoth (CMM) 280
 2x Etherium Sculptor (FDC) 62
-2x Joshua, Phoenix's Dominant (FIN) 229
 2x Borg Cube (TRK) 227
 2x Counterspell (FDC) 61
 2x Crystalline Entity (TRK) 261
@@ -305,6 +303,7 @@
 1x Conjurer's Closet (DRC) 126
 1x Diabolic Tutor (CMA) 54
 1x Disrupt Decorum (MKC) 151
+1x Gamble (DMR) 121
 1x Sifa Grent (MBC) 51
 1x Slaughter Specialist (MID) 122
 1x Spectacular Showdown (MKC) 162
@@ -384,13 +383,6 @@
 1x Zombie Apocalypse (SCD) 121
 1x Kindred Dominance (WOC) 113
 1x Raise the Palisade (MSC) 278
-1x Akroma's Will (M3C) 165
-1x Brass's Tunnel-Grinder (LCI) 135
-1x Caretaker's Talent (BLB) 6
-1x Cool but Rude (TMT) 89
-1x Ghost Vacuum (DSK) 248
-1x Monument to Endurance (DFT) 237
-1x Quintorius Kand (LCI) 238
 1x Borg Queen, Perfection Manifest (TRC) 197
 1x Cyberman Patrol (WHO) 779
 1x Path to Exile (TRC) 425
@@ -426,6 +418,7 @@
 1x Blade Historian (STX) 165
 1x Braids, Arisen Nightmare (EOC) 82
 1x Fear of Missing Out (DSK) 136
+1x Joshua, Phoenix's Dominant (FIN) 229
 1x Luminous Broodmoth (BLC) 144
 1x Ripples of Undeath (MH3) 107
 1x Sister Hospitaller (40K) 141★

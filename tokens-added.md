@@ -182,17 +182,13 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 | Wand of Orcus | 2/2 black Zombie (Creature — Zombie) |
 | Wilhelt, the Rotcleaver | 2/2 black Zombie (Creature — Zombie, decayed) |
 
-## Lorehold Spirit
+## Land bank: Lorehold Spirit
 
-Tokens: colorless Treasure (Artifact — Treasure); 1/1 colorless Spirit (Creature — Spirit); 0/0 colorless Construct (Artifact Creature — Construct); 1/1 white Zombie (Creature — Zombie); 3/2 red and white Spirit (Creature — Spirit).
+Tokens: colorless Treasure (Artifact — Treasure); 1/1 colorless Spirit (Creature — Spirit); 0/0 colorless Construct (Artifact Creature — Construct).
 
 | Card | Makes |
 | --- | --- |
-| Caretaker's Talent | Copy |
 | Mines of Moria | colorless Treasure (Artifact — Treasure) |
-| Monument to Endurance | colorless Treasure (Artifact — Treasure) |
-| On Wings of Gold | 1/1 white Zombie (Creature — Zombie) |
-| Quintorius Kand | 3/2 red and white Spirit (Creature — Spirit) |
 | Sokenzan, Crucible of Defiance | 1/1 colorless Spirit (Creature — Spirit) |
 | Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 
@@ -394,8 +390,8 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Red, Land bank: SA, Lorehold Spirit, Multiverse Reforged, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
-| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Lorehold Spirit, Sheoldred, We Are the Borg |
+| colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Lorehold Spirit, Land bank: Red, Land bank: SA, Multiverse Reforged, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
+| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 4: Land bank: Colorless utility, Land bank: Lorehold Spirit, Sheoldred, We Are the Borg |
 | colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, Land bank: SA, Star Trek rares and mythics |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
 | 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, Land bank: SA |
@@ -411,7 +407,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 2: FG (proxies), Sheoldred |
-| 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Red, Lorehold Spirit |
+| 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Lorehold Spirit, Land bank: Red |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
 | 4/4 green Beast (Creature — Beast, trample) | TFRA 8 | 1: Jace planeswalkers |
@@ -453,7 +449,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 1: Token Triumph |
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
 | 1/1 white Spirit (Creature — Spirit, flying) | TCMR 3 | 1: First Flight |
-| 3/2 red and white Spirit (Creature — Spirit) | TLCI 14 | 1: Lorehold Spirit |
 | 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 1: FG (proxies) |
 | 1/1 red Survivor (Creature — Survivor) | TC18 12 | 1: Chaos Incarnate |
 | Teferi's Talent emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
@@ -462,7 +457,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink) | T2XM 30 | 1: Xenagos (group hug) |
 | 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch) | T2XM 29 | 1: Xenagos (group hug) |
 | */* blue Zombie (Creature — Zombie) | TVOW 5 | 1: Grave Danger |
-| 1/1 white Zombie (Creature — Zombie) | TDRC 3 | 1: Lorehold Spirit |
 | 2/2 black and blue Zombie Rogue (Creature — Zombie Rogue) | TOTJ 15 | 1: Eternal Might |
 
 SA box check: 43 of FG proxies (92) are in the SA precon: Academy Manufactor, Arcane Signet, Bastion of Remembrance, Beastmaster Ascension, Bojuka Bog, Chatterfang, Squirrel General, Chatterstorm, Chitterspitter, Command Tower, Deadly Dispute, Deep Forest Hermit, Garruk, Cursed Huntsman, Gilded Goose, Golgari Rot Farm, Hazel of the Rootbloom, Hazel's Brewmaster, Honored Dreyleader, Idol of Oblivion, Llanowar Wastes, Maelstrom Pulse, Nadier's Nightblade, Necroblossom Snarl, Oran-Rief, the Vastwood, Prosperous Innkeeper, Ravenous Squirrel, Rootcast Apprenticeship, Saw in Half, Scurry of Squirrels, Second Harvest, Shamanic Revelation, Skullclamp, Sol Ring, Squirrel Nest, Squirrel Sovereign, Swarmyard, Swarmyard Massacre, Sword of the Squeak, The Odd Acorn Gang, Tireless Provisioner, Toski, Bearer of Secrets, Twilight Mire, Woodland Cemetery, Zulaport Cutthroat. They're off the master list and their tokens aren't counted above: the user has the precon (Dec 3, 2026).
