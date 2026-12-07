@@ -8,7 +8,8 @@ Run from an empty work folder (the scans are cached in `img/`):
     python <repo>/tools/print_shop/meta.py          # card data -> meta.json
     PYTHONPATH=<repo>/tools/print_shop python <repo>/tools/print_shop/full.py first-print-shop.pdf
 
-- Pages 1–20: one copy each of 20 cards in different art styles, picked by `pick20.py` (test pages).
+- Page 1: print specs (trim, bleed, page size, dpi, color, image format) in the top-left corner.
+- Pages 2–21: one copy each of 20 cards in different art styles, picked by `pick20.py` (test pages).
 - Then by set code, then mana value, lands last in each set; copies together, two-sided cards' sides together.
   `order.txt` lists every page.
 - Bleed: a card with a plain printed border repeats its border outward and fills the rounded corners with the

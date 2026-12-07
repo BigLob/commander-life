@@ -3,6 +3,23 @@ from PIL import Image
 from style import M, card, tl
 from pick20 import pick
 from build import scan, page, DPI
+from PIL import ImageDraw, ImageFont
+from build import PW, PH
+def stats_page(n):
+    # page 1: the file's print specs, small, in the top-left corner (inside the 0.25 in safe area)
+    im = Image.new('RGB', (PW, PH), 'white'); d = ImageDraw.Draw(im)
+    F = '/usr/share/fonts/truetype/dejavu/DejaVuSans'
+    head, body = ImageFont.truetype(F + '-Bold.ttf', 30), ImageFont.truetype(F + '.ttf', 23)
+    rows = [('Cards', f'{n} (pages 2–{n + 1})'), ('Trim', '2.5 × 3.5 in'), ('Bleed', '0.125 in each side'),
+            ('Page', '2.75 × 3.75 in'), ('Resolution', f'{DPI} dpi ({PW} × {PH} px)'), ('Color', 'RGB'),
+            ('Images', 'JPEG, quality 92'), ('Cut lines', 'none'), ('Pages 2–21', 'test pages, mixed art styles'),
+            ('Built', 'Dec 7, 2026')]
+    x, y = 90, 90
+    d.text((x, y), 'Print specs', font=head, fill=(20, 20, 20)); y += 48
+    d.line([(x, y), (x + 520, y)], fill=(150, 150, 150), width=2); y += 16
+    for k, v in rows:
+        d.text((x, y), k, font=body, fill=(110, 110, 110)); d.text((x + 165, y), v, font=body, fill=(20, 20, 20)); y += 34
+    return im
 first = pick()
 taken = {(d['set'], d['num'], d['name']) for _, d in first}
 def face_idx(d):
@@ -30,5 +47,7 @@ for i, d in enumerate(order):
         if i < 20: cache[k].save(f'first20-{i+1:02d}.png')
     pages.append(cache[k])
     if i % 50 == 0: print(i, flush=True)
-pages[0].save(sys.argv[1], save_all=True, append_images=pages[1:], resolution=DPI, quality=92)
+cover = stats_page(len(order))
+cover.save('cover.png')
+cover.save(sys.argv[1], save_all=True, append_images=pages, resolution=DPI, quality=92)
 print('done')
