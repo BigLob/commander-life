@@ -1,0 +1,4 @@
+CARDS FOR LATER: running list of cards that caught our eye, to come back to. Not on any buy or print list. Newest at the bottom.
+Format: date | card | earmarked for (a deck, or "open") | what it does | status
+
+2026-12-10 | Death Watch (B aura, VIS #57, about $0.16) | Silverquill Influence | Enchant creature: when it dies, its controller loses life equal to its power and you gain life equal to its toughness | later

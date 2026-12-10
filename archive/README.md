@@ -4,6 +4,15 @@ Rows taken off All our pages (links.html) and the files they pointed to. Each en
 Files moved here keep their old path under archive/. Pages here are kept as records: links to other pages and
 shared files may not work from this folder.
 
+## Archived 2026-12-10: real-buy lists
+
+The user, Dec 10, 2026: "kill buylist-real and cheap-buys". Cards that catch our eye now go on later.txt.
+
+- **Buy list: real buys** (`buylist.html?list=real`): Cards to buy as real cards, not proxies (buylist-real.txt, Dec 2, 2026): Eriette of the Charmed Apple, foil
+  - file moved to archive/buylist-real.txt; buylist.html's Real buys switch removed, tools/proxy_master.py reads only buylist.txt
+- **Cheap buys: cards to buy as real cards** (`cheap-buys.txt`): Precon, Dandân and other-deck cards (Sheoldred, Jace) that cost less to buy than a $0.35 proxy once shipping is counted, from a real TCGplayer cart: 115 lines, 127 copies, about $36 with shipping (Dec 6, 2026). Everything else on the buy list gets proxied
+  - file moved to archive/cheap-buys.txt
+
 ## Archived 2026-12-10
 
 The first print list went to the printer, and the theme-pick and cut-review carousels are done with (the user, Dec 10, 2026:

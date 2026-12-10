@@ -48,10 +48,10 @@ shipping across 32 packages: $168.90, about 47¢ a card, against $126 to proxy t
 per seller ($1.49 a package, free over $5 at some, TCGplayer Direct free over $50 but every Direct card is at least
 $0.40), so the test is per package: buy a seller's cheapest cards only while cards plus shipping stay under 35¢ each.
 That leaves 127 copies from 8 sellers, about $36 with shipping, saving only about $8 over proxying them
-(`cheap-buys.txt`); the other 233 get proxied. So at 35¢ a proxy, buying real cards barely saves anything.
+(`archive/cheap-buys.txt`, archived Dec 10, 2026); the other 233 get proxied. So at 35¢ a proxy, buying real cards barely saves anything.
 
-The art to print for each card is in `buylist-print.txt` (`tools/buylist_print.py`); cards to buy as real cards,
-not proxies, are in `buylist-real.txt`.
+The art to print for each card is in `buylist-print.txt` (`tools/buylist_print.py`). (The real-buys list, `buylist-real.txt`, was archived
+Dec 10, 2026.)
 
 ## Home printer instead
 

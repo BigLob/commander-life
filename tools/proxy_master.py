@@ -4,7 +4,7 @@
     python tools/proxy_master.py        (BUYLIST_PRINTS_CACHE=<file> reuses buylist_print.py's printings cache)
 
 1. tokens-added.md: every card we add that makes a token, by deck, and the tokens each deck needs. "Cards we add":
-   everything on buylist.txt (decks and singles, not done) and buylist-real.txt, the whole Xenagos deck (xenagos.html's
+   everything on buylist.txt (decks and singles, not done) (buylist-real.txt until it was archived, Dec 10, 2026), the whole Xenagos deck (xenagos.html's
    Deck tab, our own deck), the Sisko proxy sheet (sisko_proxies.py's CARDS) and FG proxies
    (brews/fg-proxies.txt). A card that comes stock in the precon it's for is left out (its tokens come in
    the box): for the FG proxies, that's the SA box. A card's tokens come from Scryfall's all_parts
@@ -52,7 +52,7 @@ def deck_cards(page):
 def gather():
     """[(deck, name)] for every card we add, and the FG proxies found in the SA box."""
     out, dandan = [], False
-    for f in ('buylist.txt', 'buylist-real.txt'):
+    for f in ('buylist.txt',):
         for line in rd(f).splitlines():
             p = [x.strip() for x in line.split('|')]
             if len(p) < 6 or not re.match(r'\d{4}-', p[0]) or re.search(r'\b(got|bought|have|done|cut|set aside|left out)\b', p[5], re.I):
