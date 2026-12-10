@@ -509,9 +509,17 @@ def poll(cfg, state, debug=False, fetch=fetch_pages, items=None):
         state['blocked_streak'] = state.get('blocked_streak', 0) + 1
         if time.time() - state.get('last_block_alert', 0) > BLOCK_ALERT_EVERY:
             state['last_block_alert'] = time.time()
+            # The tip has to match the config: with headless already off, the window is
+            # off-screen by default, so "solve it in the window" alone pointed at nothing.
+            if cfg.get('headless', True):
+                tip = 'set "headless": false and "offscreen": false in config.json'
+            elif cfg.get('offscreen', True):
+                tip = 'set "offscreen": false in config.json'
+            else:
+                tip = 'leave the Chrome window open'
             push(cfg, 'Micro Center monitor blocked',
-                 f'Cloudflare blocked {blocked} of {len(urls)} pages. Backing off. If it keeps up, set '
-                 '"headless": false in config.json and solve the check once in the window.', priority=2)
+                 f'Cloudflare blocked {blocked} of {len(urls)} pages. Backing off. If it keeps up, {tip}, '
+                 'run "python monitor.py --once" and click the check in the window.', priority=2)
     else:
         state['blocked_streak'] = 0
 
