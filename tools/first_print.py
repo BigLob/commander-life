@@ -98,7 +98,7 @@ def main():
     keep = os.path.join(ROOT, 'brews', 'fg-print.txt')
     keep = {l.split(' ', 1)[1].strip() for l in open(keep, encoding='utf-8') if l[:1].isdigit()} if os.path.exists(keep) else None
     want += [('FG', n, 1, None, False, 'FG (proxies)') for n in chat if n not in inbox and (keep is None or n in keep)]
-    page = open(os.path.join(ROOT, 'equipment', 'limit-break.html'), encoding='utf-8').read()
+    page = open(os.path.join(ROOT, 'archive', 'equipment', 'limit-break.html'), encoding='utf-8').read()
     top = sorted(json.loads(re.search(r'const ALL=(\[.*?\]);', page).group(1)), key=lambda c: c['r'])[:10]
     want += [('Limit Break equipment', c['n'], 1, None, False, 'Limit Break equipment') for c in top]
 

@@ -24,3 +24,84 @@ The theme-pick answers stay on the shared table (tables/t7q2xm4k-theme), the cut
   - file moved to archive/first-print-prices.txt
 - **First print list, cheapest printings** (`first-print-prices-cheapest.txt`): Every card on the first print list at its cheapest paper printing, biggest first: about $4,432 for all 604 copies (Dec 7, 2026)
   - file moved to archive/first-print-prices-cheapest.txt
+
+## Archived 2026-12-10
+
+- **Archenemy Bolas guide** (`archenemy-bolas.html`): Rules, the ongoing-scheme clocks and all 20 of our schemes, with how to play and beat each
+  - file moved to archive/archenemy-bolas.html
+- **Scheme flip board** (`archenemy-flip.html`): The archenemy's phone as the scheme deck while the iPad keeps life in AE mode: our 82 designed schemes, shuffle 20 (or all), tap Set in motion to flip, ongoing ones stay in play until abandoned, Undo
+  - file moved to archive/archenemy-flip.html; built by tools\carousel\scheme-flip-template.html, tools\carousel\scheme_flip.py, tools\first_print.py (rerunning it makes the page again)
+- **Top 25 Boros commanders** (`boros/`): The 25 most-played red-white commanders on EDHREC, each with a short note on how it plays
+  - folder: its files stay where they are; only the row is archived
+- **Firesong and Sunspeaker: average deck** (`boros/firesong-and-sunspeaker-deck.html`): EDHREC's 100-card average deck with each card's share and synergy
+  - file kept in place: still used by boros\firesong-and-sunspeaker-more.html, deckideas.txt
+- **Firesong and Sunspeaker: more options** (`boros/firesong-and-sunspeaker-more.html`): The 30 most-played cards not in the average deck
+  - file kept in place: still used by boros\firesong-and-sunspeaker-deck.html, deckideas.txt
+- **Mabel: average deck** (`boros/mabel-heir-to-cragflame-deck.html`): EDHREC's 100-card average Mabel, Heir to Cragflame deck with each card's share and synergy
+  - file kept in place: still used by boros\mabel-heir-to-cragflame-more.html, deckideas.txt
+- **Mabel: more options** (`boros/mabel-heir-to-cragflame-more.html`): The 30 most-played cards not in the average deck
+  - file kept in place: still used by boros\mabel-heir-to-cragflame-deck.html, deckideas.txt
+- **Our precons** (`decks/`): All 14 decks we own or preordered, plus Multiverse Reforged to look over
+  - folder: its files stay where they are; only the row is archived
+- **We Are the Borg** (`decks/borg.html`): Star Trek Commander
+  - file kept in place: still used by adds\borg.html, adds\index.html, cuts\borg.html, cuts\index.html, decks\index.html, setadds\borg.html
+- **Chaos Incarnate** (`decks/chaos-incarnate.html`): Starter Commander Decks
+  - file kept in place: still used by adds\chaos-incarnate.html, adds\index.html, cuts\chaos-incarnate.html, cuts\index.html, decks\angles.html, decks\index.html
+- **Draconic Destruction** (`decks/draconic-destruction.html`): Starter Commander Decks
+  - file kept in place: still used by adds\draconic-destruction.html, adds\index.html, cuts\draconic-destruction.html, cuts\index.html, decks\angles.html, decks\index.html
+- **Eternal Might** (`decks/eternal-might.html`): Aetherdrift Commander
+  - file kept in place: still used by adds\eternal-might.html, adds\index.html, cuts\eternal-might.html, cuts\index.html, decks\angles.html, decks\index.html
+- **Federation Fleet** (`decks/federation-fleet.html`): Star Trek Commander
+  - file kept in place: still used by adds\federation-fleet.html, adds\index.html, cuts\federation-fleet.html, cuts\index.html, decks\index.html, setadds\federation-fleet.html
+- **First Flight** (`decks/first-flight.html`): Starter Commander Decks
+  - file kept in place: still used by adds\first-flight.html, adds\index.html, cuts\first-flight.html, cuts\index.html, decks\angles.html, decks\index.html
+- **Grave Danger** (`decks/grave-danger.html`): Starter Commander Decks
+  - file kept in place: still used by adds\grave-danger.html, adds\index.html, cuts\grave-danger.html, cuts\index.html, decks\angles.html, decks\index.html
+- **Klingon Fury** (`decks/klingon-fury.html`): Star Trek Commander
+  - file kept in place: still used by adds\index.html, adds\klingon-fury.html, cuts\index.html, cuts\klingon-fury.html, decks\index.html, setadds\index.html
+- **Landing Party** (`decks/landing-party.html`): Star Trek Commander
+  - file kept in place: still used by adds\index.html, adds\landing-party.html, cuts\index.html, cuts\landing-party.html, decks\index.html, setadds\index.html
+- **Living Energy** (`decks/living-energy.html`): Aetherdrift Commander
+  - file kept in place: still used by adds\index.html, adds\living-energy.html, cuts\index.html, cuts\living-energy.html, decks\angles.html, decks\index.html
+- **Lorehold Spirit** (`decks/lorehold-spirit.html`): Secrets of Strixhaven Commander
+  - file kept in place: still used by adds\index.html, adds\lorehold-spirit.html, cuts\index.html, cuts\lorehold-spirit.html, decks\angles.html, decks\index.html
+- **Multiverse Reforged** (`decks/multiverse-reforged.html`): Reality Fracture Commander, Jace (alt Nissa), not owned
+  - file kept in place: still used by decks\index.html
+- **Revival Trance** (`decks/revival-trance.html`): Final Fantasy Commander
+  - file kept in place: still used by adds\index.html, adds\revival-trance.html, cuts\index.html, cuts\revival-trance.html, decks\angles.html, decks\index.html
+- **Silverquill Influence** (`decks/silverquill-influence.html`): Secrets of Strixhaven Commander
+  - file kept in place: still used by adds\index.html, adds\silverquill-influence.html, cuts\index.html, cuts\silverquill-influence.html, decks\angles.html, decks\index.html
+- **Token Triumph** (`decks/token-triumph.html`): Starter Commander Decks
+  - file kept in place: still used by adds\index.html, adds\token-triumph.html, cuts\index.html, cuts\token-triumph.html, decks\angles.html, decks\index.html
+- **Tokens in our decks** (`decks/tokens.html`): Every token, copy effect and emblem each of our 14 precons, the Archenemy deck and Xenagos makes
+  - file moved to archive/decks/tokens.html; built by tools\carousel\land_bank.py, tools\carousel\tokens.py, tools\carousel\xenagos_tokens.py (rerunning it makes the page again)
+- **Limit Break: top equipment** (`equipment/limit-break.html`): The 15 Equipment most played with Cloud, Ex-SOLDIER (the Final Fantasy VII precon) that aren't in the box, from EDHREC, with how often precon builds add each
+  - file moved to archive/equipment/limit-break.html; built by tools\carousel\equipment.py, tools\first_print.py (rerunning it makes the page again)
+- **Theme picks: the rules** (`https://github.com/BigLob/commander-life/blob/main/archive/theme/method.md`): How we pick 15 in per precon (cuts set aside for their own carousel) and the planeswalkers: theme card tests, Archidekt and EDHREC theme shares, guides, Bracket 3 check (replaces the methods brief)
+  - outside link or anchor: only the row is archived
+- **Revival Trance: what r/EDH says** (`https://github.com/BigLob/commander-life/blob/main/archive/theme/revival-trance-reddit.md`): One upgrade thread: Terra toolbox vs Celes reanimator, cards for each (all legal, 3 Game Changers marked), cuts, two Terra decklists from Moxfield and the four upgrade videos it links (Guys That Magic $100 and $300, Command Zone, DeckTechsForDecks)
+  - outside link or anchor: only the row is archived
+- **Revival Trance: what r/EDH says** (`https://github.com/BigLob/commander-life/blob/main/theme/revival-trance-reddit.md`): One upgrade thread: Terra toolbox vs Celes reanimator, cards for each (all legal, 3 Game Changers marked), cuts, two Terra decklists from Moxfield and the four upgrade videos it links (Guys That Magic $100 and $300, Command Zone, DeckTechsForDecks)
+  - row was already gone from links.html; outside link or anchor: only the row is archived
+- **Star Trek 60-card decks** (`https://github.com/BigLob/commander-life/blob/main/trek-60-decks.md`): Five full lists with the Star Trek cards marked: an all-Trek Klingon deck, the World Champion's Izzet Mission, Boros Pixie (Naked Time, Kirk), and Modern's Kirk Boros Energy and Borg Affinity; plus other decks that use Trek cards (Dec 9, 2026)
+  - outside link or anchor: only the row is archived
+- **Star Trek draft themes** (`https://github.com/BigLob/commander-life/blob/main/trek-draft-themes.md`): The set's 10 two-color draft themes, best first by 17Lands win rate (Klingons, landfall and graveyard on top; blue-black last), each with its signposts, Planet and the commons and uncommons to take, plus the set's new words explained (Dec 9, 2026)
+  - outside link or anchor: only the row is archived
+- **Ninjas in black and white** (`ninja/`): Every white-black Ninja commander (plus mono-black and mono-white), and Dark Leo & Shredder builds: EDHREC's average deck and four theme builds merged, TMNT cards first
+  - folder: its files stay where they are; only the row is archived
+- **Rank our precons** (`rank.html`): Each of the 4 of us ranks the 14 decks we own, best first; Results tallies instant runoff, Borda points and every ballot
+  - file moved to archive/rank.html
+- **Sisko: current deck list** (`sisko/deck.md`): 99 cards plus Sisko as commander = 100 (63 spells, 15 nonbasic lands, 21 basics)
+  - file kept in place: still used by sisko\trek-officers-spacecraft.md
+- **Sisko: ramp and flyer fixes** (`sisko/fixes.html`): 50 modal cards (each one a dilemma) for more ramp and flyer defense, best first, 10 do both
+  - file moved to archive/sisko/fixes.html; built by tools\carousel\sisko_fixes.py (rerunning it makes the page again)
+- **Sisko proxies to print** (`sisko-proxies.pdf?v=16`): 16 low-ink cards (greyscale art, no frame) for the Captain Benjamin Sisko deck: the 2 dilemma lands, Deanna Troi, Janeway, 4 ramp creatures, 5 mana rocks, 3 modal tutors; blank backs, 2 sheets, 100%
+  - row was already gone from links.html; outside link or anchor: only the row is archived
+- **Sisko proxies to print** (`sisko-proxies.pdf?v=17`): 15 low-ink cards (greyscale art, no frame) for the Captain Benjamin Sisko deck: Q Continuum, Deanna Troi, Janeway, 4 ramp creatures, 5 mana rocks, 3 modal tutors; blank backs, 2 sheets, 100%
+  - outside link or anchor: only the row is archived
+- **Xenagos, the Party Hugger** (`xenagos.html`): Deck, suggestions, Fav, Bench, Trash
+  - file kept in place: still used by xenagos-to-buy.html
+- **Xenagos tokens to print** (`xenagos-tokens.pdf`): 9 double-sided tokens on 1 sheet (Copy/Plant ×4, Elephant, Lightning Rager with Wurms, Beast, emblem); print both sides, flip on long edge, 100%
+  - file kept in place: still used by buylist.txt
+- **Xenagos tokens, black and white** (`xenagos-tokens-bw.pdf`): 14 fold-over cards with simple line icons, no art, plus 10 quarter-size Station counters; 4 pages, cut, fold, sleeve, 100%
+  - file moved to archive/xenagos-tokens-bw.pdf
