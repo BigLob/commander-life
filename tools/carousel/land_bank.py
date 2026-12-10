@@ -123,7 +123,7 @@ def main():
     # The old per-deck land answers (yes and maybe), and what's already in our boxes or on buylist.txt.
     try: remote = json.load(urllib.request.urlopen(THEME_DB, timeout=30)) or {}
     except Exception as e: print('no theme table:', e); remote = {}
-    index = {d['slug']: d['name'] for d in json.load(open(os.path.join(ROOT, 'theme', 'index.json')))}
+    index = {d['slug']: d['name'] for d in json.load(open(next(p for p in (os.path.join(ROOT, 'theme', 'index.json'), os.path.join(ROOT, 'archive', 'theme', 'index.json')) if os.path.exists(p))))}
     prev = collections.defaultdict(list)
     for slug, node in remote.items():
         for k, v in ((node or {}).get('d') or {}).items():

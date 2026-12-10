@@ -22,7 +22,8 @@ Second list:
 - Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands).
 - Shock lands and original dual lands (the user, Dec 6, 2026): buylist.txt's lines, 10 of each.
 Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side.
-Also writes first-print-groups.json (each first-list card at the rule's printing, its copies and decks) for the first art picker."""
+Since Dec 10, 2026 the first list has gone to the printer: it and first-print-groups.json are kept as sent in archive/,
+and this script only rewrites second-print-list.txt."""
 import json, os, re, sys
 from collections import OrderedDict
 
@@ -160,16 +161,13 @@ def main():
 
     for s, n in count.items():
         print(n, s, '(second list)' if s in SECOND else '')
-    for i, fn in ((1, 'first-print-list.txt'), (2, 'second-print-list.txt')):
+    # The first list went to the printer (Dec 10, 2026) and is kept as sent in archive/; only the second is rewritten.
+    for i, fn in ((2, 'second-print-list.txt'),):
         lines = BP.art_picks.remap(lists[i])
         out = sorted(lines.items(), key=lambda kv: -kv[1])
         open(os.path.join(ROOT, fn), 'w', encoding='utf-8', newline='\n').write(
             ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
         print(fn, len(out), 'lines,', sum(lines.values()), 'copies')
-    # The first art picker (art_picker.py) shows exactly these cards, so the user can check what goes to the printer.
-    json.dump([{'k': '%s %s' % k, **v} for k, v in groups.items()],
-              open(os.path.join(ROOT, 'first-print-groups.json'), 'w', encoding='utf-8', newline='\n'),
-              ensure_ascii=False, indent=0)
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 import json, os, re, time, urllib.request
 HDR = {'User-Agent': 'commander-life-proxies/1.0', 'Accept': 'application/json', 'Content-Type': 'application/json'}
 lines = []
-for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'first-print-list.txt'), encoding='utf-8'):
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'archive', 'first-print-list.txt'), encoding='utf-8'):
     m = re.match(r'(\d+) (.+) \(([A-Z0-9]+)\) (\S+)$', l.strip())
     if not m: print('SKIP', l); continue
     lines.append(dict(n=int(m[1]), name=m[2], set=m[3], num=m[4]))

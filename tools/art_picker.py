@@ -110,7 +110,7 @@ def main():
         return tiles.setdefault((s, num), {'names': [], 'M': 0, 'B': 0, 'groups': []})
 
     first = {tuple(r['k'].split(' ', 1)): r
-             for r in json.load(open(os.path.join(ROOT, 'first-print-groups.json'), encoding='utf-8'))}
+             for r in json.load(open(os.path.join(ROOT, 'archive', 'first-print-groups.json'), encoding='utf-8'))}
     for (s, num), r in first.items():  # the first list has cards the master list hasn't (Limit Break's equipment)
         tile(s, num)['names'].extend(r['names'])
 
@@ -261,10 +261,10 @@ def main():
                if any(g in x['g'] for x in out)]
     groups = arrange(out, [g for g in OrderedDict.fromkeys(groups) if any(g in x['g'] for x in out)])
     tpl = open(os.path.join(HERE, 'art-picker-template.html'), encoding='utf-8').read()
-    for fn, data in (('art-picker.html', {'page': 1, 'title': 'Art picker: first print', 'groups': g1, 'cards': one,
-                                          'other': ['art-picker-rest.html', 'Everything else (art picker 2)']}),
-                     ('art-picker-rest.html', {'page': 2, 'title': 'Art picker: everything else', 'groups': groups,
-                                               'cards': out, 'other': ['art-picker.html', 'First print (art picker 1)']})):
+    # The first print went to the printer (Dec 10, 2026): art-picker.html is archived as archive/art-picker.html
+    # and no longer rebuilt; only the rest page is.
+    for fn, data in (('art-picker-rest.html', {'page': 2, 'title': 'Art picker: everything else', 'groups': groups,
+                                               'cards': out, 'other': ['archive/art-picker.html', 'First print, sent (archived)']}),):
         data.update(cut=CUT, sets=sets)
         html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('/*MANAJS*/', manacost.JS)
         open(os.path.join(ROOT, fn), 'w', encoding='utf-8', newline='\n').write(html)

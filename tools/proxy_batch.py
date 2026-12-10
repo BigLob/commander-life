@@ -15,7 +15,7 @@ Groups:
   1993 or 1997 frame, skipping Alpha and Beta (rounded corners) where a later printing has the same art, and the
   deck's own retro-frame Secret Lair printing for a card that never had an old frame. The 20 Islands take the four
   oldest old-frame Island arts, 5 each, as the box has four Island arts.
-- Jace planeswalkers, the 100 (theme/jace-walkers.json) without its basic lands (the user's ask), and the extra picks
+- Jace planeswalkers, the 100 (archive/theme/jace-walkers.json since Dec 10, 2026) without its basic lands (the user's ask), and the extra picks
   outside the 100 (buylist.txt's Jace lines not in the 100: more options, the Lands tab, Game Changers, wincons). The
   user wants the batch over 500 on purpose: some cards will end up bought as real cards, so the extras are fill-ins.
 - Tokens for Twobert and for Jace, kept apart (both may be out at once). Set aside since Dec 5, 2026 (the user: tokens
@@ -105,7 +105,7 @@ def twobert(answer='yes'):
 
 
 def jace():
-    d = json.load(open(os.path.join(ROOT, 'theme', 'jace-walkers.json'), encoding='utf-8'))
+    d = json.load(open(os.path.join(ROOT, 'archive', 'theme', 'jace-walkers.json'), encoding='utf-8'))
     return [(c['n'], c.get('q', 1)) for c in d['avg'] if c['n'] not in BASIC_NAMES]
 
 
