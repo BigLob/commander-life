@@ -115,6 +115,7 @@ multi-page print layout must line up front to back:
   `second-print-list.txt`; `art_picker.py` builds only `art-picker-rest.html` (it still reads the archived groups to leave
   the first print out); `tools/print_shop/` reads `archive/first-print-list.txt`. Notes below that name these files at
   the root are history.
+- **Sorting the first print** (the user, Dec 10, 2026: the cards come back from the printer jumbled in one box): `python tools/print_sort.py --pdf` writes `first-print-sort.html` and `.pdf` from `archive/first-print-groups.json` and `archive/first-print-list.txt` (with `art-picks.json`, so each card shows the printing sent): every physical card A to Z with its numbered pile (one copy per deck; a two-sided card's back has its own line), then a checklist per pile. 20 piles, 604 cards. FG is a pile labelled only "FG".
 - **Print-shop PDF** (Dec 7, 2026): Legacy Print Group wants 0.125 in bleed and no cut lines. `tools/print_shop/` builds
   `first-print-shop.pdf` (one card per page, 2.75 × 3.75 in; 20 mixed-style test pages first, then by set, mana value,
   lands last); see its README. Not in the repo (170 MB).
