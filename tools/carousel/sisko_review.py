@@ -1,13 +1,13 @@
 """Build sisko/review.html: every card shortlisted for the Captain Benjamin Sisko deck on Dec 14, 2026, to review (the user's ask).
 
 Five jobs, each a tab: finishers, board clears and removal (modal cards, so each cast is a dilemma), cards that make the 1/1 red
-Officers, and token doublers. A second row of tabs is by card type. Standard carousel (cuts-template.html, Fav, Bench and Trash)
-with the sleek top from cut_review.py. The lists and why lines are by hand (PICKS); prices, legality and EDHREC's Sisko share are
+Officers, and token doublers; more tabs by card type and by answer. The user's usual review format (review-template.html): two cards
+per row, one page scrolling top to bottom, Yes / Maybe / No (the first version swiped left to right, and the user said no). The lists and why lines are by hand (PICKS); prices, legality and EDHREC's Sisko share are
 read on each run. Nothing here is in sisko/deck.md (the script stops if a pick is).
 Run from the repo root:  python tools/carousel/sisko_review.py
 """
 import manacost
-import html, json, os, re, sys, urllib.parse
+import json, os, re, sys, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
 from make import get, record
@@ -15,8 +15,6 @@ from cut_review import scry
 
 FIN, CLR, REM, OFF, DBL = 'Finisher', 'Board clear', 'Removal', 'Makes Officers', 'Token doubler'
 JOBS = [('Finishers', FIN), ('Clears', CLR), ('Removal', REM), ('Officers', OFF), ('Doublers', DBL)]
-# Second row: label, and the index into the template's TYPES list
-TYPES = [('Creatures', 0), ('Walkers', 1), ('Artifacts', 2), ('Enchantments', 3), ('Instants', 4), ('Sorceries', 5), ('Lands', 6)]
 M = 'Modal'
 # job -> (name, extra tags, why), best first
 PICKS = {
@@ -85,42 +83,16 @@ def main():
             if gc: r['note'] = ' · '.join(filter(None, [r.get('note'), 'Game Changer']))
             s = share.get(n, share.get(c['name']))
             r.update(k=[job] + tags + (['Game Changer'] if gc else []), r=len(ALL) + 1, x=0, y=why,
-                     o=' · '.join([f'<b>{job}</b>'] + tags + [f'in {round(s * 100)}% of Sisko decks' if s else "not on EDHREC's Sisko page"]),
+                     o=' · '.join([job] + tags + [f'in {round(s * 100)}% of Sisko decks' if s else "not on EDHREC's Sisko page"]),
                      u='https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"'))
             ALL.append(r)
-    cfg = {'slug': 'sisko-review', 'deck': 'Sisko: cards to review', 'set': '', 'cmd': '', 'alt': '', 'decks': len(ALL),
-           'edh': '', 'srcs': '', 'sub': f'{len(ALL)} cards'}
-    t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
-    t, k = re.subn(r'function why\(c\)\{return `.*?`\}',
-        lambda m: 'function why(c){return `<p class="why">${c.y}</p><p class="cite">${c.o} · <a href="${c.u}" target="_blank" rel="noopener">card text</a></p>`}',
-        t, count=1, flags=re.S)
-    assert k == 1
-    jobs = [(f'j{i}', lab, kw) for i, (lab, kw) in enumerate(JOBS)]
-    kinds = [(f't{i}', lab, i) for lab, i in TYPES if any(first_type(r['t']) == i for r in ALL)]
-    btn = lambda v, lab: f'<button data-v="{v}" aria-pressed="false">{lab}</button>'
-    old_seg = re.search(r'<div class="seg" id="seg">.*?</div>\n<div class="bar">', t).group(0)
-    for a, b in [
-        # Two scrolling rows: what a card is for (with Sort & filter beside it), then card types and the marks
-        (old_seg, '<div id="seg"><div class="top"><div class="seg"><button data-v="deck" aria-pressed="true">All</button>'
-                  + ''.join(btn(v, lab) for v, lab, _ in jobs) + '</div></div><div class="seg">' + ''.join(btn(v, lab) for v, lab, _ in kinds)
-                  + btn('fav', 'Fav') + btn('bench', 'Bench') + btn('trash', 'Trash') + '</div></div>\n<div class="bar">'),
-        ("const TABS={deck:'Deck',", "const TABS={deck:'All'," + ''.join(f"{v}:'{lab}'," for v, lab, _ in jobs + kinds)),
-        ("if(k=='deck')return ALL.filter(c=>!mark[c.n]);", "if(k=='deck')return ALL.filter(c=>!mark[c.n]);"
-         + ''.join(f"if(k=='{v}')return ALL.filter(c=>!mark[c.n]&&c.k.includes({json.dumps(kw)}));" for v, _, kw in jobs)
-         + ''.join(f"if(k=='{v}')return ALL.filter(c=>!mark[c.n]&&typeOf(c)=={i});" for v, _, i in kinds)),
-        ("const home='Deck'", "const home='All'"),
-        # Size the cards again once the tabs have their counts and fonts: the first pass measures before that
-        ("\nrender();\n", "\nrender();fit();document.fonts.ready.then(()=>{fit();upd()});\n"),
-        ('<option value="">Most cut first</option>', '<option value="">By job, best first</option>'),
-        ('(tr.clientHeight-165)', '(tr.clientHeight-200)'),  # the why line needs more room under the card
-        ('id="back" href="./"', 'id="back" href="../links.html"'),
-        ('</style>\n<header>', 'header,.srcs,#favtot{display:none}\n#seg{padding-top:max(8px,env(safe-area-inset-top,0px))}'
-         '.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:0 6px}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}\n'
-         '@media (orientation:landscape) and (max-height:560px){#seg{grid-area:1/1;min-width:0;max-width:calc(100vw - 170px)}#seg .seg{padding-block:0 4px}}\n</style>\n<header>')]:
-        assert t.count(a) == 1, (t.count(a), a)
+    t = open(os.path.join(HERE, 'review-template.html'), encoding='utf-8').read()
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    for a, b in [("/*SLUG*/''", js('sisko-review')), ("/*BACK*/''", js('../links.html')), ('/*JOBS*/[]', js(JOBS)),
+                 ('/*ALL*/[]', js(manacost.fill(ALL)))]:
+        assert t.count(a) == 1, a
         t = t.replace(a, b)
-    t = (t.replace('__TITLE__', 'Sisko: cards to review').replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False))
-          .replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':'))))
+    t = t.replace('__TITLE__', 'Sisko: cards to review')
     open(os.path.join(ROOT, 'sisko', 'review.html'), 'w', encoding='utf-8', newline='\n').write(t)
     # Bracket 3 check: no two-card combos among the picks and the deck
     have = set(names) | {re.sub(r' [{(].*', '', l[2:]) for l in deck.split('\n') if l.startswith('- ')} | {'Captain Benjamin Sisko', 'Riku of Many Paths'}
@@ -129,11 +101,5 @@ def main():
         if {c['a'].split(' // ')[0], c['b'].split(' // ')[0]} <= have: print('  combo:', c['a'], '+', c['b'], '|', c['r'])
     print(len(ALL), 'cards;', {j: len(l) for j, l in PICKS.items()}, '; notes:', [(r['n'], r['note']) for r in ALL if r.get('note')],
           f'; ${sum(r["p"] or 0 for r in ALL):.2f}')
-
-def first_type(t):
-    """The template's typeOf(): the first of its TYPES found in the type line."""
-    for i, w in enumerate(['Creature', 'Planeswalker', 'Artifact', 'Enchantment', 'Instant', 'Sorcery', 'Land']):
-        if w in t: return i
-    return 99
 
 if __name__ == '__main__': main()
