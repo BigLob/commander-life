@@ -1,7 +1,7 @@
 """Build sisko/review.html: every card shortlisted for the Captain Benjamin Sisko deck on Dec 14, 2026, to review (the user's ask).
 
-Five jobs, each a tab: finishers, board clears and removal (modal cards, so each cast is a dilemma), cards that make the 1/1 red
-Officers, and token doublers; more tabs by card type and by answer. The user's usual review format (review-template.html): two cards
+Six jobs, each a tab: finishers, board clears and removal (modal cards, so each cast is a dilemma), cards that make the 1/1 red
+Officers, token doublers, and cards that make other creatures count as Officers; more tabs by card type and by answer. The user's usual review format (review-template.html): two cards
 per row, one page scrolling top to bottom, Yes / Maybe / No (the first version swiped left to right, and the user said no). The lists and why lines are by hand (PICKS); prices, legality and EDHREC's Sisko share are
 read on each run. Nothing here is in sisko/deck.md (the script stops if a pick is).
 Run from the repo root:  python tools/carousel/sisko_review.py
@@ -13,8 +13,8 @@ sys.path.insert(0, HERE)
 from make import get, record
 from cut_review import scry
 
-FIN, CLR, REM, OFF, DBL = 'Finisher', 'Board clear', 'Removal', 'Makes Officers', 'Token doubler'
-JOBS = [('Finishers', FIN), ('Clears', CLR), ('Removal', REM), ('Officers', OFF), ('Doublers', DBL)]
+FIN, CLR, REM, OFF, DBL, TYP = 'Finisher', 'Board clear', 'Removal', 'Makes Officers', 'Token doubler', 'Counts as Officers'
+JOBS = [('Finishers', FIN), ('Clears', CLR), ('Removal', REM), ('Officers', OFF), ('Doublers', DBL), ('Like Maskwood', TYP)]
 M = 'Modal'
 # job -> (name, extra tags, why), best first
 PICKS = {
@@ -57,13 +57,26 @@ PICKS = {
   ('Mondrak, Glory Dominus', [], 'Doubles every token. Can make itself indestructible.'),
   ('Renewed Solidarity', [], 'Name Officer: at your end step, copies each Officer token made this turn. Let Sisko resolve first.'),
   ('Ojer Taq, Deepest Foundation', [], 'Triples creature tokens. Comes back as a land when it dies.'),
-  ('Exalted Sunborn', [], 'Doubles every token. Its warp cost is only 2 mana: it covers one turn, Sisko\'s end step included.'),
+  ('Exalted Sunborn', [], 'Doubles every token. Warp it for 2 mana to cover one turn, Sisko\'s end step included.'),
   ('Elspeth, Storm Slayer', [], 'Doubles every token. Also makes Soldiers, gives the team flying, and removes a creature.'),
   ('Adrix and Nev, Twincasters', [], 'Doubles every token, with ward 2.'),
   ('Second Harvest', [], 'Instant: copies every token you have.'),
   ('Chatterfang, Squirrel General', [], 'A 1/1 Squirrel beside every token.'),
   ('Queen Allenal of Ruadach', [], 'One extra 1/1 Soldier each time you make creature tokens.'),
-  ('Maskwood Nexus', [], 'Not a doubler: all your creatures count as Officers, and it makes a 2/2 each turn.')],
+ ],
+ # Dec 14, 2026, the user's ask: more like Maskwood Nexus (every creature counts as an Officer)
+ TYP: [
+  ('Maskwood Nexus', [], 'All your creatures are Officers, and it makes a 2/2 each turn.'),
+  ('Arcane Adaptation', [], 'Name Officer: all your creatures are Officers. The cheapest that always works.'),
+  ('Leyline of Transformation', [], 'Same as Arcane Adaptation for 1 more, but free if it is in your opening hand.'),
+  ('Xenograft', [], 'Name Officer: all your creatures are Officers. 5 mana.'),
+  ('Mirror Entity', [], 'Pay X: your whole team is X/X and every creature type this turn. A finisher too. X=0 kills your team.'),
+  ('Roaming Throne', [], 'Name Officer: triggers of your other Officers happen twice, Sisko\'s end step included.'),
+  ('Springleaf Parade', [], 'Makes X 1/1s that count as Officers, and every creature token you have taps for any color.'),
+  ('Black Market Connections', [M], 'A dilemma every turn; one mode makes a 3/2 that counts as an Officer.'),
+  ('Metallic Mimic', [], 'Name Officer: it is one, and each other Officer enters with a +1/+1 counter.'),
+  ('Adaptive Automaton', [], 'Name Officer: it is one, and your other Officers get +1/+1.'),
+  ('Rukarumel, Biologist', [], 'Name Officer: your nontoken creatures are Officers. Tokens are left out.')],
 }
 
 def main():

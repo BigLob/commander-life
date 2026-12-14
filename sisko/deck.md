@@ -99,3 +99,9 @@ Commander: Captain Benjamin Sisko (command zone, not in the photos), so 99 + Sis
 - 4 Mountain
 
 Commander legality: every card found is legal in Commander (Scryfall, Nov 27, 2026).
+
+## Review answers (Dec 14, 2026)
+
+From `sisko/review.html`: 31 yes or maybe, logged in `later.txt` (not in the deck, not on the buy list).
+
+Said no, don't suggest again: Return of the Wildspeaker, Archdruid's Charm, Chatterfang, Squirrel General, Queen Allenal of Ruadach.
