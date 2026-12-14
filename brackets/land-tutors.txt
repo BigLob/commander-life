@@ -1,0 +1,548 @@
+# Land-only tutors, fetches included, 547 (snapshot December 14, 2026; tools/brackets.py)
+Path to Exile
+Evolving Wilds
+Cultivate
+Farseek
+Nature's Lore
+Rampant Growth
+Terramorphic Expanse
+Myriad Landscape
+Polluted Delta
+Fabled Passage
+Flooded Strand
+Three Visits
+Misty Rainforest
+Bloodstained Mire
+Kodama's Reach
+Windswept Heath
+Solemn Simulacrum
+Wooded Foothills
+Verdant Catacombs
+Scalding Tarn
+Marsh Flats
+Arid Mesa
+Sakura-Tribe Elder
+Wayfarer's Bauble
+Prismatic Vista
+Ash Barrens
+Sword of the Animist
+Harrow
+Skyshroud Claim
+Land Tax
+Demolition Field
+Urza's Cave
+Expedition Map
+Entish Restoration
+Burnished Hart
+Archaeomancer's Map
+Knight of the White Orchid
+Wood Elves
+Sundering Eruption // Volcanic Fissure
+Riveteers Overlook
+Escape Tunnel
+Springbloom Druid
+Ghost Quarter
+Kodama of the West Tree
+Shared Roots
+Tempt with Discovery
+Sword of Hearth and Home
+Field of Ruin
+Angel of the Ruins
+Cabaretti Courtyard
+Blighted Woodland
+Roiling Regrowth
+Krosan Verge
+Lórien Revealed
+Bushwhack
+Migration Path
+Scapeshift
+Vibrant Cityscape
+Wight of the Reliquary
+Topiary Stomper
+Maestros Theater
+Explosive Vegetation
+Sylvan Scrying
+Keeper of the Accord
+Brokers Hideout
+Binding the Old Gods
+Weathered Wayfarer
+Erode
+Farhaven Elf
+Ugin, Eye of the Storms
+Horizon Explorer
+Loyal Warhound
+Traverse the Outlands
+Foreboding Landscape
+Nissa, Who Shakes the World
+Obscura Storefront
+Cycle of Renewal
+Bountiful Landscape
+Circuitous Route
+Claim Jumper
+Summon: Fenrir
+Perilous Landscape
+Bitterthorn, Nissa's Animus
+Search for Tomorrow
+Twisted Landscape
+Contaminated Landscape
+Many Partings
+Shattered Landscape
+Earthbender Ascension
+Seething Landscape
+There and Back Again
+Sowing Mycospawn
+Elvish Reclaimer
+Liliana of the Dark Realms
+Tranquil Landscape
+Flare of Cultivation
+Deep Gnome Terramancer
+Deceptive Landscape
+Encroaching Dragonstorm
+Shire Terrace
+The Earth King
+Studious First-Year // Rampant Growth
+Thirsting Roots
+Sheltering Landscape
+Mycosynth Wellspring
+Beanstalk Giant // Fertile Footsteps
+Harvest Season
+Scholar of New Horizons
+Settle the Wreckage
+Planar Engineering
+World Map
+Troll of Khazad-dûm
+Khalni Heart Expedition
+Heaped Harvest
+Beseech the Queen
+Ulvenwald Hydra
+Maze's End
+Ranging Raptors
+Mountain Valley
+Karametra, God of Harvests
+Fertilid
+Promising Vein
+Rampant Rejuvenator
+Bloomvine Regent // Claim Territory
+Flagstones of Trokair
+Hour of Promise
+Rocky Tar Pit
+Vorinclex // The Grand Evolution
+Reshape the Earth
+Grow from the Ashes
+Nissa's Pilgrimage
+Elanor Gardner
+Map the Frontier
+Invasion of Zendikar // Awakened Skyclave
+Yavimaya Elder
+Deathsprout
+Lumbering Worldwagon
+Changeling Wayfinder
+Troop of Ponies
+Reach the Horizon
+Titania's Command
+Oliphaunt
+Realms Uncharted
+Kor Cartographer
+Koth, Fire of Resistance
+Aang's Journey
+Ordeal of Nylea
+Navigation Orb
+The Restoration of Eiganjo // Architect of Restoration
+Glacier Godmaw
+Collective Voyage
+Scampering Surveyor
+Prishe's Wanderings
+Kura, the Boundless Sky
+Naya Panorama
+Cartographer's Hawk
+Traveler's Amulet
+Into the North
+Dauntless Scrapbot
+Open the Gates
+Sporocyst
+Sazh Katzroy
+Pilgrim's Eye
+Bant Panorama
+Ruin Grinder
+Hithlain Rope
+Grasslands
+Sand Scout
+Vastwood Surge
+Generous Ent
+Rampart Architect
+Aerial Surveyor
+Gift of Estates
+Elemental Teachings
+Ranger's Path
+Jaheira's Respite
+Jund Panorama
+Thaumatic Compass // Spires of Orazca
+Migratory Greathorn
+Fountainport Bell
+Thunderherd Migration
+Hexhaven Invigorator
+Atalan Jackal
+Flood Plain
+Yasharn, Implacable Earth
+Far Wanderings
+Monstrosity of the Lake
+Dig Up
+Primeval Herald
+Viewpoint Synchronization
+Knight of the Reliquary
+Nylea's Intervention
+Explore the Underdark
+Boundless Realms
+Gatecreeper Vine
+Price of Freedom
+Grixis Panorama
+Omenpath Journey
+Prismatic Undercurrents
+Veteran Explorer
+Threats Around Every Corner
+The Weatherseed Treaty
+Elven Passage
+Armillary Sphere
+Oreskos Explorer
+Boseiju Reaches Skyward // Branch of Boseiju
+Trail of Mystery
+Return from the Wilds
+Environmental Sciences
+Pir's Whim
+Esper Panorama
+Disorienting Choice
+Sagu Wildling // Roost Seek
+Edge of Autumn
+Spider-Man, Brooklyn Visionary
+Primal Growth
+Sidequest: Raise a Chocobo // Black Chocobo
+Dreamscape Artist
+Sprouting Goblin
+Gladiolus Amicitia
+Eagles of the North
+Bad River
+Canoptek Wraith
+Glimpse the Core
+Font of Fertility
+Nissa, Vastwood Seer // Nissa, Sage Animist
+Simulacrum Shaper
+Dance of the Tumbleweeds
+Roamer's Routine
+Cleansing Wildfire
+Magmatic Hellkite
+Charitable Levy
+One with Nature
+Divert Disaster
+Larval Scoutlander
+White Orchid Phantom
+Migratory Route
+Growth Spasm
+Kyoshi Island Plaza
+Terramorph
+Greater Tanuki
+Rootweaver Druid
+Seedguide Ash
+The Birth of Meletis
+Vibrance
+Emergency Eject
+Unlucky Cabbage Merchant
+Evolution Charm
+Biotech Specialist
+Surveyor's Scope
+Warped Landscape
+Spider-Bot
+Treefolk Harbinger
+Attune with Aether
+Malboro
+Hunting Wilds
+District Guide
+Perilous Forays
+Nissa's Renewal
+Tithe
+Bioengineered Future
+Moldering Gym // Weight Room
+Dawntreader Elk
+Sutina, Speaker of the Tajuru
+Timeless Dragon
+Ancient Excavation
+New Generation's Technique
+Seedship Impact
+Realm Seekers
+The Cave of Two Lovers
+Sylvan Reclamation
+Sylvan Ranger
+Thrór's Map
+You Happen On a Glade
+Journey of Discovery
+Nissa, Worldwaker
+Scouting Hawk
+Colossal Rattlewurm
+Yavimaya Dryad
+Elvish Aberration
+Boreas Charger
+Viridian Emissary
+Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear
+Restorative Technique
+Nissa's Expedition
+Dune Mover
+Spirit of the Aldergard
+Seedship Agrarian
+Dire-Strain Rampage
+Space Marine Scout
+Tend the Sprigs
+Balamb T-Rexaur
+Path of the Animist
+Omen of the Hunt
+Carnivorous Cultivator // Enroot
+They Went This Way
+Wild-Field Scarecrow
+Krosan Tusker
+Ambitious Farmhand // Seasoned Cathar
+Gloryheath Lynx
+Emergent Sequence
+Seek the Horizon
+Keys to the House
+Verdant Confluence
+Krenko's Buzzcrusher
+Terminal Moraine
+Scrounge for Eternity
+Sami's Curiosity
+Avatar of Growth
+Orchard Strider
+Case of the Shattered Pact
+Campus Guide
+Eternal Dragon
+Purestrain Genestealer
+Reap and Sow
+Thawing Glaciers
+Flourishing Bloom-Kin
+Stoic Farmer
+Natural Connection
+Corpse Harvester
+Molten Man, Inferno Incarnate
+Road // Ruin
+Diligent Farmhand
+Skittering Surveyor
+From the Ashes
+Verdant Mastery
+Beneath the Sands
+Celebrate the Harvest
+Quandrix Cultivator
+Oath of Lieges
+Nervous Gardener
+Geomancer's Gambit
+Slavering Branchsnapper
+Scholarship Sponsor
+Neverwinter Dryad
+Invasion of Ergamon // Truga Cliffcharger
+Call the Mountain Chocobo
+Clay-Fired Bricks // Cosmium Kiln
+Travel Through Caradhras
+Last Light of Durin's Day
+Embermouth Sentinel
+Nurturing Bristleback
+Shardless Outlander
+Go Forth
+Wave of Vitriol
+Twisted Abomination
+Treacherous Terrain
+Reclaim the Wastes
+Caravan Vigil
+Point the Way
+Renegade Map
+Lay of the Land
+Timberland Ancient
+Sprouting Vines
+Shefet Monitor
+Beamsaw Prospector
+Outcaster Greenblade
+Old Thrush
+Ecologist's Terrarium
+Canyon Crawler
+Avengers Disassembled
+Daggermaw Megalodon
+Marauding Brinefang
+Down in the Valley
+Seismic Monstrosaur
+Fertilid's Favor
+Roads Go Ever, Ever On
+New Frontiers
+Cloudbound Moogle
+Orbital Plunge
+Genesis Device
+Mardu Monument
+Plasmancer
+Primal Druid
+Spineseeker Centipede
+Spectral Snatcher
+Everything Pizza
+Spoils of Victory
+Sunblade Samurai
+Druid of the Emerald Grove
+Giant Koi
+Nissa's Triumph
+Topiary Panther
+Ice Flan
+Land Grant
+Tidal Terror
+Kayla's Command
+Saber-Tooth Moose-Lion
+Alabaster Host Intercessor
+Proctor's Gaze
+Map the Wastes
+Abzan Monument
+Grave Upheaval
+Soaring Sandwing
+Lithobraking
+Spinewoods Armadillo
+Endless Horizons
+Biomechan Engineer
+Frontier Guide
+Wild Endeavor
+Farfinder
+Rampaging Spiketail
+Coming Attraction
+Environmental Scientist
+Gloomfang Mauler
+Wanderer's Twig
+Edge Rover
+Greenseeker
+Mental Journey
+Path to the Festival
+Cosmium Confluence
+Hill Gigas
+Silver Deputy
+Spring // Mind
+Rabaroo Troop
+Terrapact Intimidator
+Peregrination
+Brave the Wilds
+Embodiment of Spring
+Compass Gnome
+Journeyer's Kite
+Korlash, Heir to Blackblade
+Reconnaissance Partition
+Sunstar Expansionist
+Warp Speed
+Fork in the Road
+Ainok Guide
+Everbark Shaman
+Subway Train
+Trench Gorger
+Bedhead Beastie
+Slimefoot's Survey
+Deep Reconnaissance
+Safewright Quest
+Lunar Hatchling
+Savage Land Dinosaur
+Yavimaya Granger
+Rites of Spring
+Mwonvuli Acid-Moss
+Sandworm
+Strixhaven Skycoach
+Untamed Wilds
+Mongoose Lizard
+Rampaging Growth
+Injector Crocodile
+Warp Core
+Elfhame Sanctuary
+Gem of Becoming
+Alpine Guide
+Borderland Explorer
+Unexplored Territory
+Kav Landseeker
+Wild Wanderer
+Borderland Ranger
+Ondu Giant
+Liliana's Shade
+Galactic Wayfarer
+Field Trip
+Jeskai Monument
+Kulrath Zealot
+Rocksteady, Crash Courser
+Pilgrim of the Ages
+Shai-Hulud
+Loam Larva
+Path to the World Tree
+Scouting Trek
+Roxxon Brutes
+Shard Convergence
+Civic Wayfinder
+Jennika, Bad Apple Big Sister
+Gaea's Bounty
+Temur Monument
+Final Frontier
+Shepherding Spirits
+Fblthp, Knows the Way
+Absorb Vis
+Giant Ladybug
+Sultai Monument
+Valley Rannet
+A.I.M. Scientists
+Fiery Fall
+Borough Backup
+Furnace Host Charger
+Traumatic Visions
+Zog, Triceraton Castaway
+Herd Migration
+Silverglade Elemental
+Flower // Flourish
+Night Dealings
+Horizon Spellbomb
+Silverglade Pathfinder
+Bebop, Warthog Warrior
+Scout the Wilderness
+Colossal Collision
+Ominous Parcel
+Hexhaven Battalion
+Jhessian Zombies
+Oberth-Class Starship
+Dismissive Denial
+Kree Sentinel
+Battle Plan
+Oashra Cultivator
+Apex Witchstalker
+Infernal Rebirth
+Frenzied Tilling
+Stockman, Mad Fly-entist
+Cragsmasher Yeti
+Stratosoarer
+Igneous Pouncer
+The Naked Time
+Horizon Seeker
+Awaken the Inferno
+Sanctum Plowbeast
+Jungle Wayfinder
+Quirion Trailblazer
+Shoreline Ranger
+Pale Recluse
+Hunting Cheetah
+Chartooth Cougar
+Natural Balance
+Gert and Old Lace, Runaways
+Wirewood Guardian
+World-Weary
+Ruin in Their Wake
+Exploding Borders
+Noble Templar
+Vinelasher Adept
+Centaur Rootcaster
+Landscaper Colos
+Gleam of Resistance
+Sylvan Bounty
+Turtle Tracks
+Renewal
+Braidwood Sextant
+Fall to Earth
+Marvelous Melee
+Humpback Whales
+Rogue Artificial Intelligence
+Marshals' Pathcruiser
+Hiveheart Shaman
+Cold-Blooded Crew
+Gaea's Balance
+Silkwing Scout
+Undulating Witness
+Free Borg Revolutionaries
+Horta
+Sylvan Primordial

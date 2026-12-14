@@ -1,0 +1,596 @@
+# Tutors that can find something other than a land, 595 (snapshot December 14, 2026; tools/brackets.py)
+Demonic Tutor
+Urza's Saga
+Vampiric Tutor
+Enlightened Tutor
+Mystical Tutor
+Worldly Tutor
+Crop Rotation
+Gamble
+Inventors' Fair
+Diabolic Intent
+Finale of Devastation
+Entomb
+Buried Alive
+Fabricate
+Diabolic Tutor
+Chord of Calling
+Green Sun's Zenith
+Wishclaw Talisman
+Imperial Seal
+Archdruid's Charm
+Open the Armory
+Grim Tutor
+Muddle the Mixture
+Imperial Recruiter
+Idyllic Tutor
+Eldritch Evolution
+Eladamri's Call
+Nature's Rhythm
+Ranger-Captain of Eos
+The World Tree
+Beseech the Mirror
+Solve the Equation
+Steelshaper's Gift
+Spellseeker
+Tezzeret, Cruel Captain
+Stoneforge Mystic
+Formidable Speaker
+Recruiter of the Guard
+Goblin Engineer
+Magda, Brazen Outlaw
+Insatiable Avarice
+Sterling Grove
+Defense of the Heart
+Rune-Scarred Demon
+Whir of Invention
+Waterlogged Teachings // Inundated Archive
+Cloud, Midgar Mercenary
+Gifts Ungiven
+Invasion of Ikoria // Zilortha, Apex of Ikoria
+Fauna Shaman
+Natural Order
+Unmarked Grave
+Lively Dirge
+Moonsilver Key
+Praetor's Grasp
+Hoarding Broodlord
+Profane Tutor
+Tezzeret the Seeker
+Goblin Matron
+Scheming Symmetry
+Demonic Counsel
+Razaketh, the Foulblooded
+Vile Entomber
+Maelstrom of the Spirit Dragon
+Moon-Blessed Cleric
+Varragoth, Bloodsky Sire
+Intuition
+Trinket Mage
+Sunforger
+Birthing Pod
+Personal Tutor
+Fierce Empath
+Tribute Mage
+Scour for Scrap
+Conduit of Ruin
+Fighter Class
+Survival of the Fittest
+Trophy Mage
+Neoform
+Lim-Dûl's Vault
+Ringsight
+The Seriema
+Emeritus of Woe // Demonic Tutor
+Merchant Scroll
+Tamiyo's Journal
+Protean Hulk
+Kuldotha Forgemaster
+Final Parting
+Step Through
+Sylvan Tutor
+Reckless Handling
+Drift of Phantasms
+Sanctum of Ugin
+Eye of Ugin
+Summoner's Pact
+Elvish Harbinger
+Sidisi, Undead Vizier
+Tooth and Nail
+Oswald Fiddlebender
+Zur the Enchanter
+Bribery
+Lagomos, Hand of Hatred
+Tiamat
+Reshape
+Inevitable Betrayal
+Tolaria West
+Light-Paws, Emperor's Voice
+Sisay, Weatherlight Captain
+Thornvault Forager
+Alisaie Leveilleur
+Kellan, the Fae-Blooded // Birthright Boon
+Goblin Recruiter
+Godo, Bandit Warlord
+White Plume Adventurer
+Transmutation Font
+Repurposing Bay
+Axgard Armory
+War of the Last Alliance
+Vexing Puzzlebox
+Transmute Artifact
+Dark Petition
+Cool but Rude
+Sarkhan's Triumph
+Alphinaud Leveilleur
+Heliod's Pilgrim
+Gravebreaker Lamia
+Starfield Shepherd
+Dina's Guidance
+Stonehewer Giant
+Grim Servant
+Shared Summons
+Search for Glory
+The Cruelty of Gix
+Realmbreaker, the Invasion Tree
+Tezzeret, Artifice Master
+Pippin, Warden of Isengard
+Enter the Infinite
+Pia, Aether Ascetic
+Captain Sisay
+Brightglass Gearhulk
+Fiend Artisan
+Planar Bridge
+Brallin, Skyshark Rider
+Burning-Rune Demon
+Seasoned Dungeoneer
+Pyre of Heroes
+Tower Winder
+Splinter's Technique
+Frodo, Adventurous Hobbit
+Liliana Vess
+The Arkenstone // Seek the Heart
+Long-Term Plans
+Treasure Chest
+From Beyond
+Traverse the Ulvenwald
+Sliver Overlord
+Savage Order
+Perplex
+Oriq Loremage
+Doomsday
+Transit Mage
+Hobbit Hole
+Toothy, Imaginary Friend
+Merry, Warden of Isengard
+Academy Rector
+Time of Need
+Sanctum of All
+Dimir Infiltrator
+Dimir House Guard
+Cruel Tutor
+Radioactive Spider
+Loyal Inventor
+Bring to Light
+Thada Adel, Acquisitor
+Higure, the Still Wind
+Dizzy Spell
+Wargate
+Jarad's Orders
+Primal Command
+Iron Man, Titan of Innovation
+Chakram Retriever
+Shield-Wall Sentinel
+Scion of the Ur-Dragon
+Sarevok's Tome
+Ravenloft Adventurer
+Rocco, Cabaretti Caterer
+Pir, Imaginative Rascal
+Forerunner of the Legion
+Flamekin Harbinger
+Woodland Bellower
+Tomb of Horrors Adventurer
+Sarkhan Unbroken
+Sojourner's Companion
+Kaito Shizuki
+Scrapyard Recombiner
+Forerunner of the Empire
+Sam, Loyal Attendant
+Vedalken Aethermage
+Shabraz, the Skyshark
+Faerie Harbinger
+Arcum Dagsson
+Vivien, Monsters' Advocate
+Sanar, Unfinished Genius // Wild Idea
+Case of the Stashed Skeleton
+Delivery Moogle
+Prime Speaker Vannifar
+Okaun, Eye of Chaos
+Coveted Prize
+Myr Turbine
+Loyal Tutor
+Emergent Ultimatum
+Evie Frye
+Homing Sliver
+Bilbo, Birthday Celebrant
+Jace, Architect of Thought
+Analyze the Pollen
+Rilsa Rael, Kingpin
+Pattern of Rebirth
+Ayara's Oathsworn
+Mausoleum Secrets
+Myr Kinsmith
+Guardian Sunmare
+Thalia's Lancers
+Invasion of Theros // Ephara, Ever-Sheltering
+Ratcatcher
+Forerunner of the Coalition
+Draconic Muralists
+Archmage Ascension
+Virtus the Veiled
+Kassandra, Eagle Bearer
+Caves of Chaos Adventurer
+Congregation at Dawn
+Saheeli Rai
+Conflux
+Yisan, the Wanderer Bard
+Shred Memory
+Jacob Frye
+Treasure Mage
+Celestial Reunion
+Garruk, Unleashed
+Cazur, Ruthless Stalker
+Kamber, the Plunderer
+Lotuslight Dancers
+Threats Undetected
+Mastermind's Acquisition
+From the Catacombs
+Diabolic Revelation
+Central Elevator // Promising Stairs
+Vivien on the Hunt
+Anchor to Reality
+Forging the Tyrite Sword
+Arena Rector
+The Creation of Avacyn
+Moggcatcher
+Rushed Rebirth
+Ranger of Eos
+Cynical Loner
+Dwarven Recruiter
+Nahiri, the Harbinger
+Curse of Misfortunes
+Corpse Connoisseur
+The Hunger Tide Rises
+Aarakocra Sneak
+Hoarding Dragon
+Merrow Harbinger
+Plea for Guidance
+Guidelight Pathmaker
+Increasing Ambition
+Rocksteady, Mutant Marauder
+Deadeye Quartermaster
+The Huntsman's Redemption
+Garruk, Caller of Beasts
+Sivitri, Dragon Master
+Curse-Marred Demon
+Bebop, Skull & Crossbones
+Huatli, Poet of Unity // Roar of the Fifth People
+Mystical Teachings
+Feywild Caretaker
+Sphinx Ambassador
+Dragon's Approach
+Forerunner of the Heralds
+Micromancer
+Tale of Momo
+Dragonstorm
+Ukkima, Stalking Shadow
+Three Dreams
+Secret Salvage
+Acquire
+Mornsong Aria
+Maralen of the Mornsong
+Timin, Youthful Geist
+Krav, the Unredeemed
+Illicit Shipment
+From Father to Son
+Razaketh's Rite
+Boggart Harbinger
+Signal the Clans
+Servant of the Stinger
+Ring of Three Wishes
+Shadowborn Apostle
+Invasion of Arcavios // Invocation of the Founders
+Relic Seeker
+Zndrsplt, Eye of Wisdom
+Call the Gatewatch
+Kasmina, Enigma Sage
+Dungeoneer's Pack
+Rhoda, Geist Avenger
+Shrine Steward
+Undermountain Adventurer
+Sovereigns of Lost Alara
+Sun-Spider, Nimble Webber
+Dimir Machinations
+Wild Pair
+Mythos of Brokkos
+Gate to the Afterlife
+Tempest Hawk
+Caradora, Heart of Alacria
+Shadow-Rite Priest
+Loot Dispute
+Trailblazer's Torch
+Stirring Bard
+Haldan, Avid Arcanist
+Seahunter
+Passageway Seer
+Life's Finale
+Insidious Dreams
+Quiet Speculation
+Vicious Battlerager
+Momir Vig, Simic Visionary
+Djeru, With Eyes Open
+Fleshwrither
+Ecological Appreciation
+Instrument of the Bards
+Sarkhan, Dragonsoul
+Owen Grady, Raptor Trainer
+Guided Passage
+Invert // Invent
+Bitterheart Witch
+Sylvia Brightspear
+Noble Benefactor
+Chandra, Heart of Fire
+Fervent Mastery
+Asmoranomardicadaistinaculdacar
+Magus of the Order
+Wirewood Herald
+Will Kenrith
+Laurine, the Diversion
+Firemind's Foresight
+Twice Upon a Time // Unlikely Meeting
+Knowledge Exploitation
+Turtles Forever
+Sphinx Summoner
+Artificer's Intuition
+Behold the Beyond
+The First Doctor
+Undercellar Sweep
+Garruk Relentless // Garruk, the Veil-Cursed
+The Eleventh Hour
+Hour of Victory
+Ignite the Beacon
+Honored Knight-Captain
+Planar Portal
+Mwonvuli Beast Tracker
+Remembrance
+Rhystic Tutor
+Nikara, Lair Scavenger
+Rowan Kenrith
+Blood Speaker
+Templar Knight
+Nazahn, Revered Bladesmith
+Amy Pond
+Silvar, Devourer of the Free
+Ley Weaver
+Bloodboil Sorcerer
+Elvish Clancaller
+Parallel Thoughts
+Goliath Paladin
+Uncage the Menagerie
+General Tazri
+Federation Resupply
+Monument to Perfection
+Brutalizer Exarch
+The Masters of Evil
+Demonic Bargain
+Brainspoil
+Clutch of the Undercity
+Citanul Flute
+Altar of Bone
+Vision Quest
+Underdark Explorer
+Sphinx's Approach
+Renowned Weaponsmith
+Captain Jean-Luc Picard
+Raven Clan War-Axe
+Eternal Dominion
+Lo and Li, Twin Tutors
+Silver Surfer, Galactus's Herald
+Nissa Revane
+Entrust the Spark
+Bringer of the Black Dawn
+Rory Williams
+Liliana's Influence
+Auditore Ambush
+Taj-Nar Swordsmith
+Gorm the Great
+Demonic Collusion
+Fang-Druid Summoner
+The Five Doctors
+Lost Auramancers
+Urza's Sylex
+Arachnus Spinner
+Enduring Ideal
+Regna, the Redeemer
+Skyshroud Poacher
+Netherborn Phalanx
+Shaun & Rebecca, Agents
+Jenny Flint
+Avenging Hunter
+Weird Harvest
+Wild Research
+Giant Harbinger
+Quest for the Holy Relic
+Auratouched Mage
+Infernal Tutor
+Rootless Yew
+Deathbellow War Cry
+Say Its Name
+Captain America, Liberator
+Trynn, Champion of Freedom
+Khorvath Brightflame
+Ethereal Usher
+Disciple of Deceit
+Grozoth
+Samut, the Tested
+Disciples of Gix
+Courier of Comestibles
+Iname, Death Aspect
+Visage of Bolas
+The Caves of Androzani
+Maximus, Knight Apparent
+Isperia the Inscrutable
+Grand Master of Flowers
+Cateran Summons
+Kaho, Minamo Historian
+Skyship Weatherlight
+Zirilan of the Claw
+Kithkin Harbinger
+Imperial Hellkite
+Fugitive of the Judoon
+Chandra's Flame Wave
+Priest of the Wakening Sun
+Captain Kirk, Boldly Going
+Pako, Arcane Retriever
+Chandra's Outburst
+Boonweaver Giant
+Lin Sivvi, Defiant Hero
+Hibernation's End
+Doubling Chant
+Evolving Door
+Chandra's Firemaw
+Nephilim Epochal
+Dragonstorm Forecaster
+Lifespinner
+Sift Through Sands
+Eerie Procession
+Elspeth, Undaunted Hero
+Supply // Demand
+Madame Vastra
+Distant Memories
+Yannik, Scavenging Sentinel
+Steelshaper Apprentice
+Mangara's Tome
+Verdant Succession
+Jace's Ruse
+Grinning Totem
+Lore Weaver
+Library of Lat-Nam
+Totem-Guide Hartebeest
+Blue, Loyal Raptor
+Liliana's Scorn
+Begin the Invasion
+Defiant Falcon
+Enigmatic Incarnation
+Liberating Combustion
+Amrou Scout
+H.M.S. Bounty, Unlikely Timeship
+Ramosian Sergeant
+Iname as One
+Defiant Vanguard
+Ramosian Lieutenant
+Self-Assembler
+Bogbrew Witch
+Blaring Recruiter
+Alpine Houndmaster
+Sun-Blessed Mount
+Dyfed, the Guiding Hand
+Runed Crown
+Ramosian Captain
+Mishra, Artificer Prodigy
+Gideon's Battle Cry
+Dark Supplicant
+March of Burgeoning Life
+Blaring Captain
+Agency Outfitter
+Mask of the Mimic
+Pack Hunt
+Blightspeaker
+Vraska's Stoneglare
+Ajani's Aid
+Grasping Current
+Gigantiform
+Gideon's Resolve
+Vraska's Scorn
+Clarion Ultimatum
+Angrath's Fury
+Ramosian Commander
+Rathi Assassin
+Tallowisp
+Verdant Crescendo
+Runeforge Champion
+Magitek Infantry
+Ramosian Sky Marshal
+Goldmane Griffin
+Phantom Carriage
+Garruk's Warsteed
+Sorin's Guide
+Nissa's Encouragement
+Soulblade Corrupter
+Vizier of the Anointed
+Elspeth's Devotee
+Cateran Enforcer
+Ashiok's Forerunner
+Behemoth's Herald
+Pattern Matcher
+Dovin's Dismissal
+Rathi Intimidator
+Chakram Slinger
+Cateran Kidnappers
+Cateran Slaver
+Impetuous Protege
+Angel's Herald
+Rathi Fiend
+Mimeofacture
+Tezzeret's Betrayal
+Niambi, Faithful Healer
+Dragon's Herald
+Cateran Brute
+Assembly Hall
+Cateran Overlord
+Demon's Herald
+Sphinx's Herald
+Growth-Chamber Guardian
+Teferi's Wavecaster
+Basri's Aegis
+Proud Mentor
+Embermage Goblin
+Domri's Nodorog
+Soulblade Renewer
+Ethereal Elk
+Ral's Dispersal
+Bifurcate
+Urborg Panther
+Cateran Persuader
+Oko's Hospitality
+Dichotomancy
+Wretched Throng
+Aether Searcher
+Bog Glider
+Frostpyre Arcanist
+Rowan's Stalwarts
+Infectious Bloodlust
+Journey for the Elixir
+Trapmaker's Snare
+Yanling's Harbinger
+Rhythmic Water Vortex
+Squadron Hawk
+Aurochs Herd
+Legion Conquistador
+Battalion Foot Soldier
+Howling Wolf
+Avarax
+Whisper Squad
+Gathering Throng
+Screaming Seahawk
+Llanowar Sentinel
+Nesting Wurm
+Welkin Hawk
+Kyscu Drake
+Andromedan Automatons
+Daru Cavalier
+Smuggler Captain
+Trustworthy Scout
+Skyshroud Sentinel
+Demonic Consultation
+Tainted Pact

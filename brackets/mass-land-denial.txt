@@ -1,0 +1,117 @@
+# Mass land denial, 106 tagged + 8 of ours (snapshot December 14, 2026; tools/brackets.py)
+Liliana, Dreadhorde General
+Blood Moon
+Liliana of the Veil
+Winter Moon
+Winter Orb
+Magus of the Moon
+Harbinger of the Seas
+Armageddon
+Back to Basics
+Static Orb
+Price of Glory
+Stasis
+Contamination
+Worldfire
+Ruination
+Spelltithe Enforcer
+Worldslayer
+Pox Plague
+Thieves' Auction
+Obliterate
+Zhao, the Moon Slayer
+Death Cloud
+Mana Breach
+Stoneshaker Shaman
+Storm Cauldron
+Jokulhaups
+Ravages of War
+Gilt-Leaf Archdruid
+Decree of Annihilation
+Overburden
+Dovin Baan
+Catastrophe
+Cataclysm
+Wildfire
+Impending Disaster
+Boom // Bust
+Tainted Aether
+Sunder
+Fall of the Thran
+Quicksilver Fountain
+Hokori, Dust Drinker
+Gideon, Champion of Justice
+Curse of the Cabal
+Whims of the Fates
+Bearer of the Heavens
+Ajani Vengeant
+Boil
+Desolation
+Tectonic Break
+Wake of Destruction
+Epicenter
+Devastation
+Keldon Firebombers
+Choke
+Exhaustion
+Rising Waters
+Apocalypse
+Thoughts of Ruin
+Myojin of Infinite Rage
+Infernal Darkness
+Burning Sands
+Restore Balance
+Tsunami
+Magus of the Balance
+Bend or Break
+Tsabo's Web
+Volcanic Awakening
+Boiling Seas
+Destructive Flow
+Shivan Harvest
+Acid Rain
+Mana Vortex
+Flashfires
+Balancing Act
+Land Equilibrium
+Razia's Purification
+Soulscour
+Cleansing
+Global Ruin
+Dimensional Breach
+Equipoise
+Chaos Moon
+Naked Singularity
+Realm Razer
+Devastating Dreams
+Worldpurge
+Desolation Angel
+Break the Ice
+Nature's Wrath
+Illusionary Terrain
+Mist of Stagnation
+Omen of Fire
+Curse of Marit Lage
+Stench of Evil
+Conversion
+Ritual of Subdual
+Rumbling Crescendo
+Reality Twist
+Temporal Distortion
+Drought
+Glaciers
+Earthlink
+Winter's Night
+Raiding Party
+Avalanche
+Razing Snidd
+
+## Our additions (judgement calls)
+Destructive Force  # each player sacrifices five lands
+Natural Balance  # caps everyone at five lands
+Worms of the Earth  # nobody can play lands
+Sands of Time  # replaces the untap step
+Tectonic Hellion  # whoever has the most lands sacrifices two, each attack
+Ember Swallower  # each player sacrifices three lands
+Pox  # each player sacrifices a third of their lands (fewer than four each in many games)
+Planetary Annihilation  # everyone keeps six lands; disputed (an EDHREC article argues it is not denial)

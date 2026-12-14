@@ -1,0 +1,55 @@
+# Extra-turn cards, 54 (snapshot December 14, 2026; tools/brackets.py)
+Final Fortune
+Emrakul, the Promised End
+Time Warp
+Teferi, Master of Time
+Rise of the Eldrazi
+Nexus of Fate
+Perch Protection
+Ichormoon Gauntlet
+Expropriate
+Temporal Mastery
+Time Sieve
+Time Stretch
+Temporal Manipulation
+Temporal Trespass
+Gonti's Aether Heart
+Karn's Temporal Sundering
+Notorious Throng
+Last Chance
+Alrund's Epiphany
+Stitch in Time
+Capture of Jingzhou
+Timestream Navigator
+Magistrate's Scepter
+The Legend of Kuruk // Avatar Kuruk
+Plea for Power
+Ral Zarek
+Medomai the Ageless
+Temporal Extortion
+Beacon of Tomorrows
+Walk the Aeons
+Warrior's Oath
+Ugin's Nexus
+Sage of Hours
+Chance for Glory
+Part the Waterveil
+Savor the Moment
+Lost Isle Calling
+Wanderwine Prophets
+Seedtime
+Alchemist's Gambit
+Ultimecia, Time Sorceress // Ultimecia, Omnipotent
+Regenerations Restored
+Twice Upon a Time // Unlikely Meeting
+Lighthouse Chronologist
+Timesifter
+Magosi, the Waterveil
+Eon Frolicker
+Mu Yanling
+Kang the Conqueror
+Teferi, Timebender
+Second Chance
+H.M.S. Bounty, Unlikely Timeship
+Wormfang Manta
+Search the City

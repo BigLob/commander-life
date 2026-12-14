@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commander brackets: rules and card lists</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
+<style>
+:root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;color-scheme:dark}}
+body{margin:0 auto;max-width:720px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;padding:14px max(14px,env(safe-area-inset-right)) 70px max(14px,env(safe-area-inset-left))}
+h1{font-size:21px;margin:0 0 2px}h2{font-size:17px;margin:22px 0 6px}h3{font-size:14px;margin:14px 0 4px;color:var(--accent)}
+a{color:var(--accent)}.muted{color:var(--muted);font-size:13px}
+.top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
+nav button,.more{font:inherit;font-size:13px;white-space:nowrap;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+nav button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+ul{list-style:none;margin:0;padding:0}
+li.c{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+li.c span:first-child{flex:1}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--muted);white-space:nowrap}
+.tag.hot{color:var(--accent);border-color:var(--accent)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.rule dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}.rule dt{color:var(--muted)}.rule dd{margin:0}
+</style>
+</head>
+<body>
+<h1>Commander brackets</h1>
+<div class="muted">Rules and card lists as of __SNAPSHOT__. <a href="../links.html">All pages</a></div>
+<div class="top"><input id="q" type="search" placeholder="Type a card: which lists is it on?" autocomplete="off"><nav id="tabs"></nav></div>
+<main id="out"></main>
+<h2>Sources</h2>
+<ul>__SOURCES__</ul>
+<p class="muted">Land denial, extra turns and tutors come from Scryfall's community tags (Commander Spellbook's marks agree on the first two); Wizards publishes no official list for any of the three. Two-card combos are Commander Spellbook's; a combo that needs a certain kind of third card can still be listed, so read its "needs" line.</p>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=n=>`<a href="https://scryfall.com/search?q=${encodeURIComponent('!"'+n+'"')}">${esc(n)}</a>`;
+const li=(n,...tags)=>`<li class="c"><span>${link(n)}</span>${tags.join('')}</li>`;
+const tag=(t,hot)=>`<span class="tag${hot?' hot':''}">${esc(t)}</span>`;
+const list=(h,items)=>items.length?`<h3>${h} (${items.length})</h3><ul>${items.join('')}</ul>`:'';
+const cardRow=c=>li(c.n,...(c.gc?[tag('Game Changer',1)]:[]),tag(c.ci),tag('MV '+c.mv));
+let tab='Rules', cap=200;
+const comboRow=c=>`<li class="c"><span>${link(c.a)} + ${link(c.b)}<br><span class="muted">${esc(c.r)}${c.x?'. Needs: '+esc(c.x):''}</span></span></li>`;
+const combos=l=>`<h3>Two-card combos (${l.length})</h3><ul>${l.slice(0,cap).map(comboRow).join('')}</ul>${l.length>cap?'<button class="more">Show more</button>':''}`;
+const B=D.banned, banned=[...B.cards,...B.conspiracies,...B.ante,...B.offensive];
+const TABS={
+'Rules':()=>D.rules.map(r=>`<div class="rule"><b>${r.bracket}. ${r.name}</b><br>${r.expect}<dl><dt>Turns before losing</dt><dd>${r.turns}</dd><dt>Game Changers</dt><dd>${r.gameChangers}</dd><dt>Extra turns</dt><dd>${r.extraTurns}</dd><dt>Two-card combos</dt><dd>${r.twoCardCombos}</dd><dt>Mass land denial</dt><dd>${r.massLandDenial}</dd></dl></div>`).join('')+
+ `<h2>Definitions</h2><p><b>Extra turns:</b> do you intend to take more than one additional turn? A good rule: no more than one extra-turn card, and none if you can recur it.</p><p><b>Two-card combo:</b> two cards that create a loop, lock or win, and that you meant to have. One that only happens with an opponent's card doesn't count.</p><p><b>Mass land denial:</b> cards that regularly destroy, exile or bounce lands, keep them tapped, or change what mana four or more lands per player produce, without replacing them.</p><p><b>Tutors:</b> no bracket limit since October 2025; only the Game Changer ones count. <b>Sol Ring</b> is not on the list.</p><p><b>Permanent Fast Mana</b> is one of the five Game Changer categories: not allowed in bracket 3, three at most in bracket 4.</p><h2>Changed December 14, 2026</h2><p>Bracket 2 is now Battlecruiser, 3 is Clash, 4 is High-Power, 5 is Unlimited (old 4 and 5 merged). Bracket 3 lost fast-mana Game Changers and all two-card combos. Bracket 4 is new: capped Game Changers, no mass land denial.</p><p><b>Game Changers added:</b> ${D.gameChangersAdded.join(', ')}.<br><b>Removed:</b> ${D.gameChangersRemoved.join(', ')}.<br><b>Unbanned:</b> ${B.unbanned.join(', ')}.</p>`,
+'Game Changers':()=>Object.entries(D.gameChangers).map(([k,v])=>list(k,v.map(n=>li(n,...(D.gameChangersAdded.includes(n)?[tag('New',1)]:[]))))).join(''),
+'Banned':()=>list('Named cards',B.cards.map(n=>li(n)))+list('Conspiracies',B.conspiracies.map(n=>li(n)))+list('Ante',B.ante.map(n=>li(n)))+list('Offensive',B.offensive.map(n=>li(n)))+list('Banned as a companion only',B.companionOnly.map(n=>li(n))),
+'Extra turns':()=>list('Extra-turn cards',D.extraTurns.map(cardRow)),
+'Land denial':()=>list('Mass land denial',D.massLandDenial.map(cardRow))+list('Our additions, judgement calls',D.massLandDenialOurAdditions.map(c=>li(c.n,tag(c.why)))),
+'Tutors':()=>list('Can find something other than a land',D.tutors.map(cardRow))+list('Land only, fetches included',D.landTutors.map(cardRow)),
+'Combos':()=>combos(D.twoCardCombos)};
+function search(q){
+ const hit=n=>n.toLowerCase().includes(q), found=new Map();
+ const add=(n,t,hot)=>{if(hit(n))(found.get(n)||found.set(n,[]).get(n)).push(tag(t,hot))};
+ for(const [k,v] of Object.entries(D.gameChangers))v.forEach(n=>add(n,'Game Changer: '+k,1));
+ banned.forEach(n=>add(n,'Banned',1)); B.companionOnly.forEach(n=>add(n,'Banned as companion'));
+ D.extraTurns.forEach(c=>add(c.n,'Extra turn',1)); D.massLandDenial.forEach(c=>add(c.n,'Land denial',1));
+ D.massLandDenialOurAdditions.forEach(c=>add(c.n,'Land denial (our call)',1));
+ D.tutors.forEach(c=>add(c.n,'Tutor')); D.landTutors.forEach(c=>add(c.n,'Land tutor'));
+ const names=[...found.keys()].sort((a,b)=>a.toLowerCase().indexOf(q)-b.toLowerCase().indexOf(q)||a.localeCompare(b));
+ const cm=D.twoCardCombos.filter(c=>hit(c.a)||hit(c.b));
+ return (names.length?`<h3>On a list (${names.length})</h3><ul>${names.slice(0,cap).map(n=>li(n,...found.get(n))).join('')}</ul>`:'<p>Not on any card list.</p>')+(cm.length?combos(cm):'<p class="muted">No two-card combo.</p>');
+}
+function draw(){const q=$('#q').value.trim().toLowerCase();
+ $('#out').innerHTML=q.length>1?search(q):TABS[tab]();
+ for(const b of $('#tabs').children)b.classList.toggle('on',q.length<2&&b.textContent===tab);}
+$('#tabs').innerHTML=Object.keys(TABS).map(k=>`<button>${k}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.tagName!=='BUTTON')return;tab=e.target.textContent;cap=200;$('#q').value='';draw();scrollTo(0,0)};
+$('#out').onclick=e=>{if(e.target.className==='more'){cap+=500;draw()}};
+$('#q').oninput=()=>{cap=200;draw()};
+draw();
+</script>
+</body>
+</html>

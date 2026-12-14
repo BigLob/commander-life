@@ -42,6 +42,19 @@ The user's rule: **call out or mark any card that isn't Commander-legal**, every
 - Pages that list cards meant to be played (decks, brews, commander lists) default to legal cards only,
   unless the user asks for everything.
 
+## Commander brackets (rules of Dec 14, 2026)
+
+`brackets/` (live at https://biglob.github.io/commander-life/brackets/) is the reference to check any deck or
+suggestion against: `lists.json` for scripts, one `.txt` per list, and the page. Built by `python tools/brackets.py`
+(`tools/brackets-template.html`); after a ban or bracket update edit `GC`, `BANNED`, `SNAPSHOT`, `RULES` in the
+script and rerun. Wizards' check-ins: Mar 8, Jun 21, Oct 4, Dec 13, 2027.
+
+- Bracket 3 (Clash, the one we build for): up to 3 Game Changers, **none from Permanent Fast Mana**, at most one
+  intentional extra-turn card, **no two-card combos at any point**, no mass land denial. Older notes below (Bracket 3
+  with fast mana allowed, combos after turn six) are history.
+- Griselbrand and Sylvan Primordial were unbanned that day (both Game Changers). Scryfall's
+  `legalities.commander` may still say banned for them for a while: they're legal.
+
 ## Keep `links.html` current (always)
 
 `links.html` is the group's table of contents. Every time we build or gather something, update it in
