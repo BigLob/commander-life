@@ -21,6 +21,7 @@ import print_sort  # noqa: E402
 ROOT = print_sort.ROOT
 OUT = os.path.join(ROOT, 'first-print-deal.html')
 PER_SHEET = 15
+STACK_ORDER = [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 15]
 
 
 def build():
@@ -45,23 +46,26 @@ def build():
     if rest or len(pages) != total:
         raise SystemExit('Pages and piles don\'t match: %d pages, %d cards, left %s' % (len(pages), total, rest))
 
-    stacks = []
-    for s in range(1, PER_SHEET + 1):
+    # The stacks sit on top of each other in one pile of 604, counting down from 14 (the user, Dec 21, 2026: card 1 is
+    # page 14, card 41 is page 13). After 13 the order is a guess (12 down to 1, then 15), so each stack's first card is
+    # a checkpoint the user can check against.
+    seq = []
+    for s in STACK_ORDER:
         mine = [p for p in pages if (p[0] - 1) % PER_SHEET == s - 1]
-        first = mine[0][1][0]
-        rows = ''.join('<tr><td class="q">%d</td><td class="nm">%s <small>%s</small></td><td class="pl"><b>%d</b> %s</td></tr>' % (
-            i, html.escape(k[0]), k[1], pnum[g], html.escape(label[g])) for i, (_, k, g) in enumerate(mine, 1))
-        stacks.append('<section class="st"><h2>Stack %d <span>%d cards · top card: %s</span></h2><table>%s</table></section>'
-                      % (s, len(mine), html.escape(first), rows))
+        seq += [(i == 0, p) for i, p in enumerate(mine)]
+    rows = []
+    for n, (top, (_, k, g)) in enumerate(seq, 1):
+        cls = ' class="ck"' if top and n > 1 else ''
+        rows.append('<tr%s><td class="q">%d</td><td class="nm">%s%s</td><td class="pl"><b>%d</b></td></tr>' % (
+            cls, n, '&#9654; ' if cls else '', html.escape(k[0]), pnum[g]))
+    checks = [n for n, (top, _) in enumerate(seq, 1) if top and n > 1]
     counts = ''.join('<li><b>%d</b> %s <span>%d</span></li>' % (
         pnum[g], html.escape(label[g]), sum(1 for p in pages if p[2] == g)) for g, _ in print_sort.PILES)
-    tops = ''.join('<li><b>%d</b> %s</li>' % (s, html.escape(next(p for p in pages if p[0] == s)[1][0]))
-                   for s in range(1, PER_SHEET + 1))
-    page = TEMPLATE.replace('{{TOTAL}}', str(total)).replace('{{NPILES}}', str(len(print_sort.PILES))) \
-        .replace('{{COUNTS}}', counts).replace('{{TOPS}}', tops).replace('{{STACKS}}', '\n'.join(stacks))
+    page = TEMPLATE.replace('{{TOTAL}}', str(total)).replace('{{COUNTS}}', counts) \
+        .replace('{{ROWS}}', ''.join(rows)).replace('{{CHECKS}}', ', '.join(map(str, checks)))
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
-    print('%s: %d cards in %d stacks' % (OUT, len(pages), PER_SHEET))
+    print('%s: %d cards, checkpoints at %s' % (OUT, len(seq), checks))
 
 
 def pdf():
@@ -85,41 +89,36 @@ TEMPLATE = r'''<!DOCTYPE html>
 <link rel="manifest" href="/commander-life/app/manifest.json">
 <script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
 <style>
-  @page { size: Letter; margin: 0.45in 0.45in 0.5in; }
+  @page { size: Letter; margin: 0.4in 0.4in 0.45in; }
   * { box-sizing: border-box; }
-  body { font: 10pt/1.3 Arial, Helvetica, sans-serif; color: #111; margin: 0 auto; max-width: 8in; padding: 12px; }
+  body { font: 10pt/1.25 Arial, Helvetica, sans-serif; color: #111; margin: 0 auto; max-width: 8in; padding: 12px; }
   h1 { font-size: 20pt; margin: 0 0 4px; }
-  p { margin: 4px 0; font-size: 10.5pt; }
-  h3 { font-size: 11pt; margin: 10px 0 2px; }
-  ol.k { columns: 3; list-style: none; padding: 0; margin: 6px 0; font-size: 10pt; }
+  p { margin: 4px 0; font-size: 11pt; }
+  ol.k { columns: 4; list-style: none; padding: 0; margin: 8px 0 12px; font-size: 9.5pt; }
   ol.k li { padding: 1px 0; break-inside: avoid; }
   ol.k span { color: #555; }
   b { font-weight: 700; }
-  ol.k b, .pl b { display: inline-block; min-width: 1.7em; padding: 0 3px; margin-right: 4px; border: 1.2px solid #111;
+  ol.k b, .pl b { display: inline-block; min-width: 1.8em; padding: 0 3px; margin-right: 4px; border: 1.2px solid #111;
     border-radius: 3px; text-align: center; }
-  .st { break-before: page; }
-  .st h2 { font-size: 15pt; margin: 0 0 6px; border-bottom: 2px solid #111; padding-bottom: 2px; }
-  .st h2 span { font-weight: 400; font-size: 10pt; color: #555; }
+  .cols { columns: 2; column-gap: 24px; column-rule: 1px solid #ccc; }
   table { width: 100%; border-collapse: collapse; }
-  td { padding: 1px 4px; line-height: 1.2; border-bottom: 1px dotted #bbb; vertical-align: top; font-size: 9.5pt; }
-  .q { width: 2.2em; color: #777; text-align: right; }
+  tr { break-inside: avoid; }
+  td { padding: 1px 4px; border-bottom: 1px dotted #bbb; font-size: 9.5pt; line-height: 1.25; }
+  .q { width: 2.6em; color: #777; text-align: right; }
   .nm { font-weight: 600; }
-  .nm small { color: #777; font-weight: 400; font-size: 8pt; }
-  .pl { width: 40%; white-space: nowrap; }
-  .pl b { font-size: 10pt; }
+  .pl { width: 3em; text-align: right; }
+  .pl b { font-size: 10.5pt; }
+  tr.ck td { background: #ffe9a8; border-top: 2px solid #111; }
 </style>
 </head>
 <body>
-<h1>Dealing the first print</h1>
-<p>The {{TOTAL}} cards came back printed in the PDF's order, 15 to a sheet, each spot on the sheet cut into its own stack.
-Find each stack by its top card below. Take a stack, keep it face up as it came, and deal it from the top: each card
-goes on the pile numbered beside it ({{NPILES}} piles, one per deck). Copies of the same card are given out in order,
-so any copy can go on any of its piles. Then check each pile against part 2 of the sorting sheet.</p>
-<h3>Stacks by top card</h3>
-<ol class="k">{{TOPS}}</ol>
-<h3>Piles, with how many cards each gets</h3>
+<h1>Sorting the first print</h1>
+<p>Lay out 20 spots numbered 1 to 20 (the names are below). Take cards off the top of the stack one at a time, find
+that card's number on this list, and put it on the pile in the box beside it. Copies of one card can go on any of their piles.</p>
+<p><b>Checkpoints:</b> the yellow lines (&#9654;, at cards {{CHECKS}}) are where the printer's stacks meet. If the card in
+your hand doesn't match a yellow line, stop there and tell Claude its name.</p>
 <ol class="k">{{COUNTS}}</ol>
-{{STACKS}}
+<div class="cols"><table>{{ROWS}}</table></div>
 </body>
 </html>
 '''
