@@ -28,6 +28,11 @@
   .bar { position: fixed; left: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
   .bar button { font: 700 18px system-ui, sans-serif; border-radius: 14px; border: 1px solid #c9a24a; background: #1a1d22; color: #f3e3b0; padding: 14px 16px; }
   .bar button.go { background: #c9a24a; color: #111; min-width: 110px; }
+  .chunks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chunks button { font: 600 14px system-ui, sans-serif; border-radius: 10px; border: 1px solid #555; background: #1a1d22; color: #ddd; padding: 7px 9px; }
+  .chunks button.on { border-color: #c9a24a; background: #3a3018; color: #f3e3b0; }
+  .chunks button.done { color: #7c7; border-color: #375; }
+  .chunks button.done::after { content: ' ✓'; }
   .note { font-size: 13px; color: #888; margin-top: 6px; }
 </style>
 </head>
@@ -38,6 +43,7 @@
   <label>Pause <input id="gap" type="range" min="1" max="8" step="0.5" value="2.5"> <span id="gapv"></span> s</label>
   <label>Name every <input id="every" type="number" min="1" value="5"> cards</label>
 </div>
+<div class="chunks" id="chunks"></div>
 <div class="note">Reads the pile number for each card in the stack's order. Every few cards (and where two of the printer's stacks meet) it says the card's name too, so you can check you're still in step. Pile 19 is only ever said as a number.</div>
 <div class="now">
   <div class="num" id="num">Press Start</div>
@@ -56,14 +62,39 @@
 const CARDS = {{CARDS}};
 const PILES = {{PILES}};
 const $ = id => document.getElementById(id);
+// 40-card chunks, one per printer's stack, each starting on a checkpoint.
+const CHUNKS = [];
+CARDS.forEach((c, i) => { if (c[2]) CHUNKS.push([i + 1]); });
+CHUNKS.forEach((ch, i) => ch.push(i + 1 < CHUNKS.length ? CHUNKS[i + 1][0] - 1 : CARDS.length));
 const KEY = 'pile-caller';
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
 for (const k of ['from', 'to', 'gap', 'every']) if (saved[k] != null) $(k).value = saved[k];
-let cur = saved.cur || +$('from').value;   // the card being called
+let cur = saved.cur || +$('from').value;
+const done = new Set(saved.done || [1]);  // chunks called to the end (cards 1 to 40 were dealt from the sheet)
 let playing = false, timer = null, token = 0, wake = null;
 
 function save() {
-  localStorage.setItem(KEY, JSON.stringify({ from: $('from').value, to: $('to').value, gap: $('gap').value, every: $('every').value, cur }));
+  localStorage.setItem(KEY, JSON.stringify({ from: $('from').value, to: $('to').value, gap: $('gap').value, every: $('every').value, cur, done: [...done] }));
+  paintChunks();
+}
+function paintChunks() {
+  const f = +$('from').value, t = +$('to').value;
+  $('chunks').innerHTML = CHUNKS.map(([a, b]) => '<button data-a="' + a + '" data-b="' + b + '" class="' +
+    (a === f && b === t ? 'on ' : '') + (done.has(a) ? 'done' : '') + '">' + a + '–' + b + '</button>').join('');
+}
+$('chunks').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  stop(); $('from').value = b.dataset.a; $('to').value = b.dataset.b; cur = +b.dataset.a; show(cur); save();
+};
+// After a chunk is called to its end, mark it done and set up the next one, so Start carries on.
+function nextChunk() {
+  const f = +$('from').value, t = +$('to').value;
+  const i = CHUNKS.findIndex(([a, b]) => a === f && b === t);
+  if (i >= 0) done.add(f);
+  const n = CHUNKS.find(([a]) => a > t);
+  if (!n) return false;
+  $('from').value = n[0]; $('to').value = n[1]; cur = n[0]; show(cur); save();
+  return n;
 }
 function clamp(n) { return Math.max(1, Math.min(CARDS.length, n)); }
 function named(n) {
@@ -100,7 +131,14 @@ function words(n) {
 function call() {
   clearTimeout(timer);
   if (!playing) return;
-  if (cur > +$('to').value) { stop(); say('Done. That was card ' + $('to').value + '.'); $('num').textContent = 'Done'; return; }
+  if (cur > +$('to').value) {
+    const last = $('to').value;
+    stop();
+    const n = nextChunk();
+    say('Done. That was card ' + last + '.' + (n ? ' Press start for cards ' + n[0] + ' to ' + n[1] + '.' : ' That was the last card.'));
+    $('num').textContent = n ? 'Done to card ' + last + '. Next: ' + n[0] + '–' + n[1] : 'All done';
+    return;
+  }
   show(cur); save();
   say(words(cur), () => {
     if (!playing) return;
@@ -126,7 +164,7 @@ for (const k of ['from', 'to']) $(k).onchange = () => { cur = clamp(+$('from').v
 $('gap').oninput = () => { $('gapv').textContent = $('gap').value; save(); };
 $('every').onchange = save;
 $('gapv').textContent = $('gap').value;
-cur = clamp(cur); show(cur);
+cur = clamp(cur); show(cur); paintChunks();
 </script>
 </body>
 </html>
