@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pile caller</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
+<!-- Built by tools/print_deal.py from tools/print-caller-template.html: edit the template, not the page. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #0c0e11; color: #f3ead2; font: 17px/1.3 system-ui, sans-serif; display: flex; flex-direction: column;
+    padding: max(12px, env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 18px; margin: 0 0 8px; color: #e2c477; }
+  .set { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
+  .set input[type=number] { width: 4.2em; font: inherit; padding: 6px; border-radius: 8px; border: 1px solid #555; background: #1a1d22; color: inherit; }
+  .set input[type=range] { width: 110px; vertical-align: middle; }
+  .now { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; }
+  .num { font-size: 18px; color: #aaa; }
+  .pile { font-size: min(42vw, 34vh); font-weight: 800; line-height: 1; color: #f3e3b0; font-variant-numeric: tabular-nums; }
+  .pname { font-size: 22px; color: #e2c477; min-height: 1.3em; }
+  .card { font-size: 18px; color: #ccc; min-height: 1.3em; margin-top: 4px; }
+  .check { color: #111; background: #ffd75e; border-radius: 6px; padding: 1px 8px; font-weight: 700; }
+  .next { margin-top: 12px; font-size: 16px; color: #888; }
+  .next b { color: #ddd; font-size: 20px; margin: 0 6px; }
+  .bar { position: fixed; left: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
+  .bar button { font: 700 18px system-ui, sans-serif; border-radius: 14px; border: 1px solid #c9a24a; background: #1a1d22; color: #f3e3b0; padding: 14px 16px; }
+  .bar button.go { background: #c9a24a; color: #111; min-width: 110px; }
+  .note { font-size: 13px; color: #888; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Pile caller</h1>
+<div class="set">
+  <label>Cards <input id="from" type="number" min="1" value="41"> to <input id="to" type="number" min="1" value="80"></label>
+  <label>Pause <input id="gap" type="range" min="1" max="8" step="0.5" value="2.5"> <span id="gapv"></span> s</label>
+  <label>Name every <input id="every" type="number" min="1" value="5"> cards</label>
+</div>
+<div class="note">Reads the pile number for each card in the stack's order. Every few cards (and where two of the printer's stacks meet) it says the card's name too, so you can check you're still in step. Pile 19 is only ever said as a number.</div>
+<div class="now">
+  <div class="num" id="num">Press Start</div>
+  <div class="pile" id="pile">–</div>
+  <div class="pname" id="pname"></div>
+  <div class="card" id="card"></div>
+  <div class="next" id="next"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Start</button>
+  <button id="back">◀ Back</button>
+  <button id="again">Again</button>
+</div>
+<script>
+// Each card: [name ('' for pile 19), pile number, 1 if it's the top of one of the printer's stacks].
+const CARDS = [["Primary Unimatrix Adjunct", 10, 1], ["Wound Reflection", 3, 0], ["Luminous Broodmoth", 9, 0], ["Spectacular Showdown", 3, 0], ["Onakke Oathkeeper", 16, 0], ["", 19, 0], ["No Mercy", 15, 0], ["Blood Pact", 15, 0], ["Demonic Tutor", 14, 0], ["Uthros Research Craft", 11, 0], ["Champion of the Perished", 8, 0], ["Death Baron", 2, 0], ["Undead Warchief", 8, 0], ["Vile Entomber", 9, 0], ["Theorist's Proxy", 16, 0], ["Protege's Awakening", 16, 0], ["Talisman of Dominance", 16, 0], ["Glacial Fortress", 16, 0], ["Aurelia, the Warleader", 9, 0], ["Exsanguinate", 15, 0], ["Empyreal Voyager", 7, 0], ["Peer into the Abyss", 15, 0], ["Dauthi Voidwalker", 15, 0], ["Roil Cartographer", 7, 0], ["Tomb Tyrant", 2, 0], ["Teferi's Talent", 17, 0], ["Shiny Impetus", 3, 0], ["Sheoldred, Whispering One", 15, 0], ["Diregraf Captain", 8, 0], ["Swords to Plowshares", 5, 0], ["Kodama's Reach", 4, 0], ["Jace, the Mind Sculptor", 16, 0], ["Skyline Despot", 4, 0], ["Arcane Signet", 16, 0], ["Lord of the Undead", 2, 0], ["Shadowspear", 20, 0], ["Worf, Honor-Bound Warrior", 13, 0], ["Mr. Spock, Science Officer", 11, 0], ["Jace, Vryn's Prodigy", 16, 0], ["", 19, 0], ["Grimgrin, Corpse-Born", 2, 1], ["Sword of Feast and Famine", 20, 0], ["Wizard Class", 1, 0], ["Scaled Nurturer", 4, 0], ["Bloodchief Ascension", 15, 0], ["Kindred Dominance", 8, 0], ["Worldly Tutor", 12, 0], ["Stitcher's Supplier", 2, 0], ["Demonic Tutor", 13, 0], ["Uthros Research Craft", 10, 0], ["Inventors' Fair", 10, 0], ["Carnelian Orb of Dragonkind", 4, 0], ["Undead Warchief", 2, 0], ["Vile Entomber", 2, 0], ["Samut, Hazoret's Champion", 13, 0], ["Flickering Hound", 12, 0], ["Talisman of Creativity", 16, 0], ["Fetid Heath", 16, 0], ["Underground River", 16, 0], ["Ob Nixilis, the Hate-Twisted", 15, 0], ["Dynavolt Tower", 7, 0], ["Watcher of the Spheres", 1, 0], ["Reprobation", 6, 0], ["Ripples of Undeath", 9, 0], ["Cleaver Skaab", 2, 0], ["Snuff Out", 15, 0], ["Lightning Greaves", 15, 0], ["Vampiric Link", 6, 0], ["Utvara Hellkite", 4, 0], ["Sol Ring", 18, 0], ["Halo Fountain", 5, 0], ["Jace, the Mind Sculptor", 14, 0], ["Balefire Dragon", 4, 0], ["Arcane Signet", 15, 0], ["Paradise Druid", 18, 0], ["Dracogenesis", 4, 0], ["The Traveler", 12, 0], ["Gowron, Eager for Battle", 13, 0], ["Serra's Sanctum", 6, 0], ["Parallel Lives", 5, 0], ["Fierce Guardianship", 2, 1], ["Rhys the Redeemed", 5, 0], ["", 19, 0], ["Mindblade Render", 13, 0], ["Brainstorm", 16, 0], ["Divergent Transformations", 14, 0], ["Vampiric Tutor", 15, 0], ["Reanimate", 15, 0], ["Demonic Tutor", 8, 0], ["Kilo, Apogee Mind", 11, 0], ["Inventors' Fair", 7, 0], ["", 19, 0], ["Master Transmuter", 10, 0], ["Marauding Blight-Priest", 15, 0], ["Fatehold Charm", 16, 0], ["Way of the Warlord", 16, 0], ["Martial Coup", 16, 0], ["Fabled Passage", 16, 0], ["Turbulent Wetlands", 16, 0], ["Teferi's Puzzle Box", 15, 0], ["Harnessed Lightning", 7, 0], ["Jace, Memory Adept", 16, 0], ["Defile", 15, 0], ["Jet Medallion", 15, 0], ["Empty the Laboratory", 2, 0], ["Dark Ritual", 15, 0], ["Shepherd of Rot", 8, 0], ["Mystical Tutor", 1, 0], ["Hellkite Tyrant", 4, 0], ["Sol Ring", 16, 0], ["Buried Alive", 9, 0], ["Jace, Wielder of Mysteries", 17, 0], ["Avenger of Zendikar", 12, 0], ["Faithless Looting", 9, 0], ["Scheming Silvertongue", 15, 0], ["Stormscale Scion", 4, 0], ["Deanna Troi, Psychic Counsel", 18, 0], ["Ensign Pavel Chekov", 12, 0], ["Hero of Iroas", 6, 0], ["Rhystic Study", 17, 0], ["Herald's Horn", 8, 1], ["Consecrated Sphinx", 1, 0], ["", 19, 0], ["Sanguine Bond", 15, 0], ["Urza's Incubator", 4, 0], ["Mikaeus, the Unhallowed", 8, 0], ["Spirit Link", 6, 0], ["The Scarab God", 2, 0], ["Sidisi, Undead Vizier", 2, 0], ["Inspirit, Flagship Vessel", 11, 0], ["Ancient Tomb", 15, 0], ["Zul Ashur, Lich Lord", 8, 0], ["Endless Ranks of the Dead", 8, 0], ["Alesha, Who Laughs at Fate", 9, 0], ["Countersculpt", 16, 0], ["Way of the Mentor", 16, 0], ["Despark", 16, 0], ["Exotic Orchard", 16, 0], ["Turbulent Shore", 16, 0], ["Dread Presence", 15, 0], ["Master of the Feast", 15, 0], ["Polymorph", 14, 0], ["Nicol Bolas, Dragon-God", 16, 0], ["Izzet Generatorium", 7, 0], ["K'rrik, Son of Yawgmoth", 15, 0], ["Inexorable Tide", 16, 0], ["Vraska, Betrayal's Sting", 16, 0], ["Behemoth of Vault 0", 7, 0], ["Divine Visitation", 5, 0], ["Sol Ring", 15, 0], ["Aura Shards", 5, 0], ["Erebos, God of the Dead", 15, 0], ["Sphere of Safety", 6, 0], ["Shamanic Revelation", 5, 0], ["Relentless Dead", 8, 0], ["All-Out Assault", 13, 0], ["D-7 Battle Cruiser", 13, 0], ["Captain Kathryn Janeway", 18, 0], ["Urborg, Tomb of Yawgmoth", 15, 0], ["Rhystic Study", 10, 0], ["Rhystic Study", 1, 1], ["Varina, Lich Queen", 8, 0], ["", 19, 0], ["Alhammarret's Archive", 15, 0], ["Supreme Verdict", 16, 0], ["Oath of Teferi", 16, 0], ["Gamble", 3, 0], ["Liliana, Death's Majesty", 2, 0], ["Sarkhan's Triumph", 4, 0], ["Ripples of Potential", 16, 0], ["The Eternity Elevator", 11, 0], ["Zul Ashur, Lich Lord", 2, 0], ["Endless Ranks of the Dead", 2, 0], ["War Room", 15, 0], ["Loyal Tutor", 16, 0], ["Way of the Deathbringer", 16, 0], ["Path to Exile", 16, 0], ["Drowned Catacomb", 16, 0], ["Turbulent Crater", 16, 0], ["Unquestioned Authority", 6, 0], ["Vilis, Broker of Blood", 15, 0], ["Fabricate", 7, 0], ["Sifa Grent", 3, 0], ["Amped Raptor", 7, 0], ["Mystic Peak", 9, 0], ["Gisela, Blade of Goldnight", 14, 0], ["Tekuthal, Inquiry Dominus", 17, 0], ["The Motherlode, Excavator", 7, 0], ["Spark Double", 16, 0], ["Skullclamp", 5, 0], ["Open the Armory", 6, 0], ["Dragonborn Champion", 4, 0], ["Seedborn Muse", 5, 0], ["Jeska's Will", 13, 0], ["Reliquary Tower", 15, 0], ["Encroaching Dragonstorm", 4, 0], ["Battle-Scarred Survivalist", 13, 0], ["Captain Kathryn Janeway", 12, 0], ["Spirit Loop", 6, 0], ["Spellbook Vendor", 6, 0], ["Elspeth, Sun's Champion", 5, 1], ["Oracle of Mul Daya", 12, 0], ["Anointed Procession", 5, 0], ["Bone Miser", 8, 0], ["Earthquake Dragon", 4, 0], ["Oath of Teferi", 14, 0], ["Enlightened Tutor", 10, 0], ["Zombie Master", 2, 0], ["Overlord of the Mistmoors", 17, 0], ["Enthusiastic Mechanaut", 7, 0], ["Dawnsire, Sunstar Dreadnought", 11, 0], ["Thought Vessel", 15, 0], ["Scrawling Crawler", 15, 0], ["Castle Locthwain", 15, 0], ["Absolute Virtue", 14, 0], ["Way of the Cryomancer", 16, 0], ["Theorist's Sanctum", 16, 0], ["Clifftop Retreat", 16, 0], ["Sunken Ruins", 16, 0], ["Graf Harvest", 2, 0], ["Lathliss, Dragon Queen", 4, 0], ["", 19, 0], ["Ephemerate", 12, 0], ["Accursed Marauder", 9, 0], ["Pinnacle Monk", 9, 0], ["Vengeful Ancestor", 3, 0], ["Ichormoon Gauntlet", 17, 0], ["Electrosiphon", 7, 0], ["Spark Double", 14, 0], ["Sigarda's Aid", 6, 0], ["Light-Paws, Emperor's Voice", 6, 0], ["Diabolic Tutor", 3, 0], ["Return of the Wildspeaker", 4, 0], ["Jeska's Will", 3, 0], ["Brudiclad, Telchor Engineer", 7, 0], ["Herd Heirloom", 4, 0], ["General Chang, Cold Warrior", 13, 0], ["Zefram Cochrane, Warp Pioneer", 11, 0], ["Q Continuum", 18, 0], ["Retether", 6, 0], ["Enlightened Tutor", 6, 1], ["Prized Amalgam", 2, 0], ["Mantle of the Ancients", 6, 0], ["Sundering Growth", 5, 0], ["Astral Dragon", 14, 0], ["Boon of the Spirit Realm", 6, 0], ["Mikokoro, Center of the Sea", 15, 0], ["Plague Belcher", 2, 0], ["Enduring Tenacity", 15, 0], ["", 19, 0], ["Starfield Vocalist", 12, 0], ["Swiftfoot Boots", 20, 0], ["Phyrexian Arena", 15, 0], ["Bojuka Bog", 15, 0], ["Ultima Weapon", 20, 0], ["Sanctum Lurker", 16, 0], ["Overwrite the Multiverse", 16, 0], ["Archon of Cruelty", 17, 0], ["Sulfurous Springs", 16, 0], ["Rooftop Storm", 8, 0], ["Bloodgift Demon", 15, 0], ["", 19, 0], ["", 19, 0], ["Tune the Narrative", 7, 0], ["Age-Graced Chapel", 6, 0], ["Disrupt Decorum", 3, 0], ["Sheoldred's Edict", 15, 0], ["Plasma Caster", 7, 0], ["Rhythm of the Wild", 4, 0], ["Gravecrawler", 2, 0], ["Imp's Mischief", 15, 0], ["Damnation", 15, 0], ["Raise the Palisade", 8, 0], ["Feed the Swarm", 15, 0], ["Witch of the Moors", 15, 0], ["Mox Jasper", 4, 0], ["Borg Queen, Perfection Manifest", 10, 0], ["Worf, Intelligence Contractor", 13, 0], ["Deep Space 9", 11, 0], ["Reconnaissance Mission", 1, 0], ["Buried Alive", 2, 1], ["Bitterblossom", 14, 0], ["Wand of Orcus", 8, 0], ["Varchild, Betrayer of Kjeldor", 3, 0], ["Elder Brain", 15, 0], ["The Chain Veil", 16, 0], ["Blackblade Reforged", 20, 0], ["Cryptbreaker", 2, 0], ["Fear of Missing Out", 9, 0], ["Bloodline Bidding", 8, 0], ["Scour for Scrap", 18, 0], ["Swiftfoot Boots", 15, 0], ["Nogi, Draco-Zealot", 4, 0], ["Angel of the Ruins", 14, 0], ["Genji Glove", 20, 0], ["Mindseeker Oculus", 16, 0], ["Ajani Unrelenting", 16, 0], ["Archfiend of Despair", 17, 0], ["Sulfur Falls", 16, 0], ["Rooftop Storm", 2, 0], ["Vito, Thorn of the Dusk Rose", 15, 0], ["Orcish Bowmasters", 15, 0], ["Blaster Hulk", 7, 0], ["Galvanic Discharge", 7, 0], ["Glasswing Grace", 6, 0], ["Comeuppance", 17, 0], ["Call the Gatewatch", 16, 0], ["Assaultron Dominator", 7, 0], ["Chord of Calling", 5, 0], ["Crop Rotation", 12, 0], ["Finale of Devastation", 12, 0], ["Crypt Ghast", 15, 0], ["Ob Nixilis Reignited", 15, 0], ["Gala Greeters", 18, 0], ["Karmic Guide", 9, 0], ["Bloomvine Regent", 4, 0], ["Starship Enterprise", 11, 0], ["Warp Speed", 12, 0], ["Death Is Irrelevant", 10, 0], ["Cyberman Patrol", 10, 0], ["Craterhoof Behemoth", 5, 1], ["Relentless Assault", 13, 0], ["", 19, 0], ["Temple Bell", 15, 0], ["Wrathful Red Dragon", 4, 0], ["Jace, Architect of Thought", 16, 0], ["Zombie Apocalypse", 8, 0], ["Caves of Koilos", 16, 0], ["Ethereal Armor", 6, 0], ["Chronicle of Victory", 8, 0], ["The Seriema", 11, 0], ["Silver Myr", 10, 0], ["Headless Rider", 8, 0], ["Scourge of the Throne", 4, 0], ["Squall, SeeD Mercenary", 9, 0], ["Jace's Machinations", 16, 0], ["Ajani Unrelenting", 14, 0], ["Sunfall", 16, 0], ["Shivan Reef", 16, 0], ["Intangible Virtue", 5, 0], ["Starnheim Courser", 6, 0], ["Go for the Throat", 15, 0], ["Aether Refinery", 7, 0], ["", 19, 0], ["Primal Prayers", 7, 0], ["Bennie Bracks, Zoologist", 5, 0], ["Damnable Pact", 15, 0], ["Dovin's Veto", 1, 0], ["Azor, the Lawbringer", 1, 0], ["", 19, 0], ["Fellwar Stone", 18, 0], ["Court of Grace", 1, 0], ["Jace, Unraveler of Secrets", 16, 0], ["Path to Exile", 10, 0], ["Toxic Deluge", 15, 0], ["Tempest Technique", 6, 0], ["Howling Mine", 15, 0], ["U.S.S. Enterprise-D, Galaxy-Class", 11, 0], ["Crystalline Entity", 10, 0], ["Tezzeret, Master of the Bridge", 10, 0], ["Demonic Tutor", 2, 1], ["Phoenix, Warden of Fire", 9, 0], ["Heroic Intervention", 5, 0], ["Jace's Archivist", 16, 0], ["Thrakkus the Butcher", 4, 0], ["Hammer of Nazahn", 20, 0], ["Pride of the Clouds", 1, 0], ["Sheoldred, the Apocalypse", 15, 0], ["Archetype of Imagination", 1, 0], ["Twilight Diviner", 9, 0], ["Tezzeret, Cruel Captain", 10, 0], ["Sign in Blood", 15, 0], ["Headless Rider", 2, 0], ["Hellkite Charger", 4, 0], ["Buster Sword", 20, 0], ["Jace's Machinations", 14, 0], ["Way of the Mind Sculptor", 16, 0], ["Jace, Multiverse Architect", 16, 0], ["Restless Anchorage", 16, 0], ["Cryptolith Rite", 5, 0], ["Sarkhan, Fireblood", 4, 0], ["Bloodletter of Aclazotz", 15, 0], ["Filigree Racer", 7, 0], ["Cabal Coffers", 15, 0], ["Aether Revolt", 7, 0], ["Welcoming Vampire", 5, 0], ["Seizan, Perverter of Truth", 15, 0], ["Greater Auramancy", 6, 0], ["Conjurer's Closet", 3, 0], ["Birds of Paradise", 18, 0], ["Etherium Sculptor", 10, 0], ["Xantcha, Sleeper Agent", 3, 0], ["Windborn Muse", 1, 0], ["Elspeth, Storm Slayer", 5, 0], ["Parasitic Impetus", 3, 0], ["Zurgo Stormrender", 13, 0], ["Arcane Signet", 18, 0], ["Overflow Submatrix", 10, 0], ["Branching Timeline", 12, 0], ["Jace's Triumph", 16, 0], ["Loyal Tutor", 14, 1], ["Joshua, Phoenix's Dominant", 9, 0], ["Excalibur, Sword of Eden", 20, 0], ["Aetherflux Reservoir", 15, 0], ["Rumor Gatherer", 5, 0], ["Commodore Guff", 16, 0], ["Kilnmouth Dragon", 4, 0], ["Ratadrabik of Urborg", 8, 0], ["Aesi, Tyrant of Gyre Strait", 12, 0], ["Bloom Tender", 18, 0], ["Karn's Bastion", 16, 0], ["Orb of Dragonkind", 4, 0], ["Foundry Inspector", 10, 0], ["Vanquisher's Banner", 8, 0], ["Eye of Nidhogg", 6, 0], ["Identity Echo", 14, 0], ["Jace, Reality Sculptor", 16, 0], ["Whirlwind of Thought", 16, 0], ["Reflecting Pool", 16, 0], ["Bladestitched Skaab", 8, 0], ["Read the Bones", 15, 0], ["Saheeli, the Sun's Brilliance", 7, 0], ["The Reaver Cleaver", 20, 0], ["Thought Monitor", 10, 0], ["Wheel of Potential", 7, 0], ["Agitator Ant", 3, 0], ["", 19, 0], ["Gisa, the Hellraiser", 8, 0], ["Terror of the Peaks", 4, 0], ["Propaganda", 16, 0], ["Etherium Sculptor", 7, 0], ["Unbreakable Formation", 1, 0], ["Wilhelt, the Rotcleaver", 8, 0], ["Geier Reach Sanitarium", 15, 0], ["Morbid Opportunist", 3, 0], ["Blade Historian", 9, 0], ["Deadly Rollick", 15, 0], ["Lt. Cmdr. Geordi La Forge", 11, 0], ["Borg Cube", 10, 0], ["Kaya's Ghostform", 15, 0], ["Angel of Destiny", 1, 0], ["Grim Guardian", 6, 1], ["Myriad Landscape", 15, 0], ["Alexios, Deimos of Kosmos", 3, 0], ["Battlefield Forge", 16, 0], ["Lae'zel, Vlaakith's Champion", 16, 0], ["Oath of Gideon", 17, 0], ["Necroduality", 8, 0], ["Queen Allenal of Ruadach", 5, 0], ["Sigil of the Empty Throne", 6, 0], ["Command Tower", 16, 0], ["Organic Extinction", 10, 0], ["Night's Whisper", 15, 0], ["Dragonstorm Globe", 4, 0], ["Psychosis Crawler", 15, 0], ["Brilliant Wings", 6, 0], ["Way of the Pyromancer", 16, 0], ["Way of the Healer", 16, 0], ["Fact or Fiction", 16, 0], ["Prairie Stream", 16, 0], ["Bladestitched Skaab", 2, 0], ["Gornog, the Red Reaper", 13, 0], ["Black Market Connections", 15, 0], ["Overclocked Electromancer", 7, 0], ["Thought Monitor", 7, 0], ["Phyrexian Ironworks", 7, 0], ["Bloodthirsty Blade", 3, 0], ["", 19, 0], ["Insatiable Avarice", 18, 0], ["Jace Beleren", 16, 0], ["Jhoira, Weatherlight Captain", 11, 0], ["Boros Charm", 13, 0], ["Soulherder", 12, 0], ["Wilhelt, the Rotcleaver", 2, 0], ["Field of the Dead", 2, 0], ["Drumbellower", 5, 0], ["Teferi's Protection", 16, 0], ["Dark Deal", 15, 0], ["Lieutenant Commander Data", 11, 0], ["Deep Space Scan", 12, 0], ["Kaya's Ghostform", 6, 0], ["Jace, Mirror Mage", 16, 0], ["Fellwar Stone", 16, 1], ["Urza's Saga", 10, 0], ["Greed", 15, 0], ["Urza, Chief Artificer", 10, 0], ["", 19, 0], ["Loyal Drake", 1, 0], ["Necroduality", 2, 0], ["Lagomos, Hand of Hatred", 3, 0], ["Ondu Spiritdancer", 6, 0], ["Timeless Lotus", 18, 0], ["Deepglow Skate", 16, 0], ["Mind Stone", 15, 0], ["Diregraf Colossus", 8, 0], ["Liliana's Mastery", 8, 0], ["Liliana, Dreadhorde General", 8, 0], ["Way of the Necromancer", 17, 0], ["The Theorist, Jace Beleren", 16, 0], ["Windcrag Siege", 13, 0], ["Mystic Gate", 16, 0], ["Torment of Hailfire", 15, 0], ["Danitha Capashen, Paragon", 6, 0], ["Territorial Gorger", 7, 0], ["Conversion Apparatus", 7, 0], ["", 19, 0], ["Cyclops Superconductor", 7, 0], ["Slaughter Specialist", 3, 0], ["Chromatic Lantern", 18, 0], ["Insatiable Avarice", 15, 0], ["Jace, Cunning Castaway", 17, 0], ["Bristly Bill, Spine Sower", 12, 0], ["Blood Artist", 3, 0], ["Secrets of the Dead", 2, 0], ["Smothering Tithe", 17, 0], ["Cabal Stronghold", 15, 0], ["", 19, 0], ["Teferi's Protection", 9, 0], ["Nykthos, Shrine to Nyx", 15, 0], ["L'Rell, Fierce Visionary", 13, 0], ["U.S.S. Enterprise-A, Free Spirit", 11, 0], ["Geralf, Visionary Stitcher", 2, 0], ["Malakir Mire", 15, 0], ["Replenish", 6, 1], ["Secret Arcade // Dusty Parlor", 6, 0], ["Sister Hospitaller", 9, 0], ["Elspeth, Sun's Champion", 16, 0], ["Jade Orb of Dragonkind", 4, 0], ["Flux Channeler", 16, 0], ["Font of Mythos", 15, 0], ["King Darien XLVIII", 5, 0], ["Fate Unraveler", 15, 0], ["Distant Melody", 8, 0], ["Tezzeret's Gambit", 16, 0], ["Counterspell", 16, 0], ["Diregraf Colossus", 2, 0], ["Gray Merchant of Asphodel", 15, 0], ["Twinflame Tyrant", 4, 0], ["Vraska's Final Mercy", 16, 0], ["The Theorist, Jace Beleren", 14, 0], ["Talisman of Progress", 16, 0], ["Kher Keep", 16, 0], ["Desolation of Smaug", 4, 0], ["Rampant Growth", 4, 0], ["Saheeli Rai", 7, 0], ["Aethersphere Harvester", 7, 0], ["", 19, 0], ["Volatile Stormdrake", 7, 0], ["Hordewing Skaab", 8, 0], ["Chromatic Lantern", 16, 0], ["Rankle, Master of Pranks", 15, 0], ["Selfless Spirit", 9, 0], ["Mastermind's Acquisition", 18, 0], ["Azorius Signet", 16, 0], ["Patchwork Banner", 8, 0], ["Smothering Tithe", 14, 0], ["", 19, 0], ["Infernal Grasp", 15, 0], ["Austere Command", 1, 0], ["Dream Trawler", 1, 0], ["Genesis Device", 12, 0], ["U.S.S. Voyager, Lone Wanderer", 12, 0], ["Donal, Herald of Wings", 1, 0], ["Malakir Rebirth", 15, 0], ["All That Glitters", 6, 1], ["Avacyn, Angel of Hope", 14, 0], ["Second Harvest", 5, 0], ["Bothersome Quasit", 3, 0], ["", 19, 0], ["Frenzied Saddlebrute", 3, 0], ["Braids, Arisen Nightmare", 9, 0], ["", 19, 0], ["Demonic Tutor", 15, 0], ["Darksteel Reactor", 11, 0], ["Counterspell", 10, 0], ["Death Baron", 8, 0], ["Ghoulcaller Gisa", 2, 0], ["Tatyova, Benthic Druid", 12, 0], ["Tomik, Orzhov Lawmage", 17, 0], ["Rewrite Regrets", 17, 0], ["Talisman of Indulgence", 16, 0], ["Isolated Chapel", 16, 0], ["Aurelia, the Warleader", 14, 0], ["Ornithopter of Paradise", 1, 0], ["Fabrication Module", 7, 0], ["Aurora Shifter", 7, 0], ["", 19, 0], ["Unstable Amulet", 7, 0], ["Hordewing Skaab", 2, 0], ["Errant and Giada", 1, 0], ["Baleful Mastery", 15, 0], ["Selfless Spirit", 1, 0], ["Jace Reawakened", 17, 0], ["Swords to Plowshares", 16, 0], ["Mesa Enchantress", 6, 0], ["Serra the Benevolent", 1, 0], ["Craterhoof Behemoth", 12, 0], ["", 19, 0], ["Lord of the Undead", 8, 0], ["Underworld Dreams", 15, 0], ["Captain Jean-Luc Picard", 11, 0], ["Primary Unimatrix Adjunct", 11, 0], ["Jace, Telepath Unbound", 16, 0], ["", 19, 0]];
+const PILES = ["First Flight", "Grave Danger", "Chaos Incarnate", "Draconic Destruction", "Token Triumph", "Silverquill Influence", "Living Energy", "Eternal Might", "Revival Trance", "We Are the Borg", "Federation Fleet", "Landing Party", "Klingon Fury", "Multiverse Reforged", "Sheoldred", "Jace: the 100", "Jace: extras", "Sisko", "FG", "Equipment"];
+const $ = id => document.getElementById(id);
+const KEY = 'pile-caller';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+for (const k of ['from', 'to', 'gap', 'every']) if (saved[k] != null) $(k).value = saved[k];
+let cur = saved.cur || +$('from').value;   // the card being called
+let playing = false, timer = null, token = 0, wake = null;
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify({ from: $('from').value, to: $('to').value, gap: $('gap').value, every: $('every').value, cur }));
+}
+function clamp(n) { return Math.max(1, Math.min(CARDS.length, n)); }
+function named(n) {
+  const [name, , top] = CARDS[n - 1];
+  return name && (n % Math.max(1, +$('every').value) === 0 || top || n === +$('from').value);
+}
+function show(n) {
+  const [name, pile, top] = CARDS[n - 1];
+  $('num').textContent = 'Card ' + n + ' of ' + CARDS.length;
+  $('pile').textContent = pile;
+  $('pname').textContent = PILES[pile - 1];
+  $('card').innerHTML = (top && n > 1 ? '<span class="check">Checkpoint</span> ' : '') + (name ? name.replace(/</g, '&lt;') : '');
+  const to = +$('to').value, nx = [];
+  for (let i = n + 1; i <= Math.min(to, n + 5); i++) nx.push('<b>' + CARDS[i - 1][1] + '</b>');
+  $('next').innerHTML = nx.length ? 'Next: ' + nx.join('') : '';
+}
+// Speak, then call done. iPhones sometimes never fire onend, so a timer finishes it too, whichever comes first.
+function say(text, done) {
+  const my = ++token;
+  let fin = false;
+  const end = () => { if (fin || my !== token) return; fin = true; done && done(); };
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 1;
+  u.onend = end; u.onerror = end;
+  speechSynthesis.speak(u);
+  setTimeout(end, 1500 + text.length * 90);
+}
+function words(n) {
+  const [name, pile, top] = CARDS[n - 1];
+  if (!named(n)) return String(pile);
+  return (top && n > 1 ? 'Checkpoint. ' : '') + 'Card ' + n + ', ' + name + '. Pile ' + pile + '.';
+}
+function call() {
+  clearTimeout(timer);
+  if (!playing) return;
+  if (cur > +$('to').value) { stop(); say('Done. That was card ' + $('to').value + '.'); $('num').textContent = 'Done'; return; }
+  show(cur); save();
+  say(words(cur), () => {
+    if (!playing) return;
+    timer = setTimeout(() => { cur++; call(); }, +$('gap').value * 1000);
+  });
+}
+function stop() {
+  playing = false; clearTimeout(timer); token++; speechSynthesis.cancel();
+  $('go').textContent = 'Start'; save();
+  if (wake) { wake.release().catch(() => {}); wake = null; }
+}
+$('go').onclick = () => {
+  if (playing) { stop(); return; }
+  const from = clamp(+$('from').value), to = clamp(+$('to').value);
+  if (cur < from || cur > to) cur = from;
+  playing = true; $('go').textContent = 'Pause';
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => wake = w).catch(() => {});
+  call();
+};
+$('back').onclick = () => { cur = clamp(cur - 1); show(cur); save(); if (playing) call(); else say(words(cur)); };
+$('again').onclick = () => { show(cur); if (playing) call(); else say(words(cur)); };
+for (const k of ['from', 'to']) $(k).onchange = () => { cur = clamp(+$('from').value); show(cur); save(); };
+$('gap').oninput = () => { $('gapv').textContent = $('gap').value; save(); };
+$('every').onchange = save;
+$('gapv').textContent = $('gap').value;
+cur = clamp(cur); show(cur);
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pile caller</title>
+<!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
+<link rel="manifest" href="/commander-life/app/manifest.json">
+<script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');document.body.appendChild(a)})</script>
+<!-- Built by tools/print_deal.py from tools/print-caller-template.html: edit the template, not the page. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #0c0e11; color: #f3ead2; font: 17px/1.3 system-ui, sans-serif; display: flex; flex-direction: column;
+    padding: max(12px, env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 18px; margin: 0 0 8px; color: #e2c477; }
+  .set { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
+  .set input[type=number] { width: 4.2em; font: inherit; padding: 6px; border-radius: 8px; border: 1px solid #555; background: #1a1d22; color: inherit; }
+  .set input[type=range] { width: 110px; vertical-align: middle; }
+  .now { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 0; }
+  .num { font-size: 18px; color: #aaa; }
+  .pile { font-size: min(42vw, 34vh); font-weight: 800; line-height: 1; color: #f3e3b0; font-variant-numeric: tabular-nums; }
+  .pname { font-size: 22px; color: #e2c477; min-height: 1.3em; }
+  .card { font-size: 18px; color: #ccc; min-height: 1.3em; margin-top: 4px; }
+  .check { color: #111; background: #ffd75e; border-radius: 6px; padding: 1px 8px; font-weight: 700; }
+  .next { margin-top: 12px; font-size: 16px; color: #888; }
+  .next b { color: #ddd; font-size: 20px; margin: 0 6px; }
+  .bar { position: fixed; left: 12px; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
+  .bar button { font: 700 18px system-ui, sans-serif; border-radius: 14px; border: 1px solid #c9a24a; background: #1a1d22; color: #f3e3b0; padding: 14px 16px; }
+  .bar button.go { background: #c9a24a; color: #111; min-width: 110px; }
+  .note { font-size: 13px; color: #888; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Pile caller</h1>
+<div class="set">
+  <label>Cards <input id="from" type="number" min="1" value="41"> to <input id="to" type="number" min="1" value="80"></label>
+  <label>Pause <input id="gap" type="range" min="1" max="8" step="0.5" value="2.5"> <span id="gapv"></span> s</label>
+  <label>Name every <input id="every" type="number" min="1" value="5"> cards</label>
+</div>
+<div class="note">Reads the pile number for each card in the stack's order. Every few cards (and where two of the printer's stacks meet) it says the card's name too, so you can check you're still in step. Pile 19 is only ever said as a number.</div>
+<div class="now">
+  <div class="num" id="num">Press Start</div>
+  <div class="pile" id="pile">–</div>
+  <div class="pname" id="pname"></div>
+  <div class="card" id="card"></div>
+  <div class="next" id="next"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Start</button>
+  <button id="back">◀ Back</button>
+  <button id="again">Again</button>
+</div>
+<script>
+// Each card: [name ('' for pile 19), pile number, 1 if it's the top of one of the printer's stacks].
+const CARDS = {{CARDS}};
+const PILES = {{PILES}};
+const $ = id => document.getElementById(id);
+const KEY = 'pile-caller';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+for (const k of ['from', 'to', 'gap', 'every']) if (saved[k] != null) $(k).value = saved[k];
+let cur = saved.cur || +$('from').value;   // the card being called
+let playing = false, timer = null, token = 0, wake = null;
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify({ from: $('from').value, to: $('to').value, gap: $('gap').value, every: $('every').value, cur }));
+}
+function clamp(n) { return Math.max(1, Math.min(CARDS.length, n)); }
+function named(n) {
+  const [name, , top] = CARDS[n - 1];
+  return name && (n % Math.max(1, +$('every').value) === 0 || top || n === +$('from').value);
+}
+function show(n) {
+  const [name, pile, top] = CARDS[n - 1];
+  $('num').textContent = 'Card ' + n + ' of ' + CARDS.length;
+  $('pile').textContent = pile;
+  $('pname').textContent = PILES[pile - 1];
+  $('card').innerHTML = (top && n > 1 ? '<span class="check">Checkpoint</span> ' : '') + (name ? name.replace(/</g, '&lt;') : '');
+  const to = +$('to').value, nx = [];
+  for (let i = n + 1; i <= Math.min(to, n + 5); i++) nx.push('<b>' + CARDS[i - 1][1] + '</b>');
+  $('next').innerHTML = nx.length ? 'Next: ' + nx.join('') : '';
+}
+// Speak, then call done. iPhones sometimes never fire onend, so a timer finishes it too, whichever comes first.
+function say(text, done) {
+  const my = ++token;
+  let fin = false;
+  const end = () => { if (fin || my !== token) return; fin = true; done && done(); };
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 1;
+  u.onend = end; u.onerror = end;
+  speechSynthesis.speak(u);
+  setTimeout(end, 1500 + text.length * 90);
+}
+function words(n) {
+  const [name, pile, top] = CARDS[n - 1];
+  if (!named(n)) return String(pile);
+  return (top && n > 1 ? 'Checkpoint. ' : '') + 'Card ' + n + ', ' + name + '. Pile ' + pile + '.';
+}
+function call() {
+  clearTimeout(timer);
+  if (!playing) return;
+  if (cur > +$('to').value) { stop(); say('Done. That was card ' + $('to').value + '.'); $('num').textContent = 'Done'; return; }
+  show(cur); save();
+  say(words(cur), () => {
+    if (!playing) return;
+    timer = setTimeout(() => { cur++; call(); }, +$('gap').value * 1000);
+  });
+}
+function stop() {
+  playing = false; clearTimeout(timer); token++; speechSynthesis.cancel();
+  $('go').textContent = 'Start'; save();
+  if (wake) { wake.release().catch(() => {}); wake = null; }
+}
+$('go').onclick = () => {
+  if (playing) { stop(); return; }
+  const from = clamp(+$('from').value), to = clamp(+$('to').value);
+  if (cur < from || cur > to) cur = from;
+  playing = true; $('go').textContent = 'Pause';
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => wake = w).catch(() => {});
+  call();
+};
+$('back').onclick = () => { cur = clamp(cur - 1); show(cur); save(); if (playing) call(); else say(words(cur)); };
+$('again').onclick = () => { show(cur); if (playing) call(); else say(words(cur)); };
+for (const k of ['from', 'to']) $(k).onchange = () => { cur = clamp(+$('from').value); show(cur); save(); };
+$('gap').oninput = () => { $('gapv').textContent = $('gap').value; save(); };
+$('every').onchange = save;
+$('gapv').textContent = $('gap').value;
+cur = clamp(cur); show(cur);
+</script>
+</body>
+</html>

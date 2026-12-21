@@ -11,6 +11,7 @@ print_sort.py reads. A card with several copies gives its piles to its copies in
     python tools/print_deal.py [--pdf]
 """
 import html
+import json
 import os
 import re
 import sys
@@ -20,6 +21,8 @@ import print_sort  # noqa: E402
 
 ROOT = print_sort.ROOT
 OUT = os.path.join(ROOT, 'first-print-deal.html')
+CALLER = os.path.join(ROOT, 'first-print-caller.html')
+FG = 19  # FG's pile number: the caller says only the number, never the card
 PER_SHEET = 15
 STACK_ORDER = [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 15]
 
@@ -66,6 +69,14 @@ def build():
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
     print('%s: %d cards, checkpoints at %s' % (OUT, len(seq), checks))
+    # The caller page (the user, Dec 21, 2026): reads the pile numbers aloud in order, with the card's name every 5th
+    # card and at each checkpoint, so the cards can be dealt without reading the sheet. FG's card names are never in it.
+    calls = [[k[0] if pnum[g] != FG else '', pnum[g], 1 if top else 0] for top, (_, k, g) in seq]
+    piles = [label[g] for g, _ in print_sort.PILES]
+    with open(CALLER, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(CALLER_TEMPLATE.replace('{{CARDS}}', json.dumps(calls, ensure_ascii=False))
+                .replace('{{PILES}}', json.dumps(piles, ensure_ascii=False)))
+    print('%s: %d cards' % (CALLER, len(calls)))
 
 
 def pdf():
@@ -122,6 +133,8 @@ your hand doesn't match a yellow line, stop there and tell Claude its name.</p>
 </body>
 </html>
 '''
+
+CALLER_TEMPLATE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'print-caller-template.html'), encoding='utf-8').read()
 
 if __name__ == '__main__':
     build()
