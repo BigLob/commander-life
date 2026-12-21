@@ -105,6 +105,33 @@ the shop never tracks which image needs how many. Message drafted Dec 2, 2026 (u
 Question 3 settles the printer question: if the shop's price per card stays near 36¢ at 3,000, a printer wins for
 the cubes; if it falls toward 15¢, the shop wins at any size.
 
+## How the first print came back (Dec 21, 2026)
+
+What Legacy Print Group did with our 604-page, one-card-per-page PDF:
+
+- They printed it **15 cards to a sheet, in page order** (41 sheets; the last held 4 cards).
+- They cut the sheets and stacked each **spot on the sheet** on its own: spot 1 of every sheet together (pages 1, 16,
+  31...), spot 2 together, and so on. So no stack was in page order; each was every 15th page.
+- They put the 15 stacks on top of each other as **one pile of 604**, counting down: spot 14 on top (pages 14, 29,
+  44... 599), then spot 13 (page 13 onward, starting Grimgrin, Corpse-Born). After 13 we assumed 12 down to 1, then 15
+  (not checked yet).
+- We had ordered the PDF by set and mana value, so it came back mixed across all 20 decks and had to be dealt out by
+  hand: `first-print-deal.pdf` (`tools/print_deal.py`) lists all 604 in the box's order with each card's pile.
+
+**For the next batch** (the second print list), so it comes back ready to use:
+
+1. **Order the PDF by deck, not by set.** One deck after another, so each deck's cards come back together.
+2. **Ask the shop to keep the cut cards in page order** ("please collate the cut cards in PDF page order, page 1 on
+   top"). If they can't, ask how many cards go on a sheet and how the cut stacks get piled, and lay the PDF out to
+   match: with 15 to a sheet and stacks piled spot by spot, put each deck's cards in the same spot on consecutive
+   sheets, so each spot's stack is whole decks (deck boundaries then fall where the stacks meet).
+3. **Add a divider card before each deck**: a plain page with the deck's name in big letters, so the stack splits
+   itself. The surprise deck's divider says only "FG".
+4. **Put the FG cards last** (or in their own small order), so they sit at the bottom of the box and don't come up
+   while someone is helping sort.
+5. **Keep the page list**: save `order.txt` from `tools/print_shop/full.py` in the repo with the PDF build (this time
+   it had to be rebuilt from Scryfall).
+
 ## Open
 
 - The shop's answers to questions 1 and 3 above. **Bleed answered** (Dec 7, 2026): 0.125 in on every side, no cut lines.
