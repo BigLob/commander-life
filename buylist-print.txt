@@ -280,6 +280,7 @@
 2 Spark Double (RVR) 421
 2 Jace, the Mind Sculptor (SLD) 8001
 2 Arcane Signet (SOC) 127
+2 Black Market Connections (LCC) 181
 1 Captain Kirk, Boldly Going (TRC) 206
 1 Emrakul, the Exigent Doom (FRA) 423
 1 Seasoned Cryomancer (FRA) 324
@@ -456,7 +457,7 @@
 1 Vampiric Link (PLST) PLC-92
 1 Angel of Destiny (ZNR) 2
 1 Archetype of Imagination (DSC) 111
-1 Austere Command (SPG) 160
+1 Austere Command (FDC) 18
 1 Azor, the Lawbringer (RIX) 154
 1 Consecrated Sphinx (2X2) 345
 1 Court of Grace (SLD) 2685
@@ -758,7 +759,6 @@
 1 Phyrexian Arena (FDC) 123
 1 Underworld Dreams (THB) 121
 1 Sanguine Bond (C21) 153
-1 Black Market Connections (LCC) 181
 1 Greed (7ED) 140★
 1 Bloodchief Ascension (CMM) 139
 1 No Mercy (DMR) 95

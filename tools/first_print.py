@@ -16,6 +16,7 @@ much).
 - Archenemy schemes: taken off again the same day (the user, Dec 6, 2026): they're played from the phone's scheme flip
   board (archenemy-flip.html) instead of printed.
 Second list:
+- Next batch: buylist.txt's "Next batch: <deck>" lines, cards added by hand, earmarked for that deck.
 - Dandân (old-school) and Twobert with its maybeboard, from proxy-batch.md.
 - Star Trek rares and mythics: buylist.txt's live lines, minus any the art picker took out (its in/out taps, read live
   from tables/t7q2xm4k-art, before art_picks.py writes them into buylist.txt). The precon rares stay out unless tapped in.
@@ -39,11 +40,13 @@ BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 
          'Jace planeswalkers, the 100': 'Jace', 'Jace extra picks': 'Jace'}
 
 
-SECOND = {'Dandân', 'Twobert', 'Star Trek rares', 'Land bank', 'Shock lands', 'Original dual lands'}
+SECOND = {'Next batch', 'Dandân', 'Twobert', 'Star Trek rares', 'Land bank', 'Shock lands', 'Original dual lands'}
 TREK = {'Star Trek rares and mythics': True, 'Star Trek precon rares and mythics': False}  # each group's default
 
 
 def section(deck):
+    if deck.startswith('Next batch: '):  # added by hand for the next order; the deck it's for follows the colon
+        return 'Next batch'
     if deck.startswith('Land bank: '):
         return 'Land bank'
     if deck in ('Shock lands', 'Original dual lands'):

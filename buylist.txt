@@ -1558,3 +1558,5 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-05 | Underground River (Commander-legal) | TRC #575 nonfoil (Star Trek precon), about $0.44 | proxy or real | Star Trek precon rares and mythics | left out (rare, reprint, tap it in on the art picker)
 2026-12-05 | Vault of Champions (Commander-legal) | TRC #576 nonfoil (Star Trek precon), about $9.84 | proxy or real | Star Trek precon rares and mythics | left out (rare, reprint, tap it in on the art picker)
 2026-12-05 | Vineglimmer Snarl (Commander-legal) | TRC #577 nonfoil (Star Trek precon), about $0.25 | proxy or real | Star Trek precon rares and mythics | left out (rare, reprint, tap it in on the art picker)
+# Next batch: cards added by hand for the next print order (first_print.py puts them on second-print-list.txt)
+2026-12-22 | Black Market Connections (Commander-legal) | any printing, about $14.03 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)

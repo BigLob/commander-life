@@ -193,6 +193,7 @@
 2x Smothering Tithe (SLD) 7009
 2x Spark Double (RVR) 421
 2x Jace, the Mind Sculptor (SLD) 8001
+2x Black Market Connections (LCC) 181
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
 1x Captain Kirk, Boldly Going (TRC) 206
@@ -481,7 +482,6 @@
 1x Phyrexian Arena (FDC) 123
 1x Underworld Dreams (THB) 121
 1x Sanguine Bond (C21) 153
-1x Black Market Connections (LCC) 181
 1x Bloodchief Ascension (CMM) 139
 1x No Mercy (DMR) 95
 1x Ob Nixilis, the Hate-Twisted (J22) 450

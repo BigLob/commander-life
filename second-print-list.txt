@@ -391,6 +391,7 @@
 1 Verdant Catacombs (MH2) 260
 1 Wastewood Verge (DFT) 268
 1 Theorist's Sanctum (FRA) 191
+1 Black Market Connections (LCC) 181
 1 Ajani Vengeant (DDH) 1
 1 Baleful Strix (OTC) 215
 1 Birds of Paradise (SLD) 1148

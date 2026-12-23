@@ -127,6 +127,7 @@
 3 Misty Rainforest (MH2) 250
 3 Craterhoof Behemoth (SLD) 376
 3 Arcane Signet (SOC) 127
+3 Black Market Connections (LCC) 181
 2 Wastewood Verge (DFT) 268
 2 Dr. Joseph M'Benga (TRK) 196
 2 Captain Jean-Luc Picard (TRK) 497
@@ -291,7 +292,6 @@
 2 Bitterblossom (2X2) 69
 2 Insatiable Avarice (OTJ) 91
 2 Deadly Rollick (TLE) 309
-2 Black Market Connections (LCC) 181
 2 Chromatic Lantern (MPS) 8
 2 Fellwar Stone (SLD) 708
 2 Birds of Paradise (SLD) 1148
@@ -467,7 +467,7 @@
 1 Vampiric Link (PLST) PLC-92
 1 Angel of Destiny (ZNR) 2
 1 Archetype of Imagination (DSC) 111
-1 Austere Command (SPG) 160
+1 Austere Command (FDC) 18
 1 Azor, the Lawbringer (RIX) 154
 1 Consecrated Sphinx (2X2) 345
 1 Court of Grace (SLD) 2685

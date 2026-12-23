@@ -334,6 +334,14 @@ Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creatu
 | Troubling Tribbles | Copy |
 | U.S.S. Enterprise-A, Free Spirit | 1/1 red Officer (Creature — Officer) |
 
+## Next batch: Captain Benjamin Sisko
+
+Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling).
+
+| Card | Makes |
+| --- | --- |
+| Black Market Connections | colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) |
+
 ## Xenagos (group hug)
 
 Tokens: 3/3 green Elephant (Creature — Elephant); 0/1 green Plant (Creature — Plant); 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink); 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch); Garruk, Caller of Beasts emblem; 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn); 5/1 red Lightning Rager (Creature — Elemental, haste, trample); 3/3 green Beast (Creature — Beast).
@@ -387,23 +395,23 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTRK 26 | 11: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Lorehold Spirit, Land bank: Red, Land bank: SA, Multiverse Reforged, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
+| colorless Treasure (Artifact — Treasure) | TTRK 26 | 12: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Lorehold Spirit, Land bank: Red, Land bank: SA, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
 | colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, Land bank: SA, Star Trek rares and mythics |
 | 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
 | 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 3: Land bank: Colorless utility, Land bank: Lorehold Spirit, We Are the Borg |
 | 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, Land bank: SA |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
+| 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 3: FG (proxies), Next batch: Captain Benjamin Sisko, Sheoldred |
 | 4/4 white Angel (Creature — Angel, flying) | TDSC 2 | 2: First Flight, Silverquill Influence |
 | 4/4 white Angel (Creature — Angel, flying, vigilance) | TMH1 2 | 2: First Flight, Token Triumph |
-| 3/3 green Beast (Creature — Beast) | TTRC 11 | 2: FG (proxies), Xenagos (group hug) |
+| 3/3 green Beast (Creature — Beast) | TMSC 27 | 2: FG (proxies), Xenagos (group hug) |
 | 2/2 colorless Cadet (Creature — Wizard Soldier) | TFRA 1 | 2: Jace planeswalkers, Multiverse Reforged |
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: FG (proxies), Multiverse Reforged |
 | 1/1 white Human (Creature — Human) | TTDC 5 | 2: Chaos Incarnate, Land bank: White |
 | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 2: Klingon Fury, Star Trek rares and mythics |
 | 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
-| 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 2: FG (proxies), Sheoldred |
 | 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Lorehold Spirit, Land bank: Red |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
@@ -423,7 +431,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 2/2 blue Illusion (Creature — Illusion) | TXLN 2 | 1: Jace planeswalkers |
 | 3/3 colorless Illusion (Artifact Creature — Illusion) | TTRK 24 | 1: Star Trek rares and mythics |
 | 2/1 white Insect (Creature — Insect, flying) | TFRC 2 | 1: Jace planeswalkers |
-| 1/1 green Insect (Creature — Insect) | TTRC 12 | 1: FG (proxies) |
+| 1/1 green Insect (Creature — Insect) | TDSC 11 | 1: FG (proxies) |
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Jace, Vryn's Prodigy emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | 0/1 red Kobolds of Kher Keep (Creature — Kobold) | TFRC 10 | 1: Jace planeswalkers |
