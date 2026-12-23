@@ -1037,7 +1037,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.119';
+  const VERSION = '1.120';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated only at the five-player table (FIVE).
@@ -1399,7 +1399,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Per table size, the player whose turn it is (null before anyone's started).
   if (!state.turns || typeof state.turns !== 'object') state.turns = {};
   TURN_KEYS.forEach(k => { if (!Number.isInteger(state.turns[k])) state.turns[k] = null; });
-  // Per game, how many times the turn button has been tapped (v1.119). Null counts as 0.
+  // Per game, how far the turn button has got, in LAPths of a round (v1.119, v1.120). Null counts as 0.
   if (!state.taps || typeof state.taps !== 'object') state.taps = {};
   KEYS.forEach(k => { if (!Number.isInteger(state.taps[k])) state.taps[k] = null; });
   // Per table size, the invisible turn timer: when the current turn began, how many turns have been
@@ -2007,15 +2007,21 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   }
 
   // ---- turn counter (v1.119) ----
-  // Each tap of the turn button ends a turn: the button shows the number of the one being played,
-  // 1 at the start. Counted per game and synced as taps/<k>, so every phone shows the same.
+  // Each tap of the turn button ends one player's turn; the button shows the round (v1.120: it goes
+  // up once per full turn of the table), 1 at the start. Synced per game as taps/<k>, in LAPths of a
+  // round: a tap is worth LAP divided by the players still in (60 divides evenly by 1 to 5), so a
+  // knockout shortens later rounds without changing the count so far.
+  const LAP = 60;
   function paintTurnCount() {
     const t = app.querySelector('.turn-n text');
-    if (t) t.textContent = (state.taps[viewKeys()[0]] || 0) + 1;
+    if (t) t.textContent = Math.floor((state.taps[viewKeys()[0]] || 0) / LAP) + 1;
   }
   function countTurn() {
     const patch = {};
-    viewKeys().forEach(k => { state.taps[k] = (state.taps[k] || 0) + 1; patch['taps/' + k] = inc(1); });
+    viewKeys().forEach(k => {
+      const d = LAP / Math.max(1, state.games[k].filter(p => !outReason(p)).length);
+      state.taps[k] = (state.taps[k] || 0) + d; patch['taps/' + k] = inc(d);
+    });
     save(); send(patch); paintTurnCount();
   }
 
@@ -4001,7 +4007,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (p.endsWith('/conceded')) return typeof v === 'boolean';
     if (p.endsWith('/fate')) return v === null || v === 'dead' || v === 'stay';
     if (p.startsWith('clock/')) return v === null || (typeof v === 'number' && isFinite(v) && v >= 0);
-    if (p.startsWith('taps/')) return v === null || (Number.isInteger(v) && v >= 0 && v < 1e6);
+    if (p.startsWith('taps/')) return v === null || (Number.isInteger(v) && v >= 0 && v < 1e7);
     if (p.startsWith('turns/')) return v === null || (Number.isInteger(v) && v >= 0 && v < SIZE[p.slice(6)]);
     if (p.startsWith('meta/')) return v === null || (p.endsWith('/id') ? typeof v === 'string' && v.length <= 24 : typeof v === 'number' && isFinite(v));
     return typeof v === 'number' && isFinite(v) && Math.abs(v) < 1e6;

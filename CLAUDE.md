@@ -219,7 +219,8 @@ them and `.gitignore` now ignores PNGs at the root).
 
 ## Pages
 
-### `index.html`: Commander Life (current v1.119; the user reset the version number from 3.41 to 1.0 at this release, so v3.x notes below are the old numbering)
+### `index.html`: Commander Life (current v1.120; the user reset the version number from 3.41 to 1.0 at this release, so v3.x notes below are the old numbering)
+- v1.120: **the counter counts rounds** (the user's ask): +1 per full turn of the table, not per tap. `taps/<k>` is in 60ths of a round; a tap adds 60 / players still in.
 - v1.119: **turn counter in the turn button** (the user's ask). The number sits inside the bottom of the button, upright to the screen. 1 at the start, +1 per tap, per game (`countTurn()`, `paintTurnCount()`), synced as `taps/<k>`, cleared by New game. There is no way to take a mistap back.
 - v1.118: **25 Borat clips on the turn button** (the user's ask: a lot, both movies; 1,257 clips in all). Group Borat (`borat-*`, myinstants, `tools/sounds/borat_clips.py`): Great success, Very nice (several), My name is Borat, Jagshemash, big testicles, the sheep smell, the Kazakhstan anthem, Bilo, dance and theme music. Screened with faster-whisper; left out: "Bang Bang" (a slur), "you are R", the gypsy-woman line, duplicates and non-Borat uploads. Myinstants doesn't say which movie a clip is from, so none is tagged by film. Not on a remote button (grid is full); `tonight.py --share` can boost them.
 - v1.117: **deck picker off** (the user: no more choosing, random backgrounds for everyone). `SHOW_PICKER = false` makes `wantsPicker()` return false, so no seat shows the picker; New game still deals each player a different deck at random (`dealBgs()`). Results log no deck name (nobody picks). Set it true to bring the picker back.
