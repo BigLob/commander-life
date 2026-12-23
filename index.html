@@ -553,6 +553,11 @@ details.field > summary .sum-v { flex: 1; margin-left: .7em; color: var(--ink); 
   box-shadow: 0 0 0 2px var(--line), 0 0 22px rgba(255, 179, 71, .55), 0 5px 12px rgba(0, 0, 0, .55);
 }
 .turn-big svg { width: 58%; height: 58%; fill: currentColor; pointer-events: none; }
+/* The turn number (v1.119), inside the bottom of the button. An SVG the size of the button, so it
+   scales with whatever size placeTurn() gives it; the tap symbol moves up to make room. */
+.turn-big > svg:first-child { translate: 0 -12%; scale: .86; }
+.turn-big .turn-n { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turn-n text { font: 27px var(--f-num); }
 .turn-big.boing { animation: boing .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes boing { 0% { scale: 1; } 25% { scale: .8 1.1; } 55% { scale: 1.15 .9; } 100% { scale: 1; } }
 .has-mini .turn-big { margin-top: 20px; }
@@ -1032,7 +1037,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.118';
+  const VERSION = '1.119';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated only at the five-player table (FIVE).
@@ -1394,6 +1399,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Per table size, the player whose turn it is (null before anyone's started).
   if (!state.turns || typeof state.turns !== 'object') state.turns = {};
   TURN_KEYS.forEach(k => { if (!Number.isInteger(state.turns[k])) state.turns[k] = null; });
+  // Per game, how many times the turn button has been tapped (v1.119). Null counts as 0.
+  if (!state.taps || typeof state.taps !== 'object') state.taps = {};
+  KEYS.forEach(k => { if (!Number.isInteger(state.taps[k])) state.taps[k] = null; });
   // Per table size, the invisible turn timer: when the current turn began, how many turns have been
   // taken, and per player their turns (c) and total turn time in ms (t). Null counts as 0.
   if (!state.clock || typeof state.clock !== 'object') state.clock = {};
@@ -1985,14 +1993,30 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     tb.className = 'turn-big';
     tb.setAttribute('aria-label', 'End turn');
     tb.innerHTML = ICON_TAP;
+    tb.insertAdjacentHTML('beforeend', '<svg class="turn-n" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="93" text-anchor="middle"></text></svg>');
     tb.addEventListener('click', () => {
+      countTurn();
       tb.classList.remove('boing'); void tb.offsetWidth; tb.classList.add('boing');
       buzz(); turnSound();
     });
     app.appendChild(tb);
+    paintTurnCount();
     seats.forEach((_, i) => update(i));
     paintMini();
     measure();
+  }
+
+  // ---- turn counter (v1.119) ----
+  // Each tap of the turn button ends a turn: the button shows the number of the one being played,
+  // 1 at the start. Counted per game and synced as taps/<k>, so every phone shows the same.
+  function paintTurnCount() {
+    const t = app.querySelector('.turn-n text');
+    if (t) t.textContent = (state.taps[viewKeys()[0]] || 0) + 1;
+  }
+  function countTurn() {
+    const patch = {};
+    viewKeys().forEach(k => { state.taps[k] = (state.taps[k] || 0) + 1; patch['taps/' + k] = inc(1); });
+    save(); send(patch); paintTurnCount();
   }
 
   // ---- deck picker (v1.87) ----
@@ -3494,7 +3518,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     record(k);
     state.games[k] = blankGame(k);
     if (SIZE[k] > 1) { state.turns[k] = null; state.clock[k] = blankClock(SIZE[k]); }
-    const patch = { ['games/' + k]: state.games[k], ['turns/' + k]: null, ['clock/' + k]: null };
+    state.taps[k] = null;
+    const patch = { ['games/' + k]: state.games[k], ['turns/' + k]: null, ['clock/' + k]: null, ['taps/' + k]: null };
     // A new Archenemy game shuffles every scheme back into the deck.
     if (isArch(k) && state.scheme) { state.scheme = patch.scheme = reshuffled(state.scheme); undoStack = []; }
     return patch;
@@ -3920,7 +3945,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     .concat(...['bgs', 'picked', 'names', 'colors'].map(f => ALL.map(e => f + '/' + e)))
     .concat(...KEYS.map(k => [].concat(...Array.from({ length: SIZE[k] }, (_, i) =>
       ['life', ...Array.from({ length: CMDS(k) }, (_, s) => 'cmd/' + s), 'conceded', 'fate'].map(f => `games/${k}/${i}/${f}`)))),
-      ...KEYS.map(k => [`meta/${k}/id`, `meta/${k}/at`, `meta/${k}/end`]), TURN_KEYS.map(k => 'turns/' + k),
+      ...KEYS.map(k => [`meta/${k}/id`, `meta/${k}/at`, `meta/${k}/end`]), TURN_KEYS.map(k => 'turns/' + k), KEYS.map(k => 'taps/' + k),
       ...TURN_KEYS.map(k => [`clock/${k}/at`, `clock/${k}/count`].concat(
         ...Array.from({ length: SIZE[k] }, (_, i) => [`clock/${k}/t/${i}`, `clock/${k}/c/${i}`]))));
   const getAt = (root, path) => path.split('/').reduce((o, k) => o == null ? undefined : o[k], root);
@@ -3928,7 +3953,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const keys = path.split('/'), last = keys.pop();
     keys.reduce((o, k) => o[k], state)[last] = v;
   }
-  const shared = () => ({ mode: state.mode, start: state.start, pairs: state.pairs, sitout: state.sitout, ae: state.ae, schemes: state.schemes, scheme: state.scheme, speaker: state.speaker, bgs: state.bgs, picked: state.picked, names: state.names, colors: state.colors, games: state.games, meta: state.meta, turns: state.turns, clock: state.clock });
+  const shared = () => ({ mode: state.mode, start: state.start, pairs: state.pairs, sitout: state.sitout, ae: state.ae, schemes: state.schemes, scheme: state.scheme, speaker: state.speaker, bgs: state.bgs, picked: state.picked, names: state.names, colors: state.colors, games: state.games, meta: state.meta, turns: state.turns, clock: state.clock, taps: state.taps });
 
   // Own writes in flight (v1.21). The stream echoes each write back a round trip later, so during
   // fast taps it brought back totals this phone had already moved past (tap 40 to 37, then the
@@ -3976,6 +4001,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (p.endsWith('/conceded')) return typeof v === 'boolean';
     if (p.endsWith('/fate')) return v === null || v === 'dead' || v === 'stay';
     if (p.startsWith('clock/')) return v === null || (typeof v === 'number' && isFinite(v) && v >= 0);
+    if (p.startsWith('taps/')) return v === null || (Number.isInteger(v) && v >= 0 && v < 1e6);
     if (p.startsWith('turns/')) return v === null || (Number.isInteger(v) && v >= 0 && v < SIZE[p.slice(6)]);
     if (p.startsWith('meta/')) return v === null || (p.endsWith('/id') ? typeof v === 'string' && v.length <= 24 : typeof v === 'number' && isFinite(v));
     return typeof v === 'number' && isFinite(v) && Math.abs(v) < 1e6;
@@ -4018,7 +4044,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       // Likewise a seat with no fate (v1.115; Firebase drops nulls, older phones never send it) has none.
       if (v === undefined && p.endsWith('/fate') && getAt(mirror, p.slice(0, -'/fate'.length))) v = null;
       // A table that holds no meta, turn or turn timer (cleared, or set up by an older phone) has none.
-      if (v === undefined && /^(meta|turns|clock|speaker|picked)\//.test(p) && mirror && typeof mirror === 'object') v = null;
+      if (v === undefined && /^(meta|turns|clock|taps|speaker|picked)\//.test(p) && mirror && typeof mirror === 'object') v = null;
       if (v !== undefined && v !== was && !held(p) && validValue(p, v)) { setAt(p, v); changed.push({ p, was }); }
     });
     if (gregBg) changed.push({ p: 'bgs/4', was: null });
@@ -4041,7 +4067,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     changed.splice(0, changed.length, ...changed.filter(x => !x.p.startsWith('speaker/')));
     if (!changed.length) { save(); return; }
     save();
-    if (changed.some(x => !/^(games|meta|turns|clock)\//.test(x.p))) {
+    if (changed.some(x => !/^(games|meta|turns|clock|taps)\//.test(x.p))) {
       if (changed.some(x => ['mode', 'pairs', 'sitout', 'ae'].includes(x.p))) marking = [];
       build();
       if (!menu.hidden) syncMenu();
@@ -4056,6 +4082,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       update(i);
     });
     paintMini();
+    paintTurnCount();
   }
 
   // ---- speaker phone (v1.20) ----
