@@ -17,6 +17,7 @@ either print list or in any deck.
 | Silverquill Influence | Serra's Sanctum | Permanent Fast Mana |
 | Silverquill Influence | Secret Arcade | two-card combo with Ondu Spiritdancer, Archon of Sun's Grace or Ajani's Chosen |
 | Sheoldred | Peer into the Abyss | two-card kill with seven cards in the deck |
+| Sheoldred | K'rrik, Son of Yawgmoth (recommended) | not two-card, but with the commander out, K'rrik and Vilis, Broker of Blood draw the deck; also in a four-card loop with Greed |
 | Sheoldred | Ancient Tomb (printed extra, not in the 100) | Permanent Fast Mana |
 | Living Energy | Saheeli Rai | two-card combo with Saheeli, Radiant Creator |
 | Living Energy | Lightning Runner or Aetherwind Basker | two-card combo, both in the stock box |
