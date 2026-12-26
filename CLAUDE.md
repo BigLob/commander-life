@@ -219,7 +219,8 @@ them and `.gitignore` now ignores PNGs at the root).
 
 ## Pages
 
-### `index.html`: Commander Life (current v1.120; the user reset the version number from 3.41 to 1.0 at this release, so v3.x notes below are the old numbering)
+### `index.html`: Commander Life (current v1.121; the user reset the version number from 3.41 to 1.0 at this release, so v3.x notes below are the old numbering)
+- v1.121: **Galaxy view and six players** (the user's ask). **Galaxy** sits before iPad in Layout and 1v1 layout: the iPad view for a Galaxy Tab, with names, daggers, attacker chips and the menu button about a quarter bigger (`#app.galaxy`). `state.galaxy` is only ever on together with `state.ipad`, so every iPad rule holds for it; picking it also sets This phone is → Center (`setView()`). **6** in Players (`SIX = 8`, its own game key 8, 40 life): three seats on each long side, all facing their own long edge (`.board.six`, `SIX_SPOTS`; upright: Lenn, Rand, Guest down the left and Trent, Andrew, Greg down the right). On a Center phone and on any iPad or Galaxy view the seats face the edges; on a player's phone they're upright. The sixth person is index 5, "Guest" until someone types a name; the seating is Claude's pick. Turns go clockwise: Rand → Lenn → Trent → Andrew → Greg → Guest. The Layout field now shows at 5 and 6 too (Table, Galaxy, iPad). No Spotify bar at six. Phones older than v1.121 reject mode 8 until they reload.
 - v1.120: **the counter counts rounds** (the user's ask): +1 per full turn of the table, not per tap. `taps/<k>` is in 60ths of a round; a tap adds 60 / players still in.
 - v1.119: **turn counter in the turn button** (the user's ask). The number sits inside the bottom of the button, upright to the screen. 1 at the start, +1 per tap, per game (`countTurn()`, `paintTurnCount()`), synced as `taps/<k>`, cleared by New game. There is no way to take a mistap back.
 - v1.118: **25 Borat clips on the turn button** (the user's ask: a lot, both movies; 1,257 clips in all). Group Borat (`borat-*`, myinstants, `tools/sounds/borat_clips.py`): Great success, Very nice (several), My name is Borat, Jagshemash, big testicles, the sheep smell, the Kazakhstan anthem, Bilo, dance and theme music. Screened with faster-whisper; left out: "Bang Bang" (a slur), "you are R", the gypsy-woman line, duplicates and non-Borat uploads. Myinstants doesn't say which movie a clip is from, so none is tagged by film. Not on a remote button (grid is full); `tonight.py --share` can boost them.
@@ -353,7 +354,7 @@ them and `.gitignore` now ignores PNGs at the root).
   the menu button.
 - **No − or + on the seats** (v3.26; the user asked to drop them). The tap zones are unchanged: the
   left half of a seat, as its player sees it, loses life and the right half gains it.
-- 1 to 4 players. Seats sit on the phone's edges, clockwise from the bottom: edge 0 bottom, 1 left,
+- 1 to 6 players (5 and 6 have their own layouts, see v1.115 and v1.121). Up to 4, seats sit on the phone's edges, clockwise from the bottom: edge 0 bottom, 1 left,
   2 top, 3 right. Default names are Rand, Andrew, Trent, Lenn. Each person is known by their default
   edge (names and colors are stored by it).
   - Who plays (`PEOPLE`): 2 players Rand and Lenn (v3.19; it was Trent before); 3 players Rand, Andrew and Trent by default (v3.18; it was
