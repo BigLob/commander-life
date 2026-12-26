@@ -987,3 +987,6 @@ myinstants.com uploads named for each game: Half-Life, Mario (incl. Mario 64, Su
 
 ### v1.118 additions (Borat turn clips)
 `borat-*` in sounds/ and sounds/long/ (25): myinstants.com uploads (Borat quotes, the Kazakhstan anthem, dance and theme music), each title and link in `clips.json`; cut to 10 s at most, -16 LUFS. Sacha Baron Cohen / film audio, not CC0.
+
+### v1.125 additions (Blazing Saddles turn clips)
+`saddles-*` in sounds/ and sounds/long/ (105): Blazing Saddles (1974) lines and music from filmfunnies.co.uk, rosswalker.co.uk, myinstants.com, Apple's iTunes previews of the soundtrack, and archive.org's 1974 radio and TV spots; each clip's source and link is in `clips.json`. -16 LUFS mono 64 kbps. Warner Bros. film audio, not CC0.

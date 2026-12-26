@@ -10,17 +10,18 @@ new file with an unknown source (fill it in by hand, from sounds/CREDITS.md; a n
 'talk' if it has a quote, else 'sound', so check it), drops files that are gone, and writes both
 pages. Run from the repo root.
 """
-import json, os, re, subprocess
+import concurrent.futures as cf, json, os, re, subprocess
 SHORT_MAX, MID_MAX, LONG_MAX = 3.0, 5.0, 7.0  # v1.114: short 3 s or less, mid up to 5 s, long up to 7 s, xlong over 7 s
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sounds')
 data = {c['f']: c for c in json.load(open(os.path.join(root, 'clips.json')))}
 seen = []
+def length(p):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 for sub in ('', 'long'):
-    for f in sorted(os.listdir(os.path.join(root, sub))):
-        if not f.endswith('.mp3'): continue
+    files = [f for f in sorted(os.listdir(os.path.join(root, sub))) if f.endswith('.mp3')]
+    with cf.ThreadPoolExecutor(8) as ex: lens = list(ex.map(length, [os.path.join(root, sub, f) for f in files]))
+    for f, d in zip(files, lens):
         key = (sub + '/' if sub else '') + f[:-4]
-        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
-                                  os.path.join(root, sub, f)], capture_output=True, text=True).stdout)
         c = data.get(key) or {'f': key, 'src': 'Unknown (add to clips.json)', 'url': '', 'grp': 'OpenGameArt'}
         c.update(d=round(d, 1)); c['pool'] = 'short' if c['d'] <= SHORT_MAX else 'mid' if c['d'] <= MID_MAX else 'long' if c['d'] <= LONG_MAX else 'xlong'
         c.setdefault('kind', 'talk' if c.get('quote') else 'sound'); seen.append(c)

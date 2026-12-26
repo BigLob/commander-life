@@ -17,16 +17,16 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `cope-the-carpenter-s-son` | The Carpenter's Son (EFY Best of Vol. 2) | Kenneth Cope (Apple iTunes 30 s preview) | 5.6 s | [Apple iTunes 30-second preview](https://music.apple.com/us/album/the-carpenters-son/305635220?i=305635239&uo=4) |
 | `cope-we-believe` | We Believe (EFY 2002) | Kenneth Cope (Apple iTunes 30 s preview) | 6.7 s | [Apple iTunes 30-second preview](https://music.apple.com/us/album/we-believe/305633359?i=305633419&uo=4) |
 | `cope-what-have-i-done-with-his-name` | What Have I Done With His Name? (EFY Best of Vol. 2) | Kenneth Cope (Apple iTunes 30 s preview) | 5.3 s | [Apple iTunes 30-second preview](https://music.apple.com/us/album/what-have-i-done-with-his-name/305635220?i=305635235&uo=4) |
-| `ff-chocobo-theme` | Chocobo theme | Nobuo Uematsu, Final Fantasy | 11.9 s | [myinstants](https://www.myinstants.com/media/sounds/chocobo-theme.mp3) |
+| `ff-chocobo-theme` | Chocobo theme | Nobuo Uematsu, Final Fantasy | 11.8 s | [myinstants](https://www.myinstants.com/media/sounds/chocobo-theme.mp3) |
 | `ff6-terra-theme` | Terra's Theme | Nobuo Uematsu, Final Fantasy VI | 12.0 s | [myinstants](https://www.myinstants.com/media/sounds/sem-titulo_00012.mp3) |
 | `ff7-battle-theme` | Battle theme | Nobuo Uematsu, Final Fantasy VII | 11.0 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-vii-fighting-1.mp3) |
-| `ff7-one-winged-angel` | One-Winged Angel | Nobuo Uematsu, Final Fantasy VII | 11.5 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-vii-one-winged-angel.mp3) |
+| `ff7-one-winged-angel` | One-Winged Angel | Nobuo Uematsu, Final Fantasy VII | 11.4 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-vii-one-winged-angel.mp3) |
 | `ff7-one-winged-angel-edit` | One-Winged Angel (edit) | Nobuo Uematsu, Final Fantasy VII | 5.5 s | [myinstants](https://www.myinstants.com/media/sounds/one-winged-angel-edit.mp3) |
 | `ff-fanfare` | Final Fantasy fanfare | Nobuo Uematsu, Final Fantasy | 3.6 s | [myinstants](https://www.myinstants.com/media/sounds/ff-fanfare.mp3) |
 | `ff1-victory-fanfare` | Victory Fanfare | Nobuo Uematsu, Final Fantasy | 6.0 s | [myinstants](https://www.myinstants.com/media/sounds/ff1_victory_fanfare.mp3) |
-| `ff4-victory-fanfare` | Fanfare of Victory | Nobuo Uematsu, Final Fantasy IV | 4.4 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-iv-fanfare-of-victory.mp3) |
+| `ff4-victory-fanfare` | Fanfare of Victory | Nobuo Uematsu, Final Fantasy IV | 4.3 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-iv-fanfare-of-victory.mp3) |
 | `ff7-victory-fanfare` | Victory Fanfare | Nobuo Uematsu, Final Fantasy VII | 4.1 s | [myinstants](https://www.myinstants.com/media/sounds/victory-fanfare-ffvii.mp3) |
-| `ff9-victory-fanfare` | Victory Fanfare | Nobuo Uematsu, Final Fantasy IX | 4.8 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-ix-victory-fanfare-24139-mp3cut.mp3) |
+| `ff9-victory-fanfare` | Victory Fanfare | Nobuo Uematsu, Final Fantasy IX | 4.7 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-ix-victory-fanfare-24139-mp3cut.mp3) |
 | `ff11-victory-fanfare` | Victory | Final Fantasy XI | 10.0 s | [myinstants](https://www.myinstants.com/media/sounds/final-fantasy-xi-victory.mp3) |
 | `ff-victory-orchestral` | Victory (orchestral) | Final Fantasy | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/ff-victory-theme-orchestral.mp3) |
 | `ff7r-barret-fanfare` | Barret fanfare | Final Fantasy VII Remake | 7.3 s | [myinstants](https://www.myinstants.com/media/sounds/ff7r-barret-fanfare.mp3) |
@@ -34,17 +34,17 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `long/sw-cantina` | Cantina Band | John Williams, Star Wars | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/cantina-band.mp3) |
 | `long/doom-e1m1` | At Doom's Gate (E1M1) | Bobby Prince, Doom | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/doom-ost-e1m1-at-dooms-gatedodoc.mp3) |
 | `long/duke-theme` | Duke Nukem Forever theme (Grabbag mix) | Duke Nukem | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/official-duke-nukem-forever-theme-song-grabbag-mix1-v2-phomastered.mp3) |
-| `duke-riff` | Duke Nukem riff | Duke Nukem | 2.5 s | [myinstants](https://www.myinstants.com/media/sounds/duke-1.mp3) |
+| `duke-riff` | Duke Nukem riff | Duke Nukem | 2.4 s | [myinstants](https://www.myinstants.com/media/sounds/duke-1.mp3) |
 | `long/gow-theme` | Gears of War theme | Gears of War | 16.2 s | [Gears of War theme (myinstants, "XboxGears")](https://www.myinstants.com/en/instant/gears_theme/) |
 | `long/gow-locust-theme` | Locust Theme | Doctor Nowhere, Gears of War | 14.2 s | [Locust Theme - Doctor Nowhere (myinstants)](https://www.myinstants.com/en/instant/locust-theme-doctor-nowhere/) |
 | `long/jeopardy-think` | Final Jeopardy think music | Jeopardy! | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/jeopardy-final-jeopardy-thinking-music.mp3) |
 | `long/megaman2-victory` | Mega Man 2 victory | Capcom | 5.5 s | [myinstants](https://www.myinstants.com/media/sounds/mm2-victory.mp3) |
 | `megaman3-stage-clear` | Mega Man 3 stage clear | Capcom | 3.7 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-3-stage-clear_SMkoYD7.mp3) |
 | `long/megaman3-proto-man-whistle` | Proto Man's Whistle | Capcom, Mega Man 3 | 10.0 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-3-proto-mans-whistle.mp3) |
-| `megaman-game-over` | Mega Man game over | Capcom | 2.7 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-game-over-1_9e7lhlo.mp3) |
+| `megaman-game-over` | Mega Man game over | Capcom | 2.6 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-game-over-1_9e7lhlo.mp3) |
 | `megaman2-game-over` | Mega Man 2 game over | Capcom | 2.8 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-2-game-over.mp3) |
-| `zelda-item-get` | Item get jingle | Nintendo, Zelda | 2.6 s | [myinstants](https://www.myinstants.com/media/sounds/139-item-catch.mp3) |
-| `mario-death` | Mario death jingle | Nintendo | 2.8 s | [myinstants](https://www.myinstants.com/media/sounds/super-mario-death-sound-sound-effect.mp3) |
+| `zelda-item-get` | Item get jingle | Nintendo, Zelda | 2.5 s | [myinstants](https://www.myinstants.com/media/sounds/139-item-catch.mp3) |
+| `mario-death` | Mario death jingle | Nintendo | 2.7 s | [myinstants](https://www.myinstants.com/media/sounds/super-mario-death-sound-sound-effect.mp3) |
 | `long/lt-theme-classic` | Looney Tunes theme (The Merry-Go-Round Broke Down) | Cliff Friend and Dave Franklin, Looney Tunes | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/looney-tunes-classic-theme.mp3) |
 | `long/lt-bugs-theme` | Bugs Bunny theme | Looney Tunes | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/bugs-bunny-theme-short.mp3) |
 | `long/wb-scooby-intro` | Scooby-Doo, Where Are You? theme | David Mook and Ben Raleigh, Scooby-Doo | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/scooby-doo-intro.mp3) |
@@ -88,6 +88,37 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `long/ds9-theme-piano` | Deep Space Nine Main Title for Solo Piano (After 3:00 AM at Quarks) | Dennis McCarthy | 7.3 s | [Apple iTunes 30-second preview](https://music.apple.com/us/album/star-trek-deep-space-nine-main-title-for-solo-piano/1479042215?i=1479042284&uo=4) |
 | `trek-opening-chime` | Star Trek opening chime | Star Trek | 6.7 s | [myinstants](https://www.myinstants.com/media/sounds/star-trek-opening_8Ffzmjq.mp3) |
 | `long/trek-tos-chime` | TOS opening chime | Star Trek | 6.0 s | [myinstants](https://www.myinstants.com/media/sounds/star-trek-opening.mp3) |
+| `saddles-french-mistake-short` | French Mistake (Extended Version) | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 3.6 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `saddles-kick-champagne` | I Get a Kick Out of You, Cleavon Little | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 4.4 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `saddles-mongo-theme-short` | Mongo | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 3.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `saddles-tired-rabbit-short` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 1.5 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `saddles-tired-request` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 4.4 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-april-in-paris` | April in Paris | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-ballad-locusts` | Ballad of Rock Ridge | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 8.7 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-bart-returns` | Bart Returns | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-big-fight` | Voodoo You Do / The Big Fight | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-finale` | Noble Farewell / Finale | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 8.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-french-mistake-band` | French Mistake (Instrumental) | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-french-mistake-cant-be-wrong` | French Mistake (Extended Version) | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 8.2 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-french-mistake-full` | French Mistake (Extended Version) | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 25.4 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-french-mistake` | French Mistake (Extended Version) | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-hail-to-the-chief` | Hail to the Chief | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 11.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-hoop-dee-doo` | Hoop-Dee-Doo | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-im-tired` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 5.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-kick-belt` | I Get a Kick Out of You, Cleavon Little | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.4 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-kick-full` | I Get a Kick Out of You, Cleavon Little | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 25.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-kick-mere-alcohol` | I Get a Kick Out of You, Cleavon Little | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.5 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-merrily` | Merrily We Roll Along | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 10.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-mongo-theme` | Mongo | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 8.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-new-rock-ridge` | A New Rock Ridge | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-studio-fight` | The Studio Fight | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-theme-brave-and-true` | Blazing Saddles (Main Title), Frankie Laine | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.9 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-theme-cry-went-up` | Blazing Saddles (Main Title), Frankie Laine | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.7 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-theme-outlaws` | Blazing Saddles (Main Title), Frankie Laine | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.8 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-theme-torch` | Blazing Saddles (Main Title), Frankie Laine | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 5.6 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-tired-need-rest` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.6 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-tired-rabbit` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 5.9 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `long/saddles-wagon-train` | Wagon Train Flashback | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
 
 ## CC0 jingles and fanfares (OpenGameArt)
 

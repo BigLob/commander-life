@@ -2,7 +2,7 @@
 {
 "f": "16bit-success-sound",
 "pool": "short",
-"d": 2.4,
+"d": 2.3,
 "src": "16Bit Success Sound",
 "url": "https://opengameart.org/content/16bit-success-sound",
 "grp": "OpenGameArt",
@@ -22,7 +22,7 @@
 {
 "f": "a-surprising-twist-nes-sting",
 "pool": "mid",
-"d": 3.8,
+"d": 3.7,
 "src": "A Surprising Twist Nes Sting",
 "url": "https://opengameart.org/content/a-surprising-twist-nes-sting",
 "grp": "OpenGameArt",
@@ -52,7 +52,7 @@
 {
 "f": "alarm-vocal",
 "pool": "short",
-"d": 1.1,
+"d": 1.0,
 "src": "Alarm Vocal",
 "url": "https://opengameart.org/content/alarm-vocal",
 "grp": "OpenGameArt",
@@ -62,7 +62,7 @@
 {
 "f": "and-the-winner-is",
 "pool": "mid",
-"d": 3.9,
+"d": 3.8,
 "src": "And The Winner Is",
 "url": "https://opengameart.org/content/and-the-winner-is",
 "grp": "OpenGameArt",
@@ -92,7 +92,7 @@
 {
 "f": "arcade-beam",
 "pool": "short",
-"d": 1.5,
+"d": 1.4,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -102,7 +102,7 @@
 {
 "f": "arcade-beam2",
 "pool": "short",
-"d": 1.5,
+"d": 1.4,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -122,7 +122,7 @@
 {
 "f": "arcade-boing",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -142,7 +142,7 @@
 {
 "f": "arcade-odd",
 "pool": "short",
-"d": 2.0,
+"d": 1.9,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -152,7 +152,7 @@
 {
 "f": "arcade-odd2",
 "pool": "short",
-"d": 2.0,
+"d": 1.9,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -162,7 +162,7 @@
 {
 "f": "arcade-sfx1",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -172,7 +172,7 @@
 {
 "f": "arcade-thump",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -182,7 +182,7 @@
 {
 "f": "arcade-trekscan",
 "pool": "short",
-"d": 1.9,
+"d": 1.8,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -202,7 +202,7 @@
 {
 "f": "arcade-whoosh2",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "18 Random Video Game Sound Effects",
 "url": "https://opengameart.org/content/18-random-video-game-sound-effects",
 "grp": "OpenGameArt",
@@ -245,7 +245,7 @@
 {
 "f": "bell-3",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -255,7 +255,7 @@
 {
 "f": "better-luck-next-time",
 "pool": "short",
-"d": 3.0,
+"d": 2.9,
 "src": "Better Luck Next Time",
 "url": "https://opengameart.org/content/better-luck-next-time",
 "grp": "OpenGameArt",
@@ -279,7 +279,7 @@
 "url": "https://www.myinstants.com/media/sounds/joe-biden-gibberish.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 3.3,
+"d": 3.2,
 "quote": "I was in the fudg... fudg... fudg...",
 "kind": "talk",
 "who": "Joe Biden"
@@ -301,7 +301,7 @@
 "url": "https://www.myinstants.com/media/sounds/biden-is-not-poor.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.7,
+"d": 4.6,
 "quote": "I'm going to say something outrageous. I have never been particularly poor.",
 "kind": "talk",
 "who": "Joe Biden"
@@ -323,7 +323,7 @@
 "url": "https://www.myinstants.com/media/sounds/american-can-be-defined-in-a-single-word-biden.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.7,
+"d": 2.6,
 "quote": "America can be defined in a single word: I-was-in-the-foot-in-the-foot.",
 "kind": "talk",
 "who": "Joe Biden"
@@ -334,7 +334,7 @@
 "url": "https://www.myinstants.com/media/sounds/sick-and-tired-of-smart-guys-biden.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.9,
+"d": 2.8,
 "quote": "Well, I'm sick and tired of smart guys!",
 "kind": "talk",
 "who": "Joe Biden"
@@ -357,7 +357,7 @@
 "url": "https://www.myinstants.com/media/sounds/biden-take-a-test.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.4,
+"d": 4.3,
 "quote": "Why the hell would I take a test? Come on, man!",
 "kind": "talk",
 "who": "Joe Biden"
@@ -401,7 +401,7 @@
 "url": "https://www.myinstants.com/media/sounds/will-you-shut-up-man-biden-blasts-trump-for-interrupting-nbc-news.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.7,
+"d": 1.6,
 "quote": "Would you shut up, man?",
 "kind": "talk",
 "from": "Presidential debate with Donald Trump, Sept 29, 2020",
@@ -413,7 +413,7 @@
 "url": "https://www.myinstants.com/media/sounds/biden-you-know-the-thing.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.9,
+"d": 1.8,
 "quote": "You know, the thing.",
 "kind": "talk",
 "who": "Joe Biden"
@@ -441,7 +441,7 @@
 {
 "f": "bike-horn",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "Bicycle Horn",
 "url": "https://opengameart.org/content/bicycle-horn",
 "grp": "OpenGameArt",
@@ -451,7 +451,7 @@
 {
 "f": "bing-1",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "Boings",
 "url": "https://opengameart.org/content/boings",
 "grp": "OpenGameArt",
@@ -461,7 +461,7 @@
 {
 "f": "bing-2",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "Boings",
 "url": "https://opengameart.org/content/boings",
 "grp": "OpenGameArt",
@@ -481,7 +481,7 @@
 {
 "f": "bloop",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "Silly Sound Effects",
 "url": "https://opengameart.org/content/silly-sound-effects",
 "grp": "OpenGameArt",
@@ -531,7 +531,7 @@
 "note": "",
 "quote": "We have very big testicles!",
 "who": "Borat",
-"d": 3.2,
+"d": 3.1,
 "pool": "mid"
 },
 {
@@ -542,7 +542,7 @@
 "kind": "sound",
 "lic": "Borat film audio",
 "note": "sung",
-"d": 3.7,
+"d": 3.6,
 "pool": "mid"
 },
 {
@@ -555,7 +555,7 @@
 "note": "short cut",
 "quote": "Great success!",
 "who": "Borat",
-"d": 1.3,
+"d": 1.2,
 "pool": "short"
 },
 {
@@ -594,7 +594,7 @@
 "note": "",
 "quote": "My name is Borat. I come from Kazakhstan.",
 "who": "Borat",
-"d": 3.5,
+"d": 3.4,
 "pool": "mid"
 },
 {
@@ -711,7 +711,7 @@
 "note": "",
 "quote": "Wawaweewa!",
 "who": "Borat",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -724,7 +724,7 @@
 "quote": "You look like a good Joe.",
 "who": "Joi (Ana de Armas, Blade Runner 2049)",
 "from": "Blade Runner 2049 (2017)",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -737,7 +737,7 @@
 "quote": "You look lonely. I can fix that.",
 "who": "Joi (Ana de Armas, Blade Runner 2049)",
 "from": "Blade Runner 2049 (2017)",
-"d": 3.9,
+"d": 3.8,
 "pool": "mid"
 },
 {
@@ -750,7 +750,7 @@
 "quote": "Time to die.",
 "who": "Roy Batty (Rutger Hauer, Blade Runner)",
 "from": "Roy Batty's death speech, Blade Runner (1982)",
-"d": 2.9,
+"d": 2.8,
 "pool": "short"
 },
 {
@@ -909,7 +909,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Anvil hit",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -942,7 +942,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Twangy boing",
-"d": 2.0,
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -964,7 +964,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Buzzard squawk",
-"d": 1.1,
+"d": 1.0,
 "pool": "short"
 },
 {
@@ -975,7 +975,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Flat tube take",
-"d": 1.2,
+"d": 1.1,
 "pool": "short"
 },
 {
@@ -986,7 +986,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Hanna-Barbera boink",
-"d": 0.3,
+"d": 0.2,
 "pool": "short"
 },
 {
@@ -1091,7 +1091,7 @@
 {
 "f": "castle-fanfare",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "OpenGameArt (CC0), page not recorded",
 "url": "",
 "grp": "OpenGameArt",
@@ -1126,7 +1126,7 @@
 "kind": "sound",
 "lic": "Game, film and sound-effect uploads (myinstants)",
 "note": "Chainsaw",
-"d": 1.7,
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -1272,7 +1272,7 @@
 "note": "Modern Warfare",
 "quote": "Let's go! Fall back now!",
 "who": "Soldier",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -1296,7 +1296,7 @@
 "kind": "sound",
 "lic": "Activision game audio",
 "note": "Zombies",
-"d": 3.9,
+"d": 3.8,
 "pool": "mid"
 },
 {
@@ -1307,7 +1307,7 @@
 "kind": "sound",
 "lic": "Activision game audio",
 "note": "Warzone",
-"d": 1.7,
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -1333,7 +1333,7 @@
 "note": "Black Ops 2 Zombies",
 "quote": "Max ammo!",
 "who": "Announcer",
-"d": 3.2,
+"d": 3.1,
 "pool": "mid"
 },
 {
@@ -1359,8 +1359,8 @@
 "note": "Modern Warfare 3",
 "quote": "Take no prisoners!",
 "who": "Announcer",
-"d": 3.1,
-"pool": "mid"
+"d": 3.0,
+"pool": "short"
 },
 {
 "f": "cod-nuke-ready",
@@ -1385,7 +1385,7 @@
 "note": "Zombies",
 "quote": "Sam!",
 "who": "Richtofen",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -1396,7 +1396,7 @@
 "kind": "sound",
 "lic": "Activision game audio",
 "note": "Zombies: Nuke power-up",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -1599,7 +1599,7 @@
 {
 "f": "critter-alien-02",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "80 Cc0 Creature Sfx",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1609,7 +1609,7 @@
 {
 "f": "critter-alien-04",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "80 Cc0 Creature Sfx",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1639,7 +1639,7 @@
 {
 "f": "critter-alien-12",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "80 Cc0 Creture Sfx 2",
 "url": "https://opengameart.org/content/80-cc0-creture-sfx-2",
 "grp": "OpenGameArt",
@@ -1649,7 +1649,7 @@
 {
 "f": "critter-attack-02",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "80 Cc0 Creture Sfx 2",
 "url": "https://opengameart.org/content/80-cc0-creture-sfx-2",
 "grp": "OpenGameArt",
@@ -1689,7 +1689,7 @@
 {
 "f": "critter-burble-01",
 "pool": "short",
-"d": 1.0,
+"d": 0.9,
 "src": "80 Cc0 Creature Sfx",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1699,7 +1699,7 @@
 {
 "f": "critter-cute-02",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "80 Cc0 Creature Sfx",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1749,7 +1749,7 @@
 {
 "f": "critter-eat-03",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1759,7 +1759,7 @@
 {
 "f": "critter-eat-04",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1779,7 +1779,7 @@
 {
 "f": "critter-misc-02",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1789,7 +1789,7 @@
 {
 "f": "critter-misc-03",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1809,7 +1809,7 @@
 {
 "f": "critter-misc-09",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1839,7 +1839,7 @@
 {
 "f": "critter-monster-13",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1849,7 +1849,7 @@
 {
 "f": "critter-slime-08",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "80 CC0 Creature SFX (pack 1 or 2)",
 "url": "https://opengameart.org/content/80-cc0-creature-sfx",
 "grp": "OpenGameArt",
@@ -1869,7 +1869,7 @@
 {
 "f": "croak-3",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "src": "Frog Croaks",
 "url": "https://opengameart.org/content/frog-croaks",
 "grp": "OpenGameArt",
@@ -1925,7 +1925,7 @@
 {
 "f": "demon-game-over",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -1938,7 +1938,7 @@
 {
 "f": "demon-he-s-escaped",
 "pool": "mid",
-"d": 4.9,
+"d": 4.8,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -1964,7 +1964,7 @@
 {
 "f": "demon-kill-them-slowly",
 "pool": "mid",
-"d": 4.5,
+"d": 4.4,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -1977,7 +1977,7 @@
 {
 "f": "demon-make-you-my-pet",
 "pool": "short",
-"d": 2.3,
+"d": 2.2,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -1990,7 +1990,7 @@
 {
 "f": "demon-not-welcome",
 "pool": "short",
-"d": 2.2,
+"d": 2.1,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2029,7 +2029,7 @@
 {
 "f": "demon-search-all-dungens",
 "pool": "short",
-"d": 1.9,
+"d": 1.8,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2042,7 +2042,7 @@
 {
 "f": "demon-search-the-grounds",
 "pool": "short",
-"d": 1.9,
+"d": 1.8,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2068,7 +2068,7 @@
 {
 "f": "demon-silence",
 "pool": "short",
-"d": 1.3,
+"d": 1.2,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2081,7 +2081,7 @@
 {
 "f": "demon-smell-flesh-boy",
 "pool": "short",
-"d": 3.0,
+"d": 2.9,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2107,7 +2107,7 @@
 {
 "f": "demon-stay-for-dinner",
 "pool": "short",
-"d": 3.0,
+"d": 2.9,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2120,7 +2120,7 @@
 {
 "f": "demon-they-ve-escaped",
 "pool": "mid",
-"d": 4.9,
+"d": 4.8,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2133,7 +2133,7 @@
 {
 "f": "demon-visitor",
 "pool": "short",
-"d": 2.1,
+"d": 2.0,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2172,7 +2172,7 @@
 {
 "f": "demon-welcome-to-hell",
 "pool": "short",
-"d": 2.9,
+"d": 2.8,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2185,7 +2185,7 @@
 {
 "f": "demon-you-fools-let-him-escape",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -2264,7 +2264,7 @@
 "kind": "sound",
 "lic": "id Software game audio",
 "note": "Cacodemon fireball",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -2308,7 +2308,7 @@
 "kind": "sound",
 "lic": "id Software game audio",
 "note": "Monster hit",
-"d": 1.3,
+"d": 1.2,
 "pool": "short"
 },
 {
@@ -2369,7 +2369,7 @@
 {
 "f": "doop",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "Random SFX",
 "url": "https://opengameart.org/content/random-sfx-sound-effects",
 "grp": "OpenGameArt",
@@ -2389,7 +2389,7 @@
 {
 "f": "door-spring-2",
 "pool": "short",
-"d": 2.2,
+"d": 2.1,
 "src": "Spring Sounds",
 "url": "https://opengameart.org/content/spring-sounds",
 "grp": "OpenGameArt",
@@ -2512,7 +2512,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "Deep Space Nine: Quantum torpedoes (the Defiant)",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -2580,7 +2580,7 @@
 "quote": "You're an inspiration for birth control.",
 "who": "Duke Nukem",
 "note": "Duke Nukem 3D",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -2619,7 +2619,7 @@
 "quote": "Hail to the king, baby!",
 "who": "Duke Nukem",
 "note": "Duke Nukem 3D",
-"d": 1.9,
+"d": 1.8,
 "pool": "short"
 },
 {
@@ -2658,7 +2658,7 @@
 "quote": "Say hello to my little friend.",
 "who": "Duke Nukem",
 "note": "Duke Nukem 3D",
-"d": 2.3,
+"d": 2.2,
 "pool": "short"
 },
 {
@@ -2671,7 +2671,7 @@
 "quote": "Ah, much better.",
 "who": "Duke Nukem",
 "note": "Duke Nukem 3D",
-"d": 4.4,
+"d": 4.3,
 "pool": "mid"
 },
 {
@@ -2695,7 +2695,7 @@
 "kind": "sound",
 "lic": "3D Realms / Gearbox game audio",
 "note": "Theme riff",
-"d": 2.5,
+"d": 2.4,
 "pool": "short"
 },
 {
@@ -2721,7 +2721,7 @@
 "quote": "Shit happens.",
 "who": "Duke Nukem",
 "note": "Duke Nukem 3D",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -2740,7 +2740,7 @@
 {
 "f": "dynamite",
 "pool": "mid",
-"d": 3.6,
+"d": 3.5,
 "src": "Dynamite Sound Effect",
 "url": "https://opengameart.org/content/dynamite-sound-effect",
 "grp": "OpenGameArt",
@@ -2845,7 +2845,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Chocobo theme",
-"d": 11.9,
+"d": 11.8,
 "pool": "xlong"
 },
 {
@@ -2922,7 +2922,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Chocobo \"kweh\" (FFXIV)",
-"d": 1.1,
+"d": 1.0,
 "pool": "short"
 },
 {
@@ -2946,7 +2946,7 @@
 "quote": "I want to ride my chocobo all day. Can't get it out of my head!",
 "who": "Prompto",
 "note": "FFXV",
-"d": 4.4,
+"d": 4.3,
 "pool": "mid"
 },
 {
@@ -2970,7 +2970,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Victory fanfare (FFIV)",
-"d": 4.4,
+"d": 4.3,
 "pool": "mid"
 },
 {
@@ -3027,7 +3027,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Chocobo \"wark\" (FFVII)",
-"d": 2.0,
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -3038,7 +3038,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Limit Break (FFVII)",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -3073,7 +3073,7 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Sephiroth's theme",
-"d": 11.5,
+"d": 11.4,
 "pool": "xlong"
 },
 {
@@ -3097,8 +3097,8 @@
 "quote": "I'm still out here.",
 "who": "Cloud",
 "note": "Advent Children",
-"d": 3.1,
-"pool": "mid"
+"d": 3.0,
+"pool": "short"
 },
 {
 "f": "ff7-victory-fanfare",
@@ -3185,13 +3185,13 @@
 "kind": "sound",
 "lic": "Square Enix game audio",
 "note": "Victory fanfare (FFIX)",
-"d": 4.8,
+"d": 4.7,
 "pool": "mid"
 },
 {
 "f": "final-lap",
 "pool": "mid",
-"d": 5.0,
+"d": 4.9,
 "src": "Racing Game Finish Jingle",
 "url": "https://opengameart.org/content/racing-game-finish-jingle",
 "grp": "OpenGameArt",
@@ -3238,7 +3238,7 @@
 "quote": "Anything is possible!",
 "who": "Kevin Garnett (NBA)",
 "note": "Kevin Garnett (NBA)",
-"d": 2.1,
+"d": 2.0,
 "pool": "short",
 "from": "2008 on winning the title, Boston Celtics"
 },
@@ -3305,7 +3305,7 @@
 {
 "f": "ghost-moan-5",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "Ghost Monster Voice Moaning Growling",
 "url": "https://opengameart.org/content/ghost-monster-voice-moaning-growling",
 "grp": "OpenGameArt",
@@ -3325,7 +3325,7 @@
 {
 "f": "girly-scream",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "Girly Scream",
 "url": "https://opengameart.org/content/girly-scream",
 "grp": "OpenGameArt",
@@ -3355,7 +3355,7 @@
 "quote": "Oh. It's you.",
 "who": "GLaDOS",
 "note": "Portal 2",
-"d": 2.0,
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -3391,7 +3391,7 @@
 {
 "f": "gong-1",
 "pool": "short",
-"d": 1.5,
+"d": 1.4,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -3428,7 +3428,7 @@
 "grp": "Gears of War",
 "lic": "Microsoft / The Coalition (not CC0)",
 "kind": "sound",
-"d": 1.5,
+"d": 1.4,
 "pool": "short"
 },
 {
@@ -3462,7 +3462,7 @@
 "kind": "talk",
 "quote": "NICE!",
 "who": "Marcus Fenix",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -3472,7 +3472,7 @@
 "grp": "Gears of War",
 "lic": "Microsoft / The Coalition (not CC0)",
 "kind": "sound",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -3485,14 +3485,14 @@
 "quote": "They are who we thought they were, and we let them off the hook!",
 "who": "Dennis Green (NFL coach)",
 "note": "Dennis Green (NFL coach)",
-"d": 3.0,
+"d": 2.9,
 "pool": "short",
 "from": "2006 postgame press conference, Arizona Cardinals head coach"
 },
 {
 "f": "gross-crachat",
 "pool": "short",
-"d": 2.4,
+"d": 2.3,
 "src": "Bad Sound Crap",
 "url": "https://opengameart.org/content/bad-sound-crap",
 "grp": "OpenGameArt",
@@ -3542,7 +3542,7 @@
 {
 "f": "gross-rot",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "Bad Sound Crap",
 "url": "https://opengameart.org/content/bad-sound-crap",
 "grp": "OpenGameArt",
@@ -3572,7 +3572,7 @@
 {
 "f": "growl-monster-1",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "16 Monster Growls",
 "url": "https://opengameart.org/content/16-monster-growls",
 "grp": "OpenGameArt",
@@ -3582,7 +3582,7 @@
 {
 "f": "growl-monster-10",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "src": "16 Monster Growls",
 "url": "https://opengameart.org/content/16-monster-growls",
 "grp": "OpenGameArt",
@@ -3642,7 +3642,7 @@
 {
 "f": "growl-monster-9",
 "pool": "short",
-"d": 1.3,
+"d": 1.2,
 "src": "16 Monster Growls",
 "url": "https://opengameart.org/content/16-monster-growls",
 "grp": "OpenGameArt",
@@ -3652,7 +3652,7 @@
 {
 "f": "grunt-1",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "Little Grunts",
 "url": "https://opengameart.org/content/little-grunts",
 "grp": "OpenGameArt",
@@ -3699,7 +3699,7 @@
 "quote": "Double kill!",
 "who": "Halo announcer",
 "note": "Halo: Combat Evolved",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -3723,7 +3723,7 @@
 "kind": "sound",
 "lic": "Bungie / Microsoft game audio",
 "note": "Shield recharging",
-"d": 2.9,
+"d": 2.8,
 "pool": "short"
 },
 {
@@ -3806,7 +3806,7 @@
 {
 "f": "horror-high-5",
 "pool": "mid",
-"d": 4.2,
+"d": 4.1,
 "src": "Horror Hit Soundpack 1",
 "url": "https://opengameart.org/content/horror-hit-soundpack-1",
 "grp": "OpenGameArt",
@@ -3879,7 +3879,7 @@
 {
 "f": "insect-or-alien-scream-short",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "Insect Or Alien Scream Short",
 "url": "https://opengameart.org/content/insect-or-alien-scream-short",
 "grp": "OpenGameArt",
@@ -3901,7 +3901,7 @@
 {
 "f": "jingle-14",
 "pool": "mid",
-"d": 3.5,
+"d": 3.4,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -3911,7 +3911,7 @@
 {
 "f": "jingle-hit11",
 "pool": "short",
-"d": 1.0,
+"d": 0.9,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -3951,7 +3951,7 @@
 {
 "f": "jingle-nes07",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -3961,7 +3961,7 @@
 {
 "f": "jingle-pizza04",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -4001,7 +4001,7 @@
 {
 "f": "jingle-sax14",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -4096,7 +4096,7 @@
 {
 "f": "jumpscare-sound",
 "pool": "mid",
-"d": 3.5,
+"d": 3.4,
 "src": "Jumpscare Sound",
 "url": "https://opengameart.org/content/jumpscare-sound",
 "grp": "OpenGameArt",
@@ -4155,7 +4155,7 @@
 "who": "Announcer (Portuguese)",
 "voice": "pm_alex",
 "lang": "pt-br",
-"d": 2.3,
+"d": 2.2,
 "pool": "short"
 },
 {
@@ -4197,7 +4197,7 @@
 "who": "Announcer (Spanish)",
 "voice": "em_alex",
 "lang": "es",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -4225,7 +4225,7 @@
 "who": "Announcer (Mandarin)",
 "voice": "zf_xiaobei",
 "lang": "cmn",
-"d": 2.9,
+"d": 2.8,
 "pool": "short"
 },
 {
@@ -4253,7 +4253,7 @@
 "who": "Announcer (Japanese)",
 "voice": "jm_kumo",
 "lang": "ja",
-"d": 2.2,
+"d": 2.1,
 "pool": "short"
 },
 {
@@ -4323,7 +4323,7 @@
 "who": "Announcer (Japanese)",
 "voice": "jf_alpha",
 "lang": "ja",
-"d": 2.6,
+"d": 2.5,
 "pool": "short"
 },
 {
@@ -4334,7 +4334,7 @@
 "kind": "sound",
 "lic": "TV audio",
 "note": "Law & Order \"dun dun\"",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -4370,7 +4370,7 @@
 {
 "f": "little-girl-saying-game-over",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "Little Girl Saying Game Over",
 "url": "https://opengameart.org/content/little-girl-saying-game-over",
 "grp": "OpenGameArt",
@@ -4401,7 +4401,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Bugs Bunny crunching a carrot",
-"d": 1.7,
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -4475,7 +4475,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Looney Tunes",
-"d": 2.6,
+"d": 2.5,
 "pool": "short",
 "quote": "Flattery will get you nowhere.",
 "who": "Looney Tunes"
@@ -4501,7 +4501,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Foghorn Leghorn",
-"d": 2.7,
+"d": 2.6,
 "pool": "short",
 "quote": "That boy's about as sharp as a bowling ball.",
 "who": "Foghorn Leghorn"
@@ -4514,7 +4514,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Marvin the Martian screaming",
-"d": 2.6,
+"d": 2.5,
 "pool": "short"
 },
 {
@@ -4525,7 +4525,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Road Runner, Meep Meep",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -4536,7 +4536,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Road Runner, Beep beep",
-"d": 2.7,
+"d": 2.6,
 "pool": "short"
 },
 {
@@ -4606,7 +4606,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Sylvester",
-"d": 2.6,
+"d": 2.5,
 "pool": "short",
 "quote": "Ahh, shaddap!",
 "who": "Sylvester"
@@ -4619,7 +4619,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Sylvester",
-"d": 2.2,
+"d": 2.1,
 "pool": "short",
 "quote": "Sufferin' succotash!",
 "who": "Sylvester"
@@ -4659,7 +4659,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "1-up",
-"d": 1.0,
+"d": 0.9,
 "pool": "short"
 },
 {
@@ -4670,7 +4670,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Coin",
-"d": 1.1,
+"d": 1.0,
 "pool": "short"
 },
 {
@@ -4681,7 +4681,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Mario dies",
-"d": 2.8,
+"d": 2.7,
 "pool": "short"
 },
 {
@@ -4692,7 +4692,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Down the pipe",
-"d": 0.9,
+"d": 0.8,
 "pool": "short"
 },
 {
@@ -4711,7 +4711,7 @@
 "src": "archive.org: Mega Man sound effects (nes_bigHealth)",
 "url": "https://archive.org/details/megaman_nes_snes_sounds",
 "grp": "Mega Man",
-"d": 0.6,
+"d": 0.5,
 "pool": "short",
 "kind": "sound",
 "note": "Big energy pickup; NES effect shared by Mega Man 1 to 3",
@@ -4733,7 +4733,7 @@
 "src": "archive.org: Mega Man sound effects (nes_deadSound)",
 "url": "https://archive.org/details/megaman_nes_snes_sounds",
 "grp": "Mega Man",
-"d": 2.0,
+"d": 1.9,
 "pool": "short",
 "kind": "sound",
 "note": "Mega Man dies; NES effect shared by Mega Man 1 to 3",
@@ -4766,7 +4766,7 @@
 "src": "myinstants: Mega Man Game Over 1",
 "url": "https://www.myinstants.com/media/sounds/mega-man-game-over-1_9e7lhlo.mp3",
 "grp": "Mega Man",
-"d": 2.7,
+"d": 2.6,
 "pool": "short",
 "kind": "sound",
 "note": "Game over",
@@ -4810,7 +4810,7 @@
 "src": "archive.org: Mega Man sound effects (nes_teleport2)",
 "url": "https://archive.org/details/megaman_nes_snes_sounds",
 "grp": "Mega Man",
-"d": 1.2,
+"d": 1.1,
 "pool": "short",
 "kind": "sound",
 "note": "Teleport out; NES effect shared by Mega Man 1 to 3",
@@ -4832,7 +4832,7 @@
 "src": "myinstants: mega man pellet noise",
 "url": "https://www.myinstants.com/media/sounds/mega-man-2-sfx-8-online-audio-converter.mp3",
 "grp": "Mega Man",
-"d": 0.2,
+"d": 0.1,
 "pool": "short",
 "kind": "sound",
 "note": "Mega Man 2 buster shot",
@@ -4876,7 +4876,7 @@
 "src": "myinstants: Rockman 3, 4, 5, 6 spawn",
 "url": "https://www.myinstants.com/media/sounds/rockman-3-4-5-6-spawn.mp3",
 "grp": "Mega Man",
-"d": 0.2,
+"d": 0.1,
 "pool": "short",
 "kind": "sound",
 "note": "Mega Man 3 spawn",
@@ -4901,7 +4901,7 @@
 "kind": "sound",
 "lic": "Konami game audio",
 "note": "Alert! (the \"!\")",
-"d": 1.2,
+"d": 1.1,
 "pool": "short"
 },
 {
@@ -4927,7 +4927,7 @@
 "quote": "Finish him!",
 "who": "Shao Kahn",
 "note": "Mortal Kombat",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -4949,7 +4949,7 @@
 "lic": "Python (Monty) Pictures audio",
 "quote": "And now for something completely different.",
 "note": "Monty Python's Flying Circus",
-"d": 2.1,
+"d": 2.0,
 "pool": "short"
 },
 {
@@ -4961,7 +4961,7 @@
 "lic": "Python (Monty) Pictures audio",
 "quote": "I got better.",
 "note": "Monty Python and the Holy Grail",
-"d": 0.9,
+"d": 0.8,
 "pool": "short"
 },
 {
@@ -5067,7 +5067,7 @@
 "quote": "Blorpo snazzlefrunk!",
 "who": "Announcer",
 "voice": "bm_george",
-"d": 3.2,
+"d": 3.1,
 "pool": "mid"
 },
 {
@@ -5080,7 +5080,7 @@
 "quote": "Bumbly crumpet doodle!",
 "who": "Announcer",
 "voice": "af_heart",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -5132,7 +5132,7 @@
 "quote": "Flangus the squelcher!",
 "who": "Announcer",
 "voice": "am_adam",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -5236,7 +5236,7 @@
 "quote": "Snorkel wobblepants!",
 "who": "Announcer",
 "voice": "am_michael",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -5249,7 +5249,7 @@
 "quote": "Spleen zamboni!",
 "who": "Announcer",
 "voice": "bm_george",
-"d": 2.8,
+"d": 2.7,
 "pool": "short"
 },
 {
@@ -5262,8 +5262,8 @@
 "quote": "Turkey blaster nine thousand!",
 "who": "Announcer",
 "voice": "am_adam",
-"d": 3.1,
-"pool": "mid"
+"d": 3.0,
+"pool": "short"
 },
 {
 "f": "nonsense-wibble-wobble-fungus",
@@ -5323,7 +5323,7 @@
 "url": "https://www.myinstants.com/media/sounds/clean-ur-mess-obama.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.1,
+"d": 2.0,
 "quote": "Don't make someone else clean up your mess.",
 "kind": "talk",
 "who": "Barack Obama"
@@ -5334,7 +5334,7 @@
 "url": "https://www.myinstants.com/media/sounds/obama_-_come_on_man.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.1,
+"d": 1.0,
 "quote": "Come on, man!",
 "kind": "talk",
 "who": "Barack Obama"
@@ -5345,7 +5345,7 @@
 "url": "https://www.myinstants.com/media/sounds/obama_-_come_on_people.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.3,
+"d": 1.2,
 "quote": "Come on, people!",
 "kind": "talk",
 "who": "Barack Obama"
@@ -5356,7 +5356,7 @@
 "url": "https://www.myinstants.com/media/sounds/helloeverybodyobama.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "quote": "Hello, everybody.",
 "kind": "talk",
 "who": "Barack Obama"
@@ -5375,7 +5375,7 @@
 {
 "f": "obama-let-me-be-clear",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "YouTube: \"let me be clear\" (Barack Obama)",
 "url": "https://youtu.be/HiOU1Wtt_Jc",
 "quote": "Let me be clear.",
@@ -5422,7 +5422,7 @@
 {
 "f": "oldschool-round-end",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "Oldschool Win And Die Jump And Run Sounds",
 "url": "https://opengameart.org/content/oldschool-win-and-die-jump-and-run-sounds",
 "grp": "OpenGameArt",
@@ -5482,7 +5482,7 @@
 {
 "f": "other-6",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -5502,7 +5502,7 @@
 {
 "f": "peacock-scream",
 "pool": "short",
-"d": 1.0,
+"d": 0.9,
 "src": "Peacock Scream",
 "url": "https://opengameart.org/content/peacock-scream",
 "grp": "OpenGameArt",
@@ -5557,7 +5557,7 @@
 "kind": "sound",
 "lic": "Nintendo / Game Freak game audio",
 "note": "Bulbasaur cry",
-"d": 1.0,
+"d": 0.9,
 "pool": "short"
 },
 {
@@ -5579,7 +5579,7 @@
 "kind": "sound",
 "lic": "Nintendo / Game Freak game audio",
 "note": "Meowth cry",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -5596,7 +5596,7 @@
 {
 "f": "pop",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "Random SFX",
 "url": "https://opengameart.org/content/random-sfx-sound-effects",
 "grp": "OpenGameArt",
@@ -5626,7 +5626,7 @@
 "quote": "Goodbye.",
 "who": "Turret",
 "note": "Portal",
-"d": 0.9,
+"d": 0.8,
 "pool": "short"
 },
 {
@@ -5665,7 +5665,7 @@
 "quote": "There you are.",
 "who": "Turret",
 "note": "Portal",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -5791,7 +5791,7 @@
 {
 "f": "retro-complex2",
 "pool": "short",
-"d": 0.9,
+"d": 0.8,
 "src": "15 Strange Retro SFX",
 "url": "https://opengameart.org/content/15-strange-retro-sfx",
 "grp": "OpenGameArt",
@@ -5801,7 +5801,7 @@
 {
 "f": "retro-complex3",
 "pool": "short",
-"d": 2.4,
+"d": 2.3,
 "src": "15 Strange Retro SFX",
 "url": "https://opengameart.org/content/15-strange-retro-sfx",
 "grp": "OpenGameArt",
@@ -5811,7 +5811,7 @@
 {
 "f": "retro-complex4",
 "pool": "mid",
-"d": 3.2,
+"d": 3.1,
 "src": "15 Strange Retro SFX",
 "url": "https://opengameart.org/content/15-strange-retro-sfx",
 "grp": "OpenGameArt",
@@ -5851,7 +5851,7 @@
 {
 "f": "retro-monster-roar",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "15 Strange Retro SFX",
 "url": "https://opengameart.org/content/15-strange-retro-sfx",
 "grp": "OpenGameArt",
@@ -5871,7 +5871,7 @@
 {
 "f": "retro-rise2",
 "pool": "short",
-"d": 1.8,
+"d": 1.7,
 "src": "15 Strange Retro SFX",
 "url": "https://opengameart.org/content/15-strange-retro-sfx",
 "grp": "OpenGameArt",
@@ -5969,6 +5969,546 @@
 "kind": "sound"
 },
 {
+"f": "saddles-always-too-soon",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "sung",
+"quote": "And always too soon.",
+"who": "Lili Von Shtupp",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "saddles-and-methodists",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Train robbers, bank robbers, ass-kickers, shit-kickers and Methodists!",
+"who": "Hedley Lamarr",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "saddles-badges",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (badges)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "Badges? We don't need no stinking badges!",
+"who": "Bandit",
+"d": 4.4,
+"pool": "mid"
+},
+{
+"f": "saddles-be-seated",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "(Amen.) Be seated.",
+"who": "Rock Ridge townsfolk",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "saddles-belch",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (belch)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "sound",
+"note": "Mongo-sized belch",
+"d": 0.6,
+"pool": "short"
+},
+{
+"f": "saddles-blow-it-out",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "Olson Johnson",
+"quote": "Oh, blow it out your ass, Howard.",
+"who": "Rock Ridge townsfolk",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "saddles-cactus-head",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (cactushd)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "Elementary, cactus head.",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "saddles-campfire-1",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "sound",
+"note": "the campfire scene",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "saddles-campfire-2",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "sound",
+"note": "the campfire scene",
+"d": 4.5,
+"pool": "mid"
+},
+{
+"f": "saddles-desperate",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (he_2)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "Oh lordy lord, he's desperate!",
+"who": "Bart",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "saddles-french-mistake-short",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: French Mistake (Extended Version)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: You'll be surprised, you're doing the French Mistake! Voilà!",
+"d": 3.6,
+"pool": "mid"
+},
+{
+"f": "saddles-its-twue-short",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "It's twue! It's twue!",
+"who": "Lili Von Shtupp",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "saddles-kick-champagne",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I Get a Kick Out of You, Cleavon Little",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: I get no kick from champagne",
+"d": 4.4,
+"pool": "mid"
+},
+{
+"f": "saddles-kinky",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (kinky)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "Kinky!",
+"who": "Hedley Lamarr",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "saddles-lets-play-chess",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Well, let's play chess.",
+"who": "Bart",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "saddles-look-what-i-got",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Hey, boys! Look what I got here!",
+"who": "The Waco Kid",
+"d": 4.8,
+"pool": "mid"
+},
+{
+"f": "saddles-mongo-theme-short",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Mongo",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "saddles-more-beans",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "How about some more beans, Mr. Taggart? / I'd say you've had enough!",
+"who": "Taggart",
+"d": 4.0,
+"pool": "mid"
+},
+{
+"f": "saddles-nietzsche",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "Howard Johnson",
+"quote": "You know, Nietzsche says: out of chaos comes order.",
+"who": "Rock Ridge townsfolk",
+"d": 5.0,
+"pool": "mid"
+},
+{
+"f": "saddles-nitwits",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Nitwits, halfwits, dimwits!",
+"who": "Hedley Lamarr",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "saddles-not-familiar",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Number six? I'm afraid I'm not familiar with that one.",
+"who": "Hedley Lamarr",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "saddles-put-it-to-good-use",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Take that shovel and put it to some good use.",
+"who": "Taggart",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "saddles-radio-cant-ride",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "archive.org: 1974 spot",
+"url": "https://archive.org/details/blazing-saddles-1974-vinyl-radio-spot",
+"kind": "talk",
+"note": "1974 radio spot",
+"quote": "Look, you can't ride blazing saddles.",
+"who": "Radio spot",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "saddles-radio-rated-r",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "archive.org: 1974 spot",
+"url": "https://archive.org/details/blazing-saddles-1974-vinyl-radio-spot",
+"kind": "talk",
+"note": "1974 radio spot",
+"quote": "Blazing Saddles. Rated R.",
+"who": "Radio spot",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "saddles-reduce-to-ashes",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "I've decided to launch an attack that will reduce Rock Ridge to ashes!",
+"who": "Hedley Lamarr",
+"d": 4.6,
+"pool": "mid"
+},
+{
+"f": "saddles-repeat-that",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Could you repeat that, sir?",
+"who": "Taggart",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "saddles-round-up",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "I want you to round up every vicious criminal and gunslinger in the West. Take this down.",
+"who": "Hedley Lamarr",
+"d": 4.8,
+"pool": "mid"
+},
+{
+"f": "saddles-sheriff-is-near",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "The sheriff is near!",
+"who": "Rock Ridge townsfolk",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "saddles-sheriffs-coming",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "The sheriff's coming!",
+"who": "Rock Ridge townsfolk",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "saddles-shitkicker",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Shitkicker.",
+"who": "Hedley Lamarr",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "saddles-taggart-yes-sir",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Taggart! / Yes, sir!",
+"who": "Hedley Lamarr",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "saddles-teutonic-twat",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Shut up, you Teutonic twat!",
+"who": "Hedley Lamarr",
+"d": 3.8,
+"pool": "mid"
+},
+{
+"f": "saddles-tired-rabbit-short",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I'm Tired, Madeline Kahn",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: I'm not a rabbit!",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "saddles-tired-request",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I'm Tired, Madeline Kahn",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: They always hound me with one request",
+"d": 4.4,
+"pool": "mid"
+},
+{
+"f": "saddles-tongue-short",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "You use your tongue prettier than a twenty-dollar whore.",
+"who": "Taggart",
+"d": 3.3,
+"pool": "mid"
+},
+{
+"f": "saddles-what-did-he-say",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "What did he say? The sheriff is near!",
+"who": "Rock Ridge townsfolk",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "saddles-what-is-that-shit",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (wthshit)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "What the hell is that shit?",
+"who": "Taggart",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "saddles-whip-this-out-scream",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "Excuse me while I whip this out. (screams)",
+"who": "Bart",
+"d": 4.0,
+"pool": "mid"
+},
+{
+"f": "saddles-whip-this-out",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Excuse me while I whip this out.",
+"who": "Bart",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "saddles-white-women",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Hey, where the white women at?",
+"who": "Bart",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "saddles-wide-world-of-sports",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "What in the wide, wide world of sports is a-goin' on here?",
+"who": "Taggart",
+"d": 4.2,
+"pool": "mid"
+},
+{
+"f": "saddles-wrong",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "myinstants: Blazing Saddles (blazing-saddles-wrong)",
+"url": "https://www.myinstants.com/en/search/?name=blazing+saddles",
+"kind": "talk",
+"note": "",
+"quote": "Wrong!",
+"d": 4.0,
+"pool": "mid"
+},
+{
+"f": "saddles-you-bet",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "You bet your ass!",
+"d": 2.4,
+"pool": "short"
+},
+{
 "f": "sc-nuclear-launch",
 "src": "myinstants: nuclear launch detected",
 "url": "https://www.myinstants.com/media/sounds/tadupd04.mp3",
@@ -5978,7 +6518,7 @@
 "quote": "Nuclear launch detected.",
 "who": "Adjutant",
 "note": "StarCraft",
-"d": 2.3,
+"d": 2.2,
 "pool": "short"
 },
 {
@@ -5994,7 +6534,7 @@
 {
 "f": "scream-high-gverb",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "High Pitch Scream Sounds2",
 "url": "https://opengameart.org/content/high-pitch-scream-sounds2",
 "grp": "OpenGameArt",
@@ -6034,7 +6574,7 @@
 "quote": "K.O.!",
 "who": "Announcer",
 "note": "Street Fighter II",
-"d": 4.4,
+"d": 4.3,
 "pool": "mid"
 },
 {
@@ -6067,7 +6607,7 @@
 {
 "f": "short-jingle",
 "pool": "mid",
-"d": 3.9,
+"d": 3.8,
 "src": "Short Jingle",
 "url": "https://opengameart.org/content/short-jingle",
 "grp": "OpenGameArt",
@@ -6077,7 +6617,7 @@
 {
 "f": "silly-me",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "src": "Silly Me",
 "url": "https://opengameart.org/content/silly-me",
 "grp": "OpenGameArt",
@@ -6097,7 +6637,7 @@
 "quote": "D'oh!",
 "who": "Homer Simpson",
 "note": "The Simpsons",
-"d": 0.6,
+"d": 0.5,
 "pool": "short"
 },
 {
@@ -6110,7 +6650,7 @@
 "quote": "Fus ro dah!",
 "who": "The Dragonborn",
 "note": "Skyrim",
-"d": 2.2,
+"d": 2.1,
 "pool": "short"
 },
 {
@@ -6126,7 +6666,7 @@
 {
 "f": "slime-02",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "40 Cc0 Water Splash Slime Sfx",
 "url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
 "grp": "OpenGameArt",
@@ -6156,7 +6696,7 @@
 {
 "f": "slime-07",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "40 Cc0 Water Splash Slime Sfx",
 "url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
 "grp": "OpenGameArt",
@@ -6166,7 +6706,7 @@
 {
 "f": "slime-09",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "40 Cc0 Water Splash Slime Sfx",
 "url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
 "grp": "OpenGameArt",
@@ -6186,7 +6726,7 @@
 {
 "f": "slime-14",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "40 Cc0 Water Splash Slime Sfx",
 "url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
 "grp": "OpenGameArt",
@@ -6196,7 +6736,7 @@
 {
 "f": "so-thats-coming-along",
 "pool": "short",
-"d": 2.3,
+"d": 2.2,
 "src": "So Thats Coming Along",
 "url": "https://opengameart.org/content/so-thats-coming-along",
 "grp": "OpenGameArt",
@@ -6244,7 +6784,7 @@
 "kind": "sound",
 "lic": "FromSoftware game audio",
 "note": "Estus flask",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -6257,7 +6797,7 @@
 "quote": "Ashen One, hearest thou my voice still?",
 "who": "Fire Keeper",
 "note": "Dark Souls III",
-"d": 3.5,
+"d": 3.4,
 "pool": "mid"
 },
 {
@@ -6307,7 +6847,7 @@
 "kind": "sound",
 "lic": "FromSoftware game audio",
 "note": "Item picked up",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -6388,7 +6928,7 @@
 "kind": "sound",
 "lic": "FromSoftware game audio",
 "note": "Siegmeyer surprised",
-"d": 0.8,
+"d": 0.7,
 "pool": "short"
 },
 {
@@ -6443,7 +6983,7 @@
 {
 "f": "splash-1",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -6453,7 +6993,7 @@
 {
 "f": "splash-2",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -6473,7 +7013,7 @@
 {
 "f": "splat-2",
 "pool": "short",
-"d": 1.1,
+"d": 1.0,
 "src": "8 Wet Squish Slurp Impacts",
 "url": "https://opengameart.org/content/8-wet-squish-slurp-impacts",
 "grp": "OpenGameArt",
@@ -6583,7 +7123,7 @@
 {
 "f": "spooky-near",
 "pool": "short",
-"d": 2.8,
+"d": 2.7,
 "src": "Nhfea Sound",
 "url": "https://opengameart.org/content/nhfea-sound",
 "grp": "OpenGameArt",
@@ -6683,7 +7223,7 @@
 {
 "f": "spring-5",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -6723,7 +7263,7 @@
 {
 "f": "spring-9",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -6776,7 +7316,7 @@
 {
 "f": "squish-1",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "Squish Sounds Effects",
 "url": "https://opengameart.org/content/squish-sounds-effects",
 "grp": "OpenGameArt",
@@ -6806,7 +7346,7 @@
 {
 "f": "squish-4",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "Squish Sounds Effects",
 "url": "https://opengameart.org/content/squish-sounds-effects",
 "grp": "OpenGameArt",
@@ -6816,7 +7356,7 @@
 {
 "f": "squish-5",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "Squish Sounds Effects",
 "url": "https://opengameart.org/content/squish-sounds-effects",
 "grp": "OpenGameArt",
@@ -6846,7 +7386,7 @@
 {
 "f": "squishsplat-impact",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "OpenGameArt (CC0), page not recorded",
 "url": "",
 "grp": "OpenGameArt",
@@ -6896,7 +7436,7 @@
 {
 "f": "steam-whistle-1",
 "pool": "short",
-"d": 2.4,
+"d": 2.3,
 "src": "Steam Whistle",
 "url": "https://opengameart.org/content/steam-whistle",
 "grp": "OpenGameArt",
@@ -6936,7 +7476,7 @@
 {
 "f": "strange-warble",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "3 Strange Sound Effects",
 "url": "https://opengameart.org/content/3-strange-sound-effects",
 "grp": "OpenGameArt",
@@ -6952,7 +7492,7 @@
 "lic": "Lucasfilm film audio",
 "quote": "I have a very bad feeling about this.",
 "note": "Star Wars",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -6963,7 +7503,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "Blaster",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -6976,7 +7516,7 @@
 "quote": "Then you will die braver than most.",
 "who": "Palpatine",
 "note": "Return of the Jedi",
-"d": 3.7,
+"d": 3.6,
 "pool": "mid"
 },
 {
@@ -6987,7 +7527,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "Chewbacca roar",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -7039,7 +7579,7 @@
 "quote": "The force is strong with this one.",
 "who": "Darth Vader",
 "note": "A New Hope",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -7052,7 +7592,7 @@
 "quote": "Hello there.",
 "who": "Obi-Wan Kenobi",
 "note": "Revenge of the Sith",
-"d": 2.0,
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -7078,7 +7618,7 @@
 "quote": "I hate you!",
 "who": "Anakin Skywalker",
 "note": "Revenge of the Sith",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -7117,7 +7657,7 @@
 "quote": "I find your lack of faith disturbing.",
 "who": "Darth Vader",
 "note": "A New Hope",
-"d": 4.2,
+"d": 4.1,
 "pool": "mid"
 },
 {
@@ -7128,7 +7668,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "Lightsaber clash",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -7139,7 +7679,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "Lightsaber off",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -7150,7 +7690,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "Lightsaber on",
-"d": 2.8,
+"d": 2.7,
 "pool": "short"
 },
 {
@@ -7235,8 +7775,8 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "R2-D2 screams",
-"d": 3.1,
-"pool": "mid"
+"d": 3.0,
+"pool": "short"
 },
 {
 "f": "sw-r2d2",
@@ -7259,7 +7799,7 @@
 "quote": "Roger, roger.",
 "who": "Battle droid",
 "note": "The Phantom Menace",
-"d": 1.0,
+"d": 0.9,
 "pool": "short"
 },
 {
@@ -7316,7 +7856,7 @@
 "kind": "sound",
 "lic": "Lucasfilm film audio",
 "note": "The Wilhelm scream (a stormtrooper falls in A New Hope)",
-"d": 1.3,
+"d": 1.2,
 "pool": "short"
 },
 {
@@ -7372,7 +7912,7 @@
 {
 "f": "theremin-25",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "Theremin Sci Fi Sparkles",
 "url": "https://opengameart.org/content/theremin-sci-fi-sparkles",
 "grp": "OpenGameArt",
@@ -7382,7 +7922,7 @@
 {
 "f": "theremin-34",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "Theremin Sci Fi Sparkles",
 "url": "https://opengameart.org/content/theremin-sci-fi-sparkles",
 "grp": "OpenGameArt",
@@ -7422,7 +7962,7 @@
 {
 "f": "theremin-big-3",
 "pool": "mid",
-"d": 3.6,
+"d": 3.5,
 "src": "Theremin Sci Fi Sparkles",
 "url": "https://opengameart.org/content/theremin-sci-fi-sparkles",
 "grp": "OpenGameArt",
@@ -7432,7 +7972,7 @@
 {
 "f": "tiny-battlecry0",
 "pool": "short",
-"d": 0.7,
+"d": 0.6,
 "src": "Tiny Creatures Sounds",
 "url": "https://opengameart.org/content/tiny-creatures-sounds",
 "grp": "OpenGameArt",
@@ -7556,7 +8096,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "Borg transporter",
-"d": 2.5,
+"d": 2.4,
 "pool": "short"
 },
 {
@@ -7567,7 +8107,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TOS bosun whistle",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -7665,7 +8205,7 @@
 "quote": "Library computer, data being received.",
 "who": "Computer",
 "note": "TOS computer",
-"d": 4.1,
+"d": 4.0,
 "pool": "mid"
 },
 {
@@ -7767,7 +8307,7 @@
 "quote": "Insufficient data.",
 "who": "Computer",
 "note": "Computer",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -7804,7 +8344,7 @@
 "quote": "The line must be drawn here!",
 "who": "Jean-Luc Picard",
 "note": "Star Trek: First Contact",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -7843,7 +8383,7 @@
 "quote": "Make it so.",
 "who": "Jean-Luc Picard",
 "note": "Star Trek: The Next Generation",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -7869,7 +8409,7 @@
 "quote": "Most illogical.",
 "who": "Spock",
 "note": "Star Trek (TOS)",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -7895,7 +8435,7 @@
 "quote": "Put them on screen.",
 "who": "Captain",
 "note": "Star Trek",
-"d": 2.7,
+"d": 2.6,
 "pool": "short"
 },
 {
@@ -7918,7 +8458,7 @@
 "lic": "Paramount TV and film audio",
 "quote": "You are out of your mind!",
 "note": "Star Trek",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -7929,7 +8469,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TNG phaser strike",
-"d": 3.5,
+"d": 3.4,
 "pool": "mid"
 },
 {
@@ -7953,7 +8493,7 @@
 "quote": "The warp drive's a hopeless pile of junk!",
 "who": "Scotty",
 "note": "Star Trek (TOS)",
-"d": 2.8,
+"d": 2.7,
 "pool": "short"
 },
 {
@@ -7977,7 +8517,7 @@
 "quote": "Qapla'!",
 "who": "Klingon",
 "note": "Star Trek",
-"d": 1.0,
+"d": 0.9,
 "pool": "short"
 },
 {
@@ -8014,7 +8554,7 @@
 "quote": "Resistance is futile.",
 "who": "The Borg",
 "note": "Star Trek: The Next Generation",
-"d": 3.0,
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -8040,7 +8580,7 @@
 "quote": "Shut up, Wesley!",
 "who": "Jean-Luc Picard",
 "note": "Star Trek: The Next Generation (fan-favorite cut)",
-"d": 1.6,
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -8106,7 +8646,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TNG photon torpedo",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -8117,7 +8657,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TOS door buzzer",
-"d": 0.7,
+"d": 0.6,
 "pool": "short"
 },
 {
@@ -8200,8 +8740,8 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TNG warp 7",
-"d": 5.1,
-"pool": "long"
+"d": 5.0,
+"pool": "mid"
 },
 {
 "f": "trek-warp-drive-active",
@@ -8235,7 +8775,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TNG weapons fire",
-"d": 2.9,
+"d": 2.8,
 "pool": "short"
 },
 {
@@ -8291,7 +8831,7 @@
 "url": "https://www.myinstants.com/media/sounds/donaldtrump-bing-bing-bang-bang-boom.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.6,
+"d": 1.5,
 "quote": "Bing bing bang bang boom.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8302,7 +8842,7 @@
 "url": "https://www.myinstants.com/media/sounds/bingbingbongbongbingbingbing.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.2,
+"d": 2.1,
 "quote": "Bing bing bong bong bing bing bing.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8371,7 +8911,7 @@
 "url": "https://www.myinstants.com/media/sounds/donald-trump-died-like-a-dog.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.4,
+"d": 1.3,
 "quote": "He died like a dog.",
 "kind": "talk",
 "from": "Announcing the death of Abu Bakr al-Baghdadi, Oct 27, 2019",
@@ -8383,7 +8923,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-dont-be-rude.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.1,
+"d": 1.0,
 "quote": "Don't be rude.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8394,7 +8934,7 @@
 "url": "https://www.myinstants.com/media/sounds/wtf-they-are-doing-trump.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.4,
+"d": 2.3,
 "quote": "They don't know what the fuck they're doing.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8416,7 +8956,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-computers.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.4,
+"d": 1.3,
 "quote": "Everything's a computer!",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8473,7 +9013,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-i-dont-think-so.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "quote": "I don't think so.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8506,7 +9046,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-i-love-tesler_5FwwWs1.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.4,
+"d": 1.3,
 "quote": "I love Tesla!",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8539,7 +9079,7 @@
 "url": "https://www.myinstants.com/media/sounds/donald-trump-jobs-jobs-jobs.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.1,
+"d": 4.0,
 "quote": "Jobs, jobs, jobs.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8594,7 +9134,7 @@
 "url": "https://www.myinstants.com/media/sounds/donald-trump-made-in-the-usa.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.6,
+"d": 1.5,
 "quote": "Made in the USA.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8661,7 +9201,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-scarface.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.2,
+"d": 4.1,
 "quote": "Al Capone, the greatest of them all. Gangster. Scarface.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8718,7 +9258,7 @@
 "url": "https://www.myinstants.com/media/sounds/trumps-best-words.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.3,
+"d": 4.2,
 "quote": "I know words. I have the best words. But there's no better word than stupid.",
 "kind": "talk",
 "from": "Campaign rally, Hilton Head, South Carolina, Dec 30, 2015",
@@ -8730,7 +9270,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-what-did-i-do.mp3",
 "grp": "Presidents",
 "pool": "mid",
-"d": 4.0,
+"d": 3.9,
 "quote": "What happened? What did I do?",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8741,7 +9281,7 @@
 "url": "https://www.myinstants.com/media/sounds/donald-trump-i-think-were-gonna-win-washington-state.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 2.5,
+"d": 2.4,
 "quote": "I think we're going to win Washington State.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -8763,7 +9303,7 @@
 "url": "https://www.myinstants.com/media/sounds/donald-trump-fake-news-sound-effect.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.4,
+"d": 1.3,
 "quote": "You are fake news.",
 "kind": "talk",
 "from": "Press conference, Jan 11, 2017 (to CNN's Jim Acosta)",
@@ -8787,7 +9327,7 @@
 "url": "https://www.myinstants.com/media/sounds/youre-fired-trump.mp3",
 "grp": "Presidents",
 "pool": "short",
-"d": 1.3,
+"d": 1.2,
 "quote": "You're fired.",
 "kind": "talk",
 "from": "The Apprentice (NBC, 2004 to 2015)",
@@ -8796,7 +9336,7 @@
 {
 "f": "tss",
 "pool": "short",
-"d": 1.1,
+"d": 1.0,
 "src": "Random SFX",
 "url": "https://opengameart.org/content/random-sfx-sound-effects",
 "grp": "OpenGameArt",
@@ -8812,7 +9352,7 @@
 "kind": "talk",
 "quote": "Trent, alpha strike? With what? Emotional support?",
 "who": "Announcer (at Trent)",
-"d": 3.7,
+"d": 3.6,
 "pool": "mid"
 },
 {
@@ -8860,7 +9400,7 @@
 "kind": "talk",
 "quote": "Trent is bluffing. Trent has never once bluffed correctly.",
 "who": "Announcer (at Trent)",
-"d": 4.0,
+"d": 3.9,
 "pool": "mid"
 },
 {
@@ -8872,7 +9412,7 @@
 "kind": "talk",
 "quote": "Trent, your deck is a bracket of its own. It's called bracket oops.",
 "who": "Announcer (at Trent)",
-"d": 4.5,
+"d": 4.4,
 "pool": "mid"
 },
 {
@@ -8896,7 +9436,7 @@
 "quote": "Trent, that card does not do what you think it does. It never has.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 4.2,
+"d": 4.1,
 "pool": "mid"
 },
 {
@@ -8908,7 +9448,7 @@
 "kind": "talk",
 "quote": "Trent, no amount of coffee is going to fix that hand. Maybe tea. Probably not.",
 "who": "Announcer (at Trent)",
-"d": 5.8,
+"d": 5.7,
 "pool": "long"
 },
 {
@@ -8980,7 +9520,7 @@
 "kind": "talk",
 "quote": "Trent, in the divorce, your lands get custody of the deck. You'd be left with nothing.",
 "who": "Announcer (at Trent)",
-"d": 5.5,
+"d": 5.4,
 "pool": "long"
 },
 {
@@ -9064,7 +9604,7 @@
 "kind": "talk",
 "quote": "Trent, offering a settlement? Nobody wants half of that board.",
 "who": "Announcer (at Trent)",
-"d": 4.5,
+"d": 4.4,
 "pool": "mid"
 },
 {
@@ -9076,8 +9616,8 @@
 "kind": "talk",
 "quote": "Trent, not divorced, still alone on the battlefield. Impressive range.",
 "who": "Announcer (at Trent)",
-"d": 5.1,
-"pool": "long"
+"d": 5.0,
+"pool": "mid"
 },
 {
 "f": "tts-trent-dramatic",
@@ -9100,7 +9640,7 @@
 "kind": "talk",
 "quote": "Trent, draw, go. Say it with confidence. It's the only plan you have.",
 "who": "Announcer (at Trent)",
-"d": 5.0,
+"d": 4.9,
 "pool": "mid"
 },
 {
@@ -9112,7 +9652,7 @@
 "quote": "Trent drew a card. Congratulations. The bar was in hell and you still missed it.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 5.9,
+"d": 5.8,
 "pool": "long"
 },
 {
@@ -9124,7 +9664,7 @@
 "kind": "talk",
 "quote": "Trent drives like he attacks. Slowly, with no signal, directly into a wall.",
 "who": "Announcer (at Trent)",
-"d": 5.8,
+"d": 5.7,
 "pool": "long"
 },
 {
@@ -9172,7 +9712,7 @@
 "kind": "talk",
 "quote": "Trent, even your phone's directions couldn't get you to a winning line.",
 "who": "Announcer (at Trent)",
-"d": 4.1,
+"d": 4.0,
 "pool": "mid"
 },
 {
@@ -9208,7 +9748,7 @@
 "kind": "talk",
 "quote": "Trent thinks he's the hero of this game. The game disagrees. So does the table.",
 "who": "Announcer (at Trent)",
-"d": 6.0,
+"d": 5.9,
 "pool": "long"
 },
 {
@@ -9244,7 +9784,7 @@
 "kind": "talk",
 "quote": "Trent has seven lands in hand. Truly, a masterclass in shuffling.",
 "who": "Announcer (at Trent)",
-"d": 5.4,
+"d": 5.3,
 "pool": "long"
 },
 {
@@ -9268,7 +9808,7 @@
 "kind": "talk",
 "quote": "Trent, you had lethal. You counted wrong. You always count wrong.",
 "who": "Announcer (at Trent)",
-"d": 4.2,
+"d": 4.1,
 "pool": "mid"
 },
 {
@@ -9316,8 +9856,8 @@
 "kind": "talk",
 "quote": "Trent, that was a misplay. We'd explain why, but the list is too long.",
 "who": "Announcer (at Trent)",
-"d": 5.1,
-"pool": "long"
+"d": 5.0,
+"pool": "mid"
 },
 {
 "f": "tts-trent-mulligan",
@@ -9328,7 +9868,7 @@
 "kind": "talk",
 "quote": "Trent mulliganed to five. Honestly, it's still an improvement.",
 "who": "Announcer (at Trent)",
-"d": 4.2,
+"d": 4.1,
 "pool": "mid"
 },
 {
@@ -9340,7 +9880,7 @@
 "quote": "Trent's been eliminated. Nobody is surprised. Nobody is sad.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 4.6,
+"d": 4.5,
 "pool": "mid"
 },
 {
@@ -9352,7 +9892,7 @@
 "quote": "Trent, every time you say one more thing, a planeswalker loses a loyalty counter and a friend loses hope.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 8.1,
+"d": 8.0,
 "pool": "xlong"
 },
 {
@@ -9364,7 +9904,7 @@
 "kind": "talk",
 "quote": "Trent, that opening hand was a cry for help. We heard it. We kept playing.",
 "who": "Announcer (at Trent)",
-"d": 5.4,
+"d": 5.3,
 "pool": "long"
 },
 {
@@ -9426,7 +9966,7 @@
 "quote": "Trent, forget commander damage. Come and give me some.",
 "who": "Announcer (at Trent)",
 "voice": "af_kore",
-"d": 3.4,
+"d": 3.3,
 "pool": "mid"
 },
 {
@@ -9439,7 +9979,7 @@
 "quote": "Trent, we'd make a great dual land. Enters untapped, and so do I.",
 "who": "Announcer (at Trent)",
 "voice": "bf_emma",
-"d": 4.9,
+"d": 4.8,
 "pool": "mid"
 },
 {
@@ -9543,7 +10083,7 @@
 "quote": "Trent, I have no hexproof and no shroud tonight. Take your time.",
 "who": "Announcer (at Trent)",
 "voice": "bf_emma",
-"d": 4.2,
+"d": 4.1,
 "pool": "mid"
 },
 {
@@ -9595,7 +10135,7 @@
 "quote": "Trent, I would let you shuffle my deck.",
 "who": "Announcer (at Trent)",
 "voice": "af_sarah",
-"d": 2.4,
+"d": 2.3,
 "pool": "short"
 },
 {
@@ -9698,7 +10238,7 @@
 "kind": "talk",
 "quote": "Trent, we are not pinging you for fun. You're just the easiest target.",
 "who": "Announcer (at Trent)",
-"d": 4.7,
+"d": 4.6,
 "pool": "mid"
 },
 {
@@ -9746,7 +10286,7 @@
 "kind": "talk",
 "quote": "Trent, put this game on your resume. Under things you tried.",
 "who": "Announcer (at Trent)",
-"d": 3.8,
+"d": 3.7,
 "pool": "mid"
 },
 {
@@ -9806,7 +10346,7 @@
 "kind": "talk",
 "quote": "Trent, you brought chips again. At least someone here makes good decisions.",
 "who": "Announcer (at Trent)",
-"d": 4.5,
+"d": 4.4,
 "pool": "mid"
 },
 {
@@ -9842,7 +10382,7 @@
 "kind": "talk",
 "quote": "Trent cast a spell. The table held its breath. Then it laughed.",
 "who": "Announcer (at Trent)",
-"d": 4.3,
+"d": 4.2,
 "pool": "mid"
 },
 {
@@ -9890,7 +10430,7 @@
 "kind": "talk",
 "quote": "Trent, you tapped the wrong lands. Again. The lands are filing a complaint.",
 "who": "Announcer (at Trent)",
-"d": 5.5,
+"d": 5.4,
 "pool": "long"
 },
 {
@@ -9902,7 +10442,7 @@
 "kind": "talk",
 "quote": "Trent, top deck mode again. Impressive how quickly you got here.",
 "who": "Announcer (at Trent)",
-"d": 4.4,
+"d": 4.3,
 "pool": "mid"
 },
 {
@@ -9938,7 +10478,7 @@
 "quote": "Trent, that wasn't a combo. That was two cards next to each other, crying.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 5.0,
+"d": 4.9,
 "pool": "mid"
 },
 {
@@ -9962,7 +10502,7 @@
 "kind": "talk",
 "quote": "Trent, the weather is nicer than your board state. Go outside. We'll wait.",
 "who": "Announcer (at Trent)",
-"d": 4.9,
+"d": 4.8,
 "pool": "mid"
 },
 {
@@ -9986,7 +10526,7 @@
 "kind": "talk",
 "quote": "Trent, the wifi isn't slow. You're just thinking again.",
 "who": "Announcer (at Trent)",
-"d": 3.7,
+"d": 3.6,
 "pool": "mid"
 },
 {
@@ -10004,7 +10544,7 @@
 {
 "f": "tuba-happy",
 "pool": "short",
-"d": 2.9,
+"d": 2.8,
 "src": "Happy And Sad Tuba Fanfare",
 "url": "https://opengameart.org/content/happy-and-sad-tuba-fanfare",
 "grp": "OpenGameArt",
@@ -10014,7 +10554,7 @@
 {
 "f": "tuba-sad",
 "pool": "mid",
-"d": 3.7,
+"d": 3.6,
 "src": "Happy And Sad Tuba Fanfare",
 "url": "https://opengameart.org/content/happy-and-sad-tuba-fanfare",
 "grp": "OpenGameArt",
@@ -10041,14 +10581,14 @@
 "quote": "He missed the tag! He missed the tag!",
 "who": "Bob Uecker (MLB broadcaster and former catcher)",
 "note": "Bob Uecker (MLB broadcaster and former catcher)",
-"d": 2.7,
+"d": 2.6,
 "pool": "short",
 "from": "radio call"
 },
 {
 "f": "undead-1",
 "pool": "short",
-"d": 2.3,
+"d": 2.2,
 "src": "Undead Moans",
 "url": "https://opengameart.org/content/undead-moans",
 "grp": "OpenGameArt",
@@ -10078,7 +10618,7 @@
 {
 "f": "undead-4",
 "pool": "short",
-"d": 1.5,
+"d": 1.4,
 "src": "Undead Moans",
 "url": "https://opengameart.org/content/undead-moans",
 "grp": "OpenGameArt",
@@ -10108,7 +10648,7 @@
 "quote": "Head hunter!",
 "who": "Unreal Tournament announcer",
 "note": "Unreal Tournament",
-"d": 1.7,
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -10121,7 +10661,7 @@
 "quote": "Killing spree!",
 "who": "Unreal Tournament announcer",
 "note": "Unreal Tournament",
-"d": 2.0,
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -10379,7 +10919,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Animaniacs",
-"d": 2.3,
+"d": 2.2,
 "pool": "short",
 "quote": "Bad idea.",
 "who": "Animaniacs"
@@ -10416,7 +10956,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Hit",
-"d": 1.1,
+"d": 1.0,
 "pool": "short"
 },
 {
@@ -10427,7 +10967,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Tom screaming",
-"d": 2.5,
+"d": 2.4,
 "pool": "short"
 },
 {
@@ -10457,7 +10997,7 @@
 {
 "f": "weird-1",
 "pool": "short",
-"d": 0.3,
+"d": 0.2,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10467,7 +11007,7 @@
 {
 "f": "weird-2",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10487,7 +11027,7 @@
 {
 "f": "weird-4",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "100 CC0 SFX",
 "url": "https://opengameart.org/content/100-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10547,7 +11087,7 @@
 {
 "f": "weirdo-10",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10567,7 +11107,7 @@
 {
 "f": "weirdo-12",
 "pool": "short",
-"d": 1.2,
+"d": 1.1,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10587,7 +11127,7 @@
 {
 "f": "weirdo-14",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10627,7 +11167,7 @@
 {
 "f": "weirdo-18",
 "pool": "short",
-"d": 1.0,
+"d": 0.9,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10697,7 +11237,7 @@
 {
 "f": "weirdo-24",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10707,7 +11247,7 @@
 {
 "f": "weirdo-25",
 "pool": "short",
-"d": 0.5,
+"d": 0.4,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10717,7 +11257,7 @@
 {
 "f": "weirdo-26",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10747,7 +11287,7 @@
 {
 "f": "weirdo-29",
 "pool": "short",
-"d": 0.6,
+"d": 0.5,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10757,7 +11297,7 @@
 {
 "f": "weirdo-3",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10807,7 +11347,7 @@
 {
 "f": "weirdo-7",
 "pool": "short",
-"d": 0.8,
+"d": 0.7,
 "src": "30 Weird CC0 SFX",
 "url": "https://opengameart.org/content/30-weird-cc0-sfx",
 "grp": "OpenGameArt",
@@ -10910,7 +11450,7 @@
 {
 "f": "win-sound-effect",
 "pool": "mid",
-"d": 4.5,
+"d": 4.4,
 "src": "Win Sound Effect",
 "url": "https://opengameart.org/content/win-sound-effect",
 "grp": "OpenGameArt",
@@ -10977,7 +11517,7 @@
 "quote": "I can't take much more of it!",
 "who": "XCOM soldier (panicking)",
 "note": "XCOM: Enemy Unknown",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -11003,7 +11543,7 @@
 "quote": "Hey! Listen!",
 "who": "Navi",
 "note": "Ocarina of Time",
-"d": 1.2,
+"d": 1.1,
 "pool": "short"
 },
 {
@@ -11014,7 +11554,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Item get",
-"d": 2.6,
+"d": 2.5,
 "pool": "short"
 },
 {
@@ -11025,7 +11565,7 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Secret found (Ocarina of Time)",
-"d": 1.4,
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -11036,13 +11576,13 @@
 "kind": "sound",
 "lic": "Nintendo game audio",
 "note": "Secret found",
-"d": 1.8,
+"d": 1.7,
 "pool": "short"
 },
 {
 "f": "zombie-moan-5",
 "pool": "short",
-"d": 2.2,
+"d": 2.1,
 "src": "Zombie Moans 01 By Emopreben",
 "url": "https://opengameart.org/content/zombie-moans-01-by-emopreben",
 "grp": "OpenGameArt",
@@ -11092,7 +11632,7 @@
 {
 "f": "zombie-pain",
 "pool": "short",
-"d": 2.3,
+"d": 2.2,
 "src": "Zombie Pain",
 "url": "https://opengameart.org/content/zombie-pain",
 "grp": "OpenGameArt",
@@ -11102,7 +11642,7 @@
 {
 "f": "zombie2-fastzombie1",
 "pool": "short",
-"d": 0.4,
+"d": 0.3,
 "src": "Zombie Noises And Moans",
 "url": "https://opengameart.org/content/zombie-noises-and-moans",
 "grp": "OpenGameArt",
@@ -11207,7 +11747,7 @@
 "url": "https://www.myinstants.com/media/sounds/biden-cornpop.mp3",
 "grp": "Presidents",
 "pool": "long",
-"d": 5.4,
+"d": 5.3,
 "quote": "And Corn Pop was a bad dude. And he ran a bunch of bad boys.",
 "kind": "talk",
 "from": "Pool dedication speech, Wilmington, Delaware, 2017",
@@ -11219,7 +11759,7 @@
 "url": "https://www.myinstants.com/media/sounds/joe-biden-hairy-legs.mp3",
 "grp": "Presidents",
 "pool": "xlong",
-"d": 7.5,
+"d": 7.4,
 "quote": "I got hairy legs, hairy legs that turn blonde in the sun.",
 "kind": "talk",
 "from": "Pool dedication speech, Wilmington, Delaware, 2017",
@@ -11266,7 +11806,7 @@
 "kind": "sound",
 "lic": "Borat film audio",
 "note": "dance music",
-"d": 8.2,
+"d": 8.1,
 "pool": "xlong"
 },
 {
@@ -11288,7 +11828,7 @@
 "kind": "sound",
 "lic": "Borat film audio",
 "note": "Kazakhstan anthem",
-"d": 6.1,
+"d": 6.0,
 "pool": "long"
 },
 {
@@ -11418,8 +11958,8 @@
 },
 {
 "f": "long/bush-literacy-test",
-"pool": "long",
-"d": 5.1,
+"pool": "mid",
+"d": 5.0,
 "src": "YouTube: \"george bush being george bush for 2 minutes and 39 seconds\" (Wurley)",
 "url": "https://youtu.be/HK_MzsVOQRQ",
 "quote": "You teach a child to read, and he or her will be able to pass a literacy test.",
@@ -11448,7 +11988,7 @@
 "url": "https://www.myinstants.com/media/sounds/georg-bush-shoe-incident.mp3",
 "grp": "Presidents",
 "pool": "xlong",
-"d": 10.1,
+"d": 10.0,
 "quote": "(The shoe throw in Baghdad, 2008: a reporter shouts, two shoes fly, Bush ducks.) Thank you very much.",
 "kind": "talk",
 "from": "Press conference with Iraq's prime minister, Baghdad, Dec 14, 2008",
@@ -11475,7 +12015,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Elephant trumpets",
-"d": 3.6,
+"d": 3.5,
 "pool": "mid"
 },
 {
@@ -11486,7 +12026,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Descending slide whistle",
-"d": 4.8,
+"d": 4.7,
 "pool": "mid"
 },
 {
@@ -11497,7 +12037,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Slide whistle up and down",
-"d": 5.5,
+"d": 5.4,
 "pool": "long"
 },
 {
@@ -11508,7 +12048,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Spring stretch and crash",
-"d": 5.0,
+"d": 4.9,
 "pool": "mid"
 },
 {
@@ -11596,7 +12136,7 @@
 "kind": "sound",
 "lic": "Game, film and sound-effect uploads (myinstants)",
 "note": "Chainsaw",
-"d": 7.8,
+"d": 7.7,
 "pool": "xlong"
 },
 {
@@ -11632,7 +12172,7 @@
 "note": "Modern Warfare",
 "quote": "Enemy cruise missile incoming!",
 "who": "Announcer",
-"d": 5.3,
+"d": 5.2,
 "pool": "long"
 },
 {
@@ -11645,7 +12185,7 @@
 "note": "Zombies",
 "quote": "I need to find some ammunition!",
 "who": "Soldier",
-"d": 7.0,
+"d": 6.9,
 "pool": "long"
 },
 {
@@ -11689,7 +12229,7 @@
 "kind": "sound",
 "lic": "Activision game audio",
 "note": "Modern Warfare 2: night vision",
-"d": 5.4,
+"d": 5.3,
 "pool": "long"
 },
 {
@@ -11872,7 +12412,7 @@
 {
 "f": "long/creepy-chant",
 "pool": "xlong",
-"d": 11.7,
+"d": 11.6,
 "src": "Creepy Incoherent Chanting",
 "url": "https://opengameart.org/content/creepy-incoherent-chanting",
 "grp": "OpenGameArt",
@@ -11883,7 +12423,7 @@
 {
 "f": "long/demon-no-going-back",
 "pool": "xlong",
-"d": 8.0,
+"d": 7.9,
 "src": "Demon Voice",
 "url": "https://opengameart.org/content/demon-voice",
 "grp": "OpenGameArt",
@@ -11907,7 +12447,7 @@
 {
 "f": "long/dog-barking",
 "pool": "xlong",
-"d": 10.0,
+"d": 9.9,
 "src": "Dog Sounds",
 "url": "https://opengameart.org/content/dog-sounds",
 "grp": "OpenGameArt",
@@ -12002,7 +12542,7 @@
 "quote": "Wow, that's a lot of words. Too bad I'm not reading them.",
 "who": "Duke Nukem",
 "note": "Duke Nukem Forever",
-"d": 8.8,
+"d": 8.7,
 "pool": "xlong"
 },
 {
@@ -12133,7 +12673,7 @@
 {
 "f": "long/goblin-feast",
 "pool": "xlong",
-"d": 12.0,
+"d": 11.9,
 "src": "Goblin Feast",
 "url": "https://opengameart.org/content/goblin-feast",
 "grp": "OpenGameArt",
@@ -12163,7 +12703,7 @@
 {
 "f": "long/grunts",
 "pool": "long",
-"d": 6.3,
+"d": 6.2,
 "src": "Little Grunts",
 "url": "https://opengameart.org/content/little-grunts",
 "grp": "OpenGameArt",
@@ -12174,7 +12714,7 @@
 {
 "f": "long/high-ghost",
 "pool": "xlong",
-"d": 10.8,
+"d": 10.7,
 "src": "Scary High Pitched Ghost",
 "url": "https://opengameart.org/content/scary-high-pitched-ghost",
 "grp": "OpenGameArt",
@@ -12185,7 +12725,7 @@
 {
 "f": "long/horror-scream",
 "pool": "xlong",
-"d": 11.0,
+"d": 10.9,
 "src": "Horror Scream1",
 "url": "https://opengameart.org/content/horror-scream1",
 "grp": "OpenGameArt",
@@ -12225,7 +12765,7 @@
 {
 "f": "long/hyper-ultra-fanfare",
 "pool": "long",
-"d": 6.2,
+"d": 6.1,
 "src": "Hyper Ultra Fanfare",
 "url": "https://opengameart.org/content/hyper-ultra-fanfare",
 "grp": "OpenGameArt",
@@ -12235,7 +12775,7 @@
 {
 "f": "long/icy-game-over",
 "pool": "xlong",
-"d": 8.4,
+"d": 8.3,
 "src": "Icy Game Over",
 "url": "https://opengameart.org/content/icy-game-over",
 "grp": "OpenGameArt",
@@ -12262,7 +12802,7 @@
 "quote": "Listen, we talking about practice, not a game, not a game.",
 "who": "Allen Iverson (NBA)",
 "note": "Allen Iverson (NBA)",
-"d": 4.0,
+"d": 3.9,
 "pool": "mid",
 "from": "2002 press conference, Philadelphia 76ers"
 },
@@ -12334,7 +12874,7 @@
 {
 "f": "long/jingle-17",
 "pool": "long",
-"d": 6.9,
+"d": 6.8,
 "src": "85 Short Music Jingles",
 "url": "https://opengameart.org/content/85-short-music-jingles",
 "grp": "OpenGameArt",
@@ -12376,7 +12916,7 @@
 "who": "Jim Jones (Peoples Temple)",
 "from": "Jim Dunbar's San Francisco TV talk show, taped off the air, around the Watergate hearings (1973), FBI tape Q 696",
 "note": "Jim Jones (Peoples Temple)",
-"d": 9.5,
+"d": 9.4,
 "pool": "xlong"
 },
 {
@@ -12507,7 +13047,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Daffy Duck (Duck Dodgers)",
-"d": 5.3,
+"d": 5.2,
 "pool": "long",
 "quote": "Then make way for Duck Dodgers in the 24th and a half century!",
 "who": "Daffy Duck (Duck Dodgers)"
@@ -12520,7 +13060,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Foghorn Leghorn",
-"d": 4.0,
+"d": 3.9,
 "pool": "mid",
 "quote": "That dog's about as subtle as a hand grenade in a barrel of oatmeal.",
 "who": "Foghorn Leghorn"
@@ -12533,7 +13073,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Marvin the Martian",
-"d": 6.0,
+"d": 5.9,
 "pool": "long",
 "quote": "You have made me very angry! Very angry indeed!",
 "who": "Marvin the Martian"
@@ -12559,7 +13099,7 @@
 "kind": "talk",
 "lic": "Warner Bros. cartoon audio",
 "note": "Marvin the Martian",
-"d": 5.4,
+"d": 5.3,
 "pool": "long",
 "quote": "Oh drat these computers, they're so naughty and so complex, I could pinch them!",
 "who": "Marvin the Martian"
@@ -12585,7 +13125,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Sylvester and the anvil",
-"d": 5.6,
+"d": 5.5,
 "pool": "long"
 },
 {
@@ -12596,7 +13136,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Tasmanian Devil spinning up",
-"d": 5.9,
+"d": 5.8,
 "pool": "long"
 },
 {
@@ -12690,7 +13230,7 @@
 "kind": "sound",
 "lic": "Warner Bros. cartoon audio",
 "note": "Wrong answer buzz",
-"d": 3.5,
+"d": 3.4,
 "pool": "mid"
 },
 {
@@ -12780,7 +13320,7 @@
 "lic": "Python (Monty) Pictures audio",
 "quote": "Message for you, sir!",
 "note": "Monty Python and the Holy Grail",
-"d": 5.5,
+"d": 5.4,
 "pool": "long"
 },
 {
@@ -12822,7 +13362,7 @@
 {
 "f": "long/nasa-liftoff",
 "pool": "xlong",
-"d": 9.4,
+"d": 9.3,
 "src": "NASA: Apollo 11",
 "url": "https://soundcloud.com/nasa/sets/apollo-sounds",
 "grp": "NASA",
@@ -12895,7 +13435,7 @@
 {
 "f": "long/obama-dick-cheney",
 "pool": "xlong",
-"d": 10.0,
+"d": 9.9,
 "src": "YouTube: \"Obama's 17 Best Jokes and Jabs\" (David Taylor)",
 "url": "https://youtu.be/NajhG8PpC2A",
 "quote": "Dick Cheney thinks I'm the worst president of his lifetime. I think Dick Cheney is the worst president of my lifetime.",
@@ -12921,7 +13461,7 @@
 {
 "f": "long/obama-indiana-pizza",
 "pool": "xlong",
-"d": 8.2,
+"d": 8.1,
 "src": "YouTube: \"Obama's 17 Best Jokes and Jabs\" (David Taylor)",
 "url": "https://youtu.be/NajhG8PpC2A",
 "quote": "He is a great friend. We've gotten so close, some places in Indiana won't serve us pizza anymore.",
@@ -12984,7 +13524,7 @@
 {
 "f": "long/obama-third-hangover",
 "pool": "long",
-"d": 5.9,
+"d": 5.8,
 "src": "YouTube: \"Obama's 17 Best Jokes and Jabs\" (David Taylor)",
 "url": "https://youtu.be/NajhG8PpC2A",
 "quote": "If I ran a third time, it would be like doing a third Hangover movie.",
@@ -13009,7 +13549,7 @@
 {
 "f": "long/obama-won-both-of-them",
 "pool": "long",
-"d": 5.3,
+"d": 5.2,
 "src": "YouTube: \"I have no more campaigns to run... I know cuz I won both of them! -Barack Obama\" (Superhero Events)",
 "url": "https://youtu.be/SktnQxmmUmA",
 "quote": "I have no more campaigns to run... I know, because I won both of them.",
@@ -13041,7 +13581,7 @@
 "quote": "No! God! No! God, please, no! No! No! Nooooo!",
 "who": "Michael Scott",
 "note": "The Office",
-"d": 7.7,
+"d": 7.6,
 "pool": "xlong"
 },
 {
@@ -13088,7 +13628,7 @@
 {
 "f": "long/sad-ending-1",
 "pool": "xlong",
-"d": 10.7,
+"d": 10.6,
 "src": "Game Over Sad Short Music Clips",
 "url": "https://opengameart.org/content/game-over-sad-short-music-clips",
 "grp": "OpenGameArt",
@@ -13098,7 +13638,7 @@
 {
 "f": "long/sad-ending-2",
 "pool": "xlong",
-"d": 11.8,
+"d": 11.7,
 "src": "Game Over Sad Short Music Clips",
 "url": "https://opengameart.org/content/game-over-sad-short-music-clips",
 "grp": "OpenGameArt",
@@ -13136,6 +13676,758 @@
 "kind": "sound"
 },
 {
+"f": "long/saddles-adjourned-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "with Hedley Lamarr",
+"quote": "Meeting is adjourned. / Oh, I am sorry, sir, I didn't mean to overstep my bounds. You say that. / What? / Meeting is adjourned. / It is?",
+"who": "Governor Le Petomane",
+"d": 11.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-adjourned",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "with Hedley Lamarr",
+"quote": "Meeting is adjourned. / It is? / No, you say that, Governor. / What? / Meeting is adjourned. / It is?",
+"who": "Governor Le Petomane",
+"d": 5.3,
+"pool": "long"
+},
+{
+"f": "long/saddles-april-in-paris",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: April in Paris",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 7.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-ballad-locusts",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Ballad of Rock Ridge",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 8.7,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-bart-returns",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Bart Returns",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-big-fight",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Voodoo You Do / The Big Fight",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 7.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-campfire-3",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "sound",
+"note": "the campfire scene",
+"d": 6.5,
+"pool": "long"
+},
+{
+"f": "long/saddles-campfire-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "the campfire scene",
+"quote": "(farting) How about some more beans, Mr. Taggart? / I'd say you've had enough!",
+"who": "Taggart",
+"d": 15.4,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-coming-and-going",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "sung",
+"quote": "They're always coming and going, and going and coming. And always too soon.",
+"who": "Lili Von Shtupp",
+"d": 9.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-dont-do-that",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Don't do that. Uh-uh, baby. Bart, don't do that. / I have to.",
+"who": "Bart",
+"d": 5.6,
+"pool": "long"
+},
+{
+"f": "long/saddles-finale",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Noble Farewell / Finale",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 8.0,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-french-mistake-band",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: French Mistake (Instrumental)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-french-mistake-cant-be-wrong",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: French Mistake (Extended Version)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: Fifteen million Frenchmen can't be wrong",
+"d": 8.2,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-french-mistake-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: French Mistake (Extended Version)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: The French Mistake, both verses",
+"d": 25.4,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-french-mistake-rehearsal",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "the rehearsal",
+"quote": "Throw out your hands, stick out your tush, hands on your hips, give them a push. You'll be surprised, you're doing the French Mistake! Voilà!",
+"who": "Buddy Bizarre",
+"d": 8.5,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-french-mistake",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: French Mistake (Extended Version)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: Stick out your tush, hands on your hips... the French Mistake! Voilà!",
+"d": 7.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-gifted-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "Is it true what they say about the way you people are... gifted? / Oh, it's twue! It's twue! It's twue, it's twue!",
+"who": "Lili Von Shtupp",
+"d": 13.7,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-guest-and-host",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Okay, Jim. Since you are my guest and I am your host, what are your pleasures?",
+"who": "Bart",
+"d": 5.3,
+"pool": "long"
+},
+{
+"f": "long/saddles-hail-to-the-chief",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Hail to the Chief",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 11.0,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-hoop-dee-doo",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Hoop-Dee-Doo",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-hymn-no-avoiding",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "sung",
+"quote": "There's no avoiding this conclusion: our town is turning into shit.",
+"who": "Rock Ridge townsfolk",
+"d": 12.5,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-hymn-our-town",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "sung",
+"quote": "Our town is turning into shit.",
+"who": "Rock Ridge townsfolk",
+"d": 6.1,
+"pool": "long"
+},
+{
+"f": "long/saddles-hymn-stay-or-quit",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "sung",
+"quote": "Now is a time of great decision. Are we to stay or up and quit?",
+"who": "Rock Ridge townsfolk",
+"d": 10.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-im-tired",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I'm Tired, Madeline Kahn",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: I'm tired",
+"d": 5.0,
+"pool": "mid"
+},
+{
+"f": "long/saddles-its-twue",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "Oh, it's twue! It's twue! It's twue, it's twue!",
+"who": "Lili Von Shtupp",
+"d": 6.4,
+"pool": "long"
+},
+{
+"f": "long/saddles-kick-belt",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I Get a Kick Out of You, Cleavon Little",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: That I get a belt out of you",
+"d": 6.4,
+"pool": "long"
+},
+{
+"f": "long/saddles-kick-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I Get a Kick Out of You, Cleavon Little",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: I get no kick from champagne... that I get a belt out of you",
+"d": 25.0,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-kick-mere-alcohol",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I Get a Kick Out of You, Cleavon Little",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: Mere alcohol doesn't thrill me at all",
+"d": 6.5,
+"pool": "long"
+},
+{
+"f": "long/saddles-lovely-morning",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Good morning, ma'am! And isn't it a lovely morning? / Up yours!",
+"who": "Bart",
+"d": 6.7,
+"pool": "long"
+},
+{
+"f": "long/saddles-merrily",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Merrily We Roll Along",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 10.0,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-mongo-theme",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Mongo",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 8.0,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-new-rock-ridge",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: A New Rock Ridge",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-nietzsche-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Nietzsche says: out of chaos comes order. / Oh, blow it out your ass, Howard.",
+"who": "Rock Ridge townsfolk",
+"d": 7.2,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-number-six",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Well, that's where we go a-ridin' into town, a-whompin' and a-whumpin' every livin' thing that moves within an inch of its life. Except the women folks, of course.",
+"who": "Taggart",
+"d": 9.3,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-play-chess",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "with the Waco Kid",
+"quote": "What do you like to do? / Oh, I don't know. Play chess? Screw? / Well, let's play chess.",
+"who": "Bart",
+"d": 10.3,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-radio-studio-police",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "archive.org: 1974 spot",
+"url": "https://archive.org/details/blazing-saddles-1974-vinyl-radio-spot",
+"kind": "talk",
+"note": "1974 radio spot",
+"quote": "Will the studio police please get this person out of here?",
+"who": "Radio spot",
+"d": 6.3,
+"pool": "long"
+},
+{
+"f": "long/saddles-raging-torrent-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "with Taggart",
+"quote": "My mind is a raging torrent... / God darn it, Mr. Lamarr, you use your tongue prettier than a twenty-dollar whore. / Shitkicker.",
+"who": "Hedley Lamarr",
+"d": 17.1,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-raging-torrent",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "My mind is a raging torrent, flooded with rivulets of thought cascading into a waterfall of creative alternatives.",
+"who": "Hedley Lamarr",
+"d": 8.4,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-rustlers",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "I want rustlers, cutthroats, murderers, bounty hunters, desperados, mugs, pugs, thugs, nitwits, halfwits, dimwits...",
+"who": "Hedley Lamarr",
+"d": 9.1,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-schnitzengruben",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Schnitzengruben (Dialogue)",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "talk",
+"note": "with Lili Von Shtupp",
+"quote": "Would you care for another schnitzengruben? / No, thank you. Fifteen is my limit on schnitzengruben.",
+"who": "Bart",
+"d": 7.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-send-a-wire-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "both tries",
+"quote": "Send a wire to the main office and tell them that I said... Ow! / Gotcha.",
+"who": "Taggart",
+"d": 10.7,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-send-a-wire",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Send a wire to the main office, tell them I said... Ow! / Gotcha.",
+"who": "Taggart",
+"d": 5.6,
+"pool": "long"
+},
+{
+"f": "long/saddles-sheriff-is-a-bong",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "the bell cuts off the word",
+"quote": "Hey! The sheriff is a... (bell) What did he say? The sheriff is near!",
+"who": "Rock Ridge townsfolk",
+"d": 6.6,
+"pool": "long"
+},
+{
+"f": "long/saddles-sheriff-is-near-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "the bell cuts off the word",
+"quote": "The sheriff is near! No, gol darn it, dang blame it, the sheriff is a... (bell)",
+"who": "Rock Ridge townsfolk",
+"d": 11.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-strike-up-the-band",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "The sheriff's coming! Ring out the church bell! Strike up the band!",
+"who": "Rock Ridge townsfolk",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-studio-fight",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: The Studio Fight",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 7.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-theme-brave-and-true",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Blazing Saddles (Main Title), Frankie Laine",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: They needed a man who was brave and true, with justice for all as his aim",
+"d": 6.9,
+"pool": "long"
+},
+{
+"f": "long/saddles-theme-cry-went-up",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Blazing Saddles (Main Title), Frankie Laine",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: A cry went up for a man with guts to take the West in hand",
+"d": 6.7,
+"pool": "long"
+},
+{
+"f": "long/saddles-theme-outlaws",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Blazing Saddles (Main Title), Frankie Laine",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: When outlaws ruled the West and fear filled the land",
+"d": 6.8,
+"pool": "long"
+},
+{
+"f": "long/saddles-theme-torch",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Blazing Saddles (Main Title), Frankie Laine",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: His blazing saddle, a torch to light the way",
+"d": 5.6,
+"pool": "long"
+},
+{
+"f": "long/saddles-thousands-of-men",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "sung",
+"quote": "I've been with thousands of men, again and again. They promise the moon.",
+"who": "Lili Von Shtupp",
+"d": 8.3,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-tired-need-rest",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I'm Tired, Madeline Kahn",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: I'm not a rabbit! I need some rest",
+"d": 7.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-tired-rabbit",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: I'm Tired, Madeline Kahn",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack: Who can satisfy their lustful habits? I'm not a rabbit!",
+"d": 5.9,
+"pool": "long"
+},
+{
+"f": "long/saddles-tongue-prettier",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "God darn it, Mr. Lamarr, you use your tongue prettier than a twenty-dollar whore.",
+"who": "Taggart",
+"d": 5.6,
+"pool": "long"
+},
+{
+"f": "long/saddles-tv-spot",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "archive.org: 1974 spot",
+"url": "https://archive.org/details/blazing-saddles_202106",
+"kind": "talk",
+"note": "1974 TV spot",
+"quote": "Brooks calls it Blazing Saddles. No wonder it's rated R.",
+"who": "TV spot",
+"d": 10.7,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-vipers",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "Vipers, snipers, con men, Indian agents, Mexican bandits, muggers, buggerers, bushwhackers, hornswogglers, horse thieves...",
+"who": "Hedley Lamarr",
+"d": 8.9,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-voodoo",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "rosswalker.co.uk: Blazing Saddles",
+"url": "http://www.rosswalker.co.uk/movie_sounds/blazing_saddles.htm",
+"kind": "talk",
+"note": "",
+"quote": "Now go do that voodoo that you do so well!",
+"who": "Hedley Lamarr",
+"d": 5.7,
+"pool": "long"
+},
+{
+"f": "long/saddles-wagon-train",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "Apple iTunes preview: Wagon Train Flashback",
+"url": "https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song",
+"kind": "sound",
+"note": "soundtrack",
+"d": 6.0,
+"pool": "long"
+},
+{
+"f": "long/saddles-whip-this-out-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "whole reaction",
+"quote": "Excuse me while I whip this out. (screams)",
+"who": "Bart",
+"d": 8.5,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-white-women-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "with the Waco Kid",
+"quote": "Hey, boys! Look what I got here! / Hey, where the white women at?",
+"who": "Bart",
+"d": 9.6,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-youre-finished-full",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "with Hedley Lamarr",
+"quote": "You're finished! Fertig! Verfallen!... / Shut up, you Teutonic twat!",
+"who": "Lili Von Shtupp",
+"d": 16.3,
+"pool": "xlong"
+},
+{
+"f": "long/saddles-youre-finished",
+"grp": "Blazing Saddles",
+"lic": "Blazing Saddles film audio",
+"src": "filmfunnies.co.uk: Blazing Saddles",
+"url": "https://www.filmfunnies.co.uk/blazing-saddles",
+"kind": "talk",
+"note": "",
+"quote": "You're finished! Fertig! Verfallen! Verlumpt! Verblunget! Verkackt!",
+"who": "Lili Von Shtupp",
+"d": 7.1,
+"pool": "xlong"
+},
+{
 "f": "long/sadness",
 "pool": "xlong",
 "d": 12.0,
@@ -13168,7 +14460,7 @@
 {
 "f": "long/something-sad",
 "pool": "xlong",
-"d": 12.0,
+"d": 11.9,
 "src": "Something Sad",
 "url": "https://opengameart.org/content/something-sad",
 "grp": "OpenGameArt",
@@ -13220,7 +14512,7 @@
 "kind": "sound",
 "lic": "FromSoftware game audio",
 "note": "YOU DIED",
-"d": 6.0,
+"d": 5.9,
 "pool": "long"
 },
 {
@@ -13424,7 +14716,7 @@
 "kind": "sound",
 "lic": "Game, film and sound-effect uploads (myinstants)",
 "note": "Grotesque squelch",
-"d": 7.0,
+"d": 6.9,
 "pool": "long"
 },
 {
@@ -13461,7 +14753,7 @@
 "quote": "I love democracy. I love the Republic.",
 "who": "Palpatine",
 "note": "Attack of the Clones",
-"d": 5.4,
+"d": 5.3,
 "pool": "long"
 },
 {
@@ -13560,7 +14852,7 @@
 "kind": "sound",
 "lic": "Paramount TV and film audio",
 "note": "TOS fight music (first 7 s)",
-"d": 7.0,
+"d": 6.9,
 "pool": "long"
 },
 {
@@ -13685,7 +14977,7 @@
 {
 "f": "long/trump-fat-pigs",
 "pool": "xlong",
-"d": 9.9,
+"d": 9.8,
 "src": "YouTube: \"donald trump being donald trump for 4 minutes and 5 seconds\" (Wurley)",
 "url": "https://youtu.be/Hn9r6xNawoE",
 "quote": "You've called women you don't like fat pigs, dogs, slobs and disgusting animals. Only Rosie O'Donnell.",
@@ -13751,7 +15043,7 @@
 "url": "https://www.myinstants.com/media/sounds/trump-biden-kiss-ass.mp3",
 "grp": "Presidents",
 "pool": "xlong",
-"d": 10.0,
+"d": 9.9,
 "quote": "He was only a good vice president because he understood how to kiss Barack Obama's ass.",
 "kind": "talk",
 "who": "Donald Trump"
@@ -13771,7 +15063,7 @@
 {
 "f": "long/trump-like-a-smart-person",
 "pool": "xlong",
-"d": 8.4,
+"d": 8.3,
 "src": "YouTube: \"Donald Trump \"trust me I'm like a smart person\"\" (Seven)",
 "url": "https://youtu.be/QAjIdPUfJEQ",
 "quote": "Is Donald Trump an intellectual? Trust me, I'm like a smart person.",
@@ -13855,7 +15147,7 @@
 {
 "f": "long/trump-turn-black",
 "pool": "xlong",
-"d": 7.4,
+"d": 7.3,
 "src": "YouTube: \"donald trump being donald trump for 4 minutes and 5 seconds\" (Wurley)",
 "url": "https://youtu.be/Hn9r6xNawoE",
 "quote": "She was always of Indian heritage... I didn't know she was black until a number of years ago, when she happened to turn black.",
@@ -13929,7 +15221,7 @@
 {
 "f": "long/trump-wrong",
 "pool": "xlong",
-"d": 8.8,
+"d": 8.7,
 "src": "YouTube: \"Presidential Debate \"Wrong Wrong Wrong\" Trump\" (John Paul Schilling)",
 "url": "https://youtu.be/b2Ec_oHjEFM",
 "quote": "Wrong. (Interrupting Hillary Clinton at a 2016 debate.)",
@@ -13948,7 +15240,7 @@
 "quote": "Trent. It's still your turn. Glaciers moved faster. Civilizations rose and fell. Still your turn.",
 "who": "Announcer (at Trent)",
 "lic": "Made for this app",
-"d": 7.4,
+"d": 7.3,
 "pool": "xlong"
 },
 {
@@ -14032,7 +15324,7 @@
 {
 "f": "long/victory-8-bit",
 "pool": "xlong",
-"d": 12.0,
+"d": 11.9,
 "src": "Victory 8 Bit",
 "url": "https://opengameart.org/content/victory-8-bit",
 "grp": "OpenGameArt",
@@ -14042,7 +15334,7 @@
 {
 "f": "long/victory-fanfare-short",
 "pool": "xlong",
-"d": 11.8,
+"d": 11.7,
 "src": "Victory Fanfare",
 "url": "https://opengameart.org/content/victory-fanfare",
 "grp": "OpenGameArt",
@@ -14052,7 +15344,7 @@
 {
 "f": "long/victory-fanfare",
 "pool": "long",
-"d": 6.9,
+"d": 6.8,
 "src": "Victory Fanfare",
 "url": "https://opengameart.org/content/victory-fanfare",
 "grp": "OpenGameArt",
@@ -14072,7 +15364,7 @@
 {
 "f": "long/vomit",
 "pool": "xlong",
-"d": 11.2,
+"d": 11.1,
 "src": "Bad Sound Crap",
 "url": "https://opengameart.org/content/bad-sound-crap",
 "grp": "OpenGameArt",
@@ -14179,7 +15471,7 @@
 {
 "f": "long/zombie-horde",
 "pool": "xlong",
-"d": 11.9,
+"d": 11.8,
 "src": "Zombie Moans",
 "url": "https://opengameart.org/content/zombie-moans",
 "grp": "OpenGameArt",
