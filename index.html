@@ -228,6 +228,26 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 /* On top: the song over its buttons, the menu button in the bottom-right corner. */
 .sfy-in { height: 100%; min-width: 0; display: grid; grid-template: "txt" auto "ctl" 1fr / 1fr; gap: 6px; }
 .sfy-hole { grid-area: hole; display: none; }
+/* Five players on a tablet (v1.126, the user's ask): six equal squares, the sixth the Spotify box,
+   between the two seats on the two-player side. On a Center tablet it faces that side, so the turn
+   button (--hub, its radius, set by measure()) always overlaps the box's top; with every seat
+   upright in portrait it overlaps the right side instead. */
+.board.five.sfybox { grid-template-areas: "la ra" "sp rb" "lb rc"; grid-template-rows: repeat(3, 1fr); grid-template-columns: 1fr 1fr; }
+.board.five.sfybox.wide { grid-template-areas: "ra rb rc" "la sp lb"; grid-template-rows: 1fr 1fr; grid-template-columns: repeat(3, 1fr); }
+.sfybox > .sfy-bar { padding: 0; }
+.sfybox > .sfy-bar .sfy-in {
+  position: absolute; left: 50%; top: 50%; width: var(--bw, 100%); height: var(--bh, 100%); transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: calc(var(--hub, 50px) + 12px) 16px 14px; text-align: center;
+}
+.sfybox:not(.upright):not(.wide) > .sfy-bar .sfy-in { width: var(--bh, 100%); height: var(--bw, 100%); transform: translate(-50%, -50%) rotate(90deg); }
+.sfybox.upright:not(.wide) > .sfy-bar .sfy-in { padding: 14px calc(var(--hub, 50px) + 12px) 14px 14px; }
+.sfybox > .sfy-bar .sfy-text { flex: none; min-height: 0; overflow: hidden; }
+.sfybox > .sfy-bar .sfy-text.song { flex: 1 1 0; justify-content: center; }
+.sfybox > .sfy-bar .sfy-text > * { flex: none; overflow-wrap: anywhere; }
+.sfybox > .sfy-bar .sfy-text b { -webkit-line-clamp: none; font-size: calc(17px * var(--sfb, 1)); }
+.sfybox > .sfy-bar .sfy-text span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
+.sfybox > .sfy-bar .sfy-ctl { flex: 0 1 auto; padding: 0; justify-content: center; align-content: flex-start; gap: 10px; }
+.sfybox > .sfy-bar .sfy-text.song ~ .sfy-ctl { flex: none; flex-wrap: nowrap; gap: 18px; }
 /* In the middle, wide (Classic, 3 players, Quadrants). v1.46 (the user's sketch): the turn button
    takes the right third, full height; on the left the song and artist fill the top and play, next
    and the menu button sit in a row under them (the menu button over .sfy-mspot, by placeTurn()). */
@@ -1077,7 +1097,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.125';
+  const VERSION = '1.126';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1971,6 +1991,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // and the top (Trent, Andrew, Greg). On a Center phone each seat faces its own side (Trent and Greg
   // the short ends, see the styles); on a player's phone every seat is upright.
   const FIVE_SPOTS = { 3: 'la', 0: 'lb', 2: 'ra', 1: 'rb', 4: 'rc' };
+  // v1.126 (the user's ask): on a tablet (the iPad or Galaxy view, or any screen that big, whatever the
+  // Layout setting) five players get six equal squares, the sixth always the Spotify box.
+  const BIG_SCREEN = Math.min(screen.width, screen.height) >= 580;
+  const fiveBox = () => state.mode === FIVE && (state.ipad || BIG_SCREEN);
   // Six (v1.121): the same sides, the sixth player below Rand.
   const SIX_SPOTS = { 3: 'la', 0: 'lb', 5: 'lc', 2: 'ra', 1: 'rb', 4: 'rc' };
   const fiveSpot = e => 'f5 f5-' + (state.mode === SIX ? SIX_SPOTS : FIVE_SPOTS)[e];
@@ -1997,7 +2021,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       app.appendChild(mini);
     }
     const board = document.createElement('div');
-    // Five players (v1.115): their own layout, the two long sides; no Spotify bar there.
+    // Five players (v1.115): their own layout, the two long sides; the Spotify box only on a tablet (fiveBox()).
     // Six (v1.121) is built the same way; on an iPad or Galaxy its seats always face the long edges.
     const five = n >= 5, up5 = state.me !== CENTER && !(n === 6 && state.ipad);
     // 4-player Table with Spotify on is drawn as Big button, with the dock in the bottom seat (v1.37).
@@ -2010,6 +2034,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       : 'board n' + n + (n > 1 ? ' table' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
     // The Spotify remote, in every layout (v1.35): the grid gives it the top or the middle (see the styles).
     if (sfy.on && !dock && !five) { board.classList.add('sfy'); board.appendChild(sfyBar()); }
+    if (fiveBox()) { board.classList.add('sfybox'); board.appendChild(sfyBar()); }
     if (dock) board.classList.add('sfyp');
     // Classic and Side by side (not Couch) without the bar: the button box in the middle (v1.44).
     // The iPad's 1v1 (v1.74, the user's ask) has no box: with no Spotify bar the two seats fill the
@@ -2040,7 +2065,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     mb.innerHTML = ICON_MENU;
     mb.addEventListener('click', openMenu);
     // With the Spotify bar, the menu button sits in one of its corners.
-    (board.querySelector(':scope > .sfy-bar') || app).appendChild(mb);
+    // (Not the five-player box: there it stays beside the turn button.)
+    (board.querySelector(':scope:not(.sfybox) > .sfy-bar') || app).appendChild(mb);
     const tb = document.createElement('button');
     tb.type = 'button';
     tb.className = 'turn-big';
@@ -2211,6 +2237,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // Five or six players: the long sides are left and right in portrait, top and bottom on its side.
     const fb = app.querySelector('.board.five, .board.six');
     if (fb) fb.classList.toggle('wide', fb.clientWidth > fb.clientHeight);
+    const box = app.querySelector('.sfybox > .sfy-bar');
+    if (box) Object.entries({ '--bw': box.clientWidth, '--bh': box.clientHeight, '--hub': fiveGeom().r }).forEach(([k, v]) => box.style.setProperty(k, v + 'px'));
     wheel();
     seats.flat().forEach(seat => {
       seat.style.setProperty('--sw', seat.clientWidth / 100 + 'px');
@@ -2489,7 +2517,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // The end seats (Trent and Greg, v1.116) face the short ends, clear of the button: no cut.
     // At six (v1.121) everyone faces a long edge; all give up the same room, so each row lines up.
     const end = seat.closest('.five') && (seat.classList.contains('f5-ra') || seat.classList.contains('f5-rc'));
-    if (!seat.closest('.upright') && end) f = { pad: { Top: low, Bottom: nm }, w: .9 * fw, h: fh - low - nm };
+    // With the Spotify box between them (v1.126), the two seats on its side are clear of it too.
+    if (left && seat.closest('.sfybox')) f = seat.closest('.upright') ? { pad: { Top: nm, Bottom: low }, w: .9 * fw, h: fh - nm - low }
+      : { pad: { Top: low, Bottom: nm }, w: .9 * fw, h: fh - low - nm };
+    else if (!seat.closest('.upright') && end) f = { pad: { Top: low, Bottom: nm }, w: .9 * fw, h: fh - low - nm };
     else if (!seat.closest('.upright')) f = { pad: { Top: cut, Bottom: nm }, w: .9 * fw, h: fh - cut - nm };
     else if (!g.wide) f = { pad: { Top: nm, Bottom: low, [left ? 'Right' : 'Left']: cut }, w: fw - cut - 12, h: fh - nm - low };
     else if (!left) f = { pad: { Top: nm, Bottom: cut }, w: .9 * fw, h: fh - nm - cut };
@@ -2508,6 +2539,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       Object.assign(mb.style, fg.wide ? { left: fg.x + fg.r + 12 + 'px', top: fg.y - m / 2 + 'px' } : { left: fg.x - m / 2 + 'px', top: fg.y + fg.r + 12 + 'px' },
         { width: m + 'px', height: m + 'px', margin: '0' });
       mb.style.setProperty('--mbi', Math.round(m * .6) + 'px');
+      sfyFit();
       return;
     }
     // Big button: the turn button sits where the side seats meet, the menu button on its rim.
@@ -3186,7 +3218,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // line of artist; then the artist grows into what's left, never bigger than the song. Neither goes
   // below its normal size: what doesn't fit there is cut by whole lines, ending in an ellipsis.
   function sfyFit() {
-    const t = app.querySelector('.table:not(.spot) > .sfy-bar .sfy-text.song');
+    const t = app.querySelector('.table:not(.spot) > .sfy-bar .sfy-text.song, .sfybox > .sfy-bar .sfy-text.song');
     if (!t) return;
     const b = t.querySelector('b'), s = t.querySelector('span'), has = !!s.textContent;
     b.style.webkitLineClamp = s.style.webkitLineClamp = '';
@@ -3244,15 +3276,18 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   function syncSfy() {
     // Every layout has the bar since v1.35, so the field always shows.
     document.getElementById('sfyField').hidden = false;
+    // The five-player box (v1.126) is always there, so On/Off gives way to Connect.
+    const on = sfy.on || fiveBox();
+    document.getElementById('segSpotify').hidden = fiveBox();
     document.querySelectorAll('#segSpotify button').forEach(b => b.classList.toggle('on', (b.dataset.v === 'on') === !!sfy.on));
-    document.getElementById('sfyIdRow').hidden = !sfy.on || !!SPOTIFY_CLIENT_ID || !!sfy.tok;
+    document.getElementById('sfyIdRow').hidden = !on || !!SPOTIFY_CLIENT_ID || !!sfy.tok;
     if (document.activeElement !== sfyIdInput) sfyIdInput.value = sfy.id || '';
     const connect = document.getElementById('sfyConnect');
-    connect.hidden = !sfy.on;
+    connect.hidden = !on;
     connect.textContent = sfy.tok ? 'Disconnect Spotify' : 'Connect Spotify';
     // v1.54: no note while the remote is off (the user cut the explainer); the empty note is hidden.
     const sfyNote = document.getElementById('sfyNote');
-    sfyNote.textContent = !sfy.on ? ''
+    sfyNote.textContent = !on ? ''
       : sfy.tok ? 'Connected. Controls whatever this Spotify account is playing, on any device.'
       : !sfyId() ? 'Paste the Client ID of your Spotify developer app (its redirect URI must be ' + SFY_REDIRECT + ').'
       : sfyMsg || 'Sign in with the Spotify account that plays the music.';
