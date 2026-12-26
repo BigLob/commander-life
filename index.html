@@ -924,6 +924,16 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <button type="button" id="mode6" data-v="6" aria-label="Archenemy">AE</button>
       </div>
     </div>
+    <!-- v1.122: the fifth and sixth players change from night to night, so their names are typed here,
+         in plain sight; the four regulars' boxes stay folded under This phone is. -->
+    <div class="field" id="extraField">
+      <span id="extraLabel">Player 5 name</span>
+      <div class="who">
+        <input id="name4" maxlength="12" autocomplete="off" aria-label="Player 5 name" placeholder="Greg">
+        <input id="name5" maxlength="12" autocomplete="off" aria-label="Player 6 name" placeholder="Guest">
+        <p class="name-note" id="extraNote" role="status" hidden></p>
+      </div>
+    </div>
     <div class="field" id="aeField">
       <span>AE</span>
       <div class="seg" id="segAe">
@@ -1033,8 +1043,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <div class="who-row" id="edge1"><button type="button" class="pick" data-v="1"></button><input id="name1" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Andrew"></div>
         <div class="who-row" id="edge2"><button type="button" class="pick" data-v="2"></button><input id="name2" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Trent"></div>
         <div class="who-row" id="edge3"><button type="button" class="pick" data-v="3"></button><input id="name3" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Lenn"></div>
-        <div class="who-row" id="edge4"><button type="button" class="pick" data-v="4"></button><input id="name4" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Greg"></div>
-        <div class="who-row" id="edge5"><button type="button" class="pick" data-v="5"></button><input id="name5" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Guest"></div>
+        <div class="who-row" id="edge4"><button type="button" class="pick" data-v="4"></button><span></span></div>
+        <div class="who-row" id="edge5"><button type="button" class="pick" data-v="5"></button><span></span></div>
         <div class="who-row"><button type="button" class="pick" data-v="9" aria-label="This phone is in the center of the table"></button><span>Center</span></div>
         <p class="name-note" id="nameNote" role="status" hidden></p>
       </div>
@@ -1066,7 +1076,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.121';
+  const VERSION = '1.122';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -3304,6 +3314,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // Who plays whom in the two 1v1s: Rand's pick sets both pairs.
     document.getElementById('pairsField').hidden = state.mode !== SPLIT;
     document.getElementById('sitoutField').hidden = state.mode !== 3;
+    document.getElementById('extraField').hidden = SIZE[state.mode] !== 5 && SIZE[state.mode] !== 6;
+    document.getElementById('name5').hidden = state.mode !== SIX;
+    document.getElementById('extraLabel').textContent = state.mode === SIX ? 'Player 5 and 6 names' : 'Player 5 name';
     document.getElementById('pairsLabel').textContent = (state.names[pairMe()].trim() || DEFAULT_NAMES[pairMe()]) + ' plays';
     // A phone in the center has no seat of its own to concede or color.
     document.getElementById('colorField').hidden = center || !SHOW_DECKS;
@@ -3314,6 +3327,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     ALL.forEach(e => {
       const row = document.getElementById('edge' + e);
       row.hidden = !edges.includes(e);
+      if (e > 3) row.querySelector('span').textContent = state.names[e].trim() || DEFAULT_NAMES[e];
       row.querySelector('.pick').setAttribute('aria-label', 'This phone is ' + (state.names[e].trim() || DEFAULT_NAMES[e]));
     });
     document.querySelectorAll('#who .pick').forEach(pick => {
@@ -3615,7 +3629,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         if (untouched(3)) { applySitout(i); note = `${DEFAULT_NAMES[j]} plays and ${DEFAULT_NAMES[i]} sits out.`; }
         else note = `To play ${DEFAULT_NAMES[j]} instead of ${DEFAULT_NAMES[i]}, tap ${DEFAULT_NAMES[i]} under Sitting out.`;
       }
-      const el = document.getElementById('nameNote');
+      const el = document.getElementById(i > 3 ? 'extraNote' : 'nameNote');
       el.textContent = note; el.hidden = false;
       clearTimeout(el.t); el.t = setTimeout(() => { el.hidden = true; }, 6000);
     });
