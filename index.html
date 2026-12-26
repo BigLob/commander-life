@@ -925,7 +925,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       </div>
     </div>
     <!-- v1.122: the fifth and sixth players change from night to night, so their names are typed here,
-         in plain sight; the four regulars' boxes stay folded under This phone is. -->
+         in plain sight; the four regulars' boxes stay folded under This phone is.
+         v1.123: with the iPad or Galaxy view on, everyone's box moves in here (placeNames()). -->
     <div class="field" id="extraField">
       <span id="extraLabel">Player 5 name</span>
       <div class="who">
@@ -1039,10 +1040,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     <details class="field" id="meField">
       <summary id="meLabel">This phone is</summary>
       <div class="who" id="who">
-        <div class="who-row" id="edge0"><button type="button" class="pick" data-v="0"></button><input id="name0" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Rand"></div>
-        <div class="who-row" id="edge1"><button type="button" class="pick" data-v="1"></button><input id="name1" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Andrew"></div>
-        <div class="who-row" id="edge2"><button type="button" class="pick" data-v="2"></button><input id="name2" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Trent"></div>
-        <div class="who-row" id="edge3"><button type="button" class="pick" data-v="3"></button><input id="name3" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Lenn"></div>
+        <div class="who-row" id="edge0"><button type="button" class="pick" data-v="0"></button><span hidden></span><input id="name0" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Rand"></div>
+        <div class="who-row" id="edge1"><button type="button" class="pick" data-v="1"></button><span hidden></span><input id="name1" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Andrew"></div>
+        <div class="who-row" id="edge2"><button type="button" class="pick" data-v="2"></button><span hidden></span><input id="name2" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Trent"></div>
+        <div class="who-row" id="edge3"><button type="button" class="pick" data-v="3"></button><span hidden></span><input id="name3" maxlength="12" autocomplete="off" aria-label="Player name" placeholder="Lenn"></div>
         <div class="who-row" id="edge4"><button type="button" class="pick" data-v="4"></button><span></span></div>
         <div class="who-row" id="edge5"><button type="button" class="pick" data-v="5"></button><span></span></div>
         <div class="who-row"><button type="button" class="pick" data-v="9" aria-label="This phone is in the center of the table"></button><span>Center</span></div>
@@ -1076,7 +1077,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.122';
+  const VERSION = '1.123';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -3314,9 +3315,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // Who plays whom in the two 1v1s: Rand's pick sets both pairs.
     document.getElementById('pairsField').hidden = state.mode !== SPLIT;
     document.getElementById('sitoutField').hidden = state.mode !== 3;
-    document.getElementById('extraField').hidden = SIZE[state.mode] !== 5 && SIZE[state.mode] !== 6;
-    document.getElementById('name5').hidden = state.mode !== SIX;
-    document.getElementById('extraLabel').textContent = state.mode === SIX ? 'Player 5 and 6 names' : 'Player 5 name';
+    placeNames();
     document.getElementById('pairsLabel').textContent = (state.names[pairMe()].trim() || DEFAULT_NAMES[pairMe()]) + ' plays';
     // A phone in the center has no seat of its own to concede or color.
     document.getElementById('colorField').hidden = center || !SHOW_DECKS;
@@ -3327,7 +3326,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     ALL.forEach(e => {
       const row = document.getElementById('edge' + e);
       row.hidden = !edges.includes(e);
-      if (e > 3) row.querySelector('span').textContent = state.names[e].trim() || DEFAULT_NAMES[e];
+      row.querySelector('span').textContent = state.names[e].trim() || DEFAULT_NAMES[e];
       row.querySelector('.pick').setAttribute('aria-label', 'This phone is ' + (state.names[e].trim() || DEFAULT_NAMES[e]));
     });
     document.querySelectorAll('#who .pick').forEach(pick => {
@@ -3343,6 +3342,27 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       if (input !== document.activeElement) input.value = n;
     });
     disarm();
+  }
+  // The iPad is the table's shared screen, so with its view (or Galaxy) on, every player's name box
+  // sits right under Players (v1.123). Elsewhere only the fifth and sixth players' do, and the four
+  // regulars' boxes are in their rows under This phone is. A box only moves when the view changes,
+  // since moving one that's being typed in would drop the keyboard.
+  const allNames = () => state.ipad && state.mode !== 1;
+  function placeNames() {
+    const all = allNames(), six = state.mode === SIX, extra = SIZE[state.mode] > 4;
+    const edges = state.mode === SPLIT ? [0, 1, 2, 3] : PEOPLE[state.mode];
+    const first5 = document.getElementById('name4');
+    ALL.forEach(i => {
+      const input = document.getElementById('name' + i);
+      if (i < 4) {
+        const row = document.getElementById('edge' + i), home = all ? first5.parentNode : row;
+        if (input.parentNode !== home) home.insertBefore(input, all ? first5 : null);
+        row.querySelector('span').hidden = !all;
+      }
+      input.hidden = (all || i > 3) && !edges.includes(i);
+    });
+    document.getElementById('extraField').hidden = !all && !extra;
+    document.getElementById('extraLabel').textContent = all ? 'Player names' : six ? 'Player 5 and 6 names' : 'Player 5 name';
   }
   document.getElementById('who').addEventListener('click', e => {
     const b = e.target.closest('.pick');
@@ -3629,7 +3649,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         if (untouched(3)) { applySitout(i); note = `${DEFAULT_NAMES[j]} plays and ${DEFAULT_NAMES[i]} sits out.`; }
         else note = `To play ${DEFAULT_NAMES[j]} instead of ${DEFAULT_NAMES[i]}, tap ${DEFAULT_NAMES[i]} under Sitting out.`;
       }
-      const el = document.getElementById(i > 3 ? 'extraNote' : 'nameNote');
+      const el = document.getElementById(i > 3 || allNames() ? 'extraNote' : 'nameNote');
       el.textContent = note; el.hidden = false;
       clearTimeout(el.t); el.t = setTimeout(() => { el.hidden = true; }, 6000);
     });
