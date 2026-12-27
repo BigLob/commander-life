@@ -336,11 +336,20 @@ Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creatu
 
 ## Next batch: Captain Benjamin Sisko
 
-Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling).
+Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling); 1/1 red and white Soldier (Creature — Soldier, haste); */* green Elemental (Creature — Elemental); 1/1 blue Bird (Creature — Bird, flying); 2/2 white Cat Beast (Creature — Cat Beast); 1/1 white Kor Ally (Creature — Kor Ally); 1/1 green Squirrel (Creature — Squirrel).
 
 | Card | Makes |
 | --- | --- |
 | Black Market Connections | colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) |
+| Caesar, Legion's Emperor | 1/1 red and white Soldier (Creature — Soldier, haste) |
+| Felidar Retreat | 2/2 white Cat Beast (Creature — Cat Beast) |
+| Marath, Will of the Wild | */* green Elemental (Creature — Elemental) |
+| Prismari Command | colorless Treasure (Artifact — Treasure) |
+| Retreat to Emeria | 1/1 white Kor Ally (Creature — Kor Ally) |
+| Riku of Many Paths | 1/1 blue Bird (Creature — Bird, flying) |
+| Verdant Command | 1/1 green Squirrel (Creature — Squirrel) |
+
+Care about tokens but make none: Sheoldred's Edict.
 
 ## Xenagos (group hug)
 
@@ -410,19 +419,24 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: FG (proxies), Multiverse Reforged |
 | 1/1 white Human (Creature — Human) | TTDC 5 | 2: Chaos Incarnate, Land bank: White |
 | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 2: Klingon Fury, Star Trek rares and mythics |
+| 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 2: Jace planeswalkers, Next batch: Captain Benjamin Sisko |
 | 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
 | 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Lorehold Spirit, Land bank: Red |
+| 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: FG (proxies), Next batch: Captain Benjamin Sisko |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
 | 4/4 green Beast (Creature — Beast, trample) | TFRA 8 | 1: Jace planeswalkers |
 | 1/1 blue and white Bird (Creature — Bird, flying) | TGK2 1 | 1: First Flight |
+| 1/1 blue Bird (Creature — Bird, flying) | TOTJ 7 | 1: Next batch: Captain Benjamin Sisko |
 | 1/1 colorless Borg (Artifact Creature — Borg) | TTRK 20 | 1: Star Trek rares and mythics |
+| 2/2 white Cat Beast (Creature — Cat Beast) | TFDN 28 | 1: Next batch: Captain Benjamin Sisko |
 | 1/1 green and white Citizen (Creature — Citizen) | TSNC 12 | 1: Token Triumph |
 | 5/5 red Dragon (Creature — Dragon, flying) | TTDC 14 | 1: Draconic Destruction |
 | 6/6 red Dragon (Creature — Dragon, flying) | TRVR 7 | 1: Draconic Destruction |
 | 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn) | TCMM 3 | 1: Xenagos (group hug) |
 | 2/1 red Elemental (Creature — Elemental, haste, trample) | TDMU 11 | 1: Chaos Incarnate |
+| */* green Elemental (Creature — Elemental) | TOTJ 12 | 1: Next batch: Captain Benjamin Sisko |
 | 3/3 green Elephant (Creature — Elephant) | TC21 13 | 1: Xenagos (group hug) |
 | 1/1 green and white Elf Warrior (Creature — Elf Warrior) | T2XM 21 | 1: Token Triumph |
 | Garruk, Caller of Beasts emblem | NONE (write it on a blank card) | 1: Xenagos (group hug) |
@@ -435,7 +449,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Jace, Vryn's Prodigy emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | 0/1 red Kobolds of Kher Keep (Creature — Kobold) | TFRC 10 | 1: Jace planeswalkers |
-| 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 1: Jace planeswalkers |
 | 5/1 red Lightning Rager (Creature — Elemental, haste, trample) | TMKC 13 | 1: Xenagos (group hug) |
 | colorless Lotus (Artifact) | TFRA 12 | 1: Sell list cards |
 | colorless Map (Artifact — Map, explore) | TFRC 14 | 1: Jace planeswalkers |
@@ -452,9 +465,9 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 2/2 black Romulan (Creature — Romulan) | TTRK 2 | 1: Star Trek rares and mythics |
 | 1/1 green Saproling (Creature — Saproling) | TSOC 18 | 1: FG (proxies) |
 | 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 1: Token Triumph |
+| 1/1 red and white Soldier (Creature — Soldier, haste) | TPIP 10 | 1: Next batch: Captain Benjamin Sisko |
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
 | 1/1 white Spirit (Creature — Spirit, flying) | TCMR 3 | 1: First Flight |
-| 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 1: FG (proxies) |
 | 1/1 red Survivor (Creature — Survivor) | TC18 12 | 1: Chaos Incarnate |
 | Teferi's Talent emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Tezzeret, Cruel Captain emblem | NONE (write it on a blank card) | 1: We Are the Borg |

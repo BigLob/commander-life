@@ -2,14 +2,14 @@ CARDS FOR LATER: running list of cards that caught our eye, to come back to. Not
 Format: date | card | earmarked for (a deck, or "open") | what it does | status
 
 2026-12-10 | Death Watch (B aura, VIS #57, about $0.16) | Silverquill Influence | Enchant creature: when it dies, its controller loses life equal to its power and you gain life equal to its toughness | later
-2026-12-14 | Akroma's Will (about $18.79) | Captain Benjamin Sisko | Finisher: With Sisko out, both modes: flying, double strike, lifelink, indestructible, protection from all colors | later (Sisko review, yes)
-2026-12-14 | Boros Charm (about $4.35) | Captain Benjamin Sisko | Finisher: 4 to the face, double strike, or your board survives a wipe | later (Sisko review, yes)
-2026-12-14 | Caesar, Legion's Emperor (about $7.78) | Captain Benjamin Sisko | Finisher: On attack, sacrifice a creature and choose two: one hits an opponent for your token count | later (Sisko review, yes)
+2026-12-14 | Akroma's Will (about $18.79) | Captain Benjamin Sisko | Finisher: With Sisko out, both modes: flying, double strike, lifelink, indestructible, protection from all colors | on the next print list (Dec 27, 2026)
+2026-12-14 | Boros Charm (about $4.35) | Captain Benjamin Sisko | Finisher: 4 to the face, double strike, or your board survives a wipe | on the next print list (Dec 27, 2026)
+2026-12-14 | Caesar, Legion's Emperor (about $7.78) | Captain Benjamin Sisko | Finisher: On attack, sacrifice a creature and choose two: one hits an opponent for your token count | on the next print list (Dec 27, 2026)
 2026-12-14 | Austere Command (about $0.91) | Captain Benjamin Sisko | Board clear: Kill creatures costing 4 or more. Sisko and the Officers live | later (Sisko review, yes)
 2026-12-14 | Split Up (about $1.43) | Captain Benjamin Sisko | Board clear: Attack first, then destroy every untapped creature | later (Sisko review, yes)
 2026-12-14 | Farewell (about $5.30) | Captain Benjamin Sisko | Board clear: Exiles everything you name, yours too | later (Sisko review, yes)
-2026-12-14 | Untimely Malfunction (about $8.39) | Captain Benjamin Sisko | Removal: Destroy an artifact, redirect a spell, or stop two blockers | later (Sisko review, yes)
-2026-12-14 | Rakdos Charm (about $0.40) | Captain Benjamin Sisko | Removal: Destroy an artifact, exile a graveyard, or punish a token player | later (Sisko review, yes)
+2026-12-14 | Untimely Malfunction (about $8.39) | Captain Benjamin Sisko | Removal: Destroy an artifact, redirect a spell, or stop two blockers | on the next print list (Dec 27, 2026)
+2026-12-14 | Rakdos Charm (about $0.40) | Captain Benjamin Sisko | Removal: Destroy an artifact, exile a graveyard, or punish a token player | on the next print list (Dec 27, 2026)
 2026-12-14 | Casualties of War (about $0.29) | Captain Benjamin Sisko | Removal: Up to five things destroyed, one of each type | later (Sisko review, yes)
 2026-12-14 | Worf, Son of Mogh (about $0.27) | Captain Benjamin Sisko | Makes Officers: One on your second draw each turn. Other Officers get +1/+1 | later (Sisko review, yes)
 2026-12-14 | Captain Janeway, Endgame (about $0.34) | Captain Benjamin Sisko | Makes Officers: One, and a card, when your Officers connect | later (Sisko review, yes)

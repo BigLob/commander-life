@@ -171,6 +171,7 @@
 2x Wilhelt, the Rotcleaver (SLD) 2593
 2x Jeska's Will (SOA) 44
 2x Craterhoof Behemoth (SLD) 376
+2x Cryptolith Rite (INR) 316
 2x Etherium Sculptor (SLD) 443
 2x Borg Cube (TRK) 227
 2x Counterspell (FDC) 61
@@ -186,6 +187,7 @@
 2x U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 2x Captain Kathryn Janeway (TRK) 520
 2x Genesis Device (TRK) 546
+2x Boros Charm (SLD) 217
 2x Aurelia, the Warleader (GK1) 77
 2x Jace's Machinations (FRA) 337
 2x Loyal Tutor (FRA) 414
@@ -193,6 +195,7 @@
 2x Smothering Tithe (SLD) 7009
 2x Spark Double (RVR) 421
 2x Jace, the Mind Sculptor (SLD) 8001
+2x Sheoldred's Edict (ONE) 108
 2x Black Market Connections (LCC) 181
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
@@ -353,7 +356,6 @@
 1x Shamanic Revelation (SOA) 57
 1x Swords to Plowshares (SLD) 2663
 1x Bennie Bracks, Zoologist (MKC) 57
-1x Cryptolith Rite (INR) 316
 1x Second Harvest (BLC) 123
 1x Skullclamp (SLD) 2416
 1x Welcoming Vampire (MKC) 91
@@ -409,7 +411,6 @@
 1x Starfield Vocalist (EOE) 385
 1x Worldly Tutor (DMR) 442
 1x All-Out Assault (TDM) 415
-1x Boros Charm (SLD) 217
 1x Gornog, the Red Reaper (J25) 49
 1x Relentless Assault (10E) 225
 1x Zurgo Stormrender (TDC) 10
@@ -463,7 +464,6 @@
 1x Vampiric Tutor (DMR) 108
 1x Defile (MH1) 86
 1x Imp's Mischief (SLD) 2555
-1x Sheoldred's Edict (ONE) 108
 1x Peer into the Abyss (M21) 117
 1x Dark Deal (TLE) 161
 1x Damnable Pact (NCC) 245
@@ -553,3 +553,17 @@
 1x Ni'Var Science Academy (TRK) 287
 1x Q Continuum (TRK) 334
 1x Starfleet Academy (TRK) 336
+1x Caesar, Legion's Emperor (PIP) 529
+1x Galadriel, Light of Valinor (HOC) 72
+1x Marath, Will of the Wild (C13) 198
+1x Felidar Retreat (FDN) 574
+1x Retreat to Coralhelm (DSC) 126
+1x Retreat to Hagra (C18) 116
+1x Akroma's Will (M3C) 165
+1x Golgari Charm (UMA) 201
+1x Mystic Confluence (CMM) 108
+1x Secret Identity (SPM) 43
+1x Simic Charm (CMR) 451
+1x Untimely Malfunction (DSK) 161
+1x Verdant Command (MH2) 182
+1x Hull Breach (C13) 193

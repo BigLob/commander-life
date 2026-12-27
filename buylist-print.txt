@@ -268,10 +268,12 @@
 2 Zul Ashur, Lich Lord (FDC) 135
 2 Jeska's Will (SOA) 44
 2 Craterhoof Behemoth (SLD) 376
+2 Cryptolith Rite (INR) 316
 2 Etherium Sculptor (SLD) 443
 2 Thought Monitor (MH2) 341
 2 Counterspell (FDC) 61
 2 Uthros Research Craft (EOC) 7
+2 Boros Charm (SLD) 217
 2 Aurelia, the Warleader (GK1) 77
 2 Jace's Machinations (FRA) 337
 2 Loyal Tutor (FRA) 414
@@ -279,6 +281,7 @@
 2 Smothering Tithe (SLD) 7009
 2 Spark Double (RVR) 421
 2 Jace, the Mind Sculptor (SLD) 8001
+2 Sheoldred's Edict (ONE) 108
 2 Arcane Signet (SOC) 127
 2 Black Market Connections (LCC) 181
 1 Captain Kirk, Boldly Going (TRC) 206
@@ -568,7 +571,6 @@
 1 Sundering Growth (C19) 203
 1 Swords to Plowshares (SLD) 2663
 1 Bennie Bracks, Zoologist (MKC) 57
-1 Cryptolith Rite (INR) 316
 1 Second Harvest (BLC) 123
 1 Skullclamp (SLD) 2416
 1 Welcoming Vampire (MKC) 91
@@ -661,7 +663,6 @@
 1 Worldly Tutor (DMR) 442
 1 All-Out Assault (TDM) 415
 1 Battle-Scarred Survivalist (TRK) 95
-1 Boros Charm (SLD) 217
 1 Gornog, the Red Reaper (J25) 49
 1 L'Rell, Fierce Visionary (TRK) 247
 1 Mindblade Render (CLB) 762
@@ -734,7 +735,6 @@
 1 Vampiric Tutor (DMR) 108
 1 Defile (MH1) 86
 1 Imp's Mischief (SLD) 2555
-1 Sheoldred's Edict (ONE) 108
 1 Peer into the Abyss (M21) 117
 1 Sign in Blood (FDC) 125
 1 Dark Deal (TLE) 161
@@ -832,3 +832,25 @@
 1 Whirlwind of Thought (FRC) 51
 1 Jace, Vryn's Prodigy (V17) 12
 1 Jace, Telepath Unbound (V17) 12
+1 Caesar, Legion's Emperor (PIP) 529
+1 Galadriel, Light of Valinor (HOC) 72
+1 Marath, Will of the Wild (C13) 198
+1 Riku of Many Paths (OTJ) 227
+1 Abiding Grace (MH2) 1
+1 Felidar Retreat (FDN) 574
+1 Retreat to Coralhelm (DSC) 126
+1 Retreat to Emeria (ZNC) 20
+1 Retreat to Hagra (C18) 116
+1 Abrade (FDC) 136
+1 Akroma's Will (M3C) 165
+1 Golgari Charm (UMA) 201
+1 Mystic Confluence (CMM) 108
+1 Prismari Command (SOC) 323
+1 Quandrix Command (SOC) 325
+1 Rakdos Charm (EOC) 125
+1 Secret Identity (SPM) 43
+1 Simic Charm (CMR) 451
+1 Untimely Malfunction (DSK) 161
+1 Verdant Command (MH2) 182
+1 You See a Guard Approach (AFR) 85
+1 Hull Breach (C13) 193
