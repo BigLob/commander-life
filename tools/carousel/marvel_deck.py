@@ -4,7 +4,9 @@
   Mana      the 15 most-played mana artifacts not already in the deck, Marvel or not
 Shares are EDHREC's. Its page stops at 50 lands, so land slots it can't fill come from its Villains page for Thanos (labelled on the card).
 (Archidekt was tried for those and rate-limited hard, Dec 27, 2026.)
-Writes thanos/thanos-the-mad-titan-marvel.html from cuts-template.html. Run from the repo root:  python tools/carousel/marvel_deck.py
+The only Thanos page since Dec 27, 2026 (the user: too many carousels, consolidate, mythics first, yes and no buttons): the usual review format
+(review-template.html), every tab sorted mythic, rare, uncommon, common, then most played, basics last. Rarity is the printing shown.
+Writes thanos/thanos-the-mad-titan-marvel.html. Run from the repo root:  python tools/carousel/marvel_deck.py
 MARVEL_CACHE=<file> keeps the Scryfall and Villains-page downloads between runs. Prices alone: reprice.py.
 """
 import html, json, os, time, urllib.parse
@@ -79,8 +81,9 @@ for n in (CMD, *BASICS[:5]): C[n] = M[n]
 prices([CMD, *picked, *mana, *(n for v in outside.values() for n in v)])
 B = json.load(open(os.path.join(ROOT, 'brackets', 'lists.json'), encoding='utf-8')); GC = {n for v in B['gameChangers'].values() for n in v}
 ALL = []
+RARITY = {'mythic': 'Mythic', 'special': 'Mythic', 'bonus': 'Mythic', 'rare': 'Rare', 'uncommon': 'Uncommon', 'common': 'Common'}
 def add(n, g, k, q=1):
-    c = C[n]; r = rec(n, c, q, [k]); r['g'] = g
+    c = C[n]; r = rec(n, c, q, [k]); r['g'] = g; r['rar'] = 'Basic lands' if n in BASICS else RARITY[c['rarity']]
     if n in M: r['k'].append(SETS[c['set']])
     if n in P: r['e'] = [round(P[n][0], 3), round(P[n][1], 3)]
     if n in fill: r['a'] = round(A['n'][n] / A['decks'], 3)
@@ -101,7 +104,7 @@ gcs = {g: sorted(names[g] & GC) for g in names}
 esc = html.escape; count = lambda d: ', '.join(f'{len(v)} {t.lower()}{"s" if len(v) != 1 and t != "Sorcery" else ""}'.replace('sorcery', 'sorceries' if len(v) != 1 else 'sorcery') for t, v in d.items() if v)
 today = time.strftime('%b %d %Y').replace(' 0', ' '); edh = f'https://edhrec.com/commanders/{s}'
 srcs = (f'<p><b>Deck:</b> the most-played cards on EDHREC\'s <a href="{edh}" target="_blank" rel="noopener">Thanos page</a> ({decks:,} decks, pulled {today}) that have a printing in {", ".join(esc(x) for x in SETS.values())}. '
-        f'Card types follow EDHREC\'s <a href="{s}-deck.html">average Thanos deck</a>: {count(deck)}, plus its {sum(q for _, q in basics)} basics and Thanos. '
+        f'Card types follow EDHREC\'s <a href="https://edhrec.com/average-decks/{s}" target="_blank" rel="noopener">average Thanos deck</a>: {count(deck)}, plus its {sum(q for _, q in basics)} basics and Thanos. '
         + (f'Marvel has no planeswalker, so that slot went to the next most-played card, {esc(", ".join(extra))}. ' if extra else '')
         + (f'EDHREC lists only its top lands, so the last {len(fill)} come from its <a href="{edh}/villains" target="_blank" rel="noopener">Villains page</a> for Thanos ({A["decks"]} decks), marked on the card.' if fill else '') + '</p>'
         f'<p><b>Out of set:</b> the {OUTSIDE} most-played cards with no Marvel printing, in the same proportions with basics left out: {count(outside)}. Mana artifacts are in their own tab.</p>'
@@ -109,24 +112,30 @@ srcs = (f'<p><b>Deck:</b> the most-played cards on EDHREC\'s <a href="{edh}" tar
         f'<p><b>Bracket check</b> ({B["snapshot"]} lists): Game Changers in the deck: {esc(", ".join(gcs["deck"]) or "none")}; in the bonus tabs: {esc(", ".join(gcs["out"] + gcs["mana"]) or "none")}. Bracket 3 allows 3. '
         + ('Two-card combos: ' + '; '.join(esc(f'{a} + {b}') for a, b, _ in combos) + '.' if combos else 'No two-card combos in the deck or with the bonus cards.') + '</p>'
         '<p><b>Prices</b> are the cheapest paper printing on Scryfall.</p>')
-cfg = {'slug': f'thanos-{s}-marvel', 'deck': 'Thanos: all-Marvel deck', 'set': '', 'cmd': CMD, 'alt': '', 'decks': decks, 'edh': edh, 'srcs': srcs, 'vill': A['decks'],
-       'sub': f'{size} cards · ${total:,.0f} in singles · plus {OUTSIDE} from outside Marvel and {MANA} mana artifacts'}
-t = open(os.path.join(HERE, 'cuts-template.html'), encoding='utf-8').read()
+GROUPS = {'deck': 'Deck', 'out': 'Out of set', 'mana': 'Mana'}; ORDER = ['Mythic', 'Rare', 'Uncommon', 'Common', 'Basic lands']
+pct = lambda v: f'{v * 100:.0f}%' if v >= .01 else '<1%'
+played = lambda r: r['e'][0] if 'e' in r else r.get('a', 0)
+ALL.sort(key=lambda r: (r['n'] != CMD, ORDER.index(r['rar']), list(GROUPS).index(r['g']), -played(r)))
+for r in ALL:
+    r['y'] = ' · '.join(filter(None, [r['k'][0], '' if r['g'] == 'deck' else GROUPS[r['g']] if r['g'] == 'out' else 'Bonus', f"{r['q']} copies" if r['q'] > 1 else '']))
+    r['o'] = (f'{decks:,} decks' if r['n'] == CMD else f"in {pct(r['a'])} of {A['decks']} Villains decks" if 'a' in r else f"in {pct(r['e'][0])} of Thanos decks" if 'e' in r else '').replace('<', '&lt;')
+    r['u'] = 'https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{r["n"]}"')
+    if r.get('gc'): r['note'] = ' · '.join(filter(None, [r.get('note'), 'Game Changer']))
+    r['k'] = [GROUPS[r['g']]] + r['k']
+t = open(os.path.join(HERE, 'review-template.html'), encoding='utf-8').read()
 def sub(a, b):
     global t
     assert t.count(a) == 1, (t.count(a), a); t = t.replace(a, b)
-sub('<button data-v="fav" aria-pressed="false">Fav</button>', '<button data-v="out" aria-pressed="false">Out of set</button><button data-v="mana" aria-pressed="false">Mana</button><button data-v="fav" aria-pressed="false">Fav</button>')
-sub("const TABS={deck:'Deck',", "const TABS={deck:'Deck',out:'Out of set',mana:'Mana',")
-sub("if(k=='deck')return ALL.filter(c=>!mark[c.n]);", "if(k=='deck'||k=='out'||k=='mana')return ALL.filter(c=>c.g==k&&!mark[c.n]);")
-sub('const DECK_TOTAL=ALL.reduce(', "const DECK_TOTAL=ALL.filter(c=>c.g=='deck').reduce(")
-sub("const home='Deck';", 'const home=TABS[c.g];')
-sub('<option value="">Most cut first</option>', '<option value="">By type, most played</option>')
-sub("<b>#${c.r} most cut</b> · cut from ${pct(c.x)} of ${CFG.decks.toLocaleString('en-US')} decks",
-    "<b>${c.k[0]}${c.gc?' · Game Changer':''}</b> · ${c.n==CFG.cmd?CFG.decks.toLocaleString('en-US')+' decks':c.a!=null?'in '+pct(c.a)+' of '+CFG.vill+' Villains decks':'in '+pct(c.e[0])+' of decks · synergy '+(c.e[1]>0?'+':'')+pct(c.e[1])}")
-sub('id="back" href="./"', f'id="back" href="{s}-deck.html"')
-sub("/* A precon's 15 most-cut cards, built by tools/carousel/cuts.py from EDHREC's precon page (Cards to Cut plus Lands to Cut) and the card data on decks/<slug>.html.",
-    '/* Built by tools/carousel/marvel_deck.py. g: tab (deck, out, mana), e: [EDHREC share, synergy], a: share of the Villains decks, for lands its main page does not list.')
-t = t.replace('__TITLE__', esc(cfg['deck'])).replace('/*CFG*/null', json.dumps(cfg, ensure_ascii=False)).replace('/*ALL*/[]', json.dumps(manacost.fill(ALL), ensure_ascii=False, separators=(',', ':')))
+js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+sub("/*SLUG*/''", js(f'{s}-review')); sub("/*BACK*/''", js('../links.html')); sub('/*JOBS*/[]', js([[v, v] for v in GROUPS.values()])); sub('/*ALL*/[]', js(manacost.fill(ALL)))
+sub("tab='all'", "tab='j0'")  # opens on the deck
+sub("const h=c.k[0]!=last?`<p class=\"grp\">${E(c.k[0])}</p>`:'';last=c.k[0];", "const h=c.rar!=last?`<p class=\"grp\">${c.rar} · ${count(L.filter(x=>x.rar==c.rar))}</p>`:'';last=c.rar;")
+sub('  <h1>__TITLE__</h1>\n', '  <h1>__TITLE__</h1>\n  <p class="sub" id="sum"></p>\n')
+# Totals are added up on the page, so reprice.py only has to change the cards
+sub("function tabs(){", "const cost=L=>'$'+Math.round(L.reduce((a,c)=>a+(c.p||0)*c.q,0)).toLocaleString('en-US'),count=L=>L.reduce((a,c)=>a+c.q,0);\nfunction tabs(){const Y=ALL.filter(c=>ans(c.n)=='y');$('sum').textContent='Deck '+cost(ALL.filter(c=>c.g=='deck'))+' · Yes so far: '+count(Y)+' cards, '+cost(Y);\n ")
+sub('  <div id="stage"></div>\n', '  <div id="stage"></div>\n  <details class="why" style="margin-top:20px"><summary>Sources and how cards were chosen</summary>' + srcs + '</details>\n')
+sub('${ALL.filter(t[3]).length}', '${count(ALL.filter(t[3]))}')  # copies, so the deck reads 100
+t = t.replace('__TITLE__', 'Thanos: Marvel deck and bonus cards')
 open(os.path.join(ROOT, 'thanos', f'{s}-marvel.html'), 'w', encoding='utf-8', newline='\n').write(t)
 print(f'${total:.0f}', 'no price:', [r['n'] for r in ALL if r['p'] is None], '\nGC', gcs, '\ncombos', combos)
-for r in ALL: print(r['g'], r['k'][0], r['q'], r['n'], r['s'], r['p'], r.get('e') or r.get('a'), r.get('note', ''))
+for r in ALL: print(r['rar'], r['g'], r['k'][1], r['q'], r['n'], r['s'], r['p'], r.get('e') or r.get('a'), r.get('note', ''))
