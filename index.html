@@ -259,11 +259,16 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfybox > .sfy-bar .sfy-text b { -webkit-line-clamp: none; font-size: calc(17px * var(--sfb, 1)); }
 .sfybox > .sfy-bar .sfy-text span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
 .sfybox > .sfy-bar .sfy-ctl { flex: 0 1 auto; padding: 0; justify-content: center; align-content: flex-start; gap: 10px; }
-.sfybox > .sfy-bar .sfy-text.song ~ .sfy-ctl { flex: none; flex-wrap: nowrap; gap: 18px; }
-/* The bar's two shapes (v1.129). placeTurn() sets --tb (the turn button's size) and --nx (the size of
-   next, the biggest button: the user taps it most); play and the menu button scale from it. The menu
+.sfybox > .sfy-bar .has-song { flex-direction: row; align-items: center; }
+.sfybox > .sfy-bar .sfy-text.song { height: 100%; order: 2; }
+.sfybox > .sfy-bar .sfy-text.song ~ .sfy-ctl { display: contents; }
+.sfybox > .sfy-bar .has-song .sfy-play { order: 1; }
+.sfybox > .sfy-bar .has-song [data-a="next"] { order: 3; }
+/* The bar's two shapes (v1.129). placeTurn() sets --tb (the turn button's size) and --nx, the
+   size of all three buttons (v1.130, the user's ask: play, next and the menu button the same size,
+   play and next in different colors, on either side of the song). The menu
    button lies over .sfy-mspot. The song and artist fill their cell (sfyFit()). */
-.sfy-mspot { display: none; flex: none; width: max(40px, calc(.55 * var(--nx, 54px))); height: max(40px, calc(.55 * var(--nx, 54px))); }
+.sfy-mspot { display: none; flex: none; width: var(--nx, 54px); height: var(--nx, 54px); }
 .mid .sfy-mspot, .slim .sfy-mspot { display: block; }
 .sfy-bar.mid, .sfy-bar.slim { padding: 8px 12px; }
 .mid .sfy-in { display: grid; grid-template: "txt hole ctl" 100% / minmax(0, 1fr) var(--tb, 96px) minmax(0, 1fr); gap: 10px; }
@@ -278,13 +283,24 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfy-text.song span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
 /* No song showing (sign in, pick a device): the message at the top of its cell, the menu button under it. */
 .mid .sfy-text:not(.song) { justify-content: flex-start; }
-.mid .sfy-text:not(.song) ~ .sfy-ctl .sfy-mspot { display: none; }
+.mid .sfy-text:not(.song) ~ .sfy-ctl .sfy-mspot, .slim .sfy-text:not(.song) ~ .sfy-ctl .sfy-mspot { display: none; }
+.slim .sfy-text:not(.song) ~ .sfy-ctl { margin-right: calc(var(--nx, 54px) + 8px); }
 .mid .sfy-ctl { padding: 0; justify-content: center; align-content: safe center; gap: calc(.1 * var(--nx, 54px)); }
 .slim .sfy-ctl { order: 3; flex: 1 1 0; max-height: 100%; padding: 0; align-content: safe center; }
 .slim .song ~ .sfy-ctl { display: contents; }
-.mid .sfy-ctl button.sfy-b, .slim .sfy-ctl button.sfy-b { order: 1; background: #1ed760; color: #000; width: calc(.85 * var(--nx, 54px)); height: calc(.85 * var(--nx, 54px)); padding: calc(.19 * var(--nx, 54px)); }
-.mid .sfy-ctl button.sfy-b[data-a="next"], .slim .sfy-ctl button.sfy-b[data-a="next"] { width: var(--nx, 54px); height: var(--nx, 54px); }
-.mid .sfy-mspot, .slim .sfy-mspot { order: 3; }
+.slim .sfy-ctl button.sfy-b, .mid .sfy-ctl button.sfy-b { order: 1; width: var(--nx, 54px); height: var(--nx, 54px); padding: calc(.2 * var(--nx, 54px)); }
+.slim .sfy-ctl button.sfy-b[data-a="next"] { order: 3; }
+.slim .sfy-mspot { order: 4; }
+/* Across the middle: play | song | turn button | next, menu. --side is the room beside the turn button. */
+.mid .song ~ .sfy-ctl { display: contents; }
+.mid .has-song { grid-template: "play txt hole next menu" 100% / var(--nx) calc(var(--side) - var(--nx) - 10px) var(--tb) minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.mid .has-song .sfy-play { grid-area: play; }
+.mid .has-song [data-a="next"] { grid-area: next; justify-self: start; }
+.mid .has-song .sfy-mspot { grid-area: menu; justify-self: end; }
+/* Too narrow for that (a phone): play under the song, the menu button under next. */
+.mid.stack .has-song { grid-template: "txt hole next" minmax(0, 1fr) "play hole menu" var(--nx) / minmax(0, 1fr) var(--tb) minmax(0, 1fr); row-gap: 5px; }
+.mid.stack .has-song .sfy-play, .mid.stack .has-song .sfy-mspot { justify-self: center; }
+.mid.stack .has-song [data-a="next"] { justify-self: center; align-self: end; }
 @media (min-width: 580px) and (min-height: 580px) {
   .mid .sfy-text p, .slim .sfy-text p { font-size: 22px; }
   .mid .sfy-pill, .slim .sfy-pill { font-size: 20px; padding: 12px 22px; }
@@ -316,16 +332,20 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
   flex: none; width: 46px; height: 46px; padding: 10px; border: 0; border-radius: 50%;
   display: grid; place-items: center; background: transparent; color: #fff;
 }
-/* v1.47: next is the big one (the user: it's tapped most), play/pause the small green one. */
-.sfy-ctl button.sfy-play { width: 46px; height: 46px; padding: 12px; background: #1ed760; color: #000; }
-.sfy-ctl button.sfy-b[data-a="next"] { width: 54px; height: 54px; padding: 8px; }
+/* v1.130: the same size, play green and next blue. */
+.sfy-ctl button.sfy-b { width: 54px; height: 54px; padding: 11px; }
+.sfy-ctl button.sfy-play { background: #1ed760; color: #000; }
+.sfy-ctl button.sfy-b[data-a="next"] { background: #4da3ff; color: #000; }
+/* The dock's menu button (it sits up at the seats' junction) matches them. */
+#app .sfyp + .menu-btn { width: 54px; height: 54px; }
+#app .sfyp + .menu-btn img { height: 32px; }
 .sfy-ctl svg { width: 100%; height: 100%; fill: currentColor; pointer-events: none; }
 .sfy-pill { border: 0; border-radius: 999px; padding: 9px 16px; background: #1ed760; color: #000; font-size: 15px; font-weight: 700; }
 .sfy-pill.alt { background: rgba(255, 255, 255, .12); color: #fff; }
 .sfy-pill.on { outline: 2px solid #1ed760; }
 #app .sfy-bar .menu-btn { top: auto; left: auto; right: 8px; bottom: 8px; width: 42px; height: 42px; margin: 0; transform: none; }
-#app .sfy-bar .menu-btn { width: max(40px, calc(.55 * var(--nx, 54px))); height: max(40px, calc(.55 * var(--nx, 54px))); }
-#app .sfy-bar .menu-btn img { height: max(24px, calc(.33 * var(--nx, 54px))); }
+#app .sfy-bar .menu-btn { width: var(--nx, 54px); height: var(--nx, 54px); }
+#app .sfy-bar .menu-btn img { height: calc(.58 * var(--nx, 54px)); }
 /* Spotify's green, so the way in is easy to spot. */
 #sfyConnect { align-self: center; padding: 8px 22px; border-radius: 999px; font-size: 16px; background: #1ed760; color: #000; }
 
@@ -1119,7 +1139,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.129';
+  const VERSION = '1.130';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2598,11 +2618,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const board = app.querySelector('.board'), tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
     if (!board || !tb || !mb) return;
     [tb, mb].forEach(b => { b.style.top = b.style.left = b.style.width = b.style.height = b.style.margin = ''; });
+    mb.style.removeProperty('--nx');
     const cx = app.clientWidth / 2, cy = app.clientHeight / 2, d = centerTurn(board, turnSize(board));
     const menu = (left, top, m) => { Object.assign(mb.style, { left: left + 'px', top: top + 'px', width: m + 'px', height: m + 'px', margin: '0' }); mb.style.setProperty('--mbi', Math.round(m * .6) + 'px'); };
     const fg = fiveGeom(), hub = hubGeom();
     if (fg) {
-      const m = Math.round(Math.max(46, Math.min(64, .6 * fg.r)));
+      // With the Spotify box, the same size as its buttons (v1.130).
+      const m = board.matches('.sfybox') ? 54 : Math.round(Math.max(46, Math.min(64, .6 * fg.r)));
       if (fg.wide) menu(cx + d / 2 + 12, cy - m / 2, m); else menu(cx - m / 2, cy + d / 2 + 12, m);
       sfyFit();
       return;
@@ -2620,14 +2642,21 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       const h = bar.clientHeight - 16, w = bar.clientWidth - 24;
       let nx = Math.min(.8 * h, .17 * w);
       if (bar.matches('.mid')) {
-        // Beside the button: all three in a row, or the menu button under play and next, whichever is bigger.
-        const side = (w - d) / 2 - 10;
-        nx = Math.max(Math.min(.8 * h, side / 2.65), Math.min(.6 * h, h - 48, side / 1.98));
+        // One row, or on a narrow screen two (.stack), whichever makes the buttons bigger.
+        const side = (w - d) / 2 - 10, row = Math.min(.8 * h, side / 2.65), two = Math.min((h - 5) / 2, side / 1.98);
+        nx = Math.max(row, two);
+        bar.classList.toggle('stack', two > row);
+        bar.style.setProperty('--side', side + 'px');
         bar.style.setProperty('--tb', d + 'px');
       }
       bar.style.setProperty('--nx', Math.floor(nx) + 'px');
       const spot = bar.querySelector('.sfy-mspot');
-      if (bar.matches('.mid') && !bar.querySelector('.song')) Object.assign(mb.style, { left: '12px', top: h + 8 - 42 + 'px', right: 'auto', bottom: 'auto', width: '42px', height: '42px' });
+      // No song (sign in, pick a device): under the message across the middle, else at the bar's right end.
+      if (!bar.querySelector('.song')) {
+        const m = bar.matches('.mid') ? 42 : Math.floor(nx);
+        mb.style.setProperty('--nx', m + 'px');
+        Object.assign(mb.style, bar.matches('.mid') ? { left: '12px', top: h + 8 - m + 'px' } : { left: bar.clientWidth - 12 - m + 'px', top: (bar.clientHeight - m) / 2 + 'px' }, { right: 'auto', bottom: 'auto' });
+      }
       else if (spot) Object.assign(mb.style, { left: spot.offsetLeft + 'px', top: spot.offsetTop - spot.parentNode.scrollTop + 'px', right: 'auto', bottom: 'auto' });
       sfyFit();
       return;
@@ -3298,7 +3327,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         btn('toggle', sfyNow.is_playing ? 'pause' : 'play', sfyNow.is_playing ? 'Pause' : 'Play', 'sfy-play') + btn('next', 'next', 'Next'), true);
     }
     // Only touch the bar when something changed; the turn button follows its hole.
-    if (inner.dataset.html !== html) { inner.innerHTML = html; inner.dataset.html = html; placeTurn(); }
+    if (inner.dataset.html !== html) { inner.innerHTML = html; inner.dataset.html = html; inner.classList.toggle('has-song', !!inner.querySelector('.song')); placeTurn(); }
   }
 
   // The menu's Spotify remote field.
