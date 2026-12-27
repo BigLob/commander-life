@@ -264,15 +264,28 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .table:not(.spot) > .sfy-bar .sfy-text b { -webkit-line-clamp: none; font-size: calc(17px * var(--sfb, 1)); }
 .table:not(.spot) > .sfy-bar .sfy-text span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
 .table:not(.spot) > .sfy-bar .sfy-ctl { padding-right: 0; justify-content: flex-start; }
-/* v1.127: on a tablet the middle bar's buttons grow with it (.big and --nx, the size of next, set by
-   placeTurn()), next still the biggest. */
-.table > .sfy-bar.big .sfy-ctl { gap: calc(.2 * var(--nx)); justify-content: space-between; max-width: calc(3.7 * var(--nx)); }
-.table > .sfy-bar.big .sfy-ctl button.sfy-b[data-a="next"] { width: var(--nx); height: var(--nx); padding: calc(.1 * var(--nx)); }
-.table > .sfy-bar.big .sfy-ctl button.sfy-play { width: calc(.87 * var(--nx)); height: calc(.87 * var(--nx)); padding: calc(.2 * var(--nx)); }
-.table > .sfy-bar.big .sfy-mspot, #app .table > .sfy-bar.big .menu-btn { width: calc(.75 * var(--nx)); height: calc(.75 * var(--nx)); }
-#app .table > .sfy-bar.big .menu-btn img { height: calc(.45 * var(--nx)); }
-.table > .sfy-bar.big .sfy-text p { font-size: 24px; }
-.table > .sfy-bar.big .sfy-pill { font-size: 22px; padding: 14px 26px; }
+/* On a tablet (v1.128; v1.127's tall bar with spread-out buttons looked terrible) the middle bar is a
+   slim single row: play and next as solid circles, the song, a small menu button, then the turn
+   button, which is bigger than the bar and overlaps the seats. placeTurn() adds .big and sets --bh
+   (the bar's height) and --tb (the turn button's size). */
+@media (min-width: 580px) and (min-height: 580px) {
+  .board.n3.table.sfy:not(.spot) { grid-template-rows: 2fr clamp(104px, 11%, 150px) 1fr; }
+  .board.n2.table.sfy, .board.n4.quad.sfy { grid-template-rows: 1fr clamp(104px, 11%, 150px) 1fr; }
+}
+.table > .sfy-bar.big { padding: 8px 14px; }
+.table:not(.spot) > .sfy-bar.big .sfy-in { display: flex; align-items: center; gap: calc(.11 * var(--bh)); }
+.table > .sfy-bar.big .sfy-hole { order: 4; flex: none; width: var(--tb); height: 100%; }
+.table > .sfy-bar.big .sfy-text { order: 2; flex: 0 1 auto; max-width: 45%; }
+.table > .sfy-bar.big .sfy-text p { font-size: 22px; }
+.table > .sfy-bar.big .sfy-ctl { order: 3; flex: 1 1 0; max-height: 100%; }
+.table > .sfy-bar.big .sfy-pill { font-size: 20px; padding: 12px 22px; }
+.table > .sfy-bar.big .sfy-text.song { flex: 1 1 0; max-width: none; align-self: stretch; justify-content: center; }
+.table > .sfy-bar.big .sfy-text.song ~ .sfy-ctl { display: contents; }
+.table > .sfy-bar.big .sfy-ctl button.sfy-b { order: 1; background: #1ed760; color: #000; width: calc(.62 * var(--bh)); height: calc(.62 * var(--bh)); padding: calc(.14 * var(--bh)); }
+.table > .sfy-bar.big .sfy-ctl button.sfy-b[data-a="next"] { width: calc(.74 * var(--bh)); height: calc(.74 * var(--bh)); padding: calc(.14 * var(--bh)); }
+.table > .sfy-bar.big .sfy-mspot { order: 3; }
+.table > .sfy-bar.big .sfy-mspot, #app .table > .sfy-bar.big .menu-btn { width: calc(.4 * var(--bh)); height: calc(.4 * var(--bh)); }
+#app .table > .sfy-bar.big .menu-btn img { height: calc(.24 * var(--bh)); }
 /* 4-player Table and Big button (v1.37, the user's pick from two mockups): no bar. The board is Big
    button (huge turn button where the side seats meet), play/pause and next sit in a dock at the
    bottom of the bottom seat (this phone's player, or Rand on a Center phone), and the menu button
@@ -1108,7 +1121,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.127';
+  const VERSION = '1.128';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2610,13 +2623,23 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const hole = app.querySelector('.table:not(.spot) > .sfy-bar .sfy-hole');
     if (hole) {
       const bar = hole.closest('.sfy-bar'), tb = app.querySelector('.turn-big');
-      // On a tablet (v1.127) play, next and the menu button take about half the bar's height, as far
-      // as the three fit beside the turn button, which may be bigger there too.
       const big = Math.min(board.offsetWidth, board.offsetHeight) >= 580;
       bar.classList.toggle('big', big);
-      if (big) bar.style.setProperty('--nx', Math.round(Math.max(54, Math.min(.52 * bar.clientHeight, .19 * bar.clientWidth))) + 'px');
-      const d = Math.max(56, Math.min(big ? 300 : 200, hole.offsetWidth - 8, hole.offsetHeight - 8));
-      Object.assign(tb.style, { left: bar.offsetLeft + hole.offsetLeft + hole.offsetWidth / 2 + 'px', top: bar.offsetTop + hole.offsetTop + hole.offsetHeight / 2 + 'px', width: d + 'px', height: d + 'px', margin: '0' });
+      const put = d => {
+        if (big) bar.style.setProperty('--tb', d + 'px');
+        Object.assign(tb.style, { left: bar.offsetLeft + hole.offsetLeft + hole.offsetWidth / 2 + 'px', top: bar.offsetTop + hole.offsetTop + hole.offsetHeight / 2 + 'px', width: d + 'px', height: d + 'px', margin: '0' });
+      };
+      if (big) {
+        // The tablet's slim bar (v1.128): the turn button reaches over the seats either side, as far as
+        // it keeps clear of every name and total; at worst it fits the bar.
+        const h = bar.offsetHeight, names = Array.from(board.querySelectorAll('.seat .name, .seat .life'), e => e.getBoundingClientRect());
+        bar.style.setProperty('--bh', h + 'px');
+        for (let d = Math.round(Math.min(230, 1.6 * h)); ; d -= 6) {
+          put(Math.max(d, h - 12));
+          const t = tb.getBoundingClientRect();
+          if (d <= h - 12 || !names.some(n => n.right > t.left - 8 && n.left < t.right + 8 && n.bottom > t.top - 8 && n.top < t.bottom + 8)) break;
+        }
+      } else put(Math.max(56, Math.min(200, hole.offsetWidth - 8, hole.offsetHeight - 8)));
       const spot = bar.querySelector('.sfy-mspot'), mb = bar.querySelector('.menu-btn');
       if (spot && mb) Object.assign(mb.style, { left: spot.offsetLeft + 'px', top: spot.offsetTop - spot.parentNode.scrollTop + 'px' });
       sfyFit();
