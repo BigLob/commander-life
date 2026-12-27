@@ -263,7 +263,14 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfybox > .sfy-bar .sfy-text.song { height: 100%; order: 2; }
 .sfybox > .sfy-bar .sfy-text.song ~ .sfy-ctl { display: contents; }
 .sfybox > .sfy-bar .has-song .sfy-play { order: 1; }
-.sfybox > .sfy-bar .has-song [data-a="next"] { order: 3; }
+.sfybox > .sfy-bar .has-song :is([data-a="next"], [data-a="like"]) { order: 3; }
+/* Upright in portrait the turn button takes the box's right side, so with the heart (v1.131) the song
+   goes over the three buttons instead of between them. */
+.sfybox.upright:not(.wide) > .sfy-bar .has-heart { display: grid; grid-template: "txt txt txt" minmax(0, 1fr) "play like next" auto / 1fr 1fr 1fr; gap: 8px; justify-items: center; }
+.sfybox.upright:not(.wide) > .sfy-bar .has-heart .sfy-text.song { width: 100%; }
+.sfybox.upright:not(.wide) > .sfy-bar .has-heart .sfy-play { grid-area: play; }
+.sfybox.upright:not(.wide) > .sfy-bar .has-heart [data-a="like"] { grid-area: like; }
+.sfybox.upright:not(.wide) > .sfy-bar .has-heart [data-a="next"] { grid-area: next; }
 /* The bar's two shapes (v1.129). placeTurn() sets --tb (the turn button's size) and --nx, the
    size of all three buttons (v1.130, the user's ask: play, next and the menu button the same size,
    play and next in different colors, on either side of the song). The menu
@@ -289,7 +296,7 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .slim .sfy-ctl { order: 3; flex: 1 1 0; max-height: 100%; padding: 0; align-content: safe center; }
 .slim .song ~ .sfy-ctl { display: contents; }
 .slim .sfy-ctl button.sfy-b, .mid .sfy-ctl button.sfy-b { order: 1; width: var(--nx, 54px); height: var(--nx, 54px); padding: calc(.2 * var(--nx, 54px)); }
-.slim .sfy-ctl button.sfy-b[data-a="next"] { order: 3; }
+.slim .sfy-ctl button.sfy-b:is([data-a="next"], [data-a="like"]) { order: 3; }
 .slim .sfy-mspot { order: 4; }
 /* Across the middle: play | song | turn button | next, menu. --side is the room beside the turn button. */
 .mid .song ~ .sfy-ctl { display: contents; }
@@ -297,6 +304,10 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .mid .has-song .sfy-play { grid-area: play; }
 .mid .has-song [data-a="next"] { grid-area: next; justify-self: start; }
 .mid .has-song .sfy-mspot { grid-area: menu; justify-self: end; }
+/* With the heart (v1.131, tablets): play | song | turn button | heart, next, menu. */
+.mid .has-heart { grid-template: "play txt hole like next menu" 100% / var(--nx) calc(var(--side) - var(--nx) - 10px) var(--tb) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+.mid .has-heart [data-a="like"] { grid-area: like; justify-self: start; }
+.mid .has-heart [data-a="next"] { justify-self: center; }
 /* Too narrow for that (a phone): play under the song, the menu button under next. */
 .mid.stack .has-song { grid-template: "txt hole next" minmax(0, 1fr) "play hole menu" var(--nx) / minmax(0, 1fr) var(--tb) minmax(0, 1fr); row-gap: 5px; }
 .mid.stack .has-song .sfy-play, .mid.stack .has-song .sfy-mspot { justify-self: center; }
@@ -320,6 +331,8 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 /* v1.41: play/pause at the seat's middle (the user's ask), next to its right. An invisible spacer the
    size of next on the left balances it; only while a song shows (the .song text comes before). */
 .sfy-dock .sfy-text.song ~ .sfy-ctl::before { content: ''; flex: none; width: 54px; height: 54px; }
+/* On a tablet the heart (v1.131) takes the spacer's place, so play stays at the middle. */
+.sfy-dock .has-heart .sfy-text.song ~ .sfy-ctl::before { content: none; }
 /* The dock sits at left 50%, so it may only take half the seat's width, and play and next wrapped
    onto two lines (v1.46); a song's buttons stay on one. */
 .sfy-dock .sfy-text.song ~ .sfy-ctl { flex-wrap: nowrap; }
@@ -336,6 +349,9 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfy-ctl button.sfy-b { width: 54px; height: 54px; padding: 11px; }
 .sfy-ctl button.sfy-play { background: #1ed760; color: #000; }
 .sfy-ctl button.sfy-b[data-a="next"] { background: #4da3ff; color: #000; }
+/* The heart (v1.131): an outline, or solid green while the song is in Liked Songs. */
+.sfy-ctl button.sfy-b[data-a="like"] { background: rgba(255, 255, 255, .14); color: #fff; }
+.sfy-ctl button.sfy-b[data-a="like"][aria-pressed="true"] { color: #1ed760; }
 /* The dock's menu button (it sits up at the seats' junction) matches them. */
 #app .sfyp + .menu-btn { width: 54px; height: 54px; }
 #app .sfyp + .menu-btn img { height: 32px; }
@@ -1139,7 +1155,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.130';
+  const VERSION = '1.131';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2643,7 +2659,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       let nx = Math.min(.8 * h, .17 * w);
       if (bar.matches('.mid')) {
         // One row, or on a narrow screen two (.stack), whichever makes the buttons bigger.
-        const side = (w - d) / 2 - 10, row = Math.min(.8 * h, side / 2.65), two = Math.min((h - 5) / 2, side / 1.98);
+        // With the heart (v1.131, tablets only) three share the right side, always in one row.
+        const heart = !!bar.querySelector('.has-heart');
+        const side = (w - d) / 2 - 10, row = Math.min(.8 * h, heart ? (side - 20) / 3 : side / 2.65), two = heart ? 0 : Math.min((h - 5) / 2, side / 1.98);
         nx = Math.max(row, two);
         bar.classList.toggle('stack', two > row);
         bar.style.setProperty('--side', side + 'px');
@@ -3122,7 +3140,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // kept on this phone only (SFY_KEY), never synced.
   const SPOTIFY_CLIENT_ID = 'a0afcb520a5541fb9051ad447dbb42af';
   const SFY_KEY = 'cl-spotify';
-  const SFY_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing';
+  const SFY_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read user-library-modify';
   // Spotify matches the redirect URI exactly, so /index.html comes back as the folder.
   const SFY_REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
   const SFY_API = 'https://api.spotify.com/v1';
@@ -3137,6 +3155,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const SFY_ICON = {
     next: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 20.5C5 15 2.5 12 2.5 8.6A5 5 0 0 1 12 6.4a5 5 0 0 1 9.5 2.2C21.5 12 19 15 12 20.5z"/></svg>',
+    liked: '<svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M12 20.5C5 15 2.5 12 2.5 8.6A5 5 0 0 1 12 6.4a5 5 0 0 1 9.5 2.2C21.5 12 19 15 12 20.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   };
   const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -3161,7 +3181,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error(j.error_description || j.error || 'HTTP ' + r.status), { status: r.status });
     // Refresh tokens rotate: keep the new one when Spotify sends one.
-    sfy.tok = { a: j.access_token, r: j.refresh_token || (sfy.tok && sfy.tok.r), exp: Date.now() + (j.expires_in - 60) * 1000 };
+    sfy.tok = { a: j.access_token, r: j.refresh_token || (sfy.tok && sfy.tok.r), exp: Date.now() + (j.expires_in - 60) * 1000,
+      // What the sign-in allows (v1.131): one from before the heart can't touch Liked Songs. A refresh
+      // that doesn't say keeps what we knew.
+      sc: j.scope || (params.grant_type === 'authorization_code' ? SFY_SCOPES : (sfy.tok && sfy.tok.sc) || '') };
     sfySave();
   }
   // Back from Spotify's sign-in page with ?code= (or ?error=): trade the code for tokens.
@@ -3190,7 +3213,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     await sfyRefreshing;
     return sfy.tok && sfy.tok.a;
   }
-  function sfyOut(msg) { sfy.tok = null; sfyNow = null; sfyDevices = null; sfyMsg = msg || ''; sfySave(); }
+  function sfyOut(msg) { sfy.tok = null; sfyNow = null; sfyLike = null; sfyDevices = null; sfyMsg = msg || ''; sfySave(); }
   async function sfyApi(method, path, body) {
     const go = tok => fetch(SFY_API + path, {
       method, body: body ? JSON.stringify(body) : undefined,
@@ -3232,11 +3255,55 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     sfyBusy = false;
     sfyPaint();
     if (sfy.tok) sfyKick(5000);
+    sfyCheckLike();
   }
   function sfyKick(ms) { clearTimeout(sfyTimer); sfyTimer = setTimeout(sfyPoll, ms); }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sfyKick(0); });
 
+  // The heart (v1.131, the user's ask, tablets only): whether the song playing is in Liked Songs, and
+  // a tap adds or removes it. Uses /me/library, which replaced /me/tracks for this in February 2026.
+  // sfyLike is { uri, on, at }; on is null until Spotify has answered.
+  let sfyLike = null, sfyLiking = false;
+  const sfyCanLike = () => !!sfy.tok && /user-library-read/.test(sfy.tok.sc) && /user-library-modify/.test(sfy.tok.sc);
+  // Only what can be saved: nothing for an ad or a file of the user's own.
+  const sfyUri = () => {
+    const it = sfyNow && sfyNow.item, u = it && ((it.linked_from && it.linked_from.uri) || it.uri);
+    return BIG_SCREEN && /^spotify:(track|episode):/.test(u || '') ? u : '';
+  };
+  // Asked once per song, then once a minute in case it's liked somewhere else.
+  async function sfyCheckLike() {
+    const uri = sfyUri();
+    if (!uri || !sfyCanLike() || sfyLiking) return;
+    if (sfyLike && sfyLike.uri === uri && Date.now() - sfyLike.at < 60000) return;
+    const mine = sfyLike = { uri, on: sfyLike && sfyLike.uri === uri ? sfyLike.on : null, at: Date.now() };
+    try {
+      const a = await sfyApi('GET', '/me/library/contains?uris=' + encodeURIComponent(uri));
+      if (sfyLike !== mine) return; // the song changed or the heart was tapped meanwhile
+      mine.on = !!(a && a[0]);
+      sfyPaint();
+    } catch (e) {} // asked again in a minute
+  }
+  async function sfyToggleLike() {
+    const uri = sfyUri();
+    if (!uri || sfyLiking) return;
+    // Signed in before the heart existed: Spotify has to ask for Liked Songs once.
+    if (!sfyCanLike()) return sfyLogin();
+    const was = sfyLike && sfyLike.uri === uri ? sfyLike.on : null;
+    const mine = sfyLike = { uri, on: !was, at: Date.now() };
+    sfyLiking = true;
+    sfyPaint();
+    try {
+      await sfyApi(was ? 'DELETE' : 'PUT', '/me/library?uris=' + encodeURIComponent(uri));
+    } catch (e) {
+      mine.on = was;
+      sfyMsg = sfyError(e);
+    }
+    sfyLiking = false;
+    sfyPaint();
+  }
+
   async function sfyDo(a) {
+    if (a === 'like') return sfyToggleLike();
     try {
       if (a === 'login') return sfyLogin();
       if (a === 'devices') {
@@ -3307,7 +3374,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   function sfyPaint() {
     const inner = app.querySelector('.sfy-bar .sfy-in, .sfy-dock .sfy-in');
     if (!inner) return;
-    const btn = (a, icon, label, cls) => `<button type="button" class="sfy-b ${cls || ''}" data-a="${a}" aria-label="${label}">${SFY_ICON[icon]}</button>`;
+    const btn = (a, icon, label, cls, more) => `<button type="button" class="sfy-b ${cls || ''}" data-a="${a}" aria-label="${label}"${more || ''}>${SFY_ICON[icon]}</button>`;
     // Every state fills the same three cells: the words, the turn button's hole, the buttons.
     // The buttons end with the menu button's spot (shown only in the middle bar).
     const cells = (txt, ctl, song) => `<div class="sfy-text${song ? ' song' : ''}">${txt}</div><div class="sfy-hole"></div><div class="sfy-ctl">${ctl}<i class="sfy-mspot"></i></div>`;
@@ -3323,11 +3390,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     else {
       const it = sfyNow.item || {};
       const sub = it.artists ? it.artists.map(x => x.name).join(', ') : it.show ? it.show.name : '';
+      const uri = sfyUri(), liked = !!(sfyLike && sfyLike.uri === uri && sfyLike.on);
+      const heart = uri ? btn('like', liked ? 'liked' : 'heart', 'Liked Songs', '', ` aria-pressed="${liked}"`) : '';
       html = cells(`<b>${esc(it.name || 'Nothing playing')}</b><span>${esc(sfyMsg || sub)}</span>`,
-        btn('toggle', sfyNow.is_playing ? 'pause' : 'play', sfyNow.is_playing ? 'Pause' : 'Play', 'sfy-play') + btn('next', 'next', 'Next'), true);
+        heart + btn('toggle', sfyNow.is_playing ? 'pause' : 'play', sfyNow.is_playing ? 'Pause' : 'Play', 'sfy-play') + btn('next', 'next', 'Next'), true);
     }
     // Only touch the bar when something changed; the turn button follows its hole.
-    if (inner.dataset.html !== html) { inner.innerHTML = html; inner.dataset.html = html; inner.classList.toggle('has-song', !!inner.querySelector('.song')); placeTurn(); }
+    if (inner.dataset.html !== html) { inner.innerHTML = html; inner.dataset.html = html; inner.classList.toggle('has-song', !!inner.querySelector('.song')); inner.classList.toggle('has-heart', !!inner.querySelector('[data-a="like"]')); placeTurn(); }
   }
 
   // The menu's Spotify remote field.
