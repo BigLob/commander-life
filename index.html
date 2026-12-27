@@ -207,22 +207,32 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
    they sit round the edges (Classic, Table, Big button, Quadrants) it takes the middle, so every
    total stays on the outside and the turn button sits in the bar's hole (.sfy-hole). */
-.board.duel.sfy { grid-template: "sp sp" 1fr "tl tr" 2fr "bl br" 2fr / 1fr 1fr; }
-.board.duel.couch.sfy { grid-template: "sp sp" 1fr "cl cr" 4fr / 1fr 1fr; }
+/* v1.129 (the user's rule): the turn button is always at the exact middle of the screen, so the bar is
+   never on top any more. Where a seam crosses the middle, the bar lies on it with the button in the
+   middle of the bar (.mid: song | button | play, next, menu). Where it can't (three seats round the
+   edges, or seats running past the middle) it's a slim row clear of the button (.slim), and the
+   seats' totals sit above the button (hubFree()). */
+.board { --mid: 19%; --slim: clamp(72px, 11%, 150px); }
+@media (min-width: 580px) and (min-height: 580px) { .board { --mid: clamp(104px, 11%, 150px); } }
+.board.duel.sfy { grid-template: "tl tr" 1fr "sp sp" var(--mid) "bl br" 1fr / 1fr 1fr; }
+.board.duel.couch.sfy { grid-template: "cl cr" 1fr "sp sp" var(--slim) / 1fr 1fr; }
 /* Side by side with the bar (v1.36): the phone faces this side only (the user: nobody sits at the
    far end), so the turned top half is left out and the upright half takes the rest. */
-.board.duel.half.sfy { grid-template: "sp sp" 1fr "bl br" 4fr / 1fr 1fr; }
-.half.sfy ~ .turn-big { top: 79%; }
-.board.n1.sfy { grid-template: "sp" 1fr "one" 4fr / 1fr; }
+.board.duel.half.sfy { grid-template: "bl br" 1fr "sp sp" var(--slim) / 1fr 1fr; }
+.board.n1.sfy { grid-template: "one" 1fr "sp" var(--slim) / 1fr; }
 .board.n1.sfy .seat { grid-area: one; }
-.board.spot.sfy { grid-template-areas: "sp sp sp" "a b c" "main main main"; grid-template-rows: 1fr 2fr 2fr; }
-.board.spot.n3.sfy { grid-template-areas: "sp sp" "a b" "main main"; }
-.board.n2.table.sfy { grid-template-areas: "top" "sp" "bottom"; grid-template-rows: 2fr 1fr 2fr; }
+.board.spot.sfy { grid-template-areas: "a b c" "sp sp sp" "main main main"; grid-template-rows: 1fr var(--mid) 1fr; }
+.board.spot.n3.sfy { grid-template-areas: "a b" "sp sp" "main main"; }
+.board.n2.table.sfy { grid-template-areas: "top" "sp" "bottom"; grid-template-rows: 1fr var(--mid) 1fr; }
 /* v1.127 (the user's ask): the two side seats share a row twice as tall as the bottom seat's, so all
-   three seats have the same area. */
-.board.n3.table.sfy:not(.spot) { grid-template-areas: "left right" "sp sp" "bottom bottom"; grid-template-rows: 8fr 3fr 4fr; }
-.board.n4.quad.sfy { grid-template-areas: "left top" "sp sp" "bottom right"; grid-template-rows: 2fr 1fr 2fr; grid-template-columns: 1fr 1fr; }
-.couch.sfy ~ .turn-big { top: 79%; }
+   three seats have the same area. The turn button is on the side seats' seam, just above the bar. */
+.board.n3.table.sfy:not(.spot) { grid-template-areas: "left right" "sp sp" "bottom bottom"; grid-template-rows: 2fr var(--slim) 1fr; }
+.board.n4.quad.sfy { grid-template-areas: "left top" "sp sp" "bottom right"; grid-template-rows: 1fr var(--mid) 1fr; grid-template-columns: 1fr 1fr; }
+/* The 1v1 x2 strip pushes the board down 40px, so its top row gives that up: the seam (or the middle
+   row) stays at the middle of the screen. */
+.has-mini .board.n2.table.ipad { grid-template-rows: calc(50% - 23px) 1fr; }
+.has-mini .board.n2.table.boxed { --mid: 33%; }
+.has-mini .board.n2.table.boxed, .has-mini .board.n2.table.sfy { grid-template-rows: calc(50% - 26px - var(--mid) / 2) var(--mid) 1fr; }
 .sfy-bar {
   grid-area: sp; position: relative; min-height: 0; min-width: 0; overflow: hidden; border-radius: 18px;
   padding: 10px 12px; background: #121212; border: 1px solid var(--line); color: #fff; touch-action: manipulation;
@@ -250,42 +260,35 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfybox > .sfy-bar .sfy-text span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
 .sfybox > .sfy-bar .sfy-ctl { flex: 0 1 auto; padding: 0; justify-content: center; align-content: flex-start; gap: 10px; }
 .sfybox > .sfy-bar .sfy-text.song ~ .sfy-ctl { flex: none; flex-wrap: nowrap; gap: 18px; }
-/* In the middle, wide (Classic, 3 players, Quadrants). v1.46 (the user's sketch): the turn button
-   takes the right third, full height; on the left the song and artist fill the top and play, next
-   and the menu button sit in a row under them (the menu button over .sfy-mspot, by placeTurn()). */
-.table:not(.spot) > .sfy-bar .sfy-in { grid-template: "txt hole" 1fr "ctl hole" auto / 1fr 36%; column-gap: 10px; }
-.sfy-mspot { display: none; flex: none; width: 42px; height: 42px; }
-.table:not(.spot) > .sfy-bar .sfy-mspot { display: block; }
-.table:not(.spot) > .sfy-bar .sfy-hole { display: block; }
-/* v1.42: the song and artist wrap to fill the space left of the turn button, down to the buttons
-   (the user's ask), and stop there by whole lines (sfyFit() sets each one's line count). */
-.table:not(.spot) > .sfy-bar .sfy-text { min-height: 0; overflow: hidden; }
-.table:not(.spot) > .sfy-bar .sfy-text > * { flex: none; overflow-wrap: anywhere; }
-.table:not(.spot) > .sfy-bar .sfy-text b { -webkit-line-clamp: none; font-size: calc(17px * var(--sfb, 1)); }
-.table:not(.spot) > .sfy-bar .sfy-text span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
-.table:not(.spot) > .sfy-bar .sfy-ctl { padding-right: 0; justify-content: flex-start; }
-/* On a tablet (v1.128; v1.127's tall bar with spread-out buttons looked terrible) the middle bar is a
-   slim single row: play and next as solid circles, the song, a small menu button, then the turn
-   button, which is bigger than the bar and overlaps the seats. placeTurn() adds .big and sets --bh
-   (the bar's height) and --tb (the turn button's size). */
+/* The bar's two shapes (v1.129). placeTurn() sets --tb (the turn button's size) and --nx (the size of
+   next, the biggest button: the user taps it most); play and the menu button scale from it. The menu
+   button lies over .sfy-mspot. The song and artist fill their cell (sfyFit()). */
+.sfy-mspot { display: none; flex: none; width: max(40px, calc(.55 * var(--nx, 54px))); height: max(40px, calc(.55 * var(--nx, 54px))); }
+.mid .sfy-mspot, .slim .sfy-mspot { display: block; }
+.sfy-bar.mid, .sfy-bar.slim { padding: 8px 12px; }
+.mid .sfy-in { display: grid; grid-template: "txt hole ctl" 100% / minmax(0, 1fr) var(--tb, 96px) minmax(0, 1fr); gap: 10px; }
+.slim .sfy-in { display: flex; align-items: center; gap: calc(.14 * var(--nx, 54px)); }
+.mid .sfy-hole { display: block; }
+.mid .sfy-text, .slim .sfy-text { min-height: 0; overflow: hidden; justify-content: center; }
+.mid .sfy-text.song, .slim .sfy-text.song { height: 100%; }
+.slim .sfy-text { order: 2; flex: 0 1 auto; max-width: 45%; }
+.slim .sfy-text.song { flex: 1 1 0; max-width: none; }
+.sfy-text.song > * { flex: none; overflow-wrap: anywhere; }
+.sfy-text.song b { -webkit-line-clamp: none; font-size: calc(17px * var(--sfb, 1)); }
+.sfy-text.song span { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; font-size: calc(14px * var(--sfs, 1)); }
+/* No song showing (sign in, pick a device): the message at the top of its cell, the menu button under it. */
+.mid .sfy-text:not(.song) { justify-content: flex-start; }
+.mid .sfy-text:not(.song) ~ .sfy-ctl .sfy-mspot { display: none; }
+.mid .sfy-ctl { padding: 0; justify-content: center; align-content: safe center; gap: calc(.1 * var(--nx, 54px)); }
+.slim .sfy-ctl { order: 3; flex: 1 1 0; max-height: 100%; padding: 0; align-content: safe center; }
+.slim .song ~ .sfy-ctl { display: contents; }
+.mid .sfy-ctl button.sfy-b, .slim .sfy-ctl button.sfy-b { order: 1; background: #1ed760; color: #000; width: calc(.85 * var(--nx, 54px)); height: calc(.85 * var(--nx, 54px)); padding: calc(.19 * var(--nx, 54px)); }
+.mid .sfy-ctl button.sfy-b[data-a="next"], .slim .sfy-ctl button.sfy-b[data-a="next"] { width: var(--nx, 54px); height: var(--nx, 54px); }
+.mid .sfy-mspot, .slim .sfy-mspot { order: 3; }
 @media (min-width: 580px) and (min-height: 580px) {
-  .board.n3.table.sfy:not(.spot) { grid-template-rows: 2fr clamp(104px, 11%, 150px) 1fr; }
-  .board.n2.table.sfy, .board.n4.quad.sfy { grid-template-rows: 1fr clamp(104px, 11%, 150px) 1fr; }
+  .mid .sfy-text p, .slim .sfy-text p { font-size: 22px; }
+  .mid .sfy-pill, .slim .sfy-pill { font-size: 20px; padding: 12px 22px; }
 }
-.table > .sfy-bar.big { padding: 8px 14px; }
-.table:not(.spot) > .sfy-bar.big .sfy-in { display: flex; align-items: center; gap: calc(.11 * var(--bh)); }
-.table > .sfy-bar.big .sfy-hole { order: 4; flex: none; width: var(--tb); height: 100%; }
-.table > .sfy-bar.big .sfy-text { order: 2; flex: 0 1 auto; max-width: 45%; }
-.table > .sfy-bar.big .sfy-text p { font-size: 22px; }
-.table > .sfy-bar.big .sfy-ctl { order: 3; flex: 1 1 0; max-height: 100%; }
-.table > .sfy-bar.big .sfy-pill { font-size: 20px; padding: 12px 22px; }
-.table > .sfy-bar.big .sfy-text.song { flex: 1 1 0; max-width: none; align-self: stretch; justify-content: center; }
-.table > .sfy-bar.big .sfy-text.song ~ .sfy-ctl { display: contents; }
-.table > .sfy-bar.big .sfy-ctl button.sfy-b { order: 1; background: #1ed760; color: #000; width: calc(.62 * var(--bh)); height: calc(.62 * var(--bh)); padding: calc(.14 * var(--bh)); }
-.table > .sfy-bar.big .sfy-ctl button.sfy-b[data-a="next"] { width: calc(.74 * var(--bh)); height: calc(.74 * var(--bh)); padding: calc(.14 * var(--bh)); }
-.table > .sfy-bar.big .sfy-mspot { order: 3; }
-.table > .sfy-bar.big .sfy-mspot, #app .table > .sfy-bar.big .menu-btn { width: calc(.4 * var(--bh)); height: calc(.4 * var(--bh)); }
-#app .table > .sfy-bar.big .menu-btn img { height: calc(.24 * var(--bh)); }
 /* 4-player Table and Big button (v1.37, the user's pick from two mockups): no bar. The board is Big
    button (huge turn button where the side seats meet), play/pause and next sit in a dock at the
    bottom of the bottom seat (this phone's player, or Rand on a Center phone), and the menu button
@@ -321,8 +324,8 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .sfy-pill.alt { background: rgba(255, 255, 255, .12); color: #fff; }
 .sfy-pill.on { outline: 2px solid #1ed760; }
 #app .sfy-bar .menu-btn { top: auto; left: auto; right: 8px; bottom: 8px; width: 42px; height: 42px; margin: 0; transform: none; }
-#app .table:not(.spot) > .sfy-bar .menu-btn { right: auto; left: 8px; }
-#app .sfy-bar .menu-btn img { height: 25px; }
+#app .sfy-bar .menu-btn { width: max(40px, calc(.55 * var(--nx, 54px))); height: max(40px, calc(.55 * var(--nx, 54px))); }
+#app .sfy-bar .menu-btn img { height: max(24px, calc(.33 * var(--nx, 54px))); }
 /* Spotify's green, so the way in is easy to spot. */
 #sfyConnect { align-self: center; padding: 8px 22px; border-radius: 999px; font-size: 16px; background: #1ed760; color: #000; }
 
@@ -629,9 +632,6 @@ details.field > summary .sum-v { flex: 1; margin-left: .7em; color: var(--ink); 
 .turn-n text { font: 27px var(--f-num); }
 .turn-big.boing { animation: boing .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes boing { 0% { scale: 1; } 25% { scale: .8 1.1; } 55% { scale: 1.15 .9; } 100% { scale: 1; } }
-.has-mini .turn-big { margin-top: 20px; }
-/* "Solo": the total fills the middle, so the button sits at the bottom. */
-.n1 ~ .turn-big { top: auto; bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 14px)); translate: -50% 0; width: 84px; height: 84px; }
 /* The tiles are narrow, so their dagger is sized by width to stay tappable. */
 .duel .tray { font-size: clamp(14px, calc(8 * var(--cqw, 1vw)), 19px); }
 /* The deck's mana symbols in the seat's bottom-left corner, as its player sees it (v3.38), level
@@ -680,8 +680,6 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 /* Beside the turn button (v1.3; before, the menu button had the middle to itself). */
 .table + .menu-btn, .duel + .menu-btn { top: 50%; left: calc(50% + 58px); transform: translateY(-50%); width: 46px; height: 46px; }
 .table + .menu-btn img, .duel + .menu-btn img { height: var(--mbi, 27px); }
-/* Couch: the totals fill the middle, so both buttons sit lower, clear of them and of the corner icons. */
-.couch ~ .turn-big, .couch + .menu-btn { top: 74%; }
 .n1 + .menu-btn { top: 16px; right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px)); width: 46px; height: 46px; background: rgba(0, 0, 0, .3); }
 
 /* The deck picker (v1.87): over a player's own seat at the start of a game. Tapping a deck sets the
@@ -1121,7 +1119,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.128';
+  const VERSION = '1.129';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2051,13 +2049,22 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // 4-player Table with Spotify on is drawn as Big button, with the dock in the bottom seat (v1.37).
     const dock = sfy.on && n === 4 && !duel4 && ['table', 'hub'].includes(layoutOf(n));
     // At 3 players the iPad view with the Spotify bar is Table with the bar in the middle.
-    const lay = dock ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
+    // 4-player Table is drawn as Big button too (v1.129), with the button at its normal size: it's at
+    // the middle of the screen, so the side seats' totals have to make room for it.
+    const plain4 = !dock && n === 4 && layoutOf(n) === 'table';
+    const lay = dock || plain4 ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
     // Side by side with the Spotify bar keeps only the upright half (v1.36).
     const half = duel && sfy.on;
     board.className = five ? 'board n' + n + (n === 6 ? ' six' : ' five') + (up5 ? ' upright' : '') : couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
       : 'board n' + n + (n > 1 ? ' table' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
     // The Spotify remote, in every layout (v1.35): the grid gives it the top or the middle (see the styles).
-    if (sfy.on && !dock && !five) { board.classList.add('sfy'); board.appendChild(sfyBar()); }
+    if (plain4) board.classList.add('plain');
+    if (sfy.on && !dock && !five) {
+      board.classList.add('sfy');
+      const bar = sfyBar();
+      bar.classList.add(board.matches('.n1, .couch, .half, .n3:not(.spot)') ? 'slim' : 'mid');
+      board.appendChild(bar);
+    }
     if (fiveBox()) { board.classList.add('sfybox'); board.appendChild(sfyBar()); }
     if (dock) board.classList.add('sfyp');
     // Classic and Side by side (not Couch) without the bar: the button box in the middle (v1.44).
@@ -2468,7 +2475,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // 21% of the short side (v1.64 tried 25% at three seats; v1.65 went back, the user found it too big).
     const n3 = board.matches('.n3');
     // v1.70: three seats make a wheel, so the button is a little smaller (17.5%) and never bounded by a seat's height.
-    const r = n3 ? Math.round(.175 * Math.min(board.offsetWidth, board.offsetHeight)) : Math.round(Math.min(.21 * Math.min(innerWidth, innerHeight), .4 * s1.offsetHeight));
+    const r = board.matches('.plain') ? Math.round(Math.max(48, .1 * Math.min(innerWidth, innerHeight))) : n3 ? Math.round(.175 * Math.min(board.offsetWidth, board.offsetHeight)) : Math.round(Math.min(.21 * Math.min(innerWidth, innerHeight), .4 * s1.offsetHeight));
     let y = s1.offsetTop + s1.offsetHeight / 2;
     // Three seats (v1.63, the user: "off center"): the middle of the screen, not of the side seats.
     // v1.66: exactly the middle, even where it reaches into the bottom seat (landscape).
@@ -2492,6 +2499,14 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // name moves to the bottom). Null for any other seat.
   function hubFree(seat) {
     if (seat.closest('.board.five, .board.six')) return fiveFree(seat);
+    // Seats running past the middle of the screen (Solo, Couch, Side by side with the bar): the total
+    // sits above the turn button (v1.129).
+    const tall = seat.closest('.board.n1, .board.couch, .board.half');
+    if (tall) {
+      const name = seat.querySelector('.name'), H = seat.offsetHeight, top = name.offsetTop + name.offsetHeight;
+      const y = app.clientHeight / 2 - turnSize(tall) / 2 - 10 - (seat.offsetParent === app ? 0 : tall.offsetTop) - seat.offsetTop;
+      return { pad: { Bottom: H - y }, w: .9 * seat.offsetWidth, h: y - top };
+    }
     const hub = hubGeom();
     if (hub && seat._wheel) {
       const wl = seat._wheel;
@@ -2552,108 +2567,83 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     else f = { pad: { Top: Math.max(nm, cut), Bottom: low }, w: .9 * fw, h: fh - Math.max(nm, cut) - low };
     return { ...f, cap: Math.max(20, Math.min(f.w / 1.8, f.h)) };
   }
+  // v1.129, the user's rule: the turn button is always at the exact middle of the screen, in every
+  // layout. centerTurn() is the only place that positions it; layouts only choose its size and keep
+  // their totals, names and buttons out of its way.
+  function turnSize(board) {
+    const W = app.clientWidth, H = app.clientHeight, short = Math.min(W, H);
+    const fg = fiveGeom(), hub = hubGeom(), box = board.querySelector(':scope > .btn-box'), mid = board.querySelector(':scope > .sfy-bar.mid');
+    if (fg) return 2 * fg.r;
+    if (hub) return 2 * hub.r;
+    if (mid) return Math.max(84, Math.min(230, .34 * short, 1.6 * mid.offsetHeight));
+    if (box) return Math.max(96, Math.min(200, .76 * box.offsetHeight, .48 * box.offsetWidth));
+    if (board.matches('.n2.ipad')) return Math.max(96, Math.min(.19 * H, .3 * W));
+    if (board.matches('.sfy, .n1, .couch')) return Math.max(84, Math.min(230, .3 * short));
+    return 96;
+  }
+  // Puts it there at size d, smaller if it would cover a name, a total or the slim bar (not under 64).
+  function centerTurn(board, d) {
+    const tb = app.querySelector('.turn-big'), slim = board.querySelector(':scope > .sfy-bar.slim');
+    const put = () => Object.assign(tb.style, { left: app.clientWidth / 2 + 'px', top: app.clientHeight / 2 + 'px', width: d + 'px', height: d + 'px', margin: '0' });
+    const rects = Array.from(board.querySelectorAll('.seat .name .nm, .seat .life'), e => [e.getBoundingClientRect(), 5]);
+    if (slim) rects.push([slim.getBoundingClientRect(), -6]); // it may touch the bar's edge, not what's in it
+    put();
+    const t = tb.getBoundingClientRect(), x = t.left + t.width / 2, y = t.top + t.height / 2;
+    const room = Math.min(...rects.filter(([q]) => q.width).map(([q, m]) => Math.hypot(Math.max(q.left - x, 0, x - q.right), Math.max(q.top - y, 0, y - q.bottom)) - m));
+    d = Math.round(Math.max(64, Math.min(d, 2 * room)));
+    put();
+    return d;
+  }
   function placeTurn() {
-    const board = app.querySelector('.board'), btns = app.querySelectorAll('.turn-big, .menu-btn');
-    btns.forEach(b => { b.style.top = b.style.left = b.style.width = b.style.height = b.style.margin = ''; });
-    const fg = fiveGeom();
+    const board = app.querySelector('.board'), tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
+    if (!board || !tb || !mb) return;
+    [tb, mb].forEach(b => { b.style.top = b.style.left = b.style.width = b.style.height = b.style.margin = ''; });
+    const cx = app.clientWidth / 2, cy = app.clientHeight / 2, d = centerTurn(board, turnSize(board));
+    const menu = (left, top, m) => { Object.assign(mb.style, { left: left + 'px', top: top + 'px', width: m + 'px', height: m + 'px', margin: '0' }); mb.style.setProperty('--mbi', Math.round(m * .6) + 'px'); };
+    const fg = fiveGeom(), hub = hubGeom();
     if (fg) {
-      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
       const m = Math.round(Math.max(46, Math.min(64, .6 * fg.r)));
-      Object.assign(tb.style, { left: fg.x + 'px', top: fg.y + 'px', width: 2 * fg.r + 'px', height: 2 * fg.r + 'px', margin: '0' });
-      Object.assign(mb.style, fg.wide ? { left: fg.x + fg.r + 12 + 'px', top: fg.y - m / 2 + 'px' } : { left: fg.x - m / 2 + 'px', top: fg.y + fg.r + 12 + 'px' },
-        { width: m + 'px', height: m + 'px', margin: '0' });
-      mb.style.setProperty('--mbi', Math.round(m * .6) + 'px');
+      if (fg.wide) menu(cx + d / 2 + 12, cy - m / 2, m); else menu(cx - m / 2, cy + d / 2 + 12, m);
       sfyFit();
       return;
     }
-    // Big button: the turn button sits where the side seats meet, the menu button on its rim.
-    const hub = hubGeom();
+    // Three seats on the iPad (v1.64, the user's ask): the menu button at the top middle, on the side
+    // seats' seam. Four seats: where the top seat meets the side seats.
     if (hub) {
-      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn'), off = .72 * hub.r;
-      Object.assign(tb.style, { left: hub.x + 'px', top: hub.y + 'px', width: 2 * hub.r + 'px', height: 2 * hub.r + 'px' });
-      Object.assign(mb.style, { left: hub.x + off - 23 + 'px', top: hub.y + off - 23 + 'px' });
-      // Three seats (v1.64, the user's ask): the menu button at the top middle, on the side seats' seam.
-      const board = app.querySelector('.board');
-      if (board.matches('.n3')) Object.assign(mb.style, { left: hub.x - mb.offsetWidth / 2 + 'px', top: board.offsetTop + 10 + 'px' });
+      if (board.matches('.n3')) Object.assign(mb.style, { left: cx - mb.offsetWidth / 2 + 'px', top: board.offsetTop + 10 + 'px' });
       menuAtTop(mb);
       return;
     }
-    // The iPad's 1v1 (v1.74): two full seats, the turn button big on their seam, the menu button
-    // beside it (the menu button's styles lift it by half its height, so top is its middle).
-    if (board && board.matches('.n2.ipad')) {
-      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
-      const cx = (board.offsetParent === app ? board.offsetLeft : 0) + board.offsetWidth / 2, cy = board.offsetTop + board.offsetHeight / 2;
-      const d = Math.max(96, Math.min(.19 * board.offsetHeight, .3 * board.offsetWidth));
-      const m = Math.max(46, Math.min(72, d * .4));
-      Object.assign(tb.style, { left: cx + 'px', top: cy + 'px', width: d + 'px', height: d + 'px', margin: '0' });
-      Object.assign(mb.style, { left: cx + d / 2 + 14 + 'px', top: cy + 'px', width: m + 'px', height: m + 'px', margin: '0' });
-      return;
-    }
-    // Couch on a big screen (v1.86, the user's ask: the iPad's turn and menu buttons much bigger):
-    // both sit low on the seam as before, but sized to the screen, the menu button beside the turn button.
-    if (board && board.matches('.couch:not(.sfy)') && board.offsetWidth >= 600) {
-      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
-      const cx = (board.offsetParent === app ? board.offsetLeft : 0) + board.offsetWidth / 2;
-      const cy = parseFloat(getComputedStyle(tb).top) || board.offsetTop + .74 * board.offsetHeight;
-      const d = Math.max(96, Math.min(.2 * board.offsetHeight, .3 * board.offsetWidth));
-      const m = Math.round(d * .55);
-      Object.assign(tb.style, { left: cx + 'px', width: d + 'px', height: d + 'px', margin: '0' });
-      Object.assign(mb.style, { left: cx + d / 2 + 18 + 'px', top: cy + 'px', width: m + 'px', height: m + 'px', margin: '0' });
-      mb.style.setProperty('--mbi', Math.round(m * .6) + 'px');
-      return;
-    }
-    // The button box (v1.44): the turn button as big as fits in its middle, the menu button in the
-    // box's bottom-right corner (v1.45, the user's ask).
-    const box = board && board.querySelector(':scope > .btn-box');
-    if (box) {
-      const tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
-      const x0 = (box.offsetParent === board ? board.offsetLeft : 0) + box.offsetLeft;
-      const y0 = (box.offsetParent === board ? board.offsetTop : 0) + box.offsetTop;
-      const w = box.offsetWidth, h = box.offsetHeight, cx = x0 + w / 2, cy = y0 + h / 2;
-      const big = board.classList.contains('ipad');
-      const d = big ? Math.max(96, Math.min(.86 * h, .6 * w)) : Math.max(96, Math.min(200, .76 * h, .48 * w));
-      const m = Math.max(46, Math.min(big ? 72 : 64, .3 * h));
-      Object.assign(tb.style, { left: cx + 'px', top: cy + 'px', width: d + 'px', height: d + 'px', margin: '0' });
-      // The menu button's styles lift it by half its height (translateY(-50%)), so top is its middle.
-      Object.assign(mb.style, { left: x0 + w - 10 - m + 'px', top: y0 + h - 10 - m / 2 + 'px', width: m + 'px', height: m + 'px', margin: '0' });
-      return;
-    }
-    // Spotify bar in the middle: the turn button sits in its hole, as big as fits (up to 200px), and
-    // the menu button on its spot after play and next (v1.46).
-    const hole = app.querySelector('.table:not(.spot) > .sfy-bar .sfy-hole');
-    if (hole) {
-      const bar = hole.closest('.sfy-bar'), tb = app.querySelector('.turn-big');
-      const big = Math.min(board.offsetWidth, board.offsetHeight) >= 580;
-      bar.classList.toggle('big', big);
-      const put = d => {
-        if (big) bar.style.setProperty('--tb', d + 'px');
-        Object.assign(tb.style, { left: bar.offsetLeft + hole.offsetLeft + hole.offsetWidth / 2 + 'px', top: bar.offsetTop + hole.offsetTop + hole.offsetHeight / 2 + 'px', width: d + 'px', height: d + 'px', margin: '0' });
-      };
-      if (big) {
-        // The tablet's slim bar (v1.128): the turn button reaches over the seats either side, as far as
-        // it keeps clear of every name and total; at worst it fits the bar.
-        const h = bar.offsetHeight, names = Array.from(board.querySelectorAll('.seat .name, .seat .life'), e => e.getBoundingClientRect());
-        bar.style.setProperty('--bh', h + 'px');
-        for (let d = Math.round(Math.min(230, 1.6 * h)); ; d -= 6) {
-          put(Math.max(d, h - 12));
-          const t = tb.getBoundingClientRect();
-          if (d <= h - 12 || !names.some(n => n.right > t.left - 8 && n.left < t.right + 8 && n.bottom > t.top - 8 && n.top < t.bottom + 8)) break;
-        }
-      } else put(Math.max(56, Math.min(200, hole.offsetWidth - 8, hole.offsetHeight - 8)));
-      const spot = bar.querySelector('.sfy-mspot'), mb = bar.querySelector('.menu-btn');
-      if (spot && mb) Object.assign(mb.style, { left: spot.offsetLeft + 'px', top: spot.offsetTop - spot.parentNode.scrollTop + 'px' });
+    // The Spotify bar: next's size from the room there is, the menu button on its spot.
+    const bar = board.querySelector(':scope > .sfy-bar');
+    if (bar) {
+      const h = bar.clientHeight - 16, w = bar.clientWidth - 24;
+      let nx = Math.min(.8 * h, .17 * w);
+      if (bar.matches('.mid')) {
+        // Beside the button: all three in a row, or the menu button under play and next, whichever is bigger.
+        const side = (w - d) / 2 - 10;
+        nx = Math.max(Math.min(.8 * h, side / 2.65), Math.min(.6 * h, h - 48, side / 1.98));
+        bar.style.setProperty('--tb', d + 'px');
+      }
+      bar.style.setProperty('--nx', Math.floor(nx) + 'px');
+      const spot = bar.querySelector('.sfy-mspot');
+      if (bar.matches('.mid') && !bar.querySelector('.song')) Object.assign(mb.style, { left: '12px', top: h + 8 - 42 + 'px', right: 'auto', bottom: 'auto', width: '42px', height: '42px' });
+      else if (spot) Object.assign(mb.style, { left: spot.offsetLeft + 'px', top: spot.offsetTop - spot.parentNode.scrollTop + 'px', right: 'auto', bottom: 'auto' });
       sfyFit();
       return;
     }
-    // Spotify bar on top: Side by side's halves and the spotlight's rows meet below the middle, so
-    // the turn button follows the seam.
-    const s0 = board && (board.matches('.n4.table:not(.quad):not(.spot)') ? board.querySelector('.s0')
-      : board.matches('.duel.sfy:not(.couch):not(.half)') ? board.querySelector('.d-bl') : board.matches('.spot.sfy') ? board.querySelector('.sp-main') : null);
-    const y = s0 ? (s0.offsetParent === board ? board.offsetTop : 0) + s0.offsetTop - 3 : 0;
-    // The menu button in the Spotify bar keeps its corner.
-    btns.forEach(b => { if (!b.closest('.sfy-bar')) b.style.top = s0 ? y + 'px' : ''; });
-    const mb = app.querySelector('.menu-btn');
-    if (mb && !mb.closest('.sfy-bar')) menuAtTop(mb);
+    // The menu button's styles lift it by half its height (translateY(-50%)) below, so top is its middle.
+    // The button box (v1.44): the menu button in its bottom-right corner (v1.45, the user's ask).
+    const box = board.querySelector(':scope > .btn-box');
+    if (box) {
+      const at = box.offsetParent === board, x0 = (at ? board.offsetLeft : 0) + box.offsetLeft, y0 = (at ? board.offsetTop : 0) + box.offsetTop;
+      const m = Math.max(46, Math.min(64, .3 * box.offsetHeight));
+      menu(x0 + box.offsetWidth - 10 - m, y0 + box.offsetHeight - 10 - m / 2, m);
+      return;
+    }
+    if (board.matches('.n1')) return; // in the corner (styles)
+    // Everywhere else it's beside the turn button.
+    menu(cx + d / 2 + 12, cy, Math.round(Math.max(46, Math.min(72, .4 * d))));
   }
   // v1.57 (the user's ask): on a 4-player Table board (also Big button and the Spotify dock, on a
   // player's phone or a Center phone) the menu button sits where three seats' corners meet: the
@@ -3257,7 +3247,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // line of artist; then the artist grows into what's left, never bigger than the song. Neither goes
   // below its normal size: what doesn't fit there is cut by whole lines, ending in an ellipsis.
   function sfyFit() {
-    const t = app.querySelector('.table:not(.spot) > .sfy-bar .sfy-text.song, .sfybox > .sfy-bar .sfy-text.song');
+    const t = app.querySelector('.sfy-bar .sfy-text.song');
     if (!t) return;
     const b = t.querySelector('b'), s = t.querySelector('span'), has = !!s.textContent;
     b.style.webkitLineClamp = s.style.webkitLineClamp = '';
@@ -3272,8 +3262,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       return wide(el) && ok();
     };
     b.style.overflowWrap = s.style.overflowWrap = 'normal';
-    // On a tablet (v1.127) the artist keeps room for nearly twice its normal size.
-    const artistLine = has ? gap + lh(s) * (t.closest('.big') ? 1.8 : 1) : 0;
+    // In a tall enough bar (v1.127) the artist keeps room for nearly twice its normal size.
+    const artistLine = has ? gap + lh(s) * (H > 80 ? 1.8 : 1) : 0;
     const songOk = grow(b, '--sfb', 3, () => b.offsetHeight + artistLine <= H);
     const fb = parseFloat(t.style.getPropertyValue('--sfb'));
     const artistOk = !has || grow(s, '--sfs', fb * 17 / 14, () => b.offsetHeight + gap + s.offsetHeight <= H);
