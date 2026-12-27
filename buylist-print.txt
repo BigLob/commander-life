@@ -284,6 +284,7 @@
 2 Sheoldred's Edict (ONE) 108
 2 Arcane Signet (SOC) 127
 2 Black Market Connections (LCC) 181
+2 Chromatic Lantern (MPS) 8
 1 Captain Kirk, Boldly Going (TRC) 206
 1 Emrakul, the Exigent Doom (FRA) 423
 1 Seasoned Cryomancer (FRA) 324
@@ -771,7 +772,6 @@
 1 Battlefield Forge (BRO) 297
 1 Brainstorm (CMD) 40
 1 Call the Gatewatch (OGW) 16
-1 Chromatic Lantern (MPS) 8
 1 Comeuppance (MKC) 58
 1 Countersculpt (FRA) 25
 1 Deepglow Skate (EOC) 70

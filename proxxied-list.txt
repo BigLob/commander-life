@@ -197,6 +197,7 @@
 2x Jace, the Mind Sculptor (SLD) 8001
 2x Sheoldred's Edict (ONE) 108
 2x Black Market Connections (LCC) 181
+2x Chromatic Lantern (MPS) 8
 1x Master Transmuter (FDC) 67
 1x Silver Myr (FDC) 284
 1x Captain Kirk, Boldly Going (TRC) 206
@@ -492,7 +493,6 @@
 1x Archfiend of Despair (FRC) 46
 1x Archon of Cruelty (FRC) 47
 1x Brainstorm (CMD) 40
-1x Chromatic Lantern (MPS) 8
 1x Comeuppance (MKC) 58
 1x Deepglow Skate (EOC) 70
 1x Fabled Passage (FRC) 71

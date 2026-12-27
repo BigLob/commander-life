@@ -137,6 +137,9 @@ multi-page print layout must line up front to back:
 - **Print-shop PDF** (Dec 7, 2026): Legacy Print Group wants 0.125 in bleed and no cut lines. `tools/print_shop/` builds
   `first-print-shop.pdf` (one card per page, 2.75 × 3.75 in; 20 mixed-style test pages first, then by set, mana value,
   lands last); see its README. Not in the repo (170 MB).
+- **Chromatic Lantern in every deck of 3 or more colors** (the user's rule, Dec 27, 2026): whenever we build a proxy list, each deck
+  with three or more colors on it gets its own Chromatic Lantern. Check the list before building, and add a missing one as a
+  `buylist.txt` line for that deck ("Next batch: <deck>" for the next print order).
 - Keep every cut outline and margin inside 0.25 in of the paper's edge (home printers can't print closer).
 - **Master proxy list and token map** (Dec 3, 2026, the user's ask): `python tools/proxy_master.py` (after `buylist_print.py`) writes
   `proxy-master.txt`, the one list for the proxy printer: `buylist-print.txt` plus the Sisko proxy sheet (`sisko_proxies.py`'s `CARDS`,

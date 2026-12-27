@@ -129,6 +129,7 @@
 3 Cryptolith Rite (INR) 316
 3 Arcane Signet (SOC) 127
 3 Black Market Connections (LCC) 181
+3 Chromatic Lantern (MPS) 8
 2 Wastewood Verge (DFT) 268
 2 Dr. Joseph M'Benga (TRK) 196
 2 Captain Jean-Luc Picard (TRK) 497
@@ -294,7 +295,6 @@
 2 Bitterblossom (2X2) 69
 2 Insatiable Avarice (OTJ) 91
 2 Deadly Rollick (TLE) 309
-2 Chromatic Lantern (MPS) 8
 2 Fellwar Stone (SLD) 708
 2 Verdant Command (MH2) 182
 2 Birds of Paradise (SLD) 1148
