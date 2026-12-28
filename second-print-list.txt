@@ -311,7 +311,6 @@
 1 Simic Charm (CMR) 451
 1 Verdant Command (MH2) 182
 1 You See a Guard Approach (AFR) 85
-1 Urza, Chief Artificer (BRC) 2
 1 Nanogene Conversion (WHO) 654
 1 Armus, Skin of Evil (TRK) 91
 1 Captain Benjamin Sisko (TRK) 344
