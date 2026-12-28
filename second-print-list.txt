@@ -115,6 +115,7 @@
 3 Bojuka Bog (FDC) 296
 3 Raffine's Tower (SNC) 254
 2 Abrade (FDC) 136
+2 Chromatic Lantern (MPS) 8
 2 Prismari Command (SOC) 323
 2 Sheoldred's Edict (ONE) 108
 2 Untimely Malfunction (DSK) 161
@@ -296,7 +297,6 @@
 1 Akroma's Will (M3C) 165
 1 Black Market Connections (LCC) 181
 1 Boros Charm (SLD) 217
-1 Chromatic Lantern (MPS) 8
 1 Cryptolith Rite (INR) 316
 1 Felidar Retreat (FDN) 574
 1 Golgari Charm (UMA) 201
@@ -311,6 +311,8 @@
 1 Simic Charm (CMR) 451
 1 Verdant Command (MH2) 182
 1 You See a Guard Approach (AFR) 85
+1 Urza, Chief Artificer (BRC) 2
+1 Nanogene Conversion (WHO) 654
 1 Armus, Skin of Evil (TRK) 91
 1 Captain Benjamin Sisko (TRK) 344
 1 Captain James T. Kirk (TRK) 542

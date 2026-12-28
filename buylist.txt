@@ -1586,3 +1586,6 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-27 | You See a Guard Approach (Commander-legal) | any printing, about $0.26 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
 2026-12-27 | Hull Breach (Commander-legal) | any printing, about $1.00 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
 2026-12-27 | Chromatic Lantern (Commander-legal) | any printing, about $2.13 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
+2026-12-28 | Urza, Chief Artificer (Commander-legal) | any printing, about $14.04 | proxy | Next batch: We Are the Borg | to get (next batch, yes)
+2026-12-28 | Nanogene Conversion (Commander-legal) | any printing, about $10.55 | proxy | Next batch: We Are the Borg | to get (next batch, yes)
+2026-12-28 | Chromatic Lantern (Commander-legal) | any printing, about $2.13 | proxy | Next batch: We Are the Borg | to get (next batch, yes)
