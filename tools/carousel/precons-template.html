@@ -131,6 +131,8 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
 .cols span{font-size:.78rem;color:var(--muted)}
 .sort{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0;font-size:.78rem;color:var(--muted)}
 .sort button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 10px}.sort button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--surface);padding:7px 9px;font-weight:700}
+.pick{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.78rem;color:var(--muted)}
+.pick select{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px}.pick select.on{border:2px solid var(--accent);padding:8px 9px;font-weight:700}
 .yr .mc{display:inline-flex;vertical-align:-.2em;margin:0 6px 0 0;font-size:1rem}
 .src{font-size:.78rem;color:var(--muted);margin:22px 0 0}
 #zoom .ims{display:flex;gap:10px;justify-content:center;max-width:100%}
@@ -143,6 +145,7 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
   <p class="sub">__N__ Commander decks at $__MIN__ or more</p>
   <section class="low"><h2>Under $__MIN__, left out (__NLOW__)</h2><ul>__LOW__</ul></section>
   <div class="tabs" id="t0"></div>
+  <label class="pick">Show set <select id="only"></select></label>
   <div class="sort" id="sort" role="group" aria-label="Sort"></div>
   <div class="cols" id="cols" role="group" aria-label="Must include these colors"></div>
   <div id="stage"></div>
@@ -155,12 +158,13 @@ const ALL=/*ALL*/[];
 const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KF='pc-precons-favs', KM='pc-precons-marks';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
-let fav=read(KF), mark=read(KM), hist=[], tab='all', want='';
+let fav=read(KF), mark=read(KM), hist=[], tab='all', want='', only='';
 const ans=n=>mark[n]=='trash'?'n':mark[n]=='bench'?'m':fav[n]?'y':'';
 function set(n,v){delete fav[n];delete mark[n];if(v=='y')fav[n]=1;if(v=='m')mark[n]='bench';if(v=='n')mark[n]='trash';
  try{localStorage.setItem(KF,JSON.stringify(fav));localStorage.setItem(KM,JSON.stringify(mark))}catch(e){}}
 const TABS=[['all','All',()=>true],['left','Not answered',c=>!ans(c.n)],['y','Yes',c=>ans(c.n)=='y'],['m','Maybe',c=>ans(c.n)=='m'],['n','No',c=>ans(c.n)=='n']];
-const inCol=c=>[...want].every(x=>c.c.includes(x));
+/* The color buttons and the set picker together (the picker: the user's ask, Dec 28, 2026) */
+const inCol=c=>(!only||c.s==only)&&[...want].every(x=>c.c.includes(x));
 const NAMES={W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'}, sym=x=>`<img src="https://svgs.scryfall.io/card-symbols/${x}.svg" alt="${NAMES[x]}">`;
 function tabs(){const L=ALL.filter(inCol);
  $('t0').innerHTML=TABS.map(t=>`<button type="button" data-v="${t[0]}" aria-pressed="${t[0]==tab}">${t[1]}<span class="ct">${L.filter(t[2]).length}</span></button>`).join('');
@@ -192,7 +196,7 @@ let by='set',flip=0;try{const s=(localStorage.getItem('pc-precons-sort')||'').sp
 function sorted(L){const f=SORTS[by][2],none=c=>by=='cost'&&c.p==null;return [...L].sort((a,b)=>none(a)-none(b)||(none(a)?0:(flip?-1:1)*f(a,b))||POS.get(a)-POS.get(b))}
 function sorts(){$('sort').innerHTML='<span>Sort</span>'+Object.keys(SORTS).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k==by}">${SORTS[k][0]}${k==by?(flip?' ↑':' ↓'):''}</button>`).join('')+`<span>${SORTS[by][1][flip]}</span>`}
 function draw(){tabs();sorts();cols();const f=TABS.find(t=>t[0]==tab)[2],L=sorted(ALL.filter(c=>f(c)&&inCol(c))),[,,,key,head]=SORTS[by];let y='';
- $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=key(c)!=y?`<h2 class="yr">${head(c)}</h2>`:'';y=key(c);return h+row(c)}).join('')+'</div>':'<p class="empty">Nothing here yet.</p>'}
+ $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=key(c)!=y?`<h2 class="yr">${head(c)}</h2>`:'';y=key(c);return h+row(c)}).join('')+'</div>':'<p class="empty">No decks match these choices.</p>'}
 /* An answer repaints only its own row, so the page never jumps */
 function paint(n){const el=[...document.querySelectorAll('.row')].find(x=>x.dataset.n==n);if(el){el.className='row '+ans(n);el.querySelectorAll('.yn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==ans(n)))}tabs();return el}
 document.addEventListener('click',e=>{
@@ -202,6 +206,9 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('.row');if(!c)return;const n=c.dataset.n,b=e.target.closest('[data-a]');
  if(b){const was=ans(n);hist.push([n,was]);set(n,was==b.dataset.a?'':b.dataset.a);paint(n);return}
  const z=e.target.closest('.zb');if(z)zoom(z.dataset.z,z.firstChild.src)});
+{const n={};ALL.forEach(c=>n[c.s]=(n[c.s]||0)+1);
+ $('only').innerHTML=`<option value="">All sets (${ALL.length})</option>`+Object.keys(n).map(s=>`<option value="${E(s)}">${E(s)}, ${yrs(s)} (${n[s]})</option>`).join('');
+ $('only').value='';$('only').onchange=e=>{only=e.target.value;e.target.className=only?'on':'';draw()}}
 $('undo').onclick=()=>{const h=hist.pop();if(!h)return;set(h[0],h[1]);const el=paint(h[0]);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})};
 $('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('back').onclick=()=>{location.href='../links.html'};
