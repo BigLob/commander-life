@@ -139,7 +139,9 @@ def main():
     low = [r for r in out if r['p'] is not None and r['p'] < MIN_PRICE]
     out = [r for r in out if r not in low]
     find = lambda n: 'https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"')
-    li = ''.join(f'<li><b>{html.escape(r["n"])}</b> <a href="{r["u"]}" target="_blank" rel="noopener">${r["p"]}</a> · '
+    word = dict(W='White', U='Blue', B='Black', R='Red', G='Green', C='Colorless')
+    pips = lambda c: ''.join(f'<img src="https://svgs.scryfall.io/card-symbols/{x}.svg" alt="{word[x]}">' for x in c or 'C')
+    li = ''.join(f'<li><b>{html.escape(r["n"])}</b> <span class="mc">{pips(r["c"])}</span> <a href="{r["u"]}" target="_blank" rel="noopener">${r["p"]}</a><br>{html.escape(r["s"])} · '
                  + ' + '.join(f'<a href="{find(n)}" target="_blank" rel="noopener">{html.escape(n)}</a>' for n in r['cmd'])
                  + (f' <i>(one card in the box is n{html.escape(r["note"][1:])})</i>' if 'note' in r else '') + '</li>' for r in low)
     print(len(low), 'under the price floor')
