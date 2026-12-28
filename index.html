@@ -499,6 +499,17 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .board.n3.hub:not(.sfy) .seat .tray { right: var(--tr, 8px); bottom: var(--tb, 8px); }
 /* v1.73: while a change shows, the total slides left by half the change's width so the pair stays centered and the total can be bigger. */
 .board.n3.hub:not(.sfy) .seat.chg .life, .board.tilt .seat.chg .life { left: -.33em; }
+/* Tilt and Couch (v1.133, the user's ask): the total in the middle of its box, the name under it at the
+   bottom, and one scale for the type: the name is always .26 of the total, whatever the screen. While a
+   change shows, only a total with the turn button on its right moves over for it. */
+.board.tilt .d-cl.chg .life { left: -.66em; }
+.board.tilt .d-cr.chg .life { left: 0; }
+.board.tilt .above.chg .life { left: -.33em; } /* the total is above the button, so nothing's beside it */
+.board.tilt .life { font-size: min(calc(60 * var(--cqh, 1vh)), calc(60 * var(--cqw, 1vw))); }
+.board.tilt .name { top: auto; bottom: calc(4 * var(--cqh, 1vh)); left: 0; right: 0; margin-inline: auto; text-align: center; max-width: calc(88 * var(--cqw, 1vw)); font-size: calc(.26 * var(--life, 100px) * var(--fit, 1)); }
+.board.tilt.t3 .name { max-width: calc(66 * var(--cqw, 1vw)); } /* clear of the dagger */
+/* Half an inch more for the Spotify bar at two players on a tablet (about 68px on the Galaxy Tab). */
+@media (min-width: 580px) and (min-height: 580px) { .board.tilt.couch { --slim: calc(clamp(72px, 11%, 150px) + 68px); } }
 /* Galaxy (v1.121, the user's ask): the iPad view for a Galaxy Tab, a slightly bigger screen. The seats
    already scale with the screen; what the iPad view stops at a fixed size (names, daggers, attacker
    chips, menu button) goes about a quarter bigger. */
@@ -1164,7 +1175,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.132';
+  const VERSION = '1.133';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2096,6 +2107,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // Couch: one upright seat each, Rand (edge 0) on the left; in the two 1v1s only this phone's own 1v1 shows, this phone's player on the left, with no strip on top.
     // The iPad view (v1.61) at two players is Classic's button box with a much bigger button.
     const ipad2 = n === 2 && state.ipad && !tilt;
+    // v1.133: Couch is drawn just like Tilt (same seats, sizes and names); it only doesn't turn with the screen.
     const couch = n === 2 && (tilt || state.layout2 === 'couch' && !ipad2);
     const duel = n === 2 && state.layout2 === 'split' && !ipad2 && !tilt;
     const duel4 = sideBySide4();
@@ -2121,8 +2133,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     const lay = tilt ? null : dock || plain4 ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
     // Side by side with the Spotify bar keeps only the upright half (v1.36).
     const half = duel && sfy.on;
-    board.className = five ? 'board n' + n + (n === 6 ? ' six' : ' five') + (up5 ? ' upright' : '') : tilt ? 'board duel tilt ' + (couch ? 'couch' : 't3') : couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
-      : 'board n' + n + (n > 1 ? ' table' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
+    board.className = five ? 'board n' + n + (n === 6 ? ' six' : ' five') + (up5 ? ' upright' : '') : tilt || couch ? 'board duel tilt ' + (couch ? 'couch' : 't3') : half ? 'board duel half' : duel || duel4 ? 'board duel'
+      : 'board n' + n + (n > 1 ? ' table' : tilted() ? ' tilt' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
     // The Spotify remote, in every layout (v1.35): the grid gives it the top or the middle (see the styles).
     if (plain4) board.classList.add('plain');
     if (sfy.on && !dock && !five) {
@@ -2149,7 +2161,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     seats = [];
     for (let i = 0; i < n; i++) {
       // No concede flag on the seats (v1.34, the user's pick): the menu's Concede does it.
-      seats[i] = (tilt && couch ? [tiltCol(edgeOf(i)) ? 'd-cr' : 'd-cl'] : couch ? [(state.mode === SPLIT ? i === mySeat() : edgeOf(i) === 0) ? 'd-cl' : 'd-cr'] : duel4 ? [quadSpot(i)] : half ? duelSpots(i).filter(s => s[2] === 'b') : duel ? duelSpots(i) : [place(i)]).map(spot => makeSeat(i, spot));
+      seats[i] = (couch ? [(state.mode === SPLIT ? i === mySeat() : !tiltCol(edgeOf(i))) ? 'd-cl' : 'd-cr'] : duel4 ? [quadSpot(i)] : half ? duelSpots(i).filter(s => s[2] === 'b') : duel ? duelSpots(i) : [place(i)]).map(spot => makeSeat(i, spot));
       seats[i].forEach(seat => board.appendChild(seat));
       deltas[i] = { sum: 0, t: null };
     }
@@ -2565,17 +2577,20 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // name moves to the bottom). Null for any other seat.
   function hubFree(seat) {
     if (seat.closest('.board.five, .board.six')) return fiveFree(seat);
-    // Tilt (v1.132): at two players the total sits beside the turn button or above it, whichever is
-    // bigger; at three all sit above it, so they line up. While a change shows, the total slides left to make room for it (.chg).
+    // Tilt and Couch (v1.133): the total at the exact middle of its box. Where the turn button is in the
+    // way (the middle seat of three, the lone seat, two halves too narrow for it) it's centered in the room above
+    // the button instead. Sizes leave room for the change (1.76em with the total) and the name below.
     const tilt = seat.closest('.board.tilt');
     if (tilt) {
-      const name = seat.querySelector('.name'), W = seat.offsetWidth, H = seat.offsetHeight, top = name.offsetTop + name.offsetHeight, half = turnSize(tilt) / 2;
-      const y = app.clientHeight / 2 - half - 10 - tilt.offsetTop, low = .07 * H, cut = half + 8, left = seat.classList.contains('d-cl');
-      const size = f => Math.min(f.w / 1.8, f.h);
-      const above = { pad: { Top: top, Bottom: H - y }, w: .94 * W, h: y - top };
-      const beside = { pad: { Top: top, Bottom: low, [left ? 'Right' : 'Left']: cut }, w: W - cut - 16, h: H - top - low };
-      const best = tilt.matches('.couch') && size(beside) > size(above) ? beside : above;
-      return { ...best, cap: Math.max(20, size(best)) };
+      const W = seat.offsetWidth, H = seat.offsetHeight, half = turnSize(tilt) / 2;
+      const y = app.clientHeight / 2 - half - 10 - (seat.offsetParent === app ? 0 : tilt.offsetTop) - seat.offsetTop;
+      const mid = seat.matches('.d-cl, .d-cr'), blocked = tilt.matches('.n1') || seat.classList.contains('t-1');
+      const pad = Bottom => ({ Top: 0, Right: 0, Bottom, Left: 0 });
+      const above = { pad: pad(H - y), cap: Math.min((W - 20) / 1.8, y / .95) };
+      const box = { pad: pad(0), cap: Math.min(mid ? Math.min((W / 2 - half - 8) / .6, (W / 2 - 10) / 1.25) : (W - 20) / 1.8, .6 * H) };
+      const up = blocked || (mid && box.cap < .7 * above.cap);
+      seat.classList.toggle('above', up);
+      return { w: W, h: H, ...(up ? above : box) };
     }
     // Seats running past the middle of the screen (Solo, Couch, Side by side with the bar): the total
     // sits above the turn button (v1.129).
@@ -2583,7 +2598,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (tall) {
       const name = seat.querySelector('.name'), H = seat.offsetHeight, top = name.offsetTop + name.offsetHeight;
       const y = app.clientHeight / 2 - turnSize(tall) / 2 - 10 - (seat.offsetParent === app ? 0 : tall.offsetTop) - seat.offsetTop;
-      return { pad: { ...(tall.matches('.n1') ? { Top: top } : {}), Bottom: H - y }, w: .9 * seat.offsetWidth, h: y - top };
+      return { pad: { Top: top, Bottom: H - y }, w: .9 * seat.offsetWidth, h: y - top };
     }
     const hub = hubGeom();
     if (hub && seat._wheel) {
@@ -2656,7 +2671,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (mid) return Math.max(84, Math.min(230, .34 * short, 1.6 * mid.offsetHeight));
     if (box) return Math.max(96, Math.min(200, .76 * box.offsetHeight, .48 * box.offsetWidth));
     if (board.matches('.n2.ipad')) return Math.max(96, Math.min(.19 * H, .3 * W));
-    if (board.matches('.t3')) return Math.max(84, Math.min(170, .2 * short)); // smaller, so the totals above it are bigger
+    if (board.matches('.t3')) return Math.max(84, Math.min(200, .25 * short)); // smaller, so the total above it is bigger
     if (board.matches('.sfy, .n1, .couch')) return Math.max(84, Math.min(230, .3 * short));
     return 96;
   }
@@ -2733,7 +2748,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     }
     if (board.matches('.n1')) return; // in the corner (styles)
     // Tilt: under the turn button, clear of the totals beside and above it.
-    if (board.matches('.tilt')) { const m = Math.round(Math.max(46, Math.min(72, .4 * d))); menu(cx - m / 2, cy + d / 2 + 12 + m / 2, m); return; }
+    if (board.matches('.tilt:not(.n1)')) { const m = Math.round(Math.max(46, Math.min(72, .4 * d))); menu(cx - m / 2, cy + d / 2 + 12 + m / 2, m); return; }
     // Everywhere else it's beside the turn button.
     menu(cx + d / 2 + 12, cy, Math.round(Math.max(46, Math.min(72, .4 * d))));
   }
@@ -3403,6 +3418,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       return wide(el) && ok();
     };
     b.style.overflowWrap = s.style.overflowWrap = 'normal';
+    // The slim bar (v1.133, the user's ask): song and artist grow together, the artist always .62 of the
+    // song. Only text too long for that at any size falls through to the old way below.
+    if (t.closest('.slim')) for (let f = 4.5; f >= 1; f -= .05) {
+      t.style.setProperty('--sfb', f); t.style.setProperty('--sfs', f * 17 * .62 / 14);
+      if (wide(b) && wide(s) && b.offsetHeight + (has ? gap + s.offsetHeight : 0) <= H) { b.style.overflowWrap = s.style.overflowWrap = ''; return; }
+    }
+    t.style.setProperty('--sfb', 1); t.style.setProperty('--sfs', 1);
     // In a tall enough bar (v1.127) the artist keeps room for nearly twice its normal size.
     const artistLine = has ? gap + lh(s) * (H > 80 ? 1.8 : 1) : 0;
     const songOk = grow(b, '--sfb', 3, () => b.offsetHeight + artistLine <= H);
