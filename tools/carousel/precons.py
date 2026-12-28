@@ -1,0 +1,113 @@
+"""Builds precons/index.html: every released Commander precon we don't own, newest first, one per row, with Yes / Maybe / No.
+
+Decks, commanders, colors and mana values: MTGJSON. Sealed price: TCGplayer market price (tcgcsv.com's daily copy).
+How each plays: tools/carousel/precon_text.py, by hand; the build stops if a deck has none.
+Owned decks are read from buying-guide.md's "Decks we own" table, so rerun this after buying one.
+Collector's Editions and Commander Anthology reprints aren't listed apart from the original deck.
+Run from the repo root:  python tools/carousel/precons.py      (PRECONS_CACHE=<folder> reuses the downloads)
+"""
+import datetime, html, json, os, re, tempfile, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from make import HIDDEN
+from precon_text import PLAY
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
+CACHE = os.environ.get('PRECONS_CACHE') or tempfile.mkdtemp(prefix='precons-')
+os.makedirs(CACHE, exist_ok=True)
+SKIP_SETS = {'CM2', 'CMA'}  # Commander Anthology I and II: reprints of whole decks
+# MTGJSON set code: (name shown, TCGplayer group)
+SETS = {
+ 'FDC': ('Foundations Commander', 23814), 'FRC': ('Reality Fracture', 24689), 'SLD': ('Secret Lair', 'Secret Lair Drop Series'),
+ 'TRC': ('Star Trek', 24770), 'MSC': ('Marvel Super Heroes', 24554), 'SOC': ('Secrets of Strixhaven', 24602),
+ 'TMC': ('Teenage Mutant Ninja Turtles', 24496), 'ECC': ('Lorwyn Eclipsed', 24464), 'EOC': ('Edge of Eternities', 24236),
+ 'FIC': ('Final Fantasy', 24220), 'TDC': ('Tarkir: Dragonstorm', 24234), 'DRC': ('Aetherdrift', 23929), 'DSC': ('Duskmourn', 23551),
+ 'BLC': ('Bloomburrow', 23448), 'M3C': ('Modern Horizons 3', 23445), 'OTC': ('Outlaws of Thunder Junction', 23440),
+ 'PIP': ('Fallout', 'Universes Beyond: Fallout'), 'MKC': ('Murders at Karlov Manor', 23363), 'LCC': ('Lost Caverns of Ixalan', 23316),
+ 'WHO': ('Doctor Who', 'Universes Beyond: Doctor Who'), 'WOC': ('Wilds of Eldraine', 23164), 'CMM': ('Commander Masters', 23020),
+ 'LTC': ('Tales of Middle-earth', 23071), 'MOC': ('March of the Machine', 22979), 'ONC': ('Phyrexia: All Will Be One', 17685),
+ 'SCD': ('Starter Commander Decks', 17662), 'BRC': ("The Brothers' War", 3159),
+ '40K': ('Warhammer 40,000', 'Universes Beyond: Warhammer 40,000'), 'DMC': ('Dominaria United', 3140),
+ 'CLB': ("Battle for Baldur's Gate", 3047), 'NCC': ('Streets of New Capenna', 3031), 'NEC': ('Kamigawa: Neon Dynasty', 2967),
+ 'VOC': ('Innistrad: Crimson Vow', 2900), 'MIC': ('Innistrad: Midnight Hunt', 2893), 'AFC': ('Adventures in the Forgotten Realms', 2870),
+ 'C21': ('Commander 2021 (Strixhaven)', 2801), 'KHC': ('Kaldheim', 2766), 'CMR': ('Commander Legends', 2708),
+ 'ZNC': ('Zendikar Rising', 2716), 'C20': ('Commander 2020 (Ikoria)', 2634), 'C19': ('Commander 2019', 2481),
+ 'C18': ('Commander 2018', 2251), 'C17': ('Commander 2017', 2009), 'C16': ('Commander 2016', 1792), 'C15': ('Commander 2015', 1673),
+ 'C14': ('Commander 2014', 1476), 'C13': ('Commander 2013', 1164), 'CMD': ('Commander (2011)', 25)}
+
+def get(url, name):
+    p = os.path.join(CACHE, name)
+    if not os.path.exists(p):
+        for i in range(4):
+            try:
+                b = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'precon-page/1.0'}), timeout=60).read(); break
+            except Exception:
+                if i == 3: raise
+                time.sleep(2 ** i)
+        open(p, 'wb').write(b)
+    return json.load(open(p, encoding='utf-8'))
+
+norm = lambda s: re.sub(r'[^a-z0-9]+', '', s.lower())
+
+def owned():
+    """(names, MTGJSON files) of the decks in buying-guide.md's table, plus make.py's HIDDEN ones."""
+    t = open(os.path.join(ROOT, 'buying-guide.md'), encoding='utf-8').read().split('## Decks we own')[1].split('\n## ')[0]
+    names = {norm(r.split('|')[1]) for r in t.splitlines() if r.startswith('| ')} - {'deck'}
+    return names, {h[5][1] for h in HIDDEN}
+
+def sealed(code, groups):
+    """[(normalized product name, product)] of a set's sealed products with a price."""
+    g = SETS[code][1]
+    gid = g if isinstance(g, int) else next(x['groupId'] for x in groups if x['name'] == g)
+    price = {}
+    for r in get(f'https://tcgcsv.com/tcgplayer/1/{gid}/prices', f'{gid}-prices.json')['results']:
+        if r.get('marketPrice'): price.setdefault(r['productId'], r['marketPrice'])
+    return [(norm(p['name']), p['productId'], p['url'], price[p['productId']])
+            for p in get(f'https://tcgcsv.com/tcgplayer/1/{gid}/products', f'{gid}-products.json')['results']
+            if p['productId'] in price and not any(e['name'] == 'Rarity' for e in p.get('extendedData', []))
+            and re.search(r'deck|commander', p['name'], re.I)
+            and not re.search(r'collector|\bkit\b|\bcase\b|display|set of|bundle|minimal packaging|game edition|premium edition|pack\b', p['name'], re.I)]
+
+def main():
+    today = datetime.date.today().isoformat()
+    names, files = owned()
+    L = [d for d in get('https://mtgjson.com/api/v5/DeckList.json', 'DeckList.json')['data']
+         if d['type'] == 'Commander Deck' and 'Collector' not in d['fileName'] and d['code'] not in SKIP_SETS and d['releaseDate'] <= today]
+    short = lambda n: re.sub(r' \(.*\)$', '', n)   # "Limit Break (FINAL FANTASY VII)"
+    total = len(L)
+    L = [d for d in L if norm(short(d['name'])) not in names and d['fileName'] not in files]
+    lost = [d['fileName'] for d in L if d['fileName'] not in PLAY] + [d['code'] for d in L if d['code'] not in SETS]
+    if lost: raise SystemExit('Add to precon_text.py (or SETS): ' + ', '.join(lost))
+    with ThreadPoolExecutor(6) as ex:
+        list(ex.map(lambda d: get(f"https://mtgjson.com/api/v5/decks/{d['fileName']}.json", d['fileName'] + '.json'), L))
+    groups = get('https://tcgcsv.com/tcgplayer/1/groups', 'groups.json')['results']
+    prod = {c: sealed(c, groups) for c in {d['code'] for d in L}}
+    L.sort(key=lambda d: d['name']); L.sort(key=lambda d: d['releaseDate'], reverse=True)
+    out = []
+    for d in L:
+        j = get(None, d['fileName'] + '.json')['data']
+        cards = j['commander'] + j['mainBoard']
+        spells = [c for c in cards if 'Land' not in c['types']]
+        n = short(d['name'])
+        hit = [p for p in prod[d['code']] if norm(n) in p[0]]
+        if len(hit) > 1: print('several products, first used:', n, [h[0] for h in hit])
+        ids = [c['identifiers']['scryfallId'] for c in j['commander']]
+        r = {'n': n, 's': SETS[d['code']][0], 'd': d['releaseDate'],
+             'c': ''.join(x for x in 'WUBRG' if any(x in c['colorIdentity'] for c in j['commander'])),
+             'm': round(sum(c['manaValue'] * c['count'] for c in spells) / sum(c['count'] for c in spells), 2),
+             'p': round(hit[0][3]) if hit else None, 'u': hit[0][2] if hit else None,
+             'cmd': [c['name'].split(' // ')[0] for c in j['commander']],
+             'i': [f'https://cards.scryfall.io/normal/front/{i[0]}/{i[1]}/{i}.jpg' for i in ids], 'y': PLAY[d['fileName']]}
+        bad = sorted({c['name'] for c in cards if c.get('legalities', {}).get('commander') != 'Legal'})
+        if bad: r['note'] = 'Not Commander-legal: ' + ', '.join(bad)   # always flagged (house rule)
+        out.append(r)
+    assert len({r['n'] for r in out}) == len(out), 'two decks share a name; answers are kept by name'
+    t = open(os.path.join(HERE, 'precons-template.html'), encoding='utf-8').read()
+    day = datetime.date.today()
+    t = (t.replace('__N__', str(len(out))).replace('__DATE__', f'{day:%b} {day.day}, {day.year}')
+          .replace('/*ALL*/[]', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+    os.makedirs(os.path.join(ROOT, 'precons'), exist_ok=True)
+    open(os.path.join(ROOT, 'precons', 'index.html'), 'w', encoding='utf-8', newline='\n').write(t)
+    print(f'{len(out)} decks ({total - len(out)} owned left out); no price:', [r['n'] for r in out if r['p'] is None],
+          '; flagged:', [(r['n'], r['note']) for r in out if 'note' in r])
+
+if __name__ == '__main__': main()
