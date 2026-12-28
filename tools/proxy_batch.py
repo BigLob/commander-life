@@ -11,6 +11,7 @@ Groups:
 - Original Recipe Twobert, the 180-card mainboard (buylist-cubes.txt's yes lines) and its 30-card maybeboard (the
   maybe lines: the designer's bonus sheet; the user asked for it, Dec 3, 2026, as more fill-ins). A basic land station (BASICS of each; 0 since the user cut it, Dec 5, 2026), since the cube has
   none of its own and a proxy cube drafted with real basics would mix the two.
+- Powered Twobert, its 180 (buylist-cubes.txt; the user, Dec 28, 2026), Power and all.
 - The Secret Lair Dandân deck, 80 cards, at old-school art (the user's ask): each card's earliest printing in the
   1993 or 1997 frame, skipping Alpha and Beta (rounded corners) where a later printing has the same art, and the
   deck's own retro-frame Secret Lair printing for a card that never had an old frame. The 20 Islands take the four
@@ -37,6 +38,7 @@ BASIC_NAMES = ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest')
 # Copies per token kind, by group and token name (a name that two kinds share adds its power/toughness or color).
 # Anything not listed gets 1.
 COPIES = {
+    'Powered Twobert': {},  # not counted yet: one of each kind
     'Twobert': {
         'Insect': 4,            # Hornet Queen makes four
         'Zombie': 4,            # Grave Titan: two when it enters, two each attack
@@ -95,11 +97,11 @@ def by_name(names):
     return lambda n: cards[n.split(' // ')[0].lower()]
 
 
-def twobert(answer='yes'):
+def twobert(answer='yes', cube='Original Recipe Twobert'):
     out = []
     for line in open(os.path.join(ROOT, 'buylist-cubes.txt'), encoding='utf-8'):
         p = [x.strip() for x in line.split('|')]
-        if len(p) >= 6 and p[4] == 'Original Recipe Twobert' and re.search(r'\b%s\)' % answer, p[5]):
+        if len(p) >= 6 and p[4] == cube and re.search(r'\b%s\)' % answer, p[5]):
             out.append(re.sub(r'\s*\((not )?Commander-legal\)$', '', p[1]))
     return out
 
@@ -181,11 +183,14 @@ def main():
 
     # Twobert and its land station
     tb, tm = twobert(), twobert('maybe')
-    card = by_name(tb + tm + list(BASIC_NAMES))
+    tp = twobert(cube='Powered Twobert')
+    card = by_name(tb + tm + tp + list(BASIC_NAMES))
     md += ['## Original Recipe Twobert: %d cards' % len(tb), '']
     md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tb]
     md += ['', '## Twobert maybeboard (bonus sheet): %d cards' % len(tm), '']
     md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tm]
+    md += ['', '## Powered Twobert: %d cards' % len(tp), '']
+    md += ['- 1 %s' % put(BP.pick(card(n), False), 1) for n in tp]
     if BASICS:
         md += ['', '## Twobert basic land station: %d cards (%d of each)' % (BASICS * 5, BASICS), '']
         md += ['- %d %s' % (BASICS, put(BP.pick(card(n), False), BASICS)) for n in BASIC_NAMES]
@@ -221,7 +226,8 @@ def main():
     md += ['- 1 %s' % put(BP.pick(jcard(n), False), 1) for n in jx]
 
     # Tokens
-    for group, names, look in (('Twobert', tb + tm, card), ('Jace', [n for n, _ in jc] + jx, jcard)):
+    for group, names, look in (('Twobert', tb + tm, card), ('Jace', [n for n, _ in jc] + jx, jcard),
+                               ('Powered Twobert', tp, card)):
         prints, makers = tokens(group, [look(n) for n in names])
         kinds = list(prints)
         rows = []
@@ -247,7 +253,7 @@ def main():
         f.write(''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
     head = ['# Proxy batch: cards that only play with each other', '',
             'Built by `python tools/proxy_batch.py` (Dec 3, 2026). **%d cards** in all, %d lines in `proxy-batch.txt` '
-            '(the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: '
+            '(the paste-in list for the printer). Groups never mix with real cards: the two Twobert cubes (Original Recipe and Powered; no basics: '
             'cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, '
             'listed at the end but not in the paste-in list (the user, Dec 5, 2026).' % (total, len(out)), '',
             'Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the '
