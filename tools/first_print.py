@@ -36,7 +36,8 @@ from proxy_master import gather
 
 SKIP = re.compile(r'\b(got|bought|have|done|cut|set aside|left out)\b', re.I)
 PRECONS = {d['name'] for d in json.load(open(os.path.join(ROOT, 'decks', 'decks.json'), encoding='utf-8')).values()} | {'SA'}
-BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 'Secret Lair Dandân deck': 'Dandân',
+BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 'Powered Twobert': 'Twobert',
+         'Secret Lair Dandân deck': 'Dandân',
          'Jace planeswalkers, the 100': 'Jace', 'Jace extra picks': 'Jace'}
 
 
