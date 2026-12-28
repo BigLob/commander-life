@@ -1,4 +1,5 @@
-"""Build ramp/artifacts.html: the 50 most-played colorless mana and ramp artifacts, to review (the user's ask, Dec 28, 2026).
+"""Build ramp/artifacts.html: colorless mana and ramp artifacts to review (the user's ask, Dec 28, 2026):
+the shortlist from the 50 most played, plus the next 100.
 
 Every Commander-legal nonland artifact with a colorless identity that makes mana, puts lands onto the battlefield or makes spells
 cheaper, in Scryfall's EDHREC order (most played first). The usual review format (review-template.html): scrolls down, Yes / Maybe / No.
@@ -11,9 +12,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 sys.path.insert(0, HERE)
 from make import get, record
 
-N = 50
+# Dec 28, 2026: the user's Yes marks on the first 50 are the shortlist; the other 35 came off and the next 100 went in
+SHORT = ['Sol Ring', 'Arcane Signet', 'Fellwar Stone', 'Thought Vessel', 'Mind Stone', "Commander's Sphere", 'Lotus Petal', 'Chromatic Lantern',
+         "Ashnod's Altar", 'Thran Dynamo', 'Patchwork Banner', 'Decanter of Endless Water', 'Gilded Lotus', 'Monument to Endurance', 'Caged Sun']
+FIRST, N = 50, 150  # ranks shown: the shortlist from the first 50, then 51 to 150
 ROCK, BODY, LAND, CUT = 'Mana rock', 'Mana creature', 'Land ramp', 'Cost cutter'
-JOBS = [('Rocks', ROCK), ('Mana creatures', BODY), ('Lands', LAND), ('Cheaper', CUT)]
+KEPT = 'Shortlist'
+JOBS = [('Rocks', ROCK), ('Mana creatures', BODY), ('Lands', LAND), ('Cheaper', CUT), ('Shortlist', KEPT)]
 
 def job(c):
     faces = c.get('card_faces') or [c]
@@ -23,7 +28,7 @@ def job(c):
     mana = re.search(r'\badds? (\{|one |two |three |x |an amount|mana|that much)', low) or re.search(r'(?<!would )create[^.]*treasure token', low)
     land = (re.search(r'search[^.]*library for[^.]*(land|plains|forest|wastes)[^.]*card', low) and 'onto the battlefield' in low) \
         or re.search(r'put (a|up to \w+) land cards? from your hand onto the battlefield', low)
-    cut = re.search(r'(spells?|abilities)[^.\n]*costs? \{[0-9x]\} less', low) and not low.startswith('this spell')
+    cut = re.search(r'(spells?|abilities)[^.\n]*costs? \{[0-9x]\} less', re.sub(r'this spell costs[^.]*', '', low))  # not its own discount
     if mana: return BODY if 'Creature' in c['type_line'] else ROCK
     if land: return LAND
     if cut: return CUT
@@ -46,8 +51,10 @@ def main():
     fast, every = set(gcs['Permanent Fast Mana']), {n for l in gcs.values() for n in l}
     ALL = []
     for rank, (c, j) in enumerate(top(), 1):
-        r = record(1, c)
         n = c['name']
+        if rank <= FIRST and n not in SHORT: continue
+        if n in SHORT: j = KEPT
+        r = record(1, c)
         note = 'Game Changer: not for Bracket 3 (fast mana)' if n in fast else 'Game Changer' if n in every else ''
         if note: r['note'] = ' · '.join(filter(None, [r.get('note'), note]))
         text = '\n'.join(f.get('oracle_text', '') for f in (c.get('card_faces') or [c]))
@@ -55,6 +62,7 @@ def main():
         r.update(k=[j], r=rank, x=0, y=why, o=f'#{rank} most played · {j}',
                  u='https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"'))
         ALL.append(r)
+    assert sum(r['k'][0] == KEPT for r in ALL) == len(SHORT), 'a shortlisted card is missing'
     order = [k for _, k in JOBS]
     ALL.sort(key=lambda r: (order.index(r['k'][0]), r['r']))
     t = open(os.path.join(HERE, 'review-template.html'), encoding='utf-8').read()
@@ -63,7 +71,7 @@ def main():
                  ('/*ALL*/[]', js(manacost.fill(ALL)))]:
         assert t.count(a) == 1, a
         t = t.replace(a, b)
-    t = t.replace('__TITLE__', 'Top 50 mana artifacts')
+    t = t.replace('__TITLE__', 'Mana artifacts')
     os.makedirs(os.path.join(ROOT, 'ramp'), exist_ok=True)
     open(os.path.join(ROOT, 'ramp', 'artifacts.html'), 'w', encoding='utf-8', newline='\n').write(t)
     for r in sorted(ALL, key=lambda r: r['r']): print(r['r'], r['n'], '|', r['k'][0], '|', r.get('note') or '')
