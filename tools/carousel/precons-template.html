@@ -129,6 +129,9 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
 .cols button img{display:block;width:100%;height:100%}
 .cols button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--surface);padding:6px}
 .cols span{font-size:.78rem;color:var(--muted)}
+.sort{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0;font-size:.78rem;color:var(--muted)}
+.sort button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 10px}.sort button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--surface);padding:7px 9px;font-weight:700}
+.yr .mc{display:inline-flex;vertical-align:-.2em;margin:0 6px 0 0;font-size:1rem}
 .src{font-size:.78rem;color:var(--muted);margin:22px 0 0}
 #zoom .ims{display:flex;gap:10px;justify-content:center;max-width:100%}
 #zoom .ims img{min-width:0;max-width:min(92vw,488px)}
@@ -137,9 +140,10 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
 <body>
 <main>
   <h1>Precons we don't own</h1>
-  <p class="sub">__N__ Commander decks at $__MIN__ or more, by set, newest set first</p>
+  <p class="sub">__N__ Commander decks at $__MIN__ or more</p>
   <section class="low"><h2>Under $__MIN__, left out (__NLOW__)</h2><ul>__LOW__</ul></section>
   <div class="tabs" id="t0"></div>
+  <div class="sort" id="sort" role="group" aria-label="Sort"></div>
   <div class="cols" id="cols" role="group" aria-label="Must include these colors"></div>
   <div id="stage"></div>
   <p class="src">Average card cost is mana, lands not counted (X counts as 0). Sealed price is TCGplayer's market price on __DATE__; tap it for the listing. Decks and card data: MTGJSON. Alternate commanders are the other cards in the box that can lead all of the deck's colors, new cards first. Released decks only. Collector's Editions and Commander Anthology reprints aren't listed separately.</p>
@@ -175,12 +179,25 @@ function row(c){const price=`<b>${c.p==null?'No price':'$'+c.p}</b>sealed deck`;
 ${c.a.length?`<h3 class="alth">Alternate commander${c.a.length>1?'s':''}</h3><div class="alts">${c.a.map(a=>a.n.length>1?`<figure class="duo"><div>${a.n.map((n,i)=>pic(n,a.i[i])).join('')}</div><figcaption>${E(a.n.join(' + '))}<small>as a pair</small></figcaption></figure>`:`<figure>${pic(a.n[0],a.i[0])}<figcaption>${E(a.n[0])}${a.w?`<small>${E(a.w)}</small>`:''}</figcaption></figure>`).join('')}</div>`:''}
 <p class="play">${E(c.y).replace(/\{(\w)\}/g,'<img src="https://svgs.scryfall.io/card-symbols/$1.svg" alt="$1" style="width:1em;height:1em;vertical-align:-.12em">')}</p>${c.note?`<div class="chips"><i class="gc">${E(c.note)}</i></div>`:''}
 <div class="yn">${btn(c.n,'y','Yes')}${btn(c.n,'m','Maybe')}${btn(c.n,'n','No')}</div></article>`}
-function draw(){tabs();cols();const f=TABS.find(t=>t[0]==tab)[2],L=ALL.filter(c=>f(c)&&inCol(c));let y='';
- $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=c.s!=y?`<h2 class="yr">${E(c.s)} <span>${yrs(c.s)}</span></h2>`:'';y=c.s;return h+row(c)}).join('')+'</div>':'<p class="empty">Nothing here yet.</p>'}
+/* Sort (the user's ask, Dec 28, 2026): each has its first direction and its group heading; tapping the one in use turns it around.
+   ALL arrives by set, newest first, and every sort keeps that order inside a tie. */
+const POS=new Map(ALL.map((c,i)=>[c,i])), ckey=c=>c.c.length+[...c.c].map(x=>'WUBRG'.indexOf(x)).join('');
+const band=c=>c.p==null?'No price':c.p<100?'$50 to $99':c.p<200?'$100 to $199':c.p<300?'$200 to $299':c.p<500?'$300 to $499':'$500 and up';
+const SORTS={
+ colors:['Colors',['fewest colors first','most colors first'],(a,b)=>ckey(a).localeCompare(ckey(b)),c=>c.c||'C',c=>`<span class="mc">${[...(c.c||'C')].map(sym).join('')}</span>${[...(c.c||'C')].map(x=>NAMES[x]).join(', ')}`],
+ set:['Set',['newest set first','oldest set first'],(a,b)=>POS.get(a)-POS.get(b),c=>c.s,c=>`${E(c.s)} <span>${yrs(c.s)}</span>`],
+ cost:['Cost',['cheapest first','priciest first'],(a,b)=>a.p-b.p,band,band],
+ date:['Release date',['newest first','oldest first'],(a,b)=>a.d<b.d?1:a.d>b.d?-1:0,c=>c.d.slice(0,4),c=>c.d.slice(0,4)]};
+let by='set',flip=0;try{const s=(localStorage.getItem('pc-precons-sort')||'').split(' ');if(SORTS[s[0]]){by=s[0];flip=+s[1]||0}}catch(e){}
+function sorted(L){const f=SORTS[by][2],none=c=>by=='cost'&&c.p==null;return [...L].sort((a,b)=>none(a)-none(b)||(none(a)?0:(flip?-1:1)*f(a,b))||POS.get(a)-POS.get(b))}
+function sorts(){$('sort').innerHTML='<span>Sort</span>'+Object.keys(SORTS).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k==by}">${SORTS[k][0]}${k==by?(flip?' ↑':' ↓'):''}</button>`).join('')+`<span>${SORTS[by][1][flip]}</span>`}
+function draw(){tabs();sorts();cols();const f=TABS.find(t=>t[0]==tab)[2],L=sorted(ALL.filter(c=>f(c)&&inCol(c))),[,,,key,head]=SORTS[by];let y='';
+ $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=key(c)!=y?`<h2 class="yr">${head(c)}</h2>`:'';y=key(c);return h+row(c)}).join('')+'</div>':'<p class="empty">Nothing here yet.</p>'}
 /* An answer repaints only its own row, so the page never jumps */
 function paint(n){const el=[...document.querySelectorAll('.row')].find(x=>x.dataset.n==n);if(el){el.className='row '+ans(n);el.querySelectorAll('.yn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==ans(n)))}tabs();return el}
 document.addEventListener('click',e=>{
  const t=e.target.closest('.tabs button');if(t){tab=t.dataset.v;draw();scrollTo(0,0);return}
+ const s=e.target.closest('[data-s]');if(s){const x=s.dataset.s;flip=x==by?1-flip:0;by=x;try{localStorage.setItem('pc-precons-sort',by+' '+flip)}catch(e){}draw();return}
  const k=e.target.closest('[data-c]');if(k){const x=k.dataset.c;want=[...'WUBRG'].filter(y=>y==x?!want.includes(x):want.includes(y)).join('');draw();return}
  const c=e.target.closest('.row');if(!c)return;const n=c.dataset.n,b=e.target.closest('[data-a]');
  if(b){const was=ans(n);hist.push([n,was]);set(n,was==b.dataset.a?'':b.dataset.a);paint(n);return}
