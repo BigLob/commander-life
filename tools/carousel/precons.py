@@ -67,6 +67,39 @@ def sealed(code, groups):
             and re.search(r'deck|commander', p['name'], re.I)
             and not re.search(r'collector|\bkit\b|\bcase\b|display|set of|bundle|minimal packaging|game edition|premium edition|pack\b', p['name'], re.I)]
 
+front = lambda c: c['name'].split(' // ')[0]
+img = lambda c: (lambda i: f'https://cards.scryfall.io/normal/front/{i[0]}/{i[1]}/{i}.jpg')(c['identifiers']['scryfallId'])
+colors = lambda *cs: ''.join(x for x in 'WUBRG' if any(x in c['colorIdentity'] for c in cs))
+orlist = lambda L: L[0] if len(L) == 1 else ', '.join(L[:-1]) + ' or ' + L[-1]
+
+def alternates(cmd, main):
+    """(alternates, note): what else in the box can lead the whole deck, so a commander, or a legal pair, with all its colors.
+    New cards first, then reprints. In the Doctor Who decks a Doctor is listed once with the companions that finish its colors."""
+    full, mine = colors(*cmd), {c['name'] for c in cmd}
+    pool = {c['name']: c for c in main if (c.get('leadershipSkills') or {}).get('commander') and c['name'] not in mine
+            and c.get('legalities', {}).get('commander') == 'Legal'}
+    pool = sorted(pool.values(), key=lambda c: bool(c.get('isReprint')))
+    out = [{'n': [front(c)], 'i': [img(c)]} for c in pool if colors(c) == full]
+    part = [c for c in pool if colors(c) != full]
+    def pairs(a, b):
+        ta, tb = a.get('text', ''), b.get('text', '')
+        if re.search(r'^Partner with ' + re.escape(front(b)), ta, re.M): return True
+        plain = lambda t: re.search(r'^Partner(?: \(|$)', t, re.M)
+        return bool(plain(ta) and plain(tb))
+    for i, a in enumerate(part):
+        for b in part[i + 1:]:
+            if pairs(a, b) and colors(a, b) == full: out.append({'n': [front(a), front(b)], 'i': [img(a), img(b)]})
+    comp = [c for c in pool + cmd if "Doctor's companion" in c.get('text', '')]
+    note = None
+    for d in [c for c in pool + cmd if 'Time Lord' in c['type'] and 'Doctor' in c['subtypes']]:
+        # Clara Oswald brings any one color
+        fits = lambda c: colors(d, c) == full or ('choose a color' in c['text'] and len(colors(d)) == len(full) - 1)
+        w = [front(c).split(',')[0] for c in comp if fits(c) and not (d in cmd and c in cmd)]
+        if not w: continue
+        if d in cmd: note = f'{front(d)} can also pair with {orlist(w)}.'
+        else: out.append({'n': [front(d)], 'i': [img(d)], 'w': 'with ' + orlist(w)})
+    return out, note
+
 def main():
     today = datetime.date.today().isoformat()
     names, files = owned()
@@ -90,13 +123,14 @@ def main():
         n = short(d['name'])
         hit = [p for p in prod[d['code']] if norm(n) in p[0]]
         if len(hit) > 1: print('several products, first used:', n, [h[0] for h in hit])
-        ids = [c['identifiers']['scryfallId'] for c in j['commander']]
+        alt, note = alternates(j['commander'], j['mainBoard'])
         r = {'n': n, 's': SETS[d['code']][0], 'd': d['releaseDate'],
-             'c': ''.join(x for x in 'WUBRG' if any(x in c['colorIdentity'] for c in j['commander'])),
+             'c': colors(*j['commander']),
              'm': round(sum(c['manaValue'] * c['count'] for c in spells) / sum(c['count'] for c in spells), 2),
              'p': round(hit[0][3]) if hit else None, 'u': hit[0][2] if hit else None,
-             'cmd': [c['name'].split(' // ')[0] for c in j['commander']],
-             'i': [f'https://cards.scryfall.io/normal/front/{i[0]}/{i[1]}/{i}.jpg' for i in ids], 'y': PLAY[d['fileName']]}
+             'cmd': [front(c) for c in j['commander']],
+             'i': [img(c) for c in j['commander']], 'y': PLAY[d['fileName']], 'a': alt}
+        if note: r['w'] = note
         bad = sorted({c['name'] for c in cards if c.get('legalities', {}).get('commander') != 'Legal'})
         if bad: r['note'] = 'Not Commander-legal: ' + ', '.join(bad)   # always flagged (house rule)
         out.append(r)
@@ -107,6 +141,7 @@ def main():
           .replace('/*ALL*/[]', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
     os.makedirs(os.path.join(ROOT, 'precons'), exist_ok=True)
     open(os.path.join(ROOT, 'precons', 'index.html'), 'w', encoding='utf-8', newline='\n').write(t)
+    print('no alternate:', [r['n'] for r in out if not r['a']])
     print(f'{len(out)} decks ({total - len(out)} owned left out); no price:', [r['n'] for r in out if r['p'] is None],
           '; flagged:', [(r['n'], r['note']) for r in out if 'note' in r])
 

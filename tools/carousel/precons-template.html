@@ -103,19 +103,26 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 /* One precon per row */
 .list{display:flex;flex-direction:column;gap:14px;margin-top:10px}
 .yr{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);margin:10px 0 -4px;font-weight:500}
-.row{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px}
+.row{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px}
 .row.y{border-left-color:var(--yes)}.row.m{border-left-color:var(--maybe)}.row.n{border-left-color:var(--no)}
 .row.n .zb,.row.n .play{opacity:.55}
+/* The commander on its own line, as wide as the row; its alternates two across below (the user's ask, Dec 28, 2026) */
+.big{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.big figure{flex:1 1 270px;max-width:420px}
+figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-top:5px;text-align:center;overflow-wrap:anywhere}
+.big figcaption{font-size:1rem;font-weight:700}figcaption small{display:block;color:var(--muted);font-size:.74rem;font-weight:400}
+.alth{font-family:var(--f-mono);font-size:.74rem;font-weight:500;color:var(--accent);margin:6px 0 0}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:560px){.alts{grid-template-columns:repeat(3,1fr)}.duo{grid-column:span 2!important}}
+.duo{grid-column:1/-1}.duo div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .info{min-width:0;display:flex;flex-direction:column;gap:4px}
 .info h2{font-size:1.08rem;line-height:1.2;margin:0;overflow-wrap:anywhere}
-.set,.cmd{font-size:.8rem;color:var(--muted);line-height:1.3}
+.set,.pw{font-size:.8rem;color:var(--muted);line-height:1.3}
 .row .mc{font-size:1.05rem;gap:3px}
 .stats{display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
 .stats b{display:block;font-family:var(--f-mono);font-size:.98rem;font-weight:500;color:var(--fg)}
 .stats a{text-decoration:none}.stats a b{color:var(--accent)}
-.play{grid-column:1/-1;margin:4px 0 2px;font-size:.92rem;line-height:1.45}
-.row .yn{grid-column:1/-1}
-.row .chips{grid-column:1/-1}.row .chips i{font-size:.7rem}
+.play{margin:4px 0 2px;font-size:.92rem;line-height:1.45}
+.row .chips i{font-size:.7rem}
 .cols{display:flex;align-items:center;gap:6px;margin:8px 0}
 .cols button{width:40px;height:40px;padding:7px;border:1px solid var(--line);background:transparent;border-radius:50%}
 .cols button img{display:block;width:100%;height:100%}
@@ -123,7 +130,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 .cols span{font-size:.78rem;color:var(--muted)}
 .src{font-size:.78rem;color:var(--muted);margin:22px 0 0}
 #zoom .ims{display:flex;gap:10px;justify-content:center;max-width:100%}
-#zoom .ims img{min-width:0;max-width:min(92vw,488px)}#zoom .ims img+img,#zoom .ims.two img{max-width:calc(50% - 5px);object-fit:contain}
+#zoom .ims img{min-width:0;max-width:min(92vw,488px)}
 </style>
 </head>
 <body>
@@ -133,7 +140,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
   <div class="tabs" id="t0"></div>
   <div class="cols" id="cols" role="group" aria-label="Must include these colors"></div>
   <div id="stage"></div>
-  <p class="src">Average card cost is mana, lands not counted (X counts as 0). Sealed price is TCGplayer's market price on __DATE__; tap it for the listing. Decks and card data: MTGJSON. Released decks only. Collector's Editions and Commander Anthology reprints aren't listed separately.</p>
+  <p class="src">Average card cost is mana, lands not counted (X counts as 0). Sealed price is TCGplayer's market price on __DATE__; tap it for the listing. Decks and card data: MTGJSON. Alternate commanders are the other cards in the box that can lead all of the deck's colors, new cards first. Released decks only. Collector's Editions and Commander Anthology reprints aren't listed separately.</p>
 </main>
 <div class="foot" id="foot"><button id="back" type="button">‹ Back</button><button id="undo" type="button">Undo</button><button id="up" type="button">↑ Top</button></div>
 <div id="zoom" role="dialog" aria-modal="true" aria-label="Commander"><div class="ims"></div><p></p><button type="button">Close</button></div>
@@ -155,10 +162,13 @@ function tabs(){const L=ALL.filter(inCol);
 function cols(){$('cols').innerHTML=[...'WUBRG'].map(x=>`<button type="button" data-c="${x}" aria-pressed="${want.includes(x)}">${sym(x)}</button>`).join('')+`<span>${want?'Decks with '+[...want].map(x=>NAMES[x].toLowerCase()).join(' and '):'Any color'}</span>`}
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const btn=(n,v,l)=>`<button type="button" class="${v}" data-a="${v}" aria-pressed="${ans(n)==v}">${l}</button>`;
+const pic=(n,u)=>`<button class="zb" type="button" data-z="${E(n)}" aria-label="Zoom ${E(n)}"><img src="${u}" alt="${E(n)}" loading="lazy" referrerpolicy="no-referrer"></button>`;
 function row(c){const price=`<b>${c.p==null?'No price':'$'+c.p}</b>sealed deck`;
- return `<article class="row ${ans(c.n)}" data-n="${E(c.n)}"><button class="zb" type="button" aria-label="Zoom ${E(c.cmd.join(' and '))}"><img src="${c.i[0]}" alt="${E(c.cmd[0])}" loading="lazy" referrerpolicy="no-referrer"></button>
+ return `<article class="row ${ans(c.n)}" data-n="${E(c.n)}">
 <div class="info"><h2>${E(c.n)}</h2><div class="set">${E(c.s)} · ${day(c.d)}</div><span class="mc">${[...(c.c||'C')].map(sym).join('')}</span>
-<div class="stats"><span><b>${c.m.toFixed(2)}</b>avg card cost</span>${c.u?`<a href="${E(c.u)}" target="_blank" rel="noopener"><span>${price}</span></a>`:`<span>${price}</span>`}</div><div class="cmd">${E(c.cmd.join(' + '))}</div></div>
+<div class="stats"><span><b>${c.m.toFixed(2)}</b>avg card cost</span>${c.u?`<a href="${E(c.u)}" target="_blank" rel="noopener"><span>${price}</span></a>`:`<span>${price}</span>`}</div></div>
+<div class="big">${c.cmd.map((n,i)=>`<figure>${pic(n,c.i[i])}<figcaption>${E(n)}</figcaption></figure>`).join('')}</div>${c.w?`<div class="pw">${E(c.w)}</div>`:''}
+${c.a.length?`<h3 class="alth">Alternate commander${c.a.length>1?'s':''}</h3><div class="alts">${c.a.map(a=>a.n.length>1?`<figure class="duo"><div>${a.n.map((n,i)=>pic(n,a.i[i])).join('')}</div><figcaption>${E(a.n.join(' + '))}<small>as a pair</small></figcaption></figure>`:`<figure>${pic(a.n[0],a.i[0])}<figcaption>${E(a.n[0])}${a.w?`<small>${E(a.w)}</small>`:''}</figcaption></figure>`).join('')}</div>`:''}
 <p class="play">${E(c.y).replace(/\{(\w)\}/g,'<img src="https://svgs.scryfall.io/card-symbols/$1.svg" alt="$1" style="width:1em;height:1em;vertical-align:-.12em">')}</p>${c.note?`<div class="chips"><i class="gc">${E(c.note)}</i></div>`:''}
 <div class="yn">${btn(c.n,'y','Yes')}${btn(c.n,'m','Maybe')}${btn(c.n,'n','No')}</div></article>`}
 function draw(){tabs();cols();const f=TABS.find(t=>t[0]==tab)[2],L=ALL.filter(c=>f(c)&&inCol(c));let y='';
@@ -170,12 +180,12 @@ document.addEventListener('click',e=>{
  const k=e.target.closest('[data-c]');if(k){const x=k.dataset.c;want=[...'WUBRG'].filter(y=>y==x?!want.includes(x):want.includes(y)).join('');draw();return}
  const c=e.target.closest('.row');if(!c)return;const n=c.dataset.n,b=e.target.closest('[data-a]');
  if(b){const was=ans(n);hist.push([n,was]);set(n,was==b.dataset.a?'':b.dataset.a);paint(n);return}
- if(e.target.closest('.zb'))zoom(ALL.find(x=>x.n==n))});
+ const z=e.target.closest('.zb');if(z)zoom(z.dataset.z,z.firstChild.src)});
 $('undo').onclick=()=>{const h=hist.pop();if(!h)return;set(h[0],h[1]);const el=paint(h[0]);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})};
 $('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('back').onclick=()=>{location.href='../links.html'};
-function zoom(c){const Z=$('zoom'),I=Z.querySelector('.ims');I.className='ims'+(c.i.length>1?' two':'');I.innerHTML=c.i.map((u,i)=>`<img src="${u}" alt="${E(c.cmd[i])}">`).join('');
- Z.querySelector('p').innerHTML=c.cmd.map(n=>`<a href="https://scryfall.com/search?q=${encodeURIComponent('!"'+n+'"')}" target="_blank" rel="noopener">${E(n)} on Scryfall ↗</a>`).join(' · ');Z.classList.add('on')}
+function zoom(n,u){const Z=$('zoom');Z.querySelector('.ims').innerHTML=`<img src="${u}" alt="${E(n)}">`;
+ Z.querySelector('p').innerHTML=`<a href="https://scryfall.com/search?q=${encodeURIComponent('!"'+n+'"')}" target="_blank" rel="noopener">${E(n)} on Scryfall ↗</a>`;Z.classList.add('on')}
 $('zoom').addEventListener('click',e=>{if(!e.target.closest('a'))$('zoom').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('zoom').classList.remove('on')});
 draw();
