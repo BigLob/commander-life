@@ -7,6 +7,12 @@ default printing ("SET number", %-escaped): {"p": "SET number" (the chosen print
 "f": "scan" | "custom" | "other" (a flag), "at": ms}. A set code and collector number name one physical printing, so
 the override is keyed on the default printing alone and works the same on every list that prints it.
 
+Since Dec 28, 2026 (the user's ask) the picker is only the second print list, and a pick there counts for that card in
+that deck alone: its key is "<deck>|<card name>" (plus "|SET number" when the deck prints two versions of the card), always
+with an explicit "p" (the rule's printing too) and "f": "none" for no flag. The bare "SET number" keys are the older picks,
+which held everywhere: they still apply to a deck's card until it gets a pick of its own (choice()), and they're all the
+older lists use (load()). first_print.py reads the table live.
+
     python tools/art_picks.py          # read the table, write art-picks.json, print what changed
 
 The Star Trek rare sets (the user, Dec 5, 2026) ride on the same keys: "s": 1 (in) or 0 (out) on a "TRK n" / "TRC n" key
@@ -28,7 +34,23 @@ def load():
     if not os.path.exists(PATH):
         return {}
     d = json.load(open(PATH, encoding='utf-8'))
-    return {tuple(k.split(' ', 1)): tuple(v['p'].split(' ', 1)) for k, v in d.items() if v.get('p')}
+    return {tuple(k.split(' ', 1)): tuple(v['p'].split(' ', 1)) for k, v in d.items() if v.get('p') and '|' not in k}
+
+
+def table():
+    """Every answer as it stands on the shared table; art-picks.json (the last copy saved) if it can't be reached."""
+    try:
+        with urllib.request.urlopen(DB, timeout=60) as r:
+            return {urllib.parse.unquote(k): v for k, v in (json.load(r) or {}).items() if isinstance(v, dict)}
+    except Exception as e:
+        print('WARNING: art picks not read from the table (%s): using art-picks.json, which may be older' % e)
+        return json.load(open(PATH, encoding='utf-8')) if os.path.exists(PATH) else {}
+
+
+def choice(tab, key, old, field):
+    """A card's answer in one deck: its own if it has one, else the older pick made for that printing everywhere."""
+    v = tab.get(key, {}).get(field) or tab.get(old, {}).get(field)
+    return None if v == 'none' else v
 
 
 def remap(lines):
@@ -90,7 +112,7 @@ def main():
             d[urllib.parse.unquote(k)] = {x: v[x] for x in ('p', 'f', 's') if v.get(x) or (x == 's' and v.get(x) is not None)}
     json.dump(d, open(PATH, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
     sw = [(k, v['p']) for k, v in d.items() if v.get('p')]
-    fl = [(k, v['f']) for k, v in d.items() if v.get('f')]
+    fl = [(k, v['f']) for k, v in d.items() if v.get('f') and v['f'] != 'none']
     print(f'{len(sw)} printings swapped, {len(fl)} flagged')
     for k, p in sw:
         print(f'  {k} -> {p}')

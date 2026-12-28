@@ -172,11 +172,12 @@ def main():
 
     def put(p, n, printed=True):  # a two-sided card is two proxies, one line per side (buylist_print.sides)
         sn = picks.get((p['set'].upper(), p['collector_number']), (p['set'].upper(), p['collector_number']))  # art picker swap
-        keys = [(side,) + sn for side in BP.sides(p)]
-        for key in keys:
+        sides = BP.sides(p)
+        for key in [(side,) + sn for side in sides]:
             if printed:  # tokens are set aside (the user, Dec 5, 2026): listed in the .md, never in proxy-batch.txt
                 paste[key] = paste.get(key, 0) + n
-        return ' + '.join('%s (%s) %s' % k for k in keys)
+        # The .md keeps the rule's printing: first_print.py reads it and puts each deck's own art picks on top.
+        return ' + '.join('%s (%s) %s' % (side, p['set'].upper(), p['collector_number']) for side in sides)
 
     # Twobert and its land station
     tb, tm = twobert(), twobert('maybe')

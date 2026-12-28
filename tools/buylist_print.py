@@ -67,6 +67,35 @@ CACHE = os.environ.get('BUYLIST_PRINTS_CACHE')  # a json file that keeps each ca
 _cache = json.load(open(CACHE, encoding='utf-8')) if CACHE and os.path.exists(CACHE) else {}
 
 
+def trim(out):
+    """Paper printings only, with just the fields the builders use."""
+    keep = ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at', 'promo', 'full_art',
+            'border_color', 'frame_effects', 'finishes', 'oversized', 'security_stamp', 'frame', 'highres_image', 'promo_types',
+            'layout', 'legalities', 'illustration_id', 'id', 'card_faces', 'lang')
+    out = [{k: p[k] for k in keep if k in p} for p in out if 'paper' in p.get('games', [])]
+    for p in out:  # only whether each face has its own image (two-sided cards): the art picker builds image links from it
+        if 'card_faces' in p:
+            p['card_faces'] = [{'image': 'image_uris' in f} for f in p['card_faces']]
+    return out
+
+
+def warm(cards):
+    """Fetch many cards' printings at once (15 cards a search instead of one), so prints() answers from memory."""
+    need = list(dict.fromkeys(c['oracle_id'] for c in cards if c.get('oracle_id') and c['oracle_id'] not in _cache))
+    for i in range(0, len(need), 15):
+        ids, got = need[i:i + 15], []
+        url = 'https://api.scryfall.com/cards/search?' + urllib.parse.urlencode(
+            {'q': ' or '.join('oracleid:' + o for o in ids), 'unique': 'prints', 'order': 'released'})
+        while url:
+            page = get(url)
+            got += page['data']
+            url = page.get('next_page')
+        for o in ids:
+            _cache[o] = trim([p for p in got if (p.get('oracle_id') or p['card_faces'][0].get('oracle_id')) == o])
+    if CACHE and need:
+        json.dump(_cache, open(CACHE, 'w', encoding='utf-8'))
+
+
 def prints(card):
     if card['oracle_id'] in _cache:
         return _cache[card['oracle_id']]
@@ -75,13 +104,7 @@ def prints(card):
         page = get(url)
         out += page['data']
         url = page.get('next_page')
-    keep = ('name', 'set', 'set_name', 'set_type', 'collector_number', 'released_at', 'promo', 'full_art',
-            'border_color', 'frame_effects', 'finishes', 'oversized', 'security_stamp', 'frame', 'highres_image', 'promo_types',
-            'layout', 'legalities', 'illustration_id', 'id', 'card_faces', 'lang')
-    out = [{k: p[k] for k in keep if k in p} for p in out if 'paper' in p.get('games', [])]
-    for p in out:  # only whether each face has its own image (two-sided cards): the art picker builds image links from it
-        if 'card_faces' in p:
-            p['card_faces'] = [{'image': 'image_uris' in f} for f in p['card_faces']]
+    out = trim(out)
     if CACHE:
         _cache[card['oracle_id']] = out
         json.dump(_cache, open(CACHE, 'w', encoding='utf-8'))

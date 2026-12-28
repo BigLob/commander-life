@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Art picker</title>
+<title>Art picker: second print list</title>
 <!-- app-board-link: the installed app has no address bar, so every page links the board's manifest (installing from here still opens the board) and, inside the app, shows a Board button back to it. -->
 <link rel="manifest" href="/commander-life/app/manifest.json">
 <script>addEventListener('DOMContentLoaded',function(){if(!(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone))return;var a=document.createElement('a');a.href='/commander-life/';a.textContent='\u{1F0CF} Board';a.setAttribute('style','position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;padding:9px 14px;border-radius:999px;background:#0c0e11;color:#f3e3b0;border:1px solid #c9a24a;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)');var b=document.getElementById('back');if(b){a.style.position='static';a.style.flex='none';b.after(a)}else document.body.appendChild(a)})</script>
 <style>
-/* Art picker (the user's ask, Dec 5, 2026): QC the art of every card on the proxy print lists before printing.
-   Every card shows at the printing the rules picked (traditional art, Star Trek printings for Trek decks, old-school
-   for the Dandân deck). Scroll the grid and tap only what looks wrong: anything left alone is approved.
-   A tapped card shows each of its arts; tapping one picks it, and a card can be flagged (bad scan, wants custom art).
-   Picks go to the shared table, tables/t7q2xm4k-art/<default "SET number">: {p: picked "SET number", f: flag, at},
-   through a queue kept on the phone, so taps made offline are sent later. tools/art_picks.py reads them and the list
-   builders swap them in. Built by tools/art_picker.py from tools/art-picker-template.html; don't edit art-picker.html. */
+/* Art picker: exactly the second print list (second-print-list.txt), one tile per deck and card (the user, Dec 28, 2026).
+   Every card shows at the printing the rules picked. Tap only what looks wrong: anything left alone is approved. A pick or
+   flag changes that card in that deck only. Picks go to tables/t7q2xm4k-art/<"deck|card name">: {p: "SET number", f: flag, at},
+   through a queue kept on the phone, so taps made offline are sent later. Bare "SET number" keys are older picks that held
+   everywhere; a deck's card follows its old one until it gets its own. tools/first_print.py writes the list, this page and
+   its data (second-print-cards.json, fetched fresh) in one run. Edit tools/art-picker-template.html, not this page. */
 :root{--bg:#14161a;--surface:#1f2329;--fg:#ece8dd;--muted:#9a978c;--accent:#e8b44a;--line:#2d333b;--no:#ff8a80;--ok:#7bd88f;
 --f:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;color-scheme:dark}
 @media (prefers-color-scheme:light){:root{--bg:#f1efe9;--surface:#e4e1d8;--fg:#1d1b17;--muted:#6a665c;--accent:#9a5a00;--line:#cfcabd;--no:#b3261e;--ok:#2e7d32;color-scheme:light}}
@@ -27,7 +26,6 @@ button{cursor:pointer;touch-action:manipulation}
 .page{max-width:1100px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 90px max(12px,env(safe-area-inset-left,0px))}
 h1{font-size:1.3rem;margin:0 0 2px}
 .sub{font-size:.8rem;color:var(--muted);margin:0 0 6px;text-wrap:pretty}
-.other{color:var(--accent);font-weight:600;text-decoration:none}
 .sync{font-family:var(--mono);font-size:.66rem;color:var(--ok);min-height:1em;margin:0 0 8px}
 .sync.off{color:var(--no)}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
@@ -52,7 +50,7 @@ h1{font-size:1.3rem;margin:0 0 2px}
 .t.out img{opacity:.32;filter:grayscale(1)}
 .t.out .ts{background:var(--ok);color:#14161a;border-color:var(--ok)}
 .t.out .cap{text-decoration:line-through}
-.g-head .run{display:block;font-family:var(--mono);font-size:.7rem}.g-head .run.k{color:var(--accent)}
+.g-head .run{display:block;font-family:var(--mono);font-size:.7rem}
 .g-head small{font-weight:400;color:var(--muted);font-size:.78rem}
 .g-head{grid-column:1/-1;font-weight:600;font-size:.92rem;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:3px}
 .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom)) ;background:var(--bg);border-top:1px solid var(--line);z-index:5}
@@ -90,17 +88,15 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
 </head>
 <body>
 <div class="page">
-  <h1 id="title">Art picker</h1>
+  <h1>Art picker: second print list</h1>
   <p class="sub" id="sub"></p>
-  <p class="sub"><a id="other" class="other"></a></p>
   <p class="sync" id="sync"></p>
   <details class="help"><summary>How it works</summary>
-    <p class="p1">Exactly the cards on the first print list (first-print-list.txt), the ones going to the printer first: the precon decks, Sheoldred, the Sisko sheet, FG, Jace and the top 10 Limit Break equipment. Every one is proxied, cheap ones too. Each heading says how many copies it prints and where they fall in the count (each side of a two-sided card counts). If a card here shouldn't print, or one is missing, tell Claude.</p>
-    <p class="p2">Everything that isn't on the first print list: the second print list (Dandân, Twobert and its maybeboard, the Star Trek rares and mythics, the land bank, shock lands and original duals) and every other card on the proxy lists. Each heading says how many copies it prints.</p>
-    <p>Cards are at the art the rules picked: normal-bordered traditional art, the Star Trek printing for a Trek deck, old-school frames for the Dandân deck. Tokens aren't here: they're set aside. A pick on either picker counts on every list.</p>
+    <p>Exactly the cards on the second print list, by deck. When the list changes, this page does too. Each heading says how many copies it prints (each side of a two-sided card counts).</p>
+    <p>A pick counts only for that card in that deck: the same card in another deck has its own tile and can have different art. Picks you made before this change are still in place, in every deck that has the card, until you change one.</p>
     <p>Scroll and tap only what looks wrong. Anything you don't touch is approved. A tapped card shows its other arts: tap one to use it, or flag the card. The number in a card's corner is how many arts it has.</p>
-    <p class="p2"><b>Star Trek rares and mythics</b> (main set): all in; tap a card's ✕ to take it out. <b>Star Trek precon rares and mythics</b>: all out (we own the precons); tap ＋ to add one in. Tap again to undo.</p>
-    <p>Your picks save to the shared table as you tap (offline taps send later). When you're done, tell Claude "art picks are in", and every print list gets rebuilt with them.</p>
+    <p><b>Star Trek rares and mythics</b>: tap ✕ to take one off the list. "Show left out" brings back the ones that are off, and the precon ones; tap ＋ to put one on.</p>
+    <p>Your picks save to the shared table as you tap (offline taps send later). When you're done, tell Claude "art picks are in", and the print list gets rebuilt with them.</p>
   </details>
   <div class="bar">
     <select id="grp" aria-label="Deck or list"></select>
@@ -110,7 +106,7 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
     <button class="chip" data-f="many" aria-pressed="false">2+ arts</button>
     <button class="chip" data-f="chg" aria-pressed="false">Changed</button>
     <button class="chip" data-f="flag" aria-pressed="false">Flagged</button>
-    <button class="chip" data-f="real" aria-pressed="false">Show bought-real cards</button>
+    <button class="chip" data-f="out" aria-pressed="false">Show left out</button>
     <button class="chip" data-f="big" aria-pressed="false">Big tiles</button>
   </div>
   <p class="count" id="count"></p>
@@ -142,13 +138,7 @@ h3 label{font-weight:400;font-size:.8rem;color:var(--muted);display:flex;gap:5px
 </div>
 
 <script>
-const D=/*DATA*/null;
-// Two pickers from one template (the user, Dec 7, 2026): page 1 is the first print list, page 2 everything else.
-document.title=$id('title').textContent=D.title;
-document.querySelectorAll('.p1,.p2').forEach(e=>{if(!e.classList.contains('p'+D.page))e.remove()});
-$id('other').href=D.other[0];$id('other').textContent=D.other[1]+' ›';
-if(!D.cards.some(c=>c.real))document.querySelector('[data-f="real"]').remove();
-function $id(i){return document.getElementById(i)}
+let D={groups:[],cards:[]};
 /*MANAJS*/
 const DB='https://commander-life-39708-default-rtdb.firebaseio.com/tables/t7q2xm4k-art';
 const $=id=>document.getElementById(id);
@@ -157,7 +147,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const TAG={n:'normal',o:'old frame',t:'Star Trek',u:'crossover',l:'Secret Lair',b:'borderless',s:'showcase',e:'extended',f:'full art',x:'etched',p:'promo',w:'white border'};
 const img=(id,size,face)=>`https://cards.scryfall.io/${size}/${face||'front'}/${id[0]}/${id[1]}/${id}.jpg`;
 
-// Answers: A[default key] = {p, f}. Firebase keys can't hold . $ # [ ] / so those (and %) are %-escaped.
+// Answers: A[key] = {p, f}; a card's key is "deck|name" (c.k), its older everywhere-pick's key "SET number" (c.o). Firebase keys can't hold . $ # [ ] / so those (and %) are %-escaped.
 let A=store.get('art-cache')||{};
 const enc=k=>k.replace(/[.$#\[\]\/%]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
 function send(key,body){const q=store.get('art-queue')||[];q.push([key,body]);store.set('art-queue',q);
@@ -169,54 +159,67 @@ function flush(){if(flushing)return flushing;flushing=(async()=>{
     const q2=store.get('art-queue')||[];q2.shift();store.set('art-queue',q2)}
   if(!(store.get('art-queue')||[]).length)showSync(true)})().finally(()=>{flushing=null});return flushing}
 async function load(){
+  const was=JSON.stringify(A);
   try{const r=await fetch(DB+'.json',{cache:'no-store'});if(!r.ok)throw 0;const o=(await r.json())||{};A={};
     for(const k in o)A[decodeURIComponent(k)]=o[k]||{};
     for(const [key,body] of store.get('art-queue')||[]){const a=A[key]=A[key]||{};for(const k in body){if(body[k]===null)delete a[k];else a[k]=body[k]}}
     store.set('art-cache',A);showSync(true)}catch(e){showSync(false)}
-  render();flush()}
+  if(JSON.stringify(A)!==was)refresh();flush()}
+// The list itself, fetched fresh on every open and every return to the tab, so a rebuilt list shows up by itself.
+let RAW='';
+async function loadList(){let t;
+  try{const r=await fetch('second-print-cards.json',{cache:'no-cache'});if(!r.ok)throw 0;t=await r.text()}
+  catch(e){if(RAW)return;try{t=await(await fetch('second-print-cards.json',{cache:'force-cache'})).text();JSON.parse(t)}catch(e){$('sub').textContent='Couldn\'t load the print list. Check the connection and reload.';return}}
+  if(t===RAW)return;RAW=t;const d=JSON.parse(t);
+  // Each tile's printings: the rule's pick first, then the shared list, with arts numbered in that order.
+  for(const c of d.cards){const all=d.prints[c.id],i=all.findIndex(r=>r[1]+' '+r[2]===c.o),n=new Map();
+    c.p=[all[i],...all.filter((r,j)=>j!==i)].map(r=>{if(!n.has(r[5]))n.set(r[5],n.size);const x=r.slice();x[5]=n.get(r[5]);return x})}
+  D=d;const g=$('grp').value;
+  $('grp').innerHTML='<option value="">All decks and lists</option>'+D.groups.map(g=>`<option>${esc(g)}</option>`).join('');
+  $('grp').value=D.groups.includes(g)?g:'';refresh()}
+// Never redraw under an open card: the tiles behind it keep their numbers until it closes.
+let stale=false;
+function refresh(){if(!D.cards.length)return;if($('sheet').hidden){stale=false;render()}else stale=true}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadList();load()}});
 function showSync(ok){const n=(store.get('art-queue')||[]).length,s=$('sync');
   s.className='sync'+(ok&&!n?'':' off');s.textContent=ok&&!n?'Saved to the shared table':n?n+' change'+(n>1?'s':'')+' waiting to send (offline)':'Offline: showing this phone\'s copy'}
 addEventListener('online',flush);
 
 // Each card's chosen printing: the picked one, else the rule's (row 0).
-const pickOf=c=>{const p=(A[c.k]||{}).p;if(!p)return 0;const i=c.p.findIndex(r=>r[1]+' '+r[2]===p);return i<0?0:i};
+// The deck's own answer, else the older one made for that printing everywhere. A tap always writes an explicit answer
+// (the rule's printing, or 'none' for no flag), so it wins over the older one.
+const ans=(c,f)=>(A[c.k]||{})[f]||(A[c.o]||{})[f];
+const pickOf=c=>{const p=ans(c,'p');if(!p)return 0;const i=c.p.findIndex(r=>r[1]+' '+r[2]===p);return i<0?0:i};
 const nArts=c=>c.p.reduce((m,r)=>Math.max(m,r[5]),0)+1;
-const flagOf=c=>(A[c.k]||{}).f;
+const flagOf=c=>{const f=ans(c,'f');return f==='none'?undefined:f};
 // In or out of its Star Trek rare set: the tap on the table (s: 1 or 0), else the set's default (TRK in, precon out).
-const inOf=c=>{if(!c.ts)return true;const s=(A[c.k]||{}).s;return s==null?!!c.ts[1]:!!s};
-function toggleTs(c){const on=!inOf(c);send(c.k,{s:on===!!c.ts[1]?null:(on?1:0),at:Date.now()})}
+const inOf=c=>{if(c.ts==null)return true;const s=(A[c.o]||{}).s;return s==null?!!c.ts:!!s};
+function toggleTs(c){const on=!inOf(c);send(c.o,{s:on===!!c.ts?null:(on?1:0),at:Date.now()})}
 
-const F={many:false,chg:false,flag:false,real:false,big:false};
+const F={many:false,chg:false,flag:false,out:false,big:false};
 let VIEW=[];
 function filtered(){const g=$('grp').value,q=$('q').value.trim().toLowerCase();
-  return D.cards.filter(c=>(F.real||!c.real||c.ts)&&(!g||c.g.includes(g))&&(!q||c.n.toLowerCase().includes(q))
+  return D.cards.filter(c=>(F.out||inOf(c))&&(!g||c.g===g)&&(!q||c.n.toLowerCase().includes(q))
     &&(!F.many||nArts(c)>1)&&(!F.chg||pickOf(c)>0)&&(!F.flag||flagOf(c)))}
 function tileHTML(c,i){const r=c.p[pickOf(c)],n=nArts(c),f=flagOf(c);
-  const ts=c.ts?(inOf(c)?'<span class="ts" data-ts title="Take it out of the set" aria-label="Take out">✕</span>':'<span class="ts" data-ts title="Add it in" aria-label="Add in">＋</span>'):'';
-  return `<button class="t${pickOf(c)?' chg':''}${inOf(c)||c.M||c.B?'':' out'}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
+  const ts=c.ts!=null?(inOf(c)?'<span class="ts" data-ts title="Take it out of the set" aria-label="Take out">✕</span>':'<span class="ts" data-ts title="Add it in" aria-label="Add in">＋</span>'):'';
+  return `<button class="t${pickOf(c)?' chg':''}${inOf(c)?'':' out'}" data-i="${i}"><img loading="lazy" decoding="async" alt="${esc(c.n)}" src="${img(r[0],F.big?'normal':'small')}">`
     +(n>1?`<span class="arts">${n}</span>`:'')+(f?`<span class="fl">!</span>`:'')+ts+`<span class="cap">${esc(c.n.split(' // ')[0])}</span></button>`}
 function render(){VIEW=filtered();RUN=runs();const g=$('grp').value;let h='',last=null;
   // One deck or list picked: legendary cards first there too (the user's ask, Dec 5, 2026), then by name.
   if(g)VIEW.sort((a,b)=>(b.lg-a.lg)||a.n.localeCompare(b.n));
-  VIEW.forEach((c,i)=>{const head=g||c.g[0];if(head!==last&&!g){h+=`<div class="g-head" data-g="${esc(head)}">${esc(head)}${tsNote(head)}${runNote(head)}</div>`;last=head}h+=tileHTML(c,i)});
+  VIEW.forEach((c,i)=>{const head=c.g;if(head!==last&&!g){h+=`<div class="g-head" data-g="${esc(head)}">${esc(head)}${tsNote(head)}${runNote(head)}</div>`;last=head}h+=tileHTML(c,i)});
   $('grid').innerHTML=h||'<p class="count">Nothing matches.</p>';$('grid').classList.toggle('big',F.big);
   $('count').textContent=VIEW.length+' card'+(VIEW.length===1?'':'s')+' shown';summary()}
-// Print count per section, in page order (the user, Dec 6, 2026: the first ~500 print in this order). Counts the copies
-// of every card that's in and proxied (bought-real ones aren't printed), each side of a two-sided card as a card.
-const PRINT_GOAL=D.goal||0;
-function runs(){const per={};D.cards.forEach(c=>{if(c.real||!(inOf(c)||c.M||c.B))return;
-    per[c.g[0]]=(per[c.g[0]]||0)+Math.max(c.M,c.B,1)*(c.p[pickOf(c)][6]?2:1)});
-  const r={};let t=0;D.groups.forEach(g=>{const n=per[g]||0;r[g]={n,from:t+1,to:t+n};t+=n});return r}
+// Print count per section: the copies of every card that's in, each side of a two-sided card as a card.
+function runs(){const r={};D.cards.forEach(c=>{if(inOf(c))r[c.g]=(r[c.g]||0)+c.c*(c.p[pickOf(c)][6]?2:1)});return r}
 let RUN={};
-function runNote(g){const r=RUN[g];if(!r||!r.n)return '';const hit=r.from<=PRINT_GOAL&&r.to>=PRINT_GOAL;
-  return `<span class="run${hit?' k':''}">${r.n} to print · cards ${r.from.toLocaleString()}–${r.to.toLocaleString()}${hit?' · card '+PRINT_GOAL+' is in here':''}</span>`}
-function tsNote(g){const set=D.cards.filter(c=>c.ts&&c.ts[0]===g);if(!set.length)return '';
-  const n=set.filter(inOf).length;return ` <small>${n} of ${set.length} in · ${set[0].ts[1]?'tap ✕ to take one out':'tap ＋ to add one in'}</small>`}
-function summary(){const live=D.cards.filter(c=>inOf(c)||c.M||c.B),all=live.filter(c=>!c.real),chg=D.cards.filter(c=>pickOf(c)>0).length,fl=D.cards.filter(c=>flagOf(c)).length;
-  $('sum').textContent=`${chg} changed · ${fl} flagged`;
-  if(D.page===1){const n=Object.values(RUN).reduce((t,r)=>t+r.n,0);
-    $('sub').textContent=`${all.length} cards, ${n.toLocaleString()} copies to print (each side of a two-sided card counts). Tap only what looks wrong.`;return}
-  $('sub').textContent=`${all.length} proxied cards (${all.filter(c=>nArts(c)>1).length} with more than one art), plus ${live.length-all.length} under $${D.cut.toFixed(2)} that are bought real (hidden). Tap only what looks wrong.`}
+const runNote=g=>RUN[g]?`<span class="run">${RUN[g].toLocaleString()} to print</span>`:'';
+function tsNote(g){const set=D.cards.filter(c=>c.ts!=null&&c.g===g);if(!set.length)return '';
+  return ` <small>${set.filter(inOf).length} of ${set.length} in · tap ✕ to take one out${F.out?', ＋ to add one':''}</small>`}
+function summary(){const live=D.cards.filter(inOf),n=Object.values(RUN).reduce((t,x)=>t+x,0);
+  $('sum').textContent=`${live.filter(c=>pickOf(c)>0).length} changed · ${live.filter(flagOf).length} flagged`;
+  $('sub').textContent=`${live.length} cards, ${n.toLocaleString()} copies to print. A pick changes that card in that deck only. Tap only what looks wrong.`}
 function paintTile(i){const el=$('grid').querySelector(`.t[data-i="${i}"]`);if(el)el.outerHTML=tileHTML(VIEW[i],i);summary()}
 
 // Sheet
@@ -224,13 +227,12 @@ let cur=-1;
 function open(i){cur=i;const c=VIEW[i],k=pickOf(c),r=c.p[k];$('sheet').hidden=false;document.body.style.overflow='hidden';
   $('shName').textContent=c.n;
   $('shRt').innerHTML=manaCost(c.mc)+(c.usd!=null?'<span>$'+c.usd.toFixed(2)+'</span>':'');
-  const lists=D.page===1?'prints ×'+c.M:[c.M?'master list ×'+c.M:'',c.B?'batch ×'+c.B:''].filter(Boolean).join(' · ');
-  $('shMeta').innerHTML=esc(c.g.join(' · '))+(lists?' — '+esc(lists):'')+(c.real?' — bought real (under $'+D.cut.toFixed(2)+')':'')
+  $('shMeta').innerHTML=esc(c.g)+' — prints ×'+c.c
     +(c.nl?'<span class="red">Not Commander-legal</span>':'');
   $('shCur').innerHTML=label(r)+' · '+(k?'<span class="who">your pick</span>':'the rule\'s pick');
   const f=flagOf(c);document.querySelectorAll('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flag===f));
-  $('shTs').innerHTML=c.ts?`${esc(c.ts[0])}: <button class="chip" id="tsBtn" aria-pressed="${inOf(c)}">${inOf(c)?'In · tap to take out':'Out · tap to add in'}</button>`:'';
-  if(c.ts)$('tsBtn').onclick=()=>{toggleTs(c);open(cur);paintTile(cur);paintHeads()};
+  $('shTs').innerHTML=c.ts!=null?`${esc(c.g)}: <button class="chip" id="tsBtn" aria-pressed="${inOf(c)}">${inOf(c)?'In · tap to take out':'Out · tap to add in'}</button>`:'';
+  if(c.ts!=null)$('tsBtn').onclick=()=>{toggleTs(c);open(cur);RUN=runs();paintTile(cur);paintHeads()};
   $('reset').disabled=!k;$('pos').textContent=(i+1)+' / '+VIEW.length;alts();$('shIn').scrollTop=0}
 const label=r=>`${r[1]} ${esc(r[2])} · ${r[3]}`+(r[4]?' · '+r[4].split('').map(t=>TAG[t]).join(', '):'');
 function alts(){const c=VIEW[cur],k=pickOf(c),every=$('every').checked;
@@ -242,8 +244,8 @@ function alts(){const c=VIEW[cur],k=pickOf(c),every=$('every').checked;
   $('shArts').textContent=every?c.p.length+' printings':nArts(c)+' art'+(nArts(c)>1?'s':'');
   $('alts').innerHTML=rows.map(i=>{const r=c.p[i],m=per(r[5]);
     return `<button class="a${i===k?' on':''}" data-r="${i}"><img loading="lazy" alt="" src="${img(r[0],'normal')}"><span class="lb"><i>${i===0?'Rule pick':i===k?'Your pick':''}</i>${i===0||i===k?'<br>':''}${label(r)}${!every&&m>1?' · '+m+' printings':''}</span></button>`}).join('')}
-function choose(i){const c=VIEW[cur];if(i===pickOf(c))return;send(c.k,{p:i?c.p[i][1]+' '+c.p[i][2]:null,at:Date.now()});open(cur);paintTile(cur)}
-function close(){$('sheet').hidden=true;document.body.style.overflow='';const el=$('grid').querySelector(`.t[data-i="${cur}"]`);if(el)el.scrollIntoView({block:'nearest'})}
+function choose(i){const c=VIEW[cur];if(i===pickOf(c))return;send(c.k,{p:c.p[i][1]+' '+c.p[i][2],at:Date.now()});open(cur);paintTile(cur)}
+function close(){$('sheet').hidden=true;document.body.style.overflow='';const el=$('grid').querySelector(`.t[data-i="${cur}"]`);if(el)el.scrollIntoView({block:'nearest'});if(stale)refresh()}
 $('alts').addEventListener('click',e=>{const b=e.target.closest('.a');if(b)choose(+b.dataset.r)});
 $('every').addEventListener('change',alts);
 $('close').onclick=close;
@@ -251,17 +253,16 @@ $('prev').onclick=()=>{if(cur>0)open(cur-1)};
 $('next').onclick=()=>{if(cur<VIEW.length-1)open(cur+1)};
 $('reset').onclick=()=>choose(0);
 document.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{const c=VIEW[cur],f=b.dataset.flag;
-  send(c.k,{f:flagOf(c)===f?null:f,at:Date.now()});open(cur);paintTile(cur)});
+  send(c.k,{f:flagOf(c)===f?'none':f,at:Date.now()});open(cur);paintTile(cur)});
 addEventListener('keydown',e=>{if($('sheet').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='ArrowRight')$('next').click()});
 
 $('grid').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)return;const i=+t.dataset.i;
-  if(e.target.closest('[data-ts]')){toggleTs(VIEW[i]);paintTile(i);RUN=runs();paintHeads()}else open(i)});
+  if(e.target.closest('[data-ts]')){toggleTs(VIEW[i]);RUN=runs();paintTile(i);paintHeads()}else open(i)});
 // Repaint the Trek sections' "n of N in" counts after a tap, without rebuilding the grid (so it doesn't jump).
 function paintHeads(){$('grid').querySelectorAll('.g-head').forEach(h=>{const g=h.dataset.g;h.innerHTML=esc(g)+tsNote(g)+runNote(g)})}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);render()});
-$('grp').innerHTML='<option value="">All decks and lists</option>'+D.groups.map(g=>`<option>${esc(g)}</option>`).join('');
 $('grp').onchange=render;$('q').oninput=render;
-render();load();
+loadList();load();
 </script>
 </body>
 </html>
