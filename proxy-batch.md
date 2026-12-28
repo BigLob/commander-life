@@ -1,8 +1,8 @@
 # Proxy batch: cards that only play with each other
 
-Built by `python tools/proxy_batch.py` (Dec 3, 2026). **403 cards** in all, 339 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the Twobert cube (no basics: cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
+Built by `python tools/proxy_batch.py` (Dec 3, 2026). **587 cards** in all, 485 lines in `proxy-batch.txt` (the paste-in list for the printer). Groups never mix with real cards: the two Twobert cubes (Original Recipe and Powered; no basics: cut Dec 5, 2026), the Dandân deck and the Jace deck (real basics; everything else proxied). Their tokens are set aside, listed at the end but not in the paste-in list (the user, Dec 5, 2026).
 
-Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 403.
+Built over 500 on purpose (some cards will end up bought as real cards, so the Jace extra picks and the Twobert maybeboard are fill-ins); with the tokens set aside it is 587.
 
 ## Original Recipe Twobert: 180 cards
 
@@ -220,6 +220,189 @@ Built over 500 on purpose (some cards will end up bought as real cards, so the J
 - 1 Untamed Kavu (DOM) 186
 - 1 Utopia Tree (9ED) 277★
 
+## Powered Twobert: 180 cards
+
+- 1 Abrade (FDC) 136
+- 1 Aether Spellbomb (FDC) 244
+- 1 An Offer You Can't Refuse (FDN) 160
+- 1 Ancestral Recall (2ED) 48
+- 1 Ancient Tomb (EOS) 136
+- 1 Anointed Peacekeeper (DMU) 2
+- 1 Anthropological Mission (TRK) 46
+- 1 Arid Mesa (MH2) 244
+- 1 Auriok Salvagers (2XM) 6
+- 1 Badlands (3ED) 282
+- 1 Baleful Strix (OTC) 215
+- 1 Bayou (3ED) 283
+- 1 Bilbo, Thief in the Night (HOB) 33
+- 1 Bitter Triumph (LCI) 91
+- 1 Black Lotus (2ED) 233
+- 1 Bloodstained Mire (MH3) 216
+- 1 Bolas's Citadel (WAR) 79
+- 1 Brain Freeze (SCG) 29
+- 1 Brainstorm (CMD) 40
+- 1 Brainsurge (FRC) 40
+- 1 Brazen Borrower (SOC) 190
+- 1 Breeding Pool (EOE) 251
+- 1 Bristly Bill, Spine Sower (SDS) 15
+- 1 Broadside Bombardiers (LCC) 86
+- 1 Cathar Commando (INR) 15
+- 1 Chromatic Star (TSR) 263
+- 1 Chrome Mox (2XM) 240
+- 1 City of Brass (2X2) 321
+- 1 City of Traitors (EXO) 143
+- 1 Counterspell (FDC) 61
+- 1 Coveted Jewel (BLC) 268
+- 1 Currency Converter (FRC) 55
+- 1 Dack Fayden (EMA) 199
+- 1 Daze (EMA) 44
+- 1 Delighted Halfling (LTR) 158
+- 1 Demonic Tutor (DVD) 49
+- 1 Dismember (MM2) 79
+- 1 Displacer Kitten (CLB) 63
+- 1 Duress (FDN) 606
+- 1 Erode (SOS) 15
+- 1 Eternal Witness (M3C) 227
+- 1 Expressive Iteration (SOC) 309
+- 1 Fable of the Mirror-Breaker (NEO) 141 + Reflection of Kiki-Jiki (NEO) 141
+- 1 Fatal Push (2XM) 93
+- 1 Flooded Strand (ZNE) 1
+- 1 Force of Negation (2X2) 50
+- 1 Force of Will (DMR) 50
+- 1 Fractured Identity (C17) 37
+- 1 Galvanic Blast (2XM) 125
+- 1 Gitaxian Probe (NPH) 35
+- 1 Goblin Engineer (MH1) 128
+- 1 Grim Monolith (ULG) 126
+- 1 Hallowed Fountain (ECL) 265
+- 1 Haywire Mite (SOC) 349
+- 1 Hedge Maze (MKM) 262
+- 1 Inquisition of Kozilek (2X2) 80
+- 1 Jace, the Mind Sculptor (SLD) 8001
+- 1 Jace, Vryn's Prodigy (V17) 12 + Jace, Telepath Unbound (V17) 12
+- 1 Kappa Cannoneer (FDC) 64
+- 1 Leovold, Emissary of Trest (UMA) 202
+- 1 Library of Alexandria (ARN) 76
+- 1 Lightning Bolt (FDC) 163
+- 1 Lion's Eye Diamond (MIR) 307
+- 1 Loki, God of Mischief (MSH) 65
+- 1 Lose Focus (MH2) 49
+- 1 Lotus Cobra (J25) 685
+- 1 Lotus Petal (MPS) 15
+- 1 Malevolent Rumble (MH3) 161
+- 1 Mana Confluence (JOU) 163
+- 1 Mana Crypt (2XM) 270
+- 1 Mana Drain (2X2) 57
+- 1 Mana Leak (2X2) 58
+- 1 Mana Vault (2X2) 308
+- 1 Manifold Key (CLB) 319
+- 1 March of Otherworldly Light (NEO) 28
+- 1 Marsh Flats (MH2) 248
+- 1 Memory Jar (V10) 8
+- 1 Mental Misstep (NPH) 38
+- 1 Meticulous Archive (MKM) 264
+- 1 Mind Twist (4ED) 147
+- 1 Miscalculation (ULG) 36
+- 1 Misdirection (DDT) 15
+- 1 Mishra's Bauble (2XM) 274
+- 1 Misty Rainforest (MH2) 250
+- 1 Monastery Mentor (MOM) 28
+- 1 Mother of Runes (CLB) 702
+- 1 Mox Diamond (V10) 10
+- 1 Mox Emerald (2ED) 262
+- 1 Mox Jet (2ED) 263
+- 1 Mox Opal (2XM) 275
+- 1 Mox Pearl (2ED) 264
+- 1 Mox Ruby (2ED) 265
+- 1 Mox Sapphire (2ED) 266
+- 1 Multiversal Passage (SPM) 180
+- 1 Mystical Dispute (ELD) 58
+- 1 Nadu, Winged Wisdom (MH3) 193
+- 1 Narset, Parter of Veils (CMM) 853
+- 1 Night's Whisper (FDC) 119
+- 1 Occult Epiphany (FRC) 43
+- 1 Oko, Thief of Crowns (ELD) 197
+- 1 Orcish Bowmasters (LTR) 103
+- 1 Pest Infestation (SOC) 282
+- 1 Phelia, Exuberant Shepherd (MH3) 40
+- 1 Phyrexian Revoker (CLB) 868
+- 1 Plateau (3ED) 284
+- 1 Polluted Delta (MH3) 224
+- 1 Ponder (DSC) 73
+- 1 Preordain (OTC) 107
+- 1 Prismari Command (SOC) 323
+- 1 Prismatic Vista (ZNE) 27
+- 1 Psychic Frog (MH3) 199
+- 1 Pyrite Spellbomb (2XM) 283
+- 1 Quantum Riddler (EOE) 72
+- 1 Ragavan, Nimble Pilferer (MH2) 138
+- 1 Ral, Crackling Wit (BLB) 230
+- 1 Reclamation Sage (FDN) 231
+- 1 Relic of Progenitus (EMA) 231
+- 1 Remand (J25) 349
+- 1 Reprieve (LTR) 26
+- 1 Retrofitter Foundry (DRC) 136
+- 1 Salt Vampire (TRK) 127
+- 1 Savannah (3ED) 285
+- 1 Scalding Tarn (MH2) 254
+- 1 Scrubland (3ED) 286
+- 1 Scythecat Cub (J25) 24
+- 1 Seasoned Dungeoneer (CLB) 660
+- 1 Sensei's Divining Top (2X2) 314
+- 1 Sheoldred, the Apocalypse (DMU) 331
+- 1 Sink into Stupor (MH3) 241 + Soporific Springs (MH3) 241
+- 1 Six (MH3) 169
+- 1 Skateboard (TMT) 178
+- 1 Snapcaster Mage (UMA) 71
+- 1 Sol Ring (SLD) 2330
+- 1 Soul-Guide Lantern (FDC) 287
+- 1 Spell Pierce (DFT) 64
+- 1 Starting Town (FIN) 289
+- 1 Steam Vents (ECL) 267
+- 1 Stock Up (DFT) 67
+- 1 Strip Mine (ZNE) 28
+- 1 Swords to Plowshares (SLD) 2663
+- 1 Taiga (3ED) 287
+- 1 Tamiyo, Collector of Tales (WAR) 220★
+- 1 Tamiyo, Inquisitive Student (MH3) 242 + Tamiyo, Seasoned Scholar (MH3) 242
+- 1 Tear Asunder (EOC) 109
+- 1 Teferi, Time Raveler (RVR) 232
+- 1 Test of Courage (TRK) 220
+- 1 Tezzeret the Seeker (MM2) 62
+- 1 Tezzeret, Cruel Captain (EOE) 2
+- 1 The Endstone (EOE) 240
+- 1 The Fantasticar (MSC) 104
+- 1 The One Ring (LTR) 246
+- 1 Thoughtseize (2XM) 109
+- 1 Thundering Falls (MKM) 269
+- 1 Time Vault (2ED) 275
+- 1 Time Walk (2ED) 84
+- 1 Timetwister (2ED) 85
+- 1 Tinker (V09) 14
+- 1 Tishana's Tidebinder (LCI) 81
+- 1 Tolarian Academy (USG) 330
+- 1 Tropical Island (3ED) 288
+- 1 Tundra (3ED) 289
+- 1 Undercity Sewers (MKM) 270
+- 1 Underground Sea (3ED) 290
+- 1 Underworld Breach (THB) 161
+- 1 Unholy Heat (OTC) 182
+- 1 Untimely Malfunction (DSK) 161
+- 1 Urza's Bauble (5ED) 406
+- 1 Urza's Saga (SLC) 48
+- 1 Urza, Lord High Artificer (CMM) 130
+- 1 Vampiric Tutor (DMR) 108
+- 1 Vendilion Clique (J22) 368
+- 1 Verdant Catacombs (MH2) 260
+- 1 Volcanic Island (3ED) 291
+- 1 Walking Ballista (J22) 806
+- 1 Wasteland (ZNE) 30
+- 1 Watery Grave (EOE) 261
+- 1 Wheel of Fortune (3ED) 185
+- 1 White Plume Adventurer (CLB) 49
+- 1 Windswept Heath (MH3) 235
+- 1 Wooded Foothills (MH3) 236
+
 ## Secret Lair Dandân deck, old-school art: 80 cards
 
 - 10 Dandân (ARN) 12
@@ -425,3 +608,30 @@ Tokens stay off the proxy print list (the user, Dec 5, 2026); kept here so the c
 - 1 Jace, Telepath Unbound Emblem (TORI) 12 · from Jace, Vryn's Prodigy // Jace, Telepath Unbound
 - 1 Jace, Unraveler of Secrets Emblem (TINR) 25 · from Jace, Unraveler of Secrets
 - 1 Teferi's Talent Emblem (TMOC) 44 · from Teferi's Talent
+
+## Set aside, not printed: Powered Twobert tokens: 22 tokens, 22 kinds
+
+Tokens stay off the proxy print list (the user, Dec 5, 2026); kept here so the counts are ready when they're made.
+
+- 1 Clue (TMH3) 30 · from Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar
+- 1 Construct (TC18) 20 · from Retrofitter Foundry
+- 1 Construct (TMSC) 30 · from The Fantasticar
+- 1 Construct (TMH2) 16 · from Urza's Saga, Urza, Lord High Artificer
+- 1 Copy (TTRC) 8 · from Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Fractured Identity
+- 1 Dack Fayden Emblem (TEMA) 16 · from Dack Fayden
+- 1 Eldrazi Spawn (TMH3) 38 · from Malevolent Rumble
+- 1 Food (TELD) 18 · from Oko, Thief of Crowns
+- 1 Goblin Shaman (TNEO) 8 · from Fable of the Mirror-Breaker // Reflection of Kiki-Jiki
+- 1 Jace, Telepath Unbound Emblem (TORI) 12 · from Jace, Vryn's Prodigy // Jace, Telepath Unbound
+- 1 Monk (TTDM) 3 · from Monastery Mentor
+- 1 Orc Army (TLTR) 19 · from Orcish Bowmasters
+- 1 Otter (TBLB) 25 · from Ral, Crackling Wit
+- 1 Pest (TSOC) 23 · from Pest Infestation
+- 1 Ral, Crackling Wit Emblem (TBLB) 30 · from Ral, Crackling Wit
+- 1 Rogue (TFRC) 7 · from Currency Converter
+- 1 Servo (TC18) 24 · from Retrofitter Foundry
+- 1 Spirit (TFRC) 4 · from Occult Epiphany
+- 1 Tamiyo, Seasoned Scholar Emblem (TMH3) 35 · from Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar
+- 1 Tezzeret, Cruel Captain Emblem (TEOE) 11 · from Tezzeret, Cruel Captain
+- 1 Thopter (TC18) 26 · from Retrofitter Foundry
+- 1 Treasure (TFDN) 23 · from An Offer You Can't Refuse, Currency Converter, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Prismari Command, Ragavan, Nimble Pilferer
