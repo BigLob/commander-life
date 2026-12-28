@@ -203,6 +203,13 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .board.couch { grid-template: "cl cr" 1fr / 1fr 1fr; }
 .d-cl { grid-area: cl; }
 .d-cr { grid-area: cr; }
+/* Tilt at three players (v1.132): a tablet on a stand, one upright column each. Two players use
+   Couch's two halves, with Lenn on the left and Rand on the right, as they sit. */
+.board.duel.tilt.t3 { grid-template: "ta tb tc" 1fr / 1fr 1fr 1fr; }
+.board.duel.tilt.t3.sfy { grid-template: "ta tb tc" 1fr "sp sp sp" var(--slim) / 1fr 1fr 1fr; }
+.t-0 { grid-area: ta; }
+.t-1 { grid-area: tb; }
+.t-2 { grid-area: tc; }
 /* Spotify remote (v1.31, menu → Spotify, this phone only; every layout since v1.35). Where the
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
    they sit round the edges (Classic, Table, Big button, Quadrants) it takes the middle, so every
@@ -491,7 +498,7 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .board.n3.hub:not(.sfy) .seat .name { top: 0; bottom: auto; left: 0; right: 0; margin-inline: auto; text-align: center; max-width: var(--nw, 80px); }
 .board.n3.hub:not(.sfy) .seat .tray { right: var(--tr, 8px); bottom: var(--tb, 8px); }
 /* v1.73: while a change shows, the total slides left by half the change's width so the pair stays centered and the total can be bigger. */
-.board.n3.hub:not(.sfy) .seat.chg .life { left: -.33em; }
+.board.n3.hub:not(.sfy) .seat.chg .life, .board.tilt .seat.chg .life { left: -.33em; }
 /* Galaxy (v1.121, the user's ask): the iPad view for a Galaxy Tab, a slightly bigger screen. The seats
    already scale with the screen; what the iPad view stops at a fixed size (names, daggers, attacker
    chips, menu button) goes about a quarter bigger. */
@@ -1058,6 +1065,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <button type="button" data-v="quad">Quadrants</button>
         <button type="button" data-v="galaxy">Galaxy</button>
         <button type="button" data-v="ipad">iPad</button>
+        <button type="button" data-v="tilt">Tilt</button>
       </div>
     </div>
     <div class="field" id="layoutField">
@@ -1068,6 +1076,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         <button type="button" data-v="couch">Couch</button>
         <button type="button" data-v="galaxy">Galaxy</button>
         <button type="button" data-v="ipad">iPad</button>
+        <button type="button" data-v="tilt">Tilt</button>
       </div>
     </div>
     <div class="field" id="startField">
@@ -1155,7 +1164,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.131';
+  const VERSION = '1.132';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1507,6 +1516,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Galaxy (v1.121): the iPad view with bigger names, daggers and menu button, for a Galaxy Tab.
   // Always on together with state.ipad, so every iPad layout rule holds for it too.
   state.galaxy = state.ipad && state.galaxy === true;
+  // Tilt (v1.132): this tablet is on a stand, 1 to 3 players. Kept on this phone only, beside the
+  // other layout picks, which still apply at the player counts Tilt doesn't cover.
+  state.tilt = state.tilt === true;
   if (!['spot', 'table', 'quad'].includes(state.layout4)) state.layout4 = 'spot';
   // Sound on this phone: 'all', 'turn' (the turn button only) or 'off'. Kept on this phone only.
   // v1.2 kept it as true or false.
@@ -1574,6 +1586,12 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // The iPad's 1v1 (v1.99, the user's ask): it lies between the two players like a Center phone,
   // whatever This phone is says: Rand at the bottom, upright, his opponent at the top, turned to face them.
   const ipadDuel = () => state.mode === 2 && state.ipad;
+  // Tilt (v1.132, the user's ask): the tablet stands up and everyone looks at it from the same side, so
+  // every seat is upright, in columns left to right as people sit round the table: Trent, Lenn, Rand,
+  // Andrew (Lenn is on Rand's left). The board also turns with the tablet instead of being held (pin()).
+  const tilted = () => state.tilt && state.mode >= 1 && state.mode <= 3;
+  const TILT_ORDER = [2, 3, 0, 1];
+  const tiltCol = e => TILT_ORDER.filter(x => PEOPLE[state.mode].includes(x)).indexOf(e);
   function posOf(i) {
     // A player's own 1v1 sits like a two-player table: them at the bottom, their opponent across.
     if (state.mode === SPLIT) return state.me === CENTER ? flipSide(edgeOf(i)) : edgeOf(i) === state.me ? 0 : 2;
@@ -1615,13 +1633,24 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     : (screen.orientation && screen.orientation.angle) || 0;
   const baseAngle = angle();
   function pin() {
-    const turn = ((angle() - baseAngle) % 360 + 360) % 360;
+    const turn = tilted() ? 0 : ((angle() - baseAngle) % 360 + 360) % 360;
     app.classList.toggle('pinned', turn !== 0);
     if (!turn) return;
     const sideways = turn % 180 !== 0;
     app.style.setProperty('--spin', -turn + 'deg');
     app.style.setProperty('--pin-w', (sideways ? innerHeight : innerWidth) + 'px');
     app.style.setProperty('--pin-h', (sideways ? innerWidth : innerHeight) + 'px');
+  }
+  // Tilt asks for the screen's long way round, which also works with the tablet's auto-rotate off.
+  // Only the installed (fullscreen) app may ask; anywhere else the screen just follows the tablet.
+  let tiltLock = false;
+  function lockTilt() {
+    if (tilted() === tiltLock) return;
+    tiltLock = tilted();
+    try {
+      if (!tiltLock) screen.orientation.unlock();
+      else screen.orientation.lock('landscape').catch(() => {});
+    } catch (e) {}
   }
   // iOS can report the new size a beat after the rotation event, so check again shortly after.
   const repin = () => { pin(); setTimeout(pin, 300); };
@@ -2061,13 +2090,14 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Turns aren't tracked since v1.3, so the spotlight is this phone's player.
   const spotPlayer = () => mySeat();
   function build() {
+    lockTilt(); pin();
     players = viewPlayers();
-    const n = players.length;
+    const n = players.length, tilt = n > 1 && tilted();
     // Couch: one upright seat each, Rand (edge 0) on the left; in the two 1v1s only this phone's own 1v1 shows, this phone's player on the left, with no strip on top.
     // The iPad view (v1.61) at two players is Classic's button box with a much bigger button.
-    const ipad2 = n === 2 && state.ipad;
-    const couch = n === 2 && state.layout2 === 'couch' && !ipad2;
-    const duel = n === 2 && state.layout2 === 'split' && !ipad2;
+    const ipad2 = n === 2 && state.ipad && !tilt;
+    const couch = n === 2 && (tilt || state.layout2 === 'couch' && !ipad2);
+    const duel = n === 2 && state.layout2 === 'split' && !ipad2 && !tilt;
     const duel4 = sideBySide4();
     app.innerHTML = '';
     app.classList.toggle('galaxy', state.galaxy);
@@ -2088,17 +2118,17 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // 4-player Table is drawn as Big button too (v1.129), with the button at its normal size: it's at
     // the middle of the screen, so the side seats' totals have to make room for it.
     const plain4 = !dock && n === 4 && layoutOf(n) === 'table';
-    const lay = dock || plain4 ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
+    const lay = tilt ? null : dock || plain4 ? 'hub' : sfy.on && n === 3 && layoutOf(n) === 'hub' ? 'table' : layoutOf(n);
     // Side by side with the Spotify bar keeps only the upright half (v1.36).
     const half = duel && sfy.on;
-    board.className = five ? 'board n' + n + (n === 6 ? ' six' : ' five') + (up5 ? ' upright' : '') : couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
+    board.className = five ? 'board n' + n + (n === 6 ? ' six' : ' five') + (up5 ? ' upright' : '') : tilt ? 'board duel tilt ' + (couch ? 'couch' : 't3') : couch ? 'board duel couch' : half ? 'board duel half' : duel || duel4 ? 'board duel'
       : 'board n' + n + (n > 1 ? ' table' : '') + (n > 1 && state.me !== CENTER && !ipadDuel() ? ' upright' : '') + (lay === 'quad' ? ' quad' : '') + (lay === 'hub' ? ' hub' : '') + (lay === 'spot' ? ' spot' : '');
     // The Spotify remote, in every layout (v1.35): the grid gives it the top or the middle (see the styles).
     if (plain4) board.classList.add('plain');
     if (sfy.on && !dock && !five) {
       board.classList.add('sfy');
       const bar = sfyBar();
-      bar.classList.add(board.matches('.n1, .couch, .half, .n3:not(.spot)') ? 'slim' : 'mid');
+      bar.classList.add(board.matches('.n1, .couch, .half, .t3, .n3:not(.spot)') ? 'slim' : 'mid');
       board.appendChild(bar);
     }
     if (fiveBox()) { board.classList.add('sfybox'); board.appendChild(sfyBar()); }
@@ -2115,11 +2145,11 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     }
     // In the spotlight, this phone's player and then everyone after them, clockwise.
     builtSpot = lay === 'spot' ? spotPlayer() : null;
-    const place = i => five ? fiveSpot(edgeOf(i)) : lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
+    const place = i => tilt ? 't-' + tiltCol(edgeOf(i)) : five ? fiveSpot(edgeOf(i)) : lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
     seats = [];
     for (let i = 0; i < n; i++) {
       // No concede flag on the seats (v1.34, the user's pick): the menu's Concede does it.
-      seats[i] = (couch ? [(state.mode === SPLIT ? i === mySeat() : edgeOf(i) === 0) ? 'd-cl' : 'd-cr'] : duel4 ? [quadSpot(i)] : half ? duelSpots(i).filter(s => s[2] === 'b') : duel ? duelSpots(i) : [place(i)]).map(spot => makeSeat(i, spot));
+      seats[i] = (tilt && couch ? [tiltCol(edgeOf(i)) ? 'd-cr' : 'd-cl'] : couch ? [(state.mode === SPLIT ? i === mySeat() : edgeOf(i) === 0) ? 'd-cl' : 'd-cr'] : duel4 ? [quadSpot(i)] : half ? duelSpots(i).filter(s => s[2] === 'b') : duel ? duelSpots(i) : [place(i)]).map(spot => makeSeat(i, spot));
       seats[i].forEach(seat => board.appendChild(seat));
       deltas[i] = { sum: 0, t: null };
     }
@@ -2535,13 +2565,25 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // name moves to the bottom). Null for any other seat.
   function hubFree(seat) {
     if (seat.closest('.board.five, .board.six')) return fiveFree(seat);
+    // Tilt (v1.132): at two players the total sits beside the turn button or above it, whichever is
+    // bigger; at three all sit above it, so they line up. While a change shows, the total slides left to make room for it (.chg).
+    const tilt = seat.closest('.board.tilt');
+    if (tilt) {
+      const name = seat.querySelector('.name'), W = seat.offsetWidth, H = seat.offsetHeight, top = name.offsetTop + name.offsetHeight, half = turnSize(tilt) / 2;
+      const y = app.clientHeight / 2 - half - 10 - tilt.offsetTop, low = .07 * H, cut = half + 8, left = seat.classList.contains('d-cl');
+      const size = f => Math.min(f.w / 1.8, f.h);
+      const above = { pad: { Top: top, Bottom: H - y }, w: .94 * W, h: y - top };
+      const beside = { pad: { Top: top, Bottom: low, [left ? 'Right' : 'Left']: cut }, w: W - cut - 16, h: H - top - low };
+      const best = tilt.matches('.couch') && size(beside) > size(above) ? beside : above;
+      return { ...best, cap: Math.max(20, size(best)) };
+    }
     // Seats running past the middle of the screen (Solo, Couch, Side by side with the bar): the total
     // sits above the turn button (v1.129).
     const tall = seat.closest('.board.n1, .board.couch, .board.half');
     if (tall) {
       const name = seat.querySelector('.name'), H = seat.offsetHeight, top = name.offsetTop + name.offsetHeight;
       const y = app.clientHeight / 2 - turnSize(tall) / 2 - 10 - (seat.offsetParent === app ? 0 : tall.offsetTop) - seat.offsetTop;
-      return { pad: { Bottom: H - y }, w: .9 * seat.offsetWidth, h: y - top };
+      return { pad: { ...(tall.matches('.n1') ? { Top: top } : {}), Bottom: H - y }, w: .9 * seat.offsetWidth, h: y - top };
     }
     const hub = hubGeom();
     if (hub && seat._wheel) {
@@ -2614,6 +2656,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (mid) return Math.max(84, Math.min(230, .34 * short, 1.6 * mid.offsetHeight));
     if (box) return Math.max(96, Math.min(200, .76 * box.offsetHeight, .48 * box.offsetWidth));
     if (board.matches('.n2.ipad')) return Math.max(96, Math.min(.19 * H, .3 * W));
+    if (board.matches('.t3')) return Math.max(84, Math.min(170, .2 * short)); // smaller, so the totals above it are bigger
     if (board.matches('.sfy, .n1, .couch')) return Math.max(84, Math.min(230, .3 * short));
     return 96;
   }
@@ -2689,6 +2732,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       return;
     }
     if (board.matches('.n1')) return; // in the corner (styles)
+    // Tilt: under the turn button, clear of the totals beside and above it.
+    if (board.matches('.tilt')) { const m = Math.round(Math.max(46, Math.min(72, .4 * d))); menu(cx - m / 2, cy + d / 2 + 12 + m / 2, m); return; }
     // Everywhere else it's beside the turn button.
     menu(cx + d / 2 + 12, cy, Math.round(Math.max(46, Math.min(72, .4 * d))));
   }
@@ -3435,9 +3480,12 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   let armTimer = null;
 
   // The big-screen view picked here, if any. Galaxy (v1.121) is the iPad view, sized up.
-  const bigView = () => state.galaxy ? 'galaxy' : state.ipad ? 'ipad' : '';
+  const bigView = () => tilted() ? 'tilt' : state.galaxy ? 'galaxy' : state.ipad ? 'ipad' : '';
   // A Galaxy Tab lies in the middle of the table, so picking Galaxy also makes it the Center.
   function setView(v, key) {
+    state.tilt = v === 'tilt';
+    // Tilt leaves the flat layout pick alone, and at 1 player it's the only choice there is.
+    if (state.tilt || state.mode === 1) { save(); build(); syncMenu(); return; }
     state.galaxy = v === 'galaxy';
     state.ipad = state.galaxy || v === 'ipad';
     if (!state.ipad) state[key] = v;
@@ -3458,13 +3506,17 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     // Lights the layout actually in use here, which can differ from the one picked (see layoutOf()).
     const center = state.mode !== 1 && state.me === CENTER;
     const inUse = layoutOf(state.mode === SPLIT ? (center ? 4 : 2) : SIZE[state.mode]);
-    document.querySelectorAll('#segLayout4 button').forEach(b => b.classList.toggle('on', b.dataset.v === (bigView() || (SIZE[state.mode] > 4 ? 'table' : inUse))));
+    document.querySelectorAll('#segLayout4 button').forEach(b => b.classList.toggle('on', b.dataset.v === (bigView() || (state.mode === 1 || SIZE[state.mode] > 4 ? 'table' : inUse))));
     document.getElementById('layoutField').hidden = !(state.mode === 2 || (state.mode === SPLIT && !center));
     // Three or more seats on the board: 3 to 6 players (at 5 and 6 only Table, Galaxy and iPad), or a Center phone in the two 1v1s.
-    document.getElementById('layout4Field').hidden = !(state.mode === 3 || state.mode === 4 || SIZE[state.mode] > 4 || state.mode === ARCH || (state.mode === SPLIT && center));
-    document.querySelector('#segLayout4 [data-v="spot"]').hidden = center || state.mode === SPLIT || SIZE[state.mode] > 4;
+    document.getElementById('layout4Field').hidden = !(state.mode === 1 || state.mode === 3 || state.mode === 4 || SIZE[state.mode] > 4 || state.mode === ARCH || (state.mode === SPLIT && center));
+    document.querySelector('#segLayout4 [data-v="spot"]').hidden = state.mode === 1 || center || state.mode === SPLIT || SIZE[state.mode] > 4;
     syncSfy();
-    document.querySelector('#segLayout4 [data-v="quad"]').hidden = state.mode === 3 || SIZE[state.mode] > 4;
+    document.querySelector('#segLayout4 [data-v="quad"]').hidden = state.mode === 1 || state.mode === 3 || SIZE[state.mode] > 4;
+    // Tilt is for 1 to 3 players; at 1 it's just that or lying flat.
+    document.querySelectorAll('[data-v="tilt"]').forEach(b => { b.hidden = state.mode > 3 || state.mode === SPLIT; });
+    document.querySelectorAll('#segLayout4 [data-v="galaxy"], #segLayout4 [data-v="ipad"]').forEach(b => { b.hidden = state.mode === 1; });
+    document.querySelector('#segLayout4 [data-v="table"]').textContent = state.mode === 1 ? 'Flat' : 'Table';
     // In Archenemy the archenemy always goes first, and the life totals are set by the rules.
     document.getElementById('pickFirst').hidden = state.mode === 1 || state.mode === ARCH;
     document.getElementById('startField').hidden = state.mode === ARCH;
