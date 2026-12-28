@@ -1,4 +1,4 @@
-"""Builds precons/index.html: every released Commander precon we don't own, newest first, one per row, with Yes / Maybe / No.
+"""Builds precons/index.html: every released Commander precon we don't own, by set, newest set first, one per row, with Yes / Maybe / No.
 
 Decks, commanders, colors and mana values: MTGJSON. Sealed price: TCGplayer market price (tcgcsv.com's daily copy).
 How each plays: tools/carousel/precon_text.py, by hand; the build stops if a deck has none.
@@ -115,7 +115,10 @@ def main():
         list(ex.map(lambda d: get(f"https://mtgjson.com/api/v5/decks/{d['fileName']}.json", d['fileName'] + '.json'), L))
     groups = get('https://tcgcsv.com/tcgplayer/1/groups', 'groups.json')['results']
     prod = {c: sealed(c, groups) for c in {d['code'] for d in L}}
-    L.sort(key=lambda d: d['name']); L.sort(key=lambda d: d['releaseDate'], reverse=True)
+    # Grouped by set, newest set first, and newest first inside a set (the user's ask, Dec 28, 2026); a set's date is its newest deck's
+    new = {}
+    for d in L: new[d['code']] = max(new.get(d['code'], ''), d['releaseDate'])
+    L.sort(key=lambda d: d['name']); L.sort(key=lambda d: d['releaseDate'], reverse=True); L.sort(key=lambda d: (new[d['code']], d['code']), reverse=True)
     out = []
     for d in L:
         j = get(None, d['fileName'] + '.json')['data']

@@ -14,7 +14,6 @@ ST = 'https://magic.wizards.com/en/news/announcements/star-trek-commander-deckli
 
 # slug, deck name, product, commander, alt commander, source (MTGJSON file or Wizards deck title)
 DECKS = [
-    # Not owned (Dec 2, 2026): built at the user's ask so it can be reviewed before buying.
     ('multiverse-reforged', 'Multiverse Reforged', 'Reality Fracture Commander (2026)', 'Jace, Multiverse Architect', 'Nissa, Leyline Tamer', ('mtgjson', 'MultiverseReforged_FRC')),
     ('borg', 'We Are the Borg', 'Star Trek Commander (2026)', 'The Borg Queen', 'Locutus of Borg', ('wotc', 'We Are the Borg', 'trc')),
     ('federation-fleet', 'Federation Fleet', 'Star Trek Commander (2026)', 'Jean-Luc Picard, Luminary', 'Captain Janeway, Endgame', ('wotc', 'Federation Fleet', 'trc')),
@@ -125,7 +124,7 @@ def build(slug, name, product, cmd, alt, src):
     return {'slug': slug, 'name': name, 'product': product, 'cmd': cmd, 'alt': alt, 'total': total,
             'price': round(sum((r['p'] or 0) * r['q'] for r in ALL), 2), 'img': next(r['i'] for r in ALL if r['n'] == cmd)}
 
-PREORDER = {'Star Trek Commander (2026)': 'Preordered, out Nov 13', 'Reality Fracture Commander (2026)': 'Not owned'}
+PREORDER = {'Star Trek Commander (2026)': 'Preordered, out Nov 13'}
 # Decks that have a page but aren't on the Our precons index.
 NOT_LISTED = set()
 # Built as a page (proxy_master.py and exclude.py read its list) but kept out of DECKS, decks.json and every index or

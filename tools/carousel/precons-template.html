@@ -103,7 +103,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 .low{margin:0 0 14px}.low h2{font-size:.84rem;margin:0 0 4px}.low ul{margin:0;padding-left:1.1em;font-size:.78rem;line-height:1.65}.low li{margin-bottom:5px;line-height:1.4}.low .mc{display:inline-flex;vertical-align:-.25em;margin:0 3px}.low i{font-style:normal;color:var(--no)}
 /* One precon per row */
 .list{display:flex;flex-direction:column;gap:14px;margin-top:10px}
-.yr{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);margin:10px 0 -4px;font-weight:500}
+.yr{font-size:1.15rem;margin:18px 0 -4px;line-height:1.2}.yr span{font-family:var(--f-mono);font-size:.76rem;font-weight:400;color:var(--muted);margin-left:4px}
 .row{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px}
 .row.y{border-left-color:var(--yes)}.row.m{border-left-color:var(--maybe)}.row.n{border-left-color:var(--no)}
 .row.n .zb,.row.n .play{opacity:.55}
@@ -137,7 +137,7 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
 <body>
 <main>
   <h1>Precons we don't own</h1>
-  <p class="sub">__N__ Commander decks at $__MIN__ or more, newest first</p>
+  <p class="sub">__N__ Commander decks at $__MIN__ or more, by set, newest set first</p>
   <section class="low"><h2>Under $__MIN__, left out (__NLOW__)</h2><ul>__LOW__</ul></section>
   <div class="tabs" id="t0"></div>
   <div class="cols" id="cols" role="group" aria-label="Must include these colors"></div>
@@ -162,6 +162,8 @@ function tabs(){const L=ALL.filter(inCol);
  $('t0').innerHTML=TABS.map(t=>`<button type="button" data-v="${t[0]}" aria-pressed="${t[0]==tab}">${t[1]}<span class="ct">${L.filter(t[2]).length}</span></button>`).join('');
  $('undo').disabled=!hist.length}
 function cols(){$('cols').innerHTML=[...'WUBRG'].map(x=>`<button type="button" data-c="${x}" aria-pressed="${want.includes(x)}">${sym(x)}</button>`).join('')+`<span>${want?'Decks with '+[...want].map(x=>NAMES[x].toLowerCase()).join(' and '):'Any color'}</span>`}
+/* A set's heading carries its year, or the span for Secret Lair, which releases all the time */
+const yrs=s=>{const Y=ALL.filter(c=>c.s==s).map(c=>c.d.slice(0,4)).sort();return Y[0]==Y[Y.length-1]||!Y[1]?Y[0]:Y[0]+' to '+Y[Y.length-1]};
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const btn=(n,v,l)=>`<button type="button" class="${v}" data-a="${v}" aria-pressed="${ans(n)==v}">${l}</button>`;
 const pic=(n,u)=>`<button class="zb" type="button" data-z="${E(n)}" aria-label="Zoom ${E(n)}"><img src="${u}" alt="${E(n)}" loading="lazy" referrerpolicy="no-referrer"></button>`;
@@ -174,7 +176,7 @@ ${c.a.length?`<h3 class="alth">Alternate commander${c.a.length>1?'s':''}</h3><di
 <p class="play">${E(c.y).replace(/\{(\w)\}/g,'<img src="https://svgs.scryfall.io/card-symbols/$1.svg" alt="$1" style="width:1em;height:1em;vertical-align:-.12em">')}</p>${c.note?`<div class="chips"><i class="gc">${E(c.note)}</i></div>`:''}
 <div class="yn">${btn(c.n,'y','Yes')}${btn(c.n,'m','Maybe')}${btn(c.n,'n','No')}</div></article>`}
 function draw(){tabs();cols();const f=TABS.find(t=>t[0]==tab)[2],L=ALL.filter(c=>f(c)&&inCol(c));let y='';
- $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=c.d.slice(0,4)!=y?`<p class="yr">${c.d.slice(0,4)}</p>`:'';y=c.d.slice(0,4);return h+row(c)}).join('')+'</div>':'<p class="empty">Nothing here yet.</p>'}
+ $('stage').innerHTML=L.length?'<div class="list">'+L.map(c=>{const h=c.s!=y?`<h2 class="yr">${E(c.s)} <span>${yrs(c.s)}</span></h2>`:'';y=c.s;return h+row(c)}).join('')+'</div>':'<p class="empty">Nothing here yet.</p>'}
 /* An answer repaints only its own row, so the page never jumps */
 function paint(n){const el=[...document.querySelectorAll('.row')].find(x=>x.dataset.n==n);if(el){el.className='row '+ans(n);el.querySelectorAll('.yn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==ans(n)))}tabs();return el}
 document.addEventListener('click',e=>{
