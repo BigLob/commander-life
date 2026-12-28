@@ -100,6 +100,7 @@ pre{white-space:pre-wrap;font-family:var(--f-mono);font-size:.7rem;background:va
 .tabs{margin:0 0 6px}.tabs button{flex:0 0 auto;padding:6px 7px;font-size:.74rem}.tabs .ct{font-family:var(--f-mono);font-size:.68rem;opacity:.75;margin-left:3px}
 .why{font-size:.76rem;line-height:1.3;margin:0}
 .pair.all{margin-top:4px}
+.low{margin:0 0 14px}.low h2{font-size:.84rem;margin:0 0 4px}.low ul{margin:0;padding-left:1.1em;font-size:.78rem;line-height:1.65}.low i{font-style:normal;color:var(--no)}
 /* One precon per row */
 .list{display:flex;flex-direction:column;gap:14px;margin-top:10px}
 .yr{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);margin:10px 0 -4px;font-weight:500}
@@ -136,7 +137,8 @@ figure{margin:0;min-width:0}figcaption{font-size:.82rem;line-height:1.25;margin-
 <body>
 <main>
   <h1>Precons we don't own</h1>
-  <p class="sub">__N__ Commander decks, newest first</p>
+  <p class="sub">__N__ Commander decks at $__MIN__ or more, newest first</p>
+  <section class="low"><h2>Under $__MIN__, left out (__NLOW__)</h2><ul>__LOW__</ul></section>
   <div class="tabs" id="t0"></div>
   <div class="cols" id="cols" role="group" aria-label="Must include these colors"></div>
   <div id="stage"></div>

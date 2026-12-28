@@ -6,7 +6,7 @@ Owned decks are read from buying-guide.md's "Decks we own" table, so rerun this 
 Collector's Editions and Commander Anthology reprints aren't listed apart from the original deck.
 Run from the repo root:  python tools/carousel/precons.py      (PRECONS_CACHE=<folder> reuses the downloads)
 """
-import datetime, html, json, os, re, tempfile, time, urllib.request
+import datetime, html, json, os, re, tempfile, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from make import HIDDEN
 from precon_text import PLAY
@@ -14,6 +14,7 @@ from precon_text import PLAY
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 CACHE = os.environ.get('PRECONS_CACHE') or tempfile.mkdtemp(prefix='precons-')
 os.makedirs(CACHE, exist_ok=True)
+MIN_PRICE = 50   # decks sealed for less aren't rows, only bullets at the top (the user's ask, Dec 28, 2026)
 SKIP_SETS = {'CM2', 'CMA'}  # Commander Anthology I and II: reprints of whole decks
 # MTGJSON set code: (name shown, TCGplayer group)
 SETS = {
@@ -135,14 +136,21 @@ def main():
         if bad: r['note'] = 'Not Commander-legal: ' + ', '.join(bad)   # always flagged (house rule)
         out.append(r)
     assert len({r['n'] for r in out}) == len(out), 'two decks share a name; answers are kept by name'
+    low = [r for r in out if r['p'] is not None and r['p'] < MIN_PRICE]
+    out = [r for r in out if r not in low]
+    find = lambda n: 'https://scryfall.com/search?q=' + urllib.parse.quote(f'!"{n}"')
+    li = ''.join(f'<li><b>{html.escape(r["n"])}</b> <a href="{r["u"]}" target="_blank" rel="noopener">${r["p"]}</a> · '
+                 + ' + '.join(f'<a href="{find(n)}" target="_blank" rel="noopener">{html.escape(n)}</a>' for n in r['cmd'])
+                 + (f' <i>(one card in the box is n{html.escape(r["note"][1:])})</i>' if 'note' in r else '') + '</li>' for r in low)
+    print(len(low), 'under the price floor')
     t = open(os.path.join(HERE, 'precons-template.html'), encoding='utf-8').read()
     day = datetime.date.today()
-    t = (t.replace('__N__', str(len(out))).replace('__DATE__', f'{day:%b} {day.day}, {day.year}')
+    t = (t.replace('__N__', str(len(out))).replace('__LOW__', li).replace('__NLOW__', str(len(low))).replace('__MIN__', str(MIN_PRICE)).replace('__DATE__', f'{day:%b} {day.day}, {day.year}')
           .replace('/*ALL*/[]', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
     os.makedirs(os.path.join(ROOT, 'precons'), exist_ok=True)
     open(os.path.join(ROOT, 'precons', 'index.html'), 'w', encoding='utf-8', newline='\n').write(t)
     print('no alternate:', [r['n'] for r in out if not r['a']])
-    print(f'{len(out)} decks ({total - len(out)} owned left out); no price:', [r['n'] for r in out if r['p'] is None],
+    print(f'{len(out)} decks ({total - len(out) - len(low)} owned left out); no price:', [r['n'] for r in out if r['p'] is None],
           '; flagged:', [(r['n'], r['note']) for r in out if 'note' in r])
 
 if __name__ == '__main__': main()
