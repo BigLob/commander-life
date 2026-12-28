@@ -29,6 +29,7 @@ Check this list before buying a deck, so we don't buy a second copy.
 | Klingon Fury | Star Trek Commander (2026) | R W B | Worf, Defiant Commander (alt: Kor, Cause of Vengeance) | Preordered, out Nov 13, 2026 |
 | Food and Fellowship | Tales of Middle-earth Commander (2023) | W B G | Frodo, Adventurous Hobbit and Sam, Loyal Attendant (alt: Merry and Pippin, Wardens of Isengard) | Owned (arrived Dec 4, 2026 in place of Riders of Rohan, sent by mistake; the user confirmed Dec 28, 2026 it's bought) |
 | Multiverse Reforged | Reality Fracture Commander (2026) | W U B R | Jace, Multiverse Architect (alt: Nissa, Leyline Tamer) | Owned (bought, logged Dec 28, 2026) |
+| Limit Break | Final Fantasy Commander (2025) | R G W | Cloud, Ex-SOLDIER (alt: Tifa, Martial Artist) | Owned (bought, logged Dec 28, 2026) |
 | Archenemy: Nicol Bolas | Archenemy: Nicol Bolas (2017) | U B R | None (60-card deck plus 20 oversized schemes) | Owned (the user thinks this is the set; confirm) |
 
 When the Star Trek decks arrive, change their status to Owned. Every deck here has a card carousel at
@@ -93,25 +94,37 @@ win rate so far (22.0%, playgroup.gg, Oct 2026), right among our Starter decks.
 
 ## How strong precons are (win rate, unmodified decks)
 
-From playgroup.gg's precon tier list (Oct 2026, 25,296 games). In a 4-player game an average deck
-wins 25%. Only the rows found through search are here.
+From playgroup.gg's precon tier list (Dec 28, 2026: 96 decks, 44,085 games; nothing before late 2021). In a 4-player
+game an average deck wins 25%. The top 10, then the decks we own that it ranks.
 
-| Deck | Set | Colors | Win rate | Games |
-| --- | --- | --- | --- | --- |
-| Planeswalker Party | Commander Masters (2023) | W U R | 34.7% | 184 |
-| Legends' Legacy | Dominaria United (2022) | W B R | 30.0% | 75 |
-| Blame Game | Karlov Manor (2024) | R W | 29.6% | 81 |
-| Tricky Terrain | Modern Horizons 3 (2024) | G U | 28.8% | 293 |
-| Temur Roar | Tarkir: Dragonstorm (2025) | G U R | 28.7% | 109 |
-| Token Triumph (ours) | Starter deck (2022) | G W | 27.8% | 180 |
-| Prismari Artistry | Secrets of Strixhaven (2026) | U R | 25.3% | 338 |
-| Calling All Angels | Foundations Commander (2026) | W | 22.0% | 495 |
-| Draconic Destruction (ours) | Starter deck (2022) | R G | 21.5% | 229 |
-| Chaos Incarnate (ours) | Starter deck (2022) | B R | 21.2% | 141 |
-| Grave Danger (ours) | Starter deck (2022) | U B | 20.8% | 200 |
-| First Flight (ours) | Starter deck (2022) | W U | 18.4% | 164 |
+| Deck | Set | Win rate |
+| --- | --- | --- |
+| Planeswalker Party | Commander Masters (2023) | 34.6% |
+| Legends' Legacy | Dominaria United (2022) | 31.6% |
+| Blame Game | Karlov Manor (2024) | 29.6% |
+| Lorehold Spirit (ours) | Secrets of Strixhaven (2026) | 29.1% |
+| Divine Convocation | March of the Machine (2023) | 28.8% (60 games) |
+| Tricky Terrain | Modern Horizons 3 (2024) | 28.5% |
+| Multiverse Reforged (ours) | Reality Fracture (2026) | 28.1% |
+| Revenant Recon | Karlov Manor (2024) | 28.0% |
+| Temur Roar | Tarkir: Dragonstorm (2025) | 27.2% |
+| Token Triumph (ours) | Starter deck (2022) | 27.0% |
+| Chaos Incarnate (ours) | Starter deck (2022) | 22.9% |
+| Food and Fellowship (ours) | Tales of Middle-earth (2023) | 22.7% |
+| Revival Trance (ours) | Final Fantasy (2025) | 21.2% |
+| Draconic Destruction (ours) | Starter deck (2022) | 20.6% |
+| Grave Danger (ours) | Starter deck (2022) | 20.6% |
+| First Flight (ours) | Starter deck (2022) | 19.9% |
+| Limit Break (ours) | Final Fantasy (2025) | 19.5% |
+| Silverquill Influence (ours) | Secrets of Strixhaven (2026) | 19.0% |
+| We Are the Borg (ours) | Star Trek (2026) | 19.0% |
+| Federation Fleet (ours) | Star Trek (2026) | 18.9% |
+| Klingon Fury (ours) | Star Trek (2026) | 18.2% |
+| Landing Party (ours) | Star Trek (2026) | 13.6% |
 
-All precons are Commander Bracket 2. First Flight is our weakest deck, so upgrade it first.
+There is no official ranking. Wizards stopped tying precons to Bracket 2 in October 2025, because their power varies.
+Draftsim's opinion ranking of 2026 precons (Nov 21, 2026): Dance of the Elements, Multiverse Reforged, Quandrix Unlimited,
+Klingon Fury, Lorehold Spirit, The Fantastic Four.
 
 **Upgrade costs (Nov 4, 2026 prices):** taking the five Starter decks to Bracket 3 with each deck's "Core 15" swap costs about $171 First Flight, $236 Grave Danger, $214 Chaos Incarnate, $159 Draconic Destruction and $204 Token Triumph, about $984 for all five. Every card, price, cut and alternate is in `upgrades.md`.
 
@@ -122,4 +135,4 @@ All precons are Commander Bracket 2. First Flight is our weakest deck, so upgrad
 - Masters 25: pricecharting.com (eBay sales, Mar to May 2026), toywiz.com
 - Foundations Commander: Wizards' decklist announcement, playgroup.gg, preconforge.com, scrollvault.net,
   everythingedinburgh.com; the $49.99 regular precon MSRP is from the same reporting
-- Win rates: playgroup.gg/commander/precons
+- Win rates: playgroup.gg/commander/precons; opinion ranking: draftsim.com/best-2026-precons-ranked
