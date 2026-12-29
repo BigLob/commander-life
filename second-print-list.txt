@@ -1,34 +1,9 @@
-13 Badlands (3ED) 282
-13 Bayou (3ED) 283
-13 Plateau (3ED) 284
-13 Savannah (3ED) 285
-13 Scrubland (3ED) 286
-13 Taiga (3ED) 287
-13 Tropical Island (3ED) 288
-13 Tundra (3ED) 289
-13 Underground Sea (3ED) 290
-13 Volcanic Island (3ED) 291
-13 Hallowed Fountain (TRK) 286
-12 Godless Shrine (TRK) 285
-12 Sacred Foundry (TRK) 295
-11 Blood Crypt (TRK) 489
-11 Breeding Pool (TRK) 279
-11 Steam Vents (TRK) 298
-11 Temple Garden (TRK) 301
-11 Watery Grave (TRK) 306
 10 Dandân (ARN) 12
-10 Overgrown Tomb (TRK) 289
-10 Stomping Ground (TRK) 299
 8 Memory Lapse (HML) 32a
 7 Chromatic Lantern (MPS) 8
-7 Flooded Strand (ZNE) 1
-7 Marsh Flats (MH2) 248
-7 Reliquary Tower (SOC) 398
 6 Patchwork Banner (SLD) 2466
 6 Lotus Petal (MPS) 15
 6 Sol Ring (SLD) 2330
-6 Arid Mesa (MH2) 244
-6 Spectator Seating (CMM) 427
 5 Chromatic Orrery (M21) 228
 5 Arcane Signet (SOC) 127
 5 Ashnod's Altar (CMM) 368
@@ -48,91 +23,7 @@
 5 Island (2ED) 292
 5 Island (2ED) 293
 5 Island (ICE) 368
-5 Godless Shrine (EOE) 254
-5 Hallowed Fountain (ECL) 265
-5 Watery Grave (EOE) 261
-5 Bloodstained Mire (MH3) 216
-5 Polluted Delta (MH3) 224
-5 Deserted Beach (FRA) 176
-5 Luxury Suite (CLB) 355
-5 Shattered Sanctum (SOS) 260
-5 Vault of Champions (CMM) 436
-5 Seat of the Synod (EOC) 176
-5 Urborg, Tomb of Yawgmoth (TSR) 287
 4 Accumulated Knowledge (NEM) 26
-4 Blood Crypt (ECL) 262
-4 Mana Confluence (JOU) 163
-4 Sacred Foundry (EOE) 256
-4 Steam Vents (ECL) 267
-4 City of Brass (2X2) 321
-4 Scalding Tarn (MH2) 254
-4 Urza's Saga (SLC) 48
-4 Morphic Pool (CLB) 357
-4 Shipwreck Marsh (FRA) 189
-4 Haunted Ridge (FRA) 180
-4 Spire Garden (CLB) 361
-4 Bountiful Promenade (CLB) 348
-4 Overgrown Farmland (FRA) 185
-4 Sundown Pass (SOS) 264
-4 Dreamroot Cascade (SOS) 254
-4 Rejuvenating Springs (CMM) 424
-4 Ancient Den (EOC) 148
-4 Great Furnace (EOC) 161
-4 Yavimaya, Cradle of Growth (M3C) 409
-4 Three Tree City (BLB) 260
-4 Exotic Orchard (FRC) 70
-4 Evolving Wilds (ECL) 264
-3 Breeding Pool (EOE) 251
-3 Fell the Profane (MH3) 244
-3 Fell Mire (MH3) 244
-3 Stomping Ground (EOE) 258
-3 Ancient Tomb (EOS) 136
-3 Misty Rainforest (MH2) 250
-3 Sink into Stupor (MH3) 241
-3 Soporific Springs (MH3) 241
-3 Windswept Heath (MH3) 235
-3 Floodfarm Verge (DSK) 259
-3 Glacial Fortress (FRC) 73
-3 Sea of Clouds (CLB) 360
-3 Skycloud Expanse (EOC) 181
-3 Darkwater Catacombs (OTC) 282
-3 Drowned Catacomb (FRC) 69
-3 Tainted Isle (DSC) 303
-3 Blazemire Verge (DSK) 256
-3 Dragonskull Summit (ECC) 147
-3 Shadowblood Ridge (DSC) 296
-3 Tainted Peak (DSC) 304
-3 Kessig Wolf Run (M3C) 352
-3 Mossfire Valley (BLC) 316
-3 Rockfall Vale (FRA) 186
-3 Rootbound Crag (ECC) 163
-3 Gavony Township (MOC) 406
-3 Hushwood Verge (DSK) 261
-3 Sungrass Prairie (BLC) 334
-3 Sunpetal Grove (BLC) 335
-3 Bleachbone Verge (DFT) 250
-3 Tainted Field (DSC) 302
-3 Training Center (CMM) 434
-3 Deathcap Glade (SOS) 253
-3 Undergrowth Stadium (CMM) 435
-3 Sunbillow Verge (DFT) 264
-3 Hall of Heliod's Generosity (DSC) 283
-3 Phyrexian Tower (MH3) 355
-3 Mudflat Village (BLB) 257
-3 Unholy Grotto (DRC) 182
-3 Vault of Whispers (J25) 780
-3 Mines of Moria (LTR) 257
-3 Sokenzan, Crucible of Defiance (NEO) 276
-3 Boseiju, Who Endures (NEO) 266
-3 The Shire (LTR) 260
-3 Oakhollow Village (BLB) 258
-3 Buried Ruin (FDC) 298
-3 Fountainport (BLB) 253
-3 HELIOS One (PIP) 677
-3 Rogue's Passage (FDC) 310
-3 Treasure Vault (DRC) 180
-3 Bojuka Bog (FDC) 296
-3 Raffine's Tower (SNC) 254
 2 Abrade (FDC) 136
 2 Prismari Command (SOC) 323
 2 Sheoldred's Edict (ONE) 108
@@ -166,146 +57,35 @@
 2 Baleful Strix (OTC) 215
 2 Bitter Triumph (LCI) 91
 2 Brazen Borrower (SOC) 190
-2 Concealed Courtyard (OTJ) 268
+2 Breeding Pool (EOE) 251
 2 Counterspell (FDC) 61
 2 Erode (SOS) 15
 2 Fable of the Mirror-Breaker (NEO) 141
 2 Reflection of Kiki-Jiki (NEO) 141
 2 Fabled Passage (FRC) 71
 2 Fatal Push (2XM) 93
+2 Hallowed Fountain (ECL) 265
 2 Lightning Bolt (FDC) 163
+2 Mana Confluence (JOU) 163
 2 Mana Leak (2X2) 58
 2 Miscalculation (ULG) 36
 2 Multiversal Passage (SPM) 180
 2 Occult Epiphany (FRC) 43
-2 Overgrown Tomb (ECL) 266
 2 Ponder (DSC) 73
 2 Preordain (OTC) 107
 2 Prismatic Vista (ZNE) 27
 2 Reprieve (LTR) 26
-2 Restless Cottage (WOE) 258
 2 Scythecat Cub (J25) 24
 2 Snapcaster Mage (UMA) 71
 2 Spell Pierce (DFT) 64
+2 Steam Vents (ECL) 267
 2 Swords to Plowshares (SLD) 2663
-2 Temple Garden (ECL) 268
 2 Thoughtseize (2XM) 109
 2 Tishana's Tidebinder (LCI) 81
 2 Walking Ballista (J22) 806
+2 Watery Grave (EOE) 261
 2 Duress (FDN) 606
 2 Phyrexian Revoker (CLB) 868
-2 Verdant Catacombs (MH2) 260
-2 Wooded Foothills (MH3) 236
-2 Port Town (M3C) 364
-2 Choked Estuary (MKC) 254
-2 Gloomlake Verge (DSK) 260
-2 Nephalia Drownyard (LCC) 344
-2 Foreboding Ruins (DSC) 277
-2 Game Trail (BLC) 306
-2 Thornspire Verge (DSK) 270
-2 Fortified Village (MKC) 262
-2 Isolated Chapel (FRC) 74
-2 Shineshadow Snarl (SOC) 403
-2 Vault of the Archangel (OTC) 339
-2 Ferrous Lake (SOC) 370
-2 Fiery Islet (MH1) 238
-2 Frostboil Snarl (SOC) 374
-2 Riverpyre Verge (DFT) 260
-2 Stormcarved Coast (SOS) 263
-2 Sulfur Falls (FRC) 84
-2 Necroblossom Snarl (SOC) 389
-2 Revitalizing Repast (MH3) 256
-2 Old-Growth Grove (MH3) 256
-2 Tainted Wood (DSC) 305
-2 Viridescent Bog (SOC) 421
-2 Woodland Cemetery (SOC) 424
-2 Clifftop Retreat (FRC) 67
-2 Furycalm Snarl (SOC) 375
-2 Sunscorched Divide (SOC) 410
-2 Alchemist's Refuge (SOC) 360
-2 Hinterland Harbor (SOC) 381
-2 Overflowing Basin (SOC) 392
-2 Vineglimmer Snarl (SOC) 420
-2 Willowrush Verge (DFT) 270
-2 Eiganjo, Seat of the Empire (NEO) 268
-2 Minas Tirith (LTR) 256
-2 Ojer Taq, Deepest Foundation (LCI) 26
-2 Temple of Civilization (LCI) 26
-2 Serra's Sanctum (USG) 325
-2 Castle Ardenvale (BLC) 298
-2 Sejiri Shelter (ZNR) 37
-2 Sejiri Glacier (ZNR) 37
-2 Witch Enchanter (MH3) 239
-2 Witch-Blessed Meadow (MH3) 239
-2 Academy Ruins (DRC) 58
-2 Minamo, School at Water's Edge (CHK) 279
-2 Otawara, Soaring City (NEO) 271
-2 Archway of Innovation (MH3) 214
-2 Hydroelectric Specimen (MH3) 240
-2 Hydroelectric Laboratory (MH3) 240
-2 Mistrise Village (TDM) 261
-2 Mystic Sanctuary (SOC) 388
-2 Shizo, Death's Storehouse (SDS) 30
-2 Takenuma, Abandoned Mire (NEO) 416
-2 Cabal Coffers (MH2) 301
-2 Malakir Rebirth (ZNR) 111
-2 Malakir Mire (ZNR) 111
-2 Witch's Cottage (FDC) 319
-2 Arena of Glory (MH3) 215
-2 Castle Embereth (ONC) 150
-2 Pinnacle Monk (MH3) 246
-2 Mystic Peak (MH3) 246
-2 Sundering Eruption (MH3) 248
-2 Volcanic Fissure (MH3) 248
-2 Valakut Awakening (ZNR) 174
-2 Valakut Stoneforge (ZNR) 174
-2 Gaea's Cradle (USG) 321
-2 Growing Rites of Itlimoc (LCI) 188
-2 Itlimoc, Cradle of the Sun (LCI) 188
-2 Bala Ged Recovery (ZNR) 180
-2 Bala Ged Sanctuary (ZNR) 180
-2 Bridgeworks Battle (MH3) 249
-2 Tanglespan Bridgeworks (MH3) 249
-2 Disciple of Freyalise (MH3) 250
-2 Garden of Freyalise (MH3) 250
-2 Shifting Woodland (MH3) 228
-2 Crosis's Catacombs (DMR) 242
-2 Crypt of the Eternals (HOU) 169
-2 Crystal Quarry (DMC) 206
-2 Darigaaz's Caldera (DMR) 243
-2 Dromar's Cavern (DMR) 246
-2 Murmuring Bosk (DMC) 220
-2 Rith's Grove (DMR) 255
-2 Treva's Ruins (DMR) 260
-2 Gemstone Caverns (TSR) 280
-2 Nykthos, Shrine to Nyx (THS) 223
-2 Ash Barrens (DRC) 147
-2 Cavern of Souls (LCI) 269
-2 Command Tower (ECC) 59
-2 Lazotep Quarry (M3C) 131
-2 Reflecting Pool (FRC) 23
-2 Secluded Courtyard (ECC) 62
-2 Unclaimed Territory (ECC) 175
-2 Geier Reach Sanitarium (SLD) 1408
-2 Inventors' Fair (EOS) 156
-2 Bonders' Enclave (FDC) 297
-2 Command Beacon (OTC) 279
-2 Darksteel Citadel (FDC) 300
-2 Detection Tower (M19) 249
-2 High Market (SOC) 380
-2 Karn's Bastion (EOC) 163
-2 Scavenger Grounds (FDC) 311
-2 Temple of the False God (FDC) 315
-2 War Room (FDC) 317
-2 Shadowy Backstreet (MKM) 268
-2 Adarkar Wastes (EOC) 147
-2 Sulfurous Springs (FRC) 85
-2 Field of the Dead (SLD) 1356
-2 Elegant Parlor (MKM) 260
-2 Sea of Clouds (TRC) 555
-2 Uthros, Titanic Godcore (EOE) 260
-2 Caves of Koilos (DMU) 378
-2 Savai Triome (IKO) 253
 1 Caesar, Legion's Emperor (PIP) 529
 1 Galadriel, Light of Valinor (HOC) 72
 1 Marath, Will of the Wild (C13) 198
@@ -387,6 +167,7 @@
 1 The Wandering Emperor (NEO) 42
 1 Blackcleave Cliffs (DSC) 263
 1 Blade Splicer (BLC) 136
+1 Blood Crypt (ECL) 262
 1 Bloodbraid Elf (J25) 743
 1 Bloodchief's Thirst (ZNR) 94
 1 Bloodtithe Harvester (INR) 233
@@ -397,6 +178,7 @@
 1 Caustic Bronco (OTJ) 82
 1 Celestial Colonnade (ZNE) 23
 1 Chain Lightning (DMR) 113
+1 Concealed Courtyard (OTJ) 268
 1 Copperline Gorge (BLC) 301
 1 Courser of Kruphix (CMM) 888
 1 Creeping Tar Pit (CLB) 888
@@ -414,12 +196,15 @@
 1 Environmental Scientist (SOS) 147
 1 Evolved Sleeper (DMU) 93
 1 Fading Hope (J25) 310
+1 Fell the Profane (MH3) 244
+1 Fell Mire (MH3) 244
 1 Figure of Destiny (2X2) 213
 1 Figure of Fable (ECL) 224
 1 Flame Slash (CN2) 157
 1 Giver of Runes (MH1) 13
 1 Glen Elendra Guardian (ECL) 51
 1 Glorybringer (AKH) 134
+1 Godless Shrine (EOE) 254
 1 Grave Titan (FDC) 102
 1 Grim Lavamancer (DMR) 126
 1 Growth Spiral (DSC) 88
@@ -448,6 +233,7 @@
 1 No More Lies (MKM) 221
 1 Nova Hellkite (EOE) 148
 1 Obliterating Bolt (FDN) 629
+1 Overgrown Tomb (ECL) 266
 1 Overlord of the Boilerbilges (DSK) 146
 1 Path to Exile (FRC) 30
 1 Phantasmal Image (AFC) 89
@@ -462,9 +248,11 @@
 1 Razorgrass Field (MH3) 238
 1 Razorverge Thicket (BLC) 325
 1 Restless Bivouac (WOE) 257
+1 Restless Cottage (WOE) 258
 1 Restless Vents (LCI) 284
 1 Restoration Angel (INR) 38
 1 Roaring Furnace // Steaming Sauna (DSK) 230
+1 Sacred Foundry (EOE) 256
 1 Scavenging Ooze (FDC) 227
 1 Scrapheap Scrounger (KLD) 231
 1 Seachrome Coast (BLC) 328
@@ -482,9 +270,11 @@
 1 Stern Scolding (HOC) 183
 1 Stingcaster Mage (FRA) 93
 1 Stirring Wildwood (UMA) 251
+1 Stomping Ground (EOE) 258
 1 Student of Warfare (ROE) 47
 1 Supreme Verdict (CLU) 211
 1 Tarmogoyf (FRA) 116
+1 Temple Garden (ECL) 268
 1 Tenacious Underdog (SNC) 97
 1 Theorix Charm (FRA) 155
 1 Thraben Inspector (INR) 45
@@ -550,10 +340,15 @@
 1 Aether Spellbomb (FDC) 244
 1 An Offer You Can't Refuse (FDN) 160
 1 Ancestral Recall (2ED) 48
+1 Ancient Tomb (EOS) 136
 1 Anointed Peacekeeper (DMU) 2
 1 Anthropological Mission (TRK) 46
+1 Arid Mesa (MH2) 244
 1 Auriok Salvagers (2XM) 6
+1 Badlands (3ED) 282
+1 Bayou (3ED) 283
 1 Black Lotus (2ED) 233
+1 Bloodstained Mire (MH3) 216
 1 Brain Freeze (SCG) 29
 1 Brainstorm (CMD) 40
 1 Brainsurge (FRC) 40
@@ -561,6 +356,7 @@
 1 Cathar Commando (INR) 15
 1 Chromatic Star (TSR) 263
 1 Chrome Mox (2XM) 240
+1 City of Brass (2X2) 321
 1 City of Traitors (EXO) 143
 1 Coveted Jewel (BLC) 268
 1 Currency Converter (FRC) 55
@@ -571,6 +367,7 @@
 1 Displacer Kitten (CLB) 63
 1 Eternal Witness (M3C) 227
 1 Expressive Iteration (SOC) 309
+1 Flooded Strand (ZNE) 1
 1 Force of Negation (2X2) 50
 1 Force of Will (DMR) 50
 1 Fractured Identity (C17) 37
@@ -592,12 +389,14 @@
 1 Mana Vault (2X2) 308
 1 Manifold Key (CLB) 319
 1 March of Otherworldly Light (NEO) 28
+1 Marsh Flats (MH2) 248
 1 Memory Jar (V10) 8
 1 Mental Misstep (NPH) 38
 1 Meticulous Archive (MKM) 264
 1 Mind Twist (4ED) 147
 1 Misdirection (DDT) 15
 1 Mishra's Bauble (2XM) 274
+1 Misty Rainforest (MH2) 250
 1 Monastery Mentor (MOM) 28
 1 Mother of Runes (CLB) 702
 1 Mox Diamond (V10) 10
@@ -610,6 +409,8 @@
 1 Night's Whisper (FDC) 119
 1 Orcish Bowmasters (LTR) 103
 1 Pest Infestation (SOC) 282
+1 Plateau (3ED) 284
+1 Polluted Delta (MH3) 224
 1 Psychic Frog (MH3) 199
 1 Pyrite Spellbomb (2XM) 283
 1 Quantum Riddler (EOE) 72
@@ -618,13 +419,19 @@
 1 Remand (J25) 349
 1 Retrofitter Foundry (DRC) 136
 1 Salt Vampire (TRK) 127
+1 Savannah (3ED) 285
+1 Scalding Tarn (MH2) 254
+1 Scrubland (3ED) 286
 1 Seasoned Dungeoneer (CLB) 660
 1 Sensei's Divining Top (2X2) 314
+1 Sink into Stupor (MH3) 241
+1 Soporific Springs (MH3) 241
 1 Skateboard (TMT) 178
 1 Soul-Guide Lantern (FDC) 287
 1 Starting Town (FIN) 289
 1 Stock Up (DFT) 67
 1 Strip Mine (ZNE) 28
+1 Taiga (3ED) 287
 1 Tear Asunder (EOC) 109
 1 Test of Courage (TRK) 220
 1 Thundering Falls (MKM) 269
@@ -632,62 +439,19 @@
 1 Time Walk (2ED) 84
 1 Timetwister (2ED) 85
 1 Tinker (V09) 14
+1 Tropical Island (3ED) 288
+1 Tundra (3ED) 289
 1 Undercity Sewers (MKM) 270
+1 Underground Sea (3ED) 290
 1 Underworld Breach (THB) 161
 1 Unholy Heat (OTC) 182
 1 Urza's Bauble (5ED) 406
+1 Urza's Saga (SLC) 48
 1 Vampiric Tutor (DMR) 108
+1 Verdant Catacombs (MH2) 260
+1 Volcanic Island (3ED) 291
 1 Wasteland (ZNE) 30
 1 Wheel of Fortune (3ED) 185
 1 White Plume Adventurer (CLB) 49
-1 Adagia, Windswept Bastion (EOE) 250
-1 Brightclimb Pathway (ZNR) 259
-1 Grimclimb Pathway (ZNR) 259
-1 Ishgard, the Holy See (FIN) 283
-1 Orzhov Basilica (DRC) 164
-1 Valgavoth's Lair (DSK) 271
-1 Azorius Chancery (DSC) 261
-1 Azorius Guildgate (FDN) 683
-1 Irrigated Farmland (EOC) 162
-1 Mystic Gate (FRC) 76
-1 Nimbus Maze (AFC) 252
-1 Dimir Aqueduct (DSC) 270
-1 Path of Ancestry (FRC) 77
-1 Underground River (FRC) 87
-1 Graven Cairns (DSC) 280
-1 Rakdos Carnarium (ECC) 161
-1 Sanctum of Eternity (C19) 59
-1 Crucible of the Spirit Dragon (AFC) 231
-1 Gruul Turf (ECC) 152
-1 Karplusan Forest (EOC) 164
-1 Maelstrom of the Spirit Dragon (TDM) 260
-1 Mosswort Bridge (FDC) 307
-1 Spinerock Knoll (FDC) 314
-1 Temple of the Dragon Queen (AFR) 260
-1 Branchloft Pathway (ZNR) 258
-1 Boulderloft Pathway (ZNR) 258
-1 Brushland (BLC) 295
-1 Evendo, Waking Haven (EOE) 253
-1 Selesnya Sanctuary (CLU) 246
-1 Survivors' Encampment (HOU) 184
-1 Wirewood Lodge (EVG) 27
-1 Ketria Triome (IKO) 250
-1 Tree of Tales (DSC) 319
-1 Boros Garrison (CLU) 231
-1 Dedicated Commons (FRA) 175
-1 Drownyard Temple (DSC) 272
-1 Needleverge Pathway (ZNR) 263
-1 Pillarverge Pathway (ZNR) 263
-1 Sunbaked Canyon (MH1) 247
-1 The Unicomplex (TRK) 304
-1 Vault of Champions (TRC) 576
-1 Academy Ruins (TRC) 512
-1 Raugrin Triome (IKO) 251
-1 Spara's Headquarters (SNC) 257
-1 Yavimaya Coast (SOC) 425
-1 Quark's Bar (TRK) 292
-1 Raucous Theater (MKM) 266
-1 Darkbore Pathway (KHM) 254
-1 Slitherbore Pathway (KHM) 254
-1 Wastewood Verge (DFT) 268
-1 Theorist's Sanctum (FRA) 191
+1 Windswept Heath (MH3) 235
+1 Wooded Foothills (MH3) 236
