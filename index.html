@@ -390,6 +390,11 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 #app .sfy-bar .menu-btn { top: auto; left: auto; right: 8px; bottom: 8px; width: 42px; height: 42px; margin: 0; transform: none; }
 #app .sfy-bar .menu-btn { width: var(--nx, 54px); height: var(--nx, 54px); }
 #app .sfy-bar .menu-btn img { height: calc(.58 * var(--nx, 54px)); }
+/* Three-player Tilt (v1.138, the user's ask): the bar has room to spare, so its four buttons are wide
+   rectangles, 3/4 inch on the Galaxy Tab and the bar's full height. placeTurn() sets --nw (width) and --nx (height). */
+#app .t3 > .sfy-bar :is(.sfy-b, .sfy-mspot), #app .t3 > .sfy-bar .menu-btn { width: var(--nw, 102px); border-radius: 14px; }
+.t3 > .sfy-bar .sfy-in { gap: 10px; }
+.t3 > .sfy-bar .sfy-text:not(.song) ~ .sfy-ctl { margin-right: calc(var(--nw, 102px) + 8px); }
 /* Spotify's green, so the way in is easy to spot. */
 #sfyConnect { align-self: center; padding: 8px 22px; border-radius: 999px; font-size: 16px; background: #1ed760; color: #000; }
 
@@ -1196,7 +1201,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.137';
+  const VERSION = '1.138';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2784,13 +2789,16 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         bar.style.setProperty('--side', side + 'px');
         bar.style.setProperty('--tb', d + 'px');
       }
+      // Three-player Tilt: rectangles (v1.138). 102px is 3/4 inch on the Galaxy Tab; less on a narrow screen.
+      const wide = board.matches('.t3') ? Math.floor(Math.min(102, .115 * w)) : 0;
+      if (wide) { nx = h; bar.style.setProperty('--nw', wide + 'px'); }
       bar.style.setProperty('--nx', Math.floor(nx) + 'px');
       const spot = bar.querySelector('.sfy-mspot');
       // No song (sign in, pick a device): under the message across the middle, else at the bar's right end.
       if (!bar.querySelector('.song')) {
         const m = bar.matches('.mid') ? 42 : Math.floor(nx);
         mb.style.setProperty('--nx', m + 'px');
-        Object.assign(mb.style, bar.matches('.mid') ? { left: '12px', top: h + 8 - m + 'px' } : { left: bar.clientWidth - 12 - m + 'px', top: (bar.clientHeight - m) / 2 + 'px' }, { right: 'auto', bottom: 'auto' });
+        Object.assign(mb.style, bar.matches('.mid') ? { left: '12px', top: h + 8 - m + 'px' } : { left: bar.clientWidth - 12 - (wide || m) + 'px', top: (bar.clientHeight - m) / 2 + 'px' }, { right: 'auto', bottom: 'auto' });
       }
       else if (spot) Object.assign(mb.style, { left: spot.offsetLeft + 'px', top: spot.offsetTop - spot.parentNode.scrollTop + 'px', right: 'auto', bottom: 'auto' });
       sfyFit();
