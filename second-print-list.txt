@@ -1,6 +1,3 @@
-14 Hallowed Fountain (TRK) 286
-13 Godless Shrine (TRK) 285
-13 Sacred Foundry (TRK) 295
 13 Badlands (3ED) 282
 13 Bayou (3ED) 283
 13 Plateau (3ED) 284
@@ -11,14 +8,17 @@
 13 Tundra (3ED) 289
 13 Underground Sea (3ED) 290
 13 Volcanic Island (3ED) 291
-12 Blood Crypt (TRK) 489
-12 Breeding Pool (TRK) 279
-12 Steam Vents (TRK) 298
-12 Temple Garden (TRK) 301
-12 Watery Grave (TRK) 306
-11 Overgrown Tomb (TRK) 289
-11 Stomping Ground (TRK) 299
+13 Hallowed Fountain (TRK) 286
+12 Godless Shrine (TRK) 285
+12 Sacred Foundry (TRK) 295
+11 Blood Crypt (TRK) 489
+11 Breeding Pool (TRK) 279
+11 Steam Vents (TRK) 298
+11 Temple Garden (TRK) 301
+11 Watery Grave (TRK) 306
 10 Dandân (ARN) 12
+10 Overgrown Tomb (TRK) 289
+10 Stomping Ground (TRK) 299
 8 Memory Lapse (HML) 32a
 7 Chromatic Lantern (MPS) 8
 7 Flooded Strand (ZNE) 1
@@ -137,6 +137,8 @@
 2 Prismari Command (SOC) 323
 2 Sheoldred's Edict (ONE) 108
 2 Untimely Malfunction (DSK) 161
+2 Birds of Paradise (SLD) 1148
+2 Elvish Mystic (FDC) 202
 2 Brainstorm (ICE) 61
 2 Capture of Jingzhou (PTK) 38
 2 Chart a Course (SLD) 2150
@@ -156,9 +158,6 @@
 2 Telling Time (SLD) 2157
 2 The Surgical Bay (SLD) 2163
 2 Unsubstantiate (SLD) 2158
-2 Quark's Bar (TRK) 292
-2 Salt Vampire (TRK) 127
-2 The Unicomplex (TRK) 304
 2 Bristly Bill, Spine Sower (SDS) 15
 2 Jace, Vryn's Prodigy (V17) 12
 2 Jace, Telepath Unbound (V17) 12
@@ -332,84 +331,33 @@
 1 You See a Guard Approach (AFR) 85
 1 Nanogene Conversion (WHO) 654
 1 Solar Transformer (DRC) 137
-1 Armus, Skin of Evil (TRK) 91
-1 Captain Benjamin Sisko (TRK) 344
+1 Anzrag, the Quake-Mole (MKM) 186
+1 Etali, Primal Storm (FDN) 194
+1 Ghalta, Primal Hunger (J25) 77
+1 Goreclaw, Terror of Qal Sisma (FDC) 208
+1 Ilharg, the Raze-Boar (RVR) 113
+1 Minsc & Boo, Timeless Heroes (CLB) 285
+1 Ojer Kaslem, Deepest Growth (LCI) 204
+1 Temple of Cultivation (LCI) 204
+1 Xenagos, the Reveler (CLB) 853
+1 Bloodthirster (40K) 73★
+1 Elder Gargaroth (FDC) 200
+1 Fanatic of Rhonas (MH3) 152
+1 Frog Butler (TMT) 114
+1 Goblin Anarchomancer (MH2) 200
+1 Llanowar Elves (FDC) 213
+1 Moopsy (TRK) 207
+1 Pathbreaker Ibex (CMA) 132
+1 Quartzwood Crasher (LCC) 281
+1 Scourge of the Throne (FDC) 173
+1 Somberwald Sage (INR) 215
 1 Captain James T. Kirk (TRK) 542
-1 Captain Jonathan Archer (TRK) 186
-1 Captain Pike, Fullness of Time (TRK) 188
-1 Dathon, His Heart Open (TRK) 522
-1 Deanna Troi, Psychic Counsel (TRK) 499
-1 Dr. Leonard "Bones" McCoy (TRK) 545
-1 Elim Garak, Simple Tailor (TRK) 106
-1 General Chang, Cold Warrior (TRK) 539
-1 Genesis Device (TRK) 546
 1 Georgiou, Terran Emperor (TRK) 110
-1 Gowron, Eager for Battle (TRK) 237
-1 Grand Nagus Zek (TRK) 112
-1 Gul Dukat, Colonial Prefect (TRK) 113
-1 Gwyndala, the Progeny (TRK) 61
-1 H.M.S. Bounty, Unlikely Timeship (TRK) 63
-1 Kai Winn, Faithless Leader (TRK) 118
-1 Khan, Vengeful Heart (TRK) 540
-1 Kira Nerys, Firebrand (TRK) 242
-1 Lt. Cmdr. Geordi La Forge (TRK) 506
-1 Lwaxana Troi, Charming Guest (TRK) 157
-1 Miles O'Brien, Transporter Ops (TRK) 24
 1 Mr. Spock, Science Officer (TRK) 535
-1 Nog, Ambitious Cadet (TRK) 351
-1 Nyota Uhura, Communications (TRK) 536
-1 Q, Stacking the Deck (TRK) 517
-1 Rok-Tahk, Budding Scientist (TRK) 211
-1 Sarek, Federation Ambassador (TRK) 251
-1 Scotty, Miracle Worker (TRK) 537
-1 Sela, Tal Shiar Paradox (TRK) 513
 1 Starfleet Academy (TRK) 336
-1 Subcommander T'Pol (TRK) 82
-1 Sulu, Space Swashbuckler (TRK) 531
-1 The Caretaker (TRK) 47
-1 The Holodeck (TRK) 346
-1 U.S.S. Discovery, at Black Alert (TRK) 221
-1 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
-1 U.S.S. Reliant, From Hell's Heart (TRK) 135
-1 Will Riker, First in the Field (TRK) 519
-1 Worf, Intelligence Contractor (TRK) 180
-1 All Good Things... (TRK) 226
-1 Antagonist Incorporator (TRK) 3
 1 Borg Cube (TRK) 227
-1 Branching Timeline (TRK) 185
-1 Brazen Bluff (TRK) 140
-1 Collation Trimatrix (TRK) 98
-1 D-7 Battle Cruiser (TRK) 145
-1 Deep Space Scan (TRK) 504
-1 Dominion Infiltration (TRK) 514
-1 Encounter the Unknown (TRK) 515
 1 Excalbian Gamemaster (TRK) 16
-1 Federation Outpost (TRK) 332
-1 Federation Resupply (TRK) 528
-1 Hit It! (TRK) 240
-1 Holo-Engineer (TRK) 201
 1 Infinite Diversity (TRK) 153
-1 Kobayashi Maru Scenario (TRK) 68
-1 Live Long and Prosper (TRK) 244
-1 MACO Strike Team (TRK) 206
-1 Mirror Universe Intrusion (TRK) 248
-1 Ni'Var Science Academy (TRK) 287
-1 Overflow Submatrix (TRK) 511
-1 Pah-Wraith (TRK) 160
-1 Peace in Our Time (TRK) 27
-1 Primary Unimatrix Adjunct (TRK) 502
-1 Q Continuum (TRK) 334
-1 Replicator (TRK) 267
-1 Romulan Bird-of-Prey (TRK) 77
-1 Stable Wormhole (TRK) 215
-1 The City on the Edge of Forever (TRK) 228
-1 The Destruction of Praxis (TRK) 103
-1 The Inner Light (TRK) 241
-1 The Needs of the Many (TRK) 25
-1 The Wrath of Khan (TRK) 181
-1 Troubling Tribbles (TRK) 41
-1 Year of Hell (TRK) 257
-1 Starship Enterprise (TRC) 211
 1 Ajani Vengeant (DDH) 1
 1 Chandra, Torch of Defiance (FRA) 244
 1 Cloak and Dagger, Entwined (MSH) 211
@@ -437,7 +385,6 @@
 1 Teferi, Hero of Dominaria (DOM) 207
 1 Teyo, Lightshield Expert (FRA) 204
 1 The Wandering Emperor (NEO) 42
-1 Birds of Paradise (SLD) 1148
 1 Blackcleave Cliffs (DSC) 263
 1 Blade Splicer (BLC) 136
 1 Bloodbraid Elf (J25) 743
@@ -464,7 +411,6 @@
 1 Earthshaker Khenra (HOU) 90
 1 Electrolyze (IMA) 198
 1 Elite Spellbinder (STX) 17
-1 Elvish Mystic (FDC) 202
 1 Environmental Scientist (SOS) 147
 1 Evolved Sleeper (DMU) 93
 1 Fading Hope (J25) 310
@@ -671,6 +617,7 @@
 1 Relic of Progenitus (EMA) 231
 1 Remand (J25) 349
 1 Retrofitter Foundry (DRC) 136
+1 Salt Vampire (TRK) 127
 1 Seasoned Dungeoneer (CLB) 660
 1 Sensei's Divining Top (2X2) 314
 1 Skateboard (TMT) 178
@@ -732,11 +679,13 @@
 1 Needleverge Pathway (ZNR) 263
 1 Pillarverge Pathway (ZNR) 263
 1 Sunbaked Canyon (MH1) 247
+1 The Unicomplex (TRK) 304
 1 Vault of Champions (TRC) 576
 1 Academy Ruins (TRC) 512
 1 Raugrin Triome (IKO) 251
 1 Spara's Headquarters (SNC) 257
 1 Yavimaya Coast (SOC) 425
+1 Quark's Bar (TRK) 292
 1 Raucous Theater (MKM) 266
 1 Darkbore Pathway (KHM) 254
 1 Slitherbore Pathway (KHM) 254

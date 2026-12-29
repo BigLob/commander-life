@@ -1,7 +1,7 @@
 # Xenagos selections, Dec 29, 2026
 
 The yeses from `xenagos-average.html` (EDHREC's average Xenagos, God of Revels deck), saved and then cleared from the page. No maybes or noes; the other
-65 entries, every noncreature card and land among them, had no answer. Not a buy or print list: nothing reads it. About $85 in all.
+65 entries, every noncreature card and land among them, had no answer. On the second print list since Dec 29, 2026 (`buylist.txt`, "Next batch: Xenagos"), with the two planeswalkers below. About $85 in all.
 
 ## Yes (17)
 
@@ -27,3 +27,8 @@ The yeses from `xenagos-average.html` (EDHREC's average Xenagos, God of Revels d
 
 - Frog Butler ({1}{G}, $0.20): mana creature, deathtouch, taps for any color, can gain reach
 - Moopsy ({G}, $0.17): deathtouch, can gain reach
+
+## Planeswalkers (2), from `xenagos-walkers.html`
+
+- Minsc & Boo, Timeless Heroes ({2}{R}{G}, $2.22)
+- Xenagos, the Reveler ({2}{R}{G}, $1.51)
