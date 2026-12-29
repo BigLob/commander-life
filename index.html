@@ -1202,7 +1202,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.139';
+  const VERSION = '1.140';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -4380,13 +4380,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     };
     requestAnimationFrame(tick);
   }
-  // Says it aloud, "Congratulations!" twice (v1.139), in the device's own voice (names can be changed, so it can't be a recorded clip),
+  // Says it aloud, once (v1.140: twice was tried and cut), in the device's own voice (names can be changed, so it can't be a recorded clip),
   // on the speaker phone when there is one. Silent when Sound is Off.
   function congratulate(name, here) {
     if (state.sound === 'off') return;
     if (!here && remoteSpeaker()) { ring('hi:' + name); return; }
     try {
-      const u = new SpeechSynthesisUtterance('Congratulations! Congratulations, ' + name + '!');
+      const u = new SpeechSynthesisUtterance('Congratulations, ' + name + '!');
       u.lang = 'en-US'; u.rate = .95;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (e) {}
