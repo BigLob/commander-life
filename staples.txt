@@ -1,0 +1,38 @@
+STAPLES: the cards we want on hand for any deck (started Dec 28, 2026). Not a buy or print list: nothing reads it.
+
+# Creatures
+Frog Butler
+
+# Mana artifacts (the short list)
+Sol Ring
+Arcane Signet
+Fellwar Stone
+Thought Vessel
+Mind Stone
+Commander's Sphere
+Chromatic Lantern
+Lotus Petal
+Ashnod's Altar
+Thran Dynamo
+Patchwork Banner
+Decanter of Endless Water
+Gilded Lotus
+Monument to Endurance
+Caged Sun
+Chromatic Orrery
+Nuka-Cola Vending Machine
+Staff of Compleation
+Paradise Mantle
+Solar Transformer
+
+# Shock lands
+Blood Crypt
+Breeding Pool
+Godless Shrine
+Hallowed Fountain
+Overgrown Tomb
+Sacred Foundry
+Steam Vents
+Stomping Ground
+Temple Garden
+Watery Grave

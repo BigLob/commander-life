@@ -24,6 +24,7 @@
 7 Flooded Strand (ZNE) 1
 7 Marsh Flats (MH2) 248
 7 Reliquary Tower (SOC) 398
+6 Patchwork Banner (SLD) 2466
 6 Lotus Petal (MPS) 15
 6 Sol Ring (SLD) 2330
 6 Arid Mesa (MH2) 244
@@ -40,7 +41,6 @@
 5 Monument to Endurance (DFT) 237
 5 Nuka-Cola Vending Machine (PIP) 665
 5 Paradise Mantle (MMA) 211
-5 Patchwork Banner (SLD) 2466
 5 Staff of Compleation (ONE) 242
 5 Thought Vessel (FDC) 292
 5 Thran Dynamo (BLC) 290
