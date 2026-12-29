@@ -28,7 +28,7 @@ def prices(names):
     todo = [n for n in dict.fromkeys(names) if n not in PRICE and n not in BASICS]
     for i in range(0, len(todo), 15):
         part = todo[i:i + 15]
-        q = '(' + ' or '.join(f'!"{n}"' for n in part) + ') game:paper'
+        q = '(' + ' or '.join(f"!'{n}'" if '"' in n else f'!"{n}"' for n in part) + ') game:paper'
         url = f'https://api.scryfall.com/cards/search?q={urllib.parse.quote(q)}&unique=prints'
         for n in part: PRICE[n] = None
         while url:

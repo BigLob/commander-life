@@ -19,6 +19,10 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 - Built by `python tools/carousel/mono_black.py`. Style and gameplay line are hand-written in `SYN`; a rebuild stops if a new entrant has none. For another color, copy the script and change the EDHREC page, the color check and `SYN`.
 - Answers: `tables/t7q2xm4k-picks/commander-life_mono-black_html` (`pc-mono-black-favs`, `-marks`). Yeses go in `deckideas.txt` when the user asks.
 
+### `trek-rares.html`: Star Trek rares and mythics to approve (Dec 29, 2026)
+- Live at https://biglob.github.io/commander-life/trek-rares.html. The user's ask: an approval carousel for the Trek rares and mythics on the second print list. Usual review format, mythics then rares, most played first: all 105 TRK ones (the 4 already out say "Off the list now") plus the precon card tapped in, at the art picker's art. Built by `python tools/carousel/trek_rares.py`; FG and SA are never named on it.
+- Answers: `tables/t7q2xm4k-picks/commander-life_trek-rares_html` (`pc-trek-rares-favs`, `-marks`). They don't change the list by themselves. When the user says they're done: set `s` (0 for a no, 1 for a yes) on each card's bare `SET number` key in `tables/t7q2xm4k-art` (keep its other fields), run `art_picks.py`, then `first_print.py`; ask about the maybes.
+
 ### `xenagos-walkers.html`: planeswalkers for Xenagos (Dec 29, 2026)
 - Live at https://biglob.github.io/commander-life/xenagos-walkers.html. The user's ask: the chat shortlist of ten as a carousel, in the usual review format, tabs Top five and Also good. Built by `python tools/carousel/xenagos_walkers.py` (`PICKS` by hand). Answers: `tables/t7q2xm4k-picks/commander-life_xenagos-walkers_html` (`pc-xenagos-walkers-favs`, `-marks`); yeses go into `xenagos-selections.md` when the user says to save.
 
