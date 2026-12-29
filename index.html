@@ -227,6 +227,7 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 }
 .t3 > .seat > .face > .badge:not(.win-badge) { top: 81%; } /* clear of the turn and menu buttons */
 @keyframes congratsPop { from { scale: .2; } to { scale: 1; } }
+.turn-big.away { opacity: 0; visibility: hidden; pointer-events: none; } /* gone while the reels spin (slots(), v1.139) */
 .slide-off { pointer-events: none; } /* the seat sliding off as turns pass (slideTilt()) */
 /* Spotify remote (v1.31, menu → Spotify, this phone only; every layout since v1.35). Where the
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
@@ -1201,7 +1202,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.138';
+  const VERSION = '1.139';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1659,6 +1660,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const deltas = [];
   // The slot machine spinning right now (slots()), or null. build() clears it, which ends the spin.
   let slotRun = null;
+  let turnBack = 0; // the timer that brings the turn button back after a spin
   // The games the "Pick who goes first" popup is asking about while it shows (v1.48, askFirst()).
   let askKeys = null;
   // Seats (by edge) whose deck picker was skipped on this phone; cleared once their game is under way.
@@ -4302,6 +4304,11 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     clear();
     own.forEach(s => { s.classList.remove('open'); s.getAnimations().forEach(a => a.cancel()); });
     warmVoice();
+    // The turn button is gone from the first spin until the voice is done (v1.139, the user's ask). A
+    // new board brings its own button, so ending a spin that way shows it again.
+    const tb = app.querySelector('.turn-big');
+    clearTimeout(turnBack);
+    tb.classList.add('away');
     // Turns pass backwards through the seats, so the last to go sits just after the winner.
     const order = Array.from({ length: n }, (_, k) => (winner + 1 + k) % n);
     const spot = s => /\b(?:t-\d|d-c[lr])\b/.exec(s.className)[0], was = own.map(spot);
@@ -4318,6 +4325,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       app.appendChild(c);
       try { navigator.vibrate && navigator.vibrate([120, 80, 120, 80, 300]); } catch (e) {}
       congratulate(name);
+      // Back after 5 s, or once the voice stops if that's later; 10 s at most, in case a browser's voice never reports the end.
+      const over = Date.now(), back = () => {
+        const talking = 'speechSynthesis' in window && speechSynthesis.speaking;
+        if (talking && Date.now() - over < 10000) turnBack = setTimeout(back, 250);
+        else tb.classList.remove('away');
+      };
+      turnBack = setTimeout(back, 5000);
       pickTimers[key] = setTimeout(clear, 8000);
       if (still()) return;
       const on = () => c.isConnected; // a new pick or a new board stops the show
@@ -4366,13 +4380,13 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     };
     requestAnimationFrame(tick);
   }
-  // Says it aloud in the device's own voice (names can be changed, so it can't be a recorded clip),
+  // Says it aloud, "Congratulations!" twice (v1.139), in the device's own voice (names can be changed, so it can't be a recorded clip),
   // on the speaker phone when there is one. Silent when Sound is Off.
   function congratulate(name, here) {
     if (state.sound === 'off') return;
     if (!here && remoteSpeaker()) { ring('hi:' + name); return; }
     try {
-      const u = new SpeechSynthesisUtterance('Congratulations, ' + name + '!');
+      const u = new SpeechSynthesisUtterance('Congratulations! Congratulations, ' + name + '!');
       u.lang = 'en-US'; u.rate = .95;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (e) {}
