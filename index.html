@@ -210,6 +210,23 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .t-0 { grid-area: ta; }
 .t-1 { grid-area: tb; }
 .t-2 { grid-area: tc; }
+/* Pick who goes first in Tilt and Couch (v1.137): a slot machine, one reel over each column (slots()). */
+.reel { position: relative; overflow: hidden; border-radius: 18px; z-index: 7; background: #000; }
+.reel .seat { position: absolute; inset: 0; will-change: transform; transition: none; }
+.reel::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, .75), transparent 24%, transparent 76%, rgba(0, 0, 0, .75));
+}
+.congrats {
+  position: absolute; z-index: 13; top: 3%; left: 50%; translate: -50% 0; width: max-content; max-width: 94%;
+  padding: .25em .7em; border-radius: .5em; border: 4px solid #000; pointer-events: none; text-align: center;
+  font: 700 clamp(28px, 9vmin, 110px)/1.1 var(--f-name); color: #1a1208;
+  background: linear-gradient(110deg, #b06a14 0%, var(--turn) 30%, #fff1c9 50%, var(--turn) 70%, #b06a14 100%);
+  box-shadow: 0 0 44px rgba(255, 179, 71, .9), 0 6px 18px rgba(0, 0, 0, .6);
+  animation: congratsPop .6s cubic-bezier(.3, 1.6, .5, 1);
+}
+.t3 > .seat > .face > .badge:not(.win-badge) { top: 81%; } /* clear of the turn and menu buttons */
+@keyframes congratsPop { from { scale: .2; } to { scale: 1; } }
 .slide-off { pointer-events: none; } /* the seat sliding off as turns pass (slideTilt()) */
 /* Spotify remote (v1.31, menu → Spotify, this phone only; every layout since v1.35). Where the
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
@@ -1179,7 +1196,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.135';
+  const VERSION = '1.137';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1614,7 +1631,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Synced as turns/3, so any phone's turn button moves it.
   const turnNow = () => state.turns[3] != null ? state.turns[3]
     : PEOPLE[3].indexOf(TILT_ORDER.filter(x => PEOPLE[3].includes(x))[1]);
-  const turnCol = j => [1, 0, 2][(turnNow() - j + 3) % 3];
+  const turnCol = (j, now = turnNow()) => [1, 0, 2][(now - j + 3) % 3];
   function posOf(i) {
     // A player's own 1v1 sits like a two-player table: them at the bottom, their opponent across.
     if (state.mode === SPLIT) return state.me === CENTER ? flipSide(edgeOf(i)) : edgeOf(i) === state.me ? 0 : 2;
@@ -1635,6 +1652,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Per player, their seat elements: one, or two in the side-by-side layout (one in each half).
   let seats = [];
   const deltas = [];
+  // The slot machine spinning right now (slots()), or null. build() clears it, which ends the spin.
+  let slotRun = null;
   // The games the "Pick who goes first" popup is asking about while it shows (v1.48, askFirst()).
   let askKeys = null;
   // Seats (by edge) whose deck picker was skipped on this phone; cleared once their game is under way.
@@ -2113,6 +2132,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Turns aren't tracked since v1.3, so the spotlight is this phone's player.
   const spotPlayer = () => mySeat();
   function build() {
+    slotRun = null; // a new board drops the reels with the old one
     lockTilt(); pin();
     players = viewPlayers();
     const n = players.length, tilt = n > 1 && tilted();
@@ -2195,6 +2215,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     tb.innerHTML = ICON_TAP;
     tb.insertAdjacentHTML('beforeend', '<svg class="turn-n" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="93" text-anchor="middle"></text></svg>');
     tb.addEventListener('click', () => {
+      if (slotRun) return; // the reels are choosing whose turn it is
       countTurn();
       tb.classList.remove('boing'); void tb.offsetWidth; tb.classList.add('boing');
       buzz(); turnSound();
@@ -2233,7 +2254,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // way; the one leaving the screen goes out as a copy while the real one comes in at the other side.
   function slideTilt() {
     const board = app.querySelector('.board.t3');
-    if (!board) return;
+    if (!board || slotRun) return; // the reels place the columns themselves
     const col = seat => +/\bt-(\d)/.exec(seat.className)[1], own = seats.map(s => s[0]), was = own.map(col);
     const step = (turnCol(0) - was[0] + 3) % 3;
     if (!step) return;
@@ -2622,7 +2643,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (tilt) {
       const W = seat.offsetWidth, H = seat.offsetHeight, half = turnSize(tilt) / 2;
       const y = app.clientHeight / 2 - half - 10 - (seat.offsetParent === app ? 0 : tilt.offsetTop) - seat.offsetTop;
-      const mid = seat.matches('.d-cl, .d-cr'), blocked = tilt.matches('.n1') || seat.classList.contains('t-1');
+      const mid = seat.matches('.d-cl, .d-cr'), blocked = tilt.matches('.n1, .t3'); // all three level (v1.137)
       const pad = Bottom => ({ Top: 0, Right: 0, Bottom, Left: 0 });
       const above = { pad: pad(H - y), cap: Math.min((W - 20) / 1.8, y / .95) };
       const box = { pad: pad(0), cap: Math.min(mid ? Math.min((W / 2 - half - 8) / .6, (W / 2 - 10) / 1.25) : (W - 20) / 1.8, .6 * H) };
@@ -2717,7 +2738,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   function centerTurn(board, d) {
     const tb = app.querySelector('.turn-big'), slim = board.querySelector(':scope > .sfy-bar.slim');
     const put = () => Object.assign(tb.style, { left: app.clientWidth / 2 + 'px', top: app.clientHeight / 2 + 'px', width: d + 'px', height: d + 'px', margin: '0' });
-    const rects = Array.from(board.querySelectorAll('.seat .name .nm, .seat .life'), e => [e.getBoundingClientRect(), 5]);
+    const rects = Array.from(board.querySelectorAll(':scope > .seat .name .nm, :scope > .seat .life'), e => [e.getBoundingClientRect(), 5]);
     if (slim) rects.push([slim.getBoundingClientRect(), -6]); // it may touch the bar's edge, not what's in it
     put();
     const t = tb.getBoundingClientRect(), x = t.left + t.width / 2, y = t.top + t.height / 2;
@@ -3143,6 +3164,29 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     for (let k = 0; k < n; k++) piece(Math.random() * innerWidth, -16, (Math.random() - .5) * 2, 1 + Math.random() * 2);
     run();
   }
+  // Fireworks (v1.137): a rocket climbs and bursts into sparks at `y`. They share confetti's canvas.
+  function rocket(x, y) {
+    const n = 34, h = innerHeight;
+    bits.push({ spark: true, x, y: h, vx: 0, vy: (y - h) / n, c: '#ffe2a3', age: 0, end: n, boom: true });
+    run();
+  }
+  function spark(b, dt) {
+    if (b.boom && b.age >= b.end) {
+      b.boom = false;
+      const c = CONFETTI[Math.floor(Math.random() * CONFETTI.length)], v = Math.min(innerWidth, innerHeight) / 55;
+      for (let k = 0; k < 64; k++) {
+        const a = k / 64 * Math.PI * 2, r = v * (k % 2 ? 1 : .55) * (.85 + Math.random() * .3);
+        bits.push({ spark: true, x: b.x, y: b.y, vx: Math.cos(a) * r, vy: Math.sin(a) * r, c: k % 5 ? c : '#fff', age: 0, end: 70 + Math.random() * 25 });
+      }
+    }
+    if (b.age >= b.end) { b.age = 1e9; return; }
+    if (!b.boom) { b.vx *= Math.pow(.965, dt); b.vy = b.vy * Math.pow(.965, dt) + .05 * dt; }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    cx2.globalAlpha = b.boom ? 1 : Math.min(1, (b.end - b.age) / 40);
+    cx2.strokeStyle = b.c; cx2.lineWidth = b.boom ? 5 : 4; cx2.lineCap = 'round';
+    cx2.beginPath(); cx2.moveTo(b.x, b.y); cx2.lineTo(b.x - b.vx * 3, b.y - b.vy * 3); cx2.stroke();
+    cx2.globalAlpha = 1;
+  }
   function run() {
     canvas();
     if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
@@ -3153,6 +3197,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     cx2.clearRect(0, 0, innerWidth, h);
     bits = bits.filter(b => b.y < h + 30 && (b.age += dt) < 480);
     bits.forEach(b => {
+      if (b.spark) { spark(b, dt); return; }
       b.vx *= Math.pow(.97, dt); b.vy = b.vy * Math.pow(.97, dt) + .22 * dt;
       b.vy = Math.min(b.vy, 4.5);
       b.x += (b.vx + Math.sin(b.f) * .6) * dt; b.y += b.vy * dt;
@@ -4233,7 +4278,104 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // phone in the two 1v1s picks for both at once.
   // The winner then stays lit for 8 s with everyone else dimmed. A second pick cancels the first.
   const pickTimers = {};
+  // Tilt and Couch (v1.137, the user's ask): the columns spin like a slot machine instead. Last to go
+  // stops first, then the next, then whoever goes first, with fireworks and "Congratulations, <name>".
+  // Each reel holds a copy of every seat; the real seats wait underneath, already in their final
+  // columns, so a reel that stops is simply taken away. The pick is only shared once it's over.
+  function slots(key) {
+    const board = app.querySelector('.board.tilt:not(.n1)'), n = players.length;
+    const own = seats.map(s => s[0]), winner = Math.floor(Math.random() * n), t3 = n === 3;
+    clearTimeout(pickTimers[key]);
+    app.querySelectorAll('.reel, .congrats, .slide-off').forEach(x => x.remove());
+    const clear = () => {
+      own.forEach(s => { s.classList.remove('lit', 'first', 'passed'); s.querySelector('.badge').hidden = true; });
+      app.querySelectorAll('.congrats').forEach(x => x.remove());
+    };
+    clear();
+    own.forEach(s => { s.classList.remove('open'); s.getAnimations().forEach(a => a.cancel()); });
+    warmVoice();
+    // Turns pass backwards through the seats, so the last to go sits just after the winner.
+    const order = Array.from({ length: n }, (_, k) => (winner + 1 + k) % n);
+    const spot = s => /\b(?:t-\d|d-c[lr])\b/.exec(s.className)[0], was = own.map(spot);
+    if (t3) own.forEach((s, i) => s.classList.replace(was[i], 't-' + turnCol(i, winner)));
+    measure();
+    const done = () => {
+      slotRun = null;
+      if (key === 3 && state.mode === 3) { state.turns[3] = winner; save(); send({ 'turns/3': winner }); }
+      own.forEach((s, i) => s.classList.add(i === winner ? 'first' : 'passed'));
+      own[winner].querySelector('.badge').hidden = false;
+      const name = state.names[edgeOf(winner)].trim() || DEFAULT_NAMES[edgeOf(winner)];
+      const c = document.createElement('div');
+      c.className = 'congrats'; c.setAttribute('role', 'status'); c.textContent = 'Congratulations, ' + name + '!';
+      app.appendChild(c);
+      try { navigator.vibrate && navigator.vibrate([120, 80, 120, 80, 300]); } catch (e) {}
+      congratulate(name);
+      pickTimers[key] = setTimeout(clear, 8000);
+      if (still()) return;
+      const on = () => c.isConnected; // a new pick or a new board stops the show
+      const b = own[winner].getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      [0, 400, 900].forEach(t => setTimeout(() => on() && burst(x, y, t ? 90 : 160), t));
+      for (let t = 0; t < 4200; t += 130) setTimeout(() => on() && shower(14), 400 + t);
+      for (let k = 0; k < 22; k++) setTimeout(() => on() && rocket(innerWidth * (.08 + Math.random() * .84), innerHeight * (.12 + Math.random() * .38)), k * 240);
+    };
+    if (still()) { done(); return; }
+    const stops = t3 ? [2400, 4200, 6600] : [2800, 5200], slow = t3 ? [700, 900, 1700] : [800, 1700], SPEED = .0052; // seats per ms
+    const reels = order.map((i, k) => {
+      const el = document.createElement('div');
+      el.className = 'reel ' + spot(own[i]); el.setAttribute('aria-hidden', 'true');
+      // This column's own player first; the rest follow in seat order.
+      const tiles = own.map((_, m) => own[(i + m) % n].cloneNode(true));
+      tiles.forEach(t => el.appendChild(t));
+      board.appendChild(el);
+      // Starts on whoever was showing here, and ends on a whole number of turns of the reel.
+      const at = (was.indexOf(spot(own[i])) - i + n) % n, T = stops[k], S = slow[k];
+      const dist = Math.max(1, Math.round((SPEED * (T - S / 2) - at) / n)) * n + at;
+      const v = dist / (T - S / 2);
+      const pos = t => {
+        if (t < T - S) return v * t;
+        if (t < T) { const u = t - (T - S); return v * (T - S) + v * u - v * u * u / (2 * S); }
+        return dist + .035 * Math.sin(Math.min(1, (t - T) / 260) * Math.PI); // the clunk past the stop
+      };
+      return { el, tiles, at, T, pos, hit: false };
+    });
+    const me = slotRun = {};
+    let t0 = 0;
+    const tick = now => {
+      if (slotRun !== me) return;
+      const t = now - (t0 = t0 || now);
+      reels.forEach(r => {
+        if (!r.el.isConnected) return;
+        if (t >= r.T && !r.hit) { r.hit = true; buzz(); }
+        if (t >= r.T + 260) { r.el.remove(); return; }
+        const p = r.pos(t) - r.at;
+        r.tiles.forEach((el, m) => {
+          let y = ((m + p) % n + n) % n;
+          if (y > n - 1) y -= n;
+          el.style.transform = `translateY(${y * 100}%)`;
+        });
+      });
+      if (reels.some(r => r.el.isConnected)) requestAnimationFrame(tick); else done();
+    };
+    requestAnimationFrame(tick);
+  }
+  // Says it aloud in the device's own voice (names can be changed, so it can't be a recorded clip),
+  // on the speaker phone when there is one. Silent when Sound is Off.
+  function congratulate(name, here) {
+    if (state.sound === 'off') return;
+    if (!here && remoteSpeaker()) { ring('hi:' + name); return; }
+    try {
+      const u = new SpeechSynthesisUtterance('Congratulations, ' + name + '!');
+      u.lang = 'en-US'; u.rate = .95;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  // iPads only speak later on if the tap itself has already used the voice.
+  function warmVoice() {
+    if (state.sound === 'off' || remoteSpeaker()) return;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  }
   function pickFirst() {
+    if (app.querySelector('.board.tilt:not(.n1)')) { slots(viewKeys()[0]); return; }
     viewKeys().forEach(key => {
       const group = players.map((p, i) => i).filter(i => players[i].k === key);
       const own = group.map(i => seats[i]), n = group.length;
@@ -4449,6 +4591,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (!amSpeaker() || getAt(mirror, 'ping/by') === state.phone) return;
     if (k === 'turn') turnSound(true);
     else if (k === 'out' || k === 'win') play(k, true);
+    else if (typeof k === 'string' && k.startsWith('hi:')) congratulate(k.slice(3, 43), true);
     else if (typeof k === 'string' && k.startsWith('sb:')) remotePlay(k.slice(3), n);
   }
   // v1.103: the remote soundboard (remote.html, the user's ask): a phone of buttons that makes the
