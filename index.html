@@ -210,6 +210,7 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .t-0 { grid-area: ta; }
 .t-1 { grid-area: tb; }
 .t-2 { grid-area: tc; }
+.slide-off { pointer-events: none; } /* the seat sliding off as turns pass (slideTilt()) */
 /* Spotify remote (v1.31, menu → Spotify, this phone only; every layout since v1.35). Where the
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
    they sit round the edges (Classic, Table, Big button, Quadrants) it takes the middle, so every
@@ -1178,7 +1179,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.134';
+  const VERSION = '1.135';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1606,6 +1607,14 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const tilted = () => state.tilt && state.mode >= 1 && state.mode <= 3;
   const TILT_ORDER = [2, 3, 0, 1];
   const tiltCol = e => TILT_ORDER.filter(x => PEOPLE[state.mode].includes(x)).indexOf(e);
+  // Three players (v1.135, the user's ask): whoever's turn it is sits in the middle column. Turns pass
+  // clockwise, which is backwards through the seats (Lenn, Trent, Rand), and the next player is always
+  // on the left, so ending a turn slides the whole board one column right. Until someone has been
+  // picked to go first, it's whoever sits in the middle at the table (Lenn, with Andrew out).
+  // Synced as turns/3, so any phone's turn button moves it.
+  const turnNow = () => state.turns[3] != null ? state.turns[3]
+    : PEOPLE[3].indexOf(TILT_ORDER.filter(x => PEOPLE[3].includes(x))[1]);
+  const turnCol = j => [1, 0, 2][(turnNow() - j + 3) % 3];
   function posOf(i) {
     // A player's own 1v1 sits like a two-player table: them at the bottom, their opponent across.
     if (state.mode === SPLIT) return state.me === CENTER ? flipSide(edgeOf(i)) : edgeOf(i) === state.me ? 0 : 2;
@@ -2160,7 +2169,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     }
     // In the spotlight, this phone's player and then everyone after them, clockwise.
     builtSpot = lay === 'spot' ? spotPlayer() : null;
-    const place = i => tilt ? 't-' + tiltCol(edgeOf(i)) : five ? fiveSpot(edgeOf(i)) : lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
+    const place = i => tilt ? 't-' + turnCol(i) : five ? fiveSpot(edgeOf(i)) : lay !== 'spot' ? 's' + posOf(i) : (builtSpot - i + n) % n ? 'sp-' + (builtSpot - i + n) % n : 'sp-main';
     seats = [];
     for (let i = 0; i < n; i++) {
       // No concede flag on the seats (v1.34, the user's pick): the menu's Concede does it.
@@ -2213,7 +2222,33 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       const d = LAP / Math.max(1, state.games[k].filter(p => !outReason(p)).length);
       state.taps[k] = (state.taps[k] || 0) + d; patch['taps/' + k] = inc(d);
     });
-    save(); send(patch); paintTurnCount();
+    // Three players: on to the next player still in, clockwise.
+    if (state.mode === 3) {
+      const now = turnNow(), next = [(now + 2) % 3, (now + 1) % 3].find(j => !outReason(state.games[3][j]));
+      state.turns[3] = patch['turns/3'] = next == null ? now : next;
+    }
+    save(); send(patch); paintTurnCount(); slideTilt();
+  }
+  // Moves Tilt's three columns to match whose turn it is (v1.135). Every seat slides one column the same
+  // way; the one leaving the screen goes out as a copy while the real one comes in at the other side.
+  function slideTilt() {
+    const board = app.querySelector('.board.t3');
+    if (!board) return;
+    const col = seat => +/\bt-(\d)/.exec(seat.className)[1], own = seats.map(s => s[0]), was = own.map(col);
+    const step = (turnCol(0) - was[0] + 3) % 3;
+    if (!step) return;
+    const dir = step === 1 ? 1 : -1, out = own[was.indexOf(dir > 0 ? 2 : 0)];
+    board.querySelectorAll('.slide-off').forEach(g => g.remove());
+    own.forEach(s => s.getAnimations().forEach(a => a.cancel()));
+    const ghost = still() ? null : out.cloneNode(true);
+    own.forEach((s, i) => s.classList.replace('t-' + was[i], 't-' + turnCol(i)));
+    measure();
+    if (!ghost) return;
+    const W = own[was.indexOf(1)].offsetWidth, how = { duration: 450, easing: 'cubic-bezier(.3, 0, .2, 1)' };
+    ghost.classList.add('slide-off'); ghost.setAttribute('aria-hidden', 'true');
+    board.appendChild(ghost);
+    own.forEach(s => s.animate([{ transform: `translateX(${-dir * W}px)` }, { transform: 'none' }], how));
+    ghost.animate([{ transform: 'none' }, { transform: `translateX(${dir * W}px)` }], how).onfinish = () => ghost.remove();
   }
 
   // ---- deck picker (v1.87) ----
@@ -2993,7 +3028,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // first, and stops the moment one player is left (see settle()). A logged result is timed by it.
   // Each game (k) has its own clock, so the two 1v1s start, end and are logged on their own.
   function touch(k) {
-    if (!untouched(k) || (state.turns[k] != null && state.meta[k].id)) return;
+    if (!untouched(k)) return; // (v1.135: turns/3 is set before the first change, so it can't mean the clock is running)
     const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), at: Date.now(), end: null };
     state.meta[k] = m;
     send({ [`meta/${k}/id`]: m.id, [`meta/${k}/at`]: m.at, [`meta/${k}/end`]: null });
@@ -4217,6 +4252,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         if (k >= steps) {
           own.forEach((list, j) => list.forEach(s => s.classList.add(j === idx ? 'first' : 'passed')));
           own[idx].forEach(s => { s.querySelector('.badge').hidden = false; });
+          // Three players: it's their turn, which puts them in the middle on a Tilt tablet.
+          if (key === 3 && state.mode === 3) { state.turns[3] = idx; save(); send({ 'turns/3': idx }); slideTilt(); }
           try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {}
           pickTimers[key] = setTimeout(clear, 8000);
           return;
@@ -4386,6 +4423,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     });
     paintMini();
     paintTurnCount();
+    slideTilt();
   }
 
   // ---- speaker phone (v1.20) ----
