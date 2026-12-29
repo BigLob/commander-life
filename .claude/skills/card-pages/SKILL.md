@@ -19,6 +19,10 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 - Built by `python tools/carousel/mono_black.py`. Style and gameplay line are hand-written in `SYN`; a rebuild stops if a new entrant has none. For another color, copy the script and change the EDHREC page, the color check and `SYN`.
 - Answers: `tables/t7q2xm4k-picks/commander-life_mono-black_html` (`pc-mono-black-favs`, `-marks`). Yeses go in `deckideas.txt` when the user asks.
 
+### `lands/types.html`: land types to approve (Dec 29, 2026)
+- Live at https://biglob.github.io/commander-life/lands/types.html. The user's ask: each type of land in a carousel for approval, colors irrelevant where a type comes in several color pairs. Usual review format, 57 kinds, one tile each, tabs by job; nothing pre-marked. Built by `python tools/carousel/land_types.py` (kinds, members and lines by hand in `KINDS`; the "Enters or finds tapped" chip is worked out from the card text).
+- Answers: `tables/t7q2xm4k-picks/commander-life_lands_types_html` (`pc-land-types-favs`, `-marks`, keyed by kind). Only a yes prints. Next step after them: settle how many of each with the user, then replace every land line in `buylist.txt` (see print-lists).
+
 ### `xenagos-walkers.html`: planeswalkers for Xenagos (Dec 29, 2026)
 - Live at https://biglob.github.io/commander-life/xenagos-walkers.html. The user's ask: the chat shortlist of ten as a carousel, in the usual review format, tabs Top five and Also good. Built by `python tools/carousel/xenagos_walkers.py` (`PICKS` by hand). Answers: `tables/t7q2xm4k-picks/commander-life_xenagos-walkers_html` (`pc-xenagos-walkers-favs`, `-marks`); first answers (Minsc & Boo, Xenagos, the Reveler) are in `xenagos-selections.md` and, with its 19 cards, on the second print list as "Next batch: Xenagos" (Dec 29, 2026).
 
