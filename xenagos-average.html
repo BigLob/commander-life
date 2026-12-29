@@ -119,6 +119,7 @@ const SLUG="xenagos-average", BACK="links.html", JOBS=[], ALL=[{"n":"Xenagos, Go
 const $=id=>document.getElementById(id), E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KF='pc-'+SLUG+'-favs', KM='pc-'+SLUG+'-marks';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
+const SAVED=["2026-12-29",["Goreclaw, Terror of Qal Sisma","Llanowar Elves","Ghalta, Primal Hunger","Anzrag, the Quake-Mole","Goblin Anarchomancer","Quartzwood Crasher","Elvish Mystic","Etali, Primal Storm","Birds of Paradise","Fanatic of Rhonas","Ilharg, the Raze-Boar","Ojer Kaslem, Deepest Growth","Scourge of the Throne","Bloodthirster","Somberwald Sage","Elder Gargaroth","Pathbreaker Ibex"]];if(localStorage.getItem('xenagos-average-cleared')!=SAVED[0]){try{const f=read(KF);SAVED[1].forEach(n=>delete f[n]);if(localStorage.getItem(KF)!=null)localStorage.setItem(KF,JSON.stringify(f));localStorage.setItem('xenagos-average-cleared',SAVED[0])}catch(e){}}
 let fav=read(KF), mark=read(KM), hist=[], tab='all';
 const ans=n=>mark[n]=='trash'?'n':mark[n]=='bench'?'m':fav[n]?'y':'';
 function set(n,v){delete fav[n];delete mark[n];if(v=='y')fav[n]=1;if(v=='m')mark[n]='bench';if(v=='n')mark[n]='trash';

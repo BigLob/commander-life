@@ -12,7 +12,7 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 
 ### `xenagos-average.html`: the average Xenagos deck to review (Dec 29, 2026)
 - Live at https://biglob.github.io/commander-life/xenagos-average.html. The user's ask: a review carousel of the average cards played with Xenagos as commander, 100. EDHREC's average deck for Xenagos, God of Revels in the usual review format (`review-template.html`), by card type, most played first; cards already in `xenagos.html`'s Deck tab say "In our Xenagos deck"; Game Changers and two-card combos are chipped. It's a most-played list, so its shock land and tapped lands stay.
-- Built by `python tools/carousel/xenagos_average.py`. Answers: `tables/t7q2xm4k-picks/commander-life_xenagos-average_html` (`pc-xenagos-average-favs`, `-marks`).
+- Built by `python tools/carousel/xenagos_average.py`. Answers: `tables/t7q2xm4k-picks/commander-life_xenagos-average_html` (`pc-xenagos-average-favs`, `-marks`). The first round (Dec 29, 2026: 17 yeses, plus Frog Butler and Moopsy) is saved in `xenagos-selections.md` and cleared: the table copy by hand, each browser once through `SAVED` in the script. After saving another round, change its date and names and rebuild.
 
 ### `mono-black.html`: top 50 mono-black commanders to review (Dec 29, 2026)
 - Live at https://biglob.github.io/commander-life/mono-black.html. The user's ask: a review carousel of the 50 most popular mono-black commanders. Usual review format (`review-template.html`), most played first by EDHREC deck count, tabs by play style instead of card type, no group headings.

@@ -10,6 +10,8 @@ from boros_picks import get, prices, rec, cards, slug, EDH, ROOT, HERE, BASICS
 CMD = 'Xenagos, God of Revels'
 TYPES = ['Commander', 'Creature', 'Planeswalker', 'Artifact', 'Enchantment', 'Instant', 'Sorcery', 'Battle', 'Land']
 front = lambda n: n.split(' // ')[0]
+# Answers already saved to xenagos-selections.md: each browser drops these yeses once, on its next visit (newer answers stay)
+SAVED = ('2026-12-29', ["Goreclaw, Terror of Qal Sisma", "Llanowar Elves", "Ghalta, Primal Hunger", "Anzrag, the Quake-Mole", "Goblin Anarchomancer", "Quartzwood Crasher", "Elvish Mystic", "Etali, Primal Storm", "Birds of Paradise", "Fanatic of Rhonas", "Ilharg, the Raze-Boar", "Ojer Kaslem, Deepest Growth", "Scourge of the Throne", "Bloodthirster", "Somberwald Sage", "Elder Gargaroth", "Pathbreaker Ibex"])
 
 def ours():
     s = open(os.path.join(ROOT, 'xenagos.html'), encoding='utf-8').read()
@@ -44,6 +46,8 @@ def main():
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
     total = sum((r['p'] or 0) * r['q'] for r in ALL); today = time.strftime('%b %d, %Y').replace(' 0', ' ')
     for a, b in [("/*SLUG*/''", js('xenagos-average')), ("/*BACK*/''", js('links.html')), ('/*JOBS*/[]', '[]'), ('/*ALL*/[]', js(manacost.fill(ALL))),
+                 ('let fav=read(KF)', "const SAVED=" + js(SAVED) + ";if(localStorage.getItem('xenagos-average-cleared')!=SAVED[0]){try{const f=read(KF);"
+                  "SAVED[1].forEach(n=>delete f[n]);if(localStorage.getItem(KF)!=null)localStorage.setItem(KF,JSON.stringify(f));localStorage.setItem('xenagos-average-cleared',SAVED[0])}catch(e){}}\nlet fav=read(KF)"),
                  ('${ALL.filter(t[3]).length}', '${ALL.filter(t[3]).reduce((a,c)=>a+c.q,0)}'),  # copies, so the deck reads 100
                  ('  <h1>__TITLE__</h1>\n', f'  <h1>Xenagos: the average deck</h1>\n  <p class="sub">100 cards · ${total:,.0f} · <a href="https://edhrec.com/average-decks/{s}" target="_blank" rel="noopener">EDHREC\'s average</a> of {decks:,} decks, {today}</p>\n'),
                  ('__TITLE__', 'Xenagos: the average deck')]:
