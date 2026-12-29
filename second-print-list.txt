@@ -335,15 +335,10 @@
 1 Armus, Skin of Evil (TRK) 91
 1 Captain Benjamin Sisko (TRK) 344
 1 Captain James T. Kirk (TRK) 542
-1 Captain Jean-Luc Picard (TRK) 497
 1 Captain Jonathan Archer (TRK) 186
-1 Captain Kathryn Janeway (TRK) 520
 1 Captain Pike, Fullness of Time (TRK) 188
 1 Dathon, His Heart Open (TRK) 522
 1 Deanna Troi, Psychic Counsel (TRK) 499
-1 Deep Space 9 (TRK) 263
-1 Dr. Beverly Crusher (TRK) 500
-1 Dr. Joseph M'Benga (TRK) 196
 1 Dr. Leonard "Bones" McCoy (TRK) 545
 1 Elim Garak, Simple Tailor (TRK) 106
 1 General Chang, Cold Warrior (TRK) 539
@@ -354,11 +349,9 @@
 1 Gul Dukat, Colonial Prefect (TRK) 113
 1 Gwyndala, the Progeny (TRK) 61
 1 H.M.S. Bounty, Unlikely Timeship (TRK) 63
-1 Jadzia Dax, Living Legacy (TRK) 204
 1 Kai Winn, Faithless Leader (TRK) 118
 1 Khan, Vengeful Heart (TRK) 540
 1 Kira Nerys, Firebrand (TRK) 242
-1 Lieutenant Commander Data (TRK) 505
 1 Lt. Cmdr. Geordi La Forge (TRK) 506
 1 Lwaxana Troi, Charming Guest (TRK) 157
 1 Miles O'Brien, Transporter Ops (TRK) 24
@@ -366,19 +359,16 @@
 1 Nog, Ambitious Cadet (TRK) 351
 1 Nyota Uhura, Communications (TRK) 536
 1 Q, Stacking the Deck (TRK) 517
-1 Quark, Humble Proprietor (TRK) 347
 1 Rok-Tahk, Budding Scientist (TRK) 211
 1 Sarek, Federation Ambassador (TRK) 251
 1 Scotty, Miracle Worker (TRK) 537
 1 Sela, Tal Shiar Paradox (TRK) 513
-1 Seven of Nine, Unassimilated (TRK) 507
 1 Starfleet Academy (TRK) 336
 1 Subcommander T'Pol (TRK) 82
 1 Sulu, Space Swashbuckler (TRK) 531
 1 The Caretaker (TRK) 47
 1 The Holodeck (TRK) 346
 1 U.S.S. Discovery, at Black Alert (TRK) 221
-1 U.S.S. Enterprise-A, Free Spirit (TRK) 43
 1 U.S.S. Enterprise-D, Galaxy-Class (TRK) 273
 1 U.S.S. Reliant, From Hell's Heart (TRK) 135
 1 Will Riker, First in the Field (TRK) 519
@@ -389,12 +379,11 @@
 1 Branching Timeline (TRK) 185
 1 Brazen Bluff (TRK) 140
 1 Collation Trimatrix (TRK) 98
-1 Crystalline Entity (TRK) 261
 1 D-7 Battle Cruiser (TRK) 145
-1 Death Is Irrelevant (TRK) 362
 1 Deep Space Scan (TRK) 504
 1 Dominion Infiltration (TRK) 514
 1 Encounter the Unknown (TRK) 515
+1 Excalbian Gamemaster (TRK) 16
 1 Federation Outpost (TRK) 332
 1 Federation Resupply (TRK) 528
 1 Hit It! (TRK) 240
