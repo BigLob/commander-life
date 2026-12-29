@@ -10,6 +10,10 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 - Card images are embedded as WebP data URIs (about 11 MB), so the page works offline. Bench, Trash and Fav marks are kept in that browser's localStorage only.
 - Tabs: Deck, Suggested, Fav, Bench, Trash. Sort & filter covers type, color, cost, keyword and Fav only.
 
+### `xenagos-average.html`: the average Xenagos deck to review (Dec 29, 2026)
+- Live at https://biglob.github.io/commander-life/xenagos-average.html. The user's ask: a review carousel of the average cards played with Xenagos as commander, 100. EDHREC's average deck for Xenagos, God of Revels in the usual review format (`review-template.html`), by card type, most played first; cards already in `xenagos.html`'s Deck tab say "In our Xenagos deck"; Game Changers and two-card combos are chipped. It's a most-played list, so its shock land and tapped lands stay.
+- Built by `python tools/carousel/xenagos_average.py`. Answers: `tables/t7q2xm4k-picks/commander-life_xenagos-average_html` (`pc-xenagos-average-favs`, `-marks`).
+
 ### `xenagos-to-buy.html`: Xenagos cards still to buy
 - Live at https://biglob.github.io/commander-life/xenagos-to-buy.html. The deck carousel cut to the cards we don't own yet: 16 spells, 16 nonbasic lands and 18 basics (50 cards, about $161 at the cheapest paper printings, Nov 10, 2026). The other 50 spells came from 19 TCGplayer orders placed Oct 28, 2026, all received by Nov 10. Built by `python3 tools/carousel/xenagos_buy.py` (lists in the script, `template.html`, back link to `xenagos.html`); when cards arrive, take them out of the script's lists and rebuild.
 - **Printable copy**: `xenagos-to-buy-print.html` and `xenagos-to-buy.pdf`, one US Letter page with a checkbox per card (spells by mana value, nonbasic lands in two columns, basics, total). Built by `python3 tools/carousel/xenagos_print.py` from the carousel's data (rebuild the carousel first); the PDF is printed from that page with Playwright (`page.pdf({format: 'Letter', preferCSSPageSize: true})`). Check it stays one page after changes.

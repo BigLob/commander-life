@@ -316,6 +316,7 @@
 1 Black Market Connections (LCC) 181
 1 Boros Charm (SLD) 217
 1 Cryptolith Rite (INR) 316
+1 Desperate Plea (TLE) 103
 1 Felidar Retreat (FDN) 574
 1 Golgari Charm (UMA) 201
 1 Hull Breach (C13) 193

@@ -1609,3 +1609,4 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-28 | Paradise Mantle x5 (Commander-legal) | any printing, about $8.06 each | proxy | Next batch: Mana artifacts | to get (next batch, yes)
 2026-12-28 | Solar Transformer (Commander-legal) | any printing, about $0.27 | proxy | Next batch: Mana artifacts | to get (next batch, yes)
 2026-12-28 | Patchwork Banner (Commander-legal) | any printing, about $2.38 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
+2026-12-29 | Desperate Plea (Commander-legal) | any printing, about $0.25 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
