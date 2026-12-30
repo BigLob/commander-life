@@ -23,56 +23,12 @@ Tokens: 1/1 blue Illusion (Creature — Illusion); 2/2 black Zombie (Creature �
 | Overwrite the Multiverse | blue Jace (Planeswalker — Jace, surveil) |
 | The Theorist, Jace Beleren | 1/1 blue Illusion (Creature — Illusion) |
 
-## Land bank: White
-
-Tokens: 1/1 white Human (Creature — Human).
-
-| Card | Makes |
-| --- | --- |
-| Castle Ardenvale | 1/1 white Human (Creature — Human) |
-
-Care about tokens but make none: Ojer Taq, Deepest Foundation // Temple of Civilization.
-
-## Land bank: Red
-
-Tokens: 1/1 colorless Spirit (Creature — Spirit); colorless Treasure (Artifact — Treasure).
-
-| Card | Makes |
-| --- | --- |
-| Mines of Moria | colorless Treasure (Artifact — Treasure) |
-| Sokenzan, Crucible of Defiance | 1/1 colorless Spirit (Creature — Spirit) |
-
-## Land bank: Green
-
-Tokens: colorless Food (Artifact — Food).
-
-| Card | Makes |
-| --- | --- |
-| The Shire | colorless Food (Artifact — Food) |
-
-## Land bank: Any color
-
-| Card | Makes |
-| --- | --- |
-| Lazotep Quarry | Copy |
-
-## Land bank: Colorless utility
-
-Tokens: 0/0 colorless Construct (Artifact Creature — Construct); colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish).
-
-| Card | Makes |
-| --- | --- |
-| Fountainport | colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish) |
-| Treasure Vault | colorless Treasure (Artifact — Treasure) |
-| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
-
 ## Silverquill Influence
 
 Tokens: 4/4 white Angel (Creature — Angel, flying); colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry).
 
 | Card | Makes |
 | --- | --- |
-| Adagia, Windswept Bastion | Copy |
 | Ondu Spiritdancer | Copy |
 | Sigil of the Empty Throne | 4/4 white Angel (Creature — Angel, flying) |
 | Spellbook Vendor | colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry) |
@@ -171,7 +127,6 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 | Bone Miser | 2/2 black Zombie (Creature — Zombie) |
 | Diregraf Colossus | 2/2 black Zombie (Creature — Zombie) |
 | Endless Ranks of the Dead | 2/2 black Zombie (Creature — Zombie) |
-| Field of the Dead | 2/2 black Zombie (Creature — Zombie) |
 | Gisa, the Hellraiser | 2/2 black and blue Zombie Rogue (Creature — Zombie Rogue) |
 | Headless Rider | 2/2 black Zombie (Creature — Zombie) |
 | Liliana's Mastery | 2/2 black Zombie (Creature — Zombie) |
@@ -181,16 +136,6 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 | Varina, Lich Queen | 2/2 black Zombie (Creature — Zombie) |
 | Wand of Orcus | 2/2 black Zombie (Creature — Zombie) |
 | Wilhelt, the Rotcleaver | 2/2 black Zombie (Creature — Zombie, decayed) |
-
-## Land bank: Lorehold Spirit
-
-Tokens: colorless Treasure (Artifact — Treasure); 1/1 colorless Spirit (Creature — Spirit); 0/0 colorless Construct (Artifact Creature — Construct).
-
-| Card | Makes |
-| --- | --- |
-| Mines of Moria | colorless Treasure (Artifact — Treasure) |
-| Sokenzan, Crucible of Defiance | 1/1 colorless Spirit (Creature — Spirit) |
-| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 
 ## Federation Fleet
 
@@ -203,12 +148,11 @@ Tokens: 1/1 red Officer (Creature — Officer).
 
 ## Landing Party
 
-Tokens: 2/2 black Zombie (Creature — Zombie); 0/1 green Plant (Creature — Plant).
+Tokens: 0/1 green Plant (Creature — Plant).
 
 | Card | Makes |
 | --- | --- |
 | Avenger of Zendikar | 0/1 green Plant (Creature — Plant) |
-| Field of the Dead | 2/2 black Zombie (Creature — Zombie) |
 
 ## Klingon Fury
 
@@ -227,20 +171,9 @@ Tokens: 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste); 1/1 red G
 | --- | --- |
 | Twilight Diviner | Copy |
 
-## Land bank: SA
-
-Tokens: colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish); colorless Food (Artifact — Food).
-
-| Card | Makes |
-| --- | --- |
-| Fountainport | colorless Treasure (Artifact — Treasure); 1/1 blue Fish (Creature — Fish) |
-| Restless Cottage | colorless Food (Artifact — Food) |
-| The Shire | colorless Food (Artifact — Food) |
-| Treasure Vault | colorless Treasure (Artifact — Treasure) |
-
 ## Multiverse Reforged
 
-Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 colorless Cadet (Creature — Wizard Soldier); 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying); colorless Treasure (Artifact — Treasure); 1/1 blue Illusion (Creature — Illusion).
+Tokens: 2/2 colorless Cadet (Creature — Wizard Soldier); 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying); blue Jace (Planeswalker — Jace, surveil); colorless Treasure (Artifact — Treasure); 1/1 blue Illusion (Creature — Illusion).
 
 | Card | Makes |
 | --- | --- |
@@ -250,7 +183,6 @@ Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 colorless Cadet (Creatur
 | Jace's Machinations | blue Jace (Planeswalker — Jace, surveil) |
 | Smothering Tithe | colorless Treasure (Artifact — Treasure) |
 | The Theorist, Jace Beleren | 1/1 blue Illusion (Creature — Illusion) |
-| Theorist's Sanctum | blue Jace (Planeswalker — Jace, surveil) |
 
 ## Sheoldred
 
@@ -304,35 +236,13 @@ Tokens: blue Jace (Planeswalker — Jace, surveil); 2/2 blue Illusion (Creature 
 
 ## Star Trek rares and mythics
 
-Tokens: 1/1 colorless Borg (Artifact Creature — Borg); 1/1 red Officer (Creature — Officer); colorless Neuroflux Heirloom (Artifact — Equipment, equip); 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste); colorless Treasure (Artifact — Treasure); 2/2 black Romulan (Creature — Romulan); 1/1 green Porthos (Legendary Creature — Dog); 3/3 colorless Illusion (Artifact Creature — Illusion); 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible); colorless New Planet (Land — Planet); 0/1 white Human (Creature — Human); colorless Food (Artifact — Food).
+Tokens: 1/1 red Officer (Creature — Officer).
 
 | Card | Makes |
 | --- | --- |
-| Antagonist Incorporator | 1/1 colorless Borg (Artifact Creature — Borg) |
-| Captain Benjamin Sisko | 1/1 red Officer (Creature — Officer) |
 | Captain James T. Kirk | 1/1 red Officer (Creature — Officer) |
-| Captain Jean-Luc Picard | 1/1 red Officer (Creature — Officer) |
-| Captain Jonathan Archer | 1/1 green Porthos (Legendary Creature — Dog) |
-| D-7 Battle Cruiser | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
-| Dominion Infiltration | Copy |
+| Excalbian Gamemaster | 1/1 red Officer (Creature — Officer) |
 | Georgiou, Terran Emperor | 1/1 red Officer (Creature — Officer) |
-| Grand Nagus Zek | colorless Treasure (Artifact — Treasure) |
-| Gwyndala, the Progeny | colorless Neuroflux Heirloom (Artifact — Equipment, equip) |
-| Holo-Engineer | 3/3 colorless Illusion (Artifact Creature — Illusion) |
-| Kobayashi Maru Scenario | 1/1 red Officer (Creature — Officer) |
-| MACO Strike Team | 1/1 red Officer (Creature — Officer) |
-| Mirror Universe Intrusion | Copy |
-| Q, Stacking the Deck | Copy |
-| Quark, Humble Proprietor | colorless Treasure (Artifact — Treasure) |
-| Replicator | colorless Food (Artifact — Food); Copy |
-| Rok-Tahk, Budding Scientist | 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible) |
-| Sela, Tal Shiar Paradox | 2/2 black Romulan (Creature — Romulan) |
-| Stable Wormhole | colorless New Planet (Land — Planet) |
-| The City on the Edge of Forever | 0/1 white Human (Creature — Human) |
-| The Destruction of Praxis | 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) |
-| The Inner Light | colorless Treasure (Artifact — Treasure) |
-| Troubling Tribbles | Copy |
-| U.S.S. Enterprise-A, Free Spirit | 1/1 red Officer (Creature — Officer) |
 
 ## Next batch: Captain Benjamin Sisko
 
@@ -350,6 +260,39 @@ Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (
 | Verdant Command | 1/1 green Squirrel (Creature — Squirrel) |
 
 Care about tokens but make none: Sheoldred's Edict.
+
+## Next batch: Mana artifacts
+
+Tokens: colorless Treasure (Artifact — Treasure); colorless Food (Artifact — Food).
+
+| Card | Makes |
+| --- | --- |
+| Monument to Endurance | colorless Treasure (Artifact — Treasure) |
+| Nuka-Cola Vending Machine | colorless Treasure (Artifact — Treasure); colorless Food (Artifact — Food) |
+
+## Next batch: Xenagos
+
+Tokens: */* green Dinosaur Beast (Creature — Dinosaur Beast, trample); 3/3 green Beast (Creature — Beast); 1/1 red Boo (Legendary Creature — Hamster, haste, trample); 2/2 green and red Satyr (Creature — Satyr, haste).
+
+| Card | Makes |
+| --- | --- |
+| Elder Gargaroth | 3/3 green Beast (Creature — Beast) |
+| Fanatic of Rhonas | Copy |
+| Minsc & Boo, Timeless Heroes | 1/1 red Boo (Legendary Creature — Hamster, haste, trample) |
+| Quartzwood Crasher | */* green Dinosaur Beast (Creature — Dinosaur Beast, trample) |
+| Xenagos, the Reveler | 2/2 green and red Satyr (Creature — Satyr, haste) |
+
+## TMNT
+
+Tokens: colorless Food (Artifact — Food); 2/2 red Mutant (Creature — Mutant); colorless Treasure (Artifact — Treasure).
+
+| Card | Makes |
+| --- | --- |
+| Casey & Raph, Hotheads | colorless Treasure (Artifact — Treasure) |
+| Ninja Pizza | colorless Food (Artifact — Food) |
+| Splinter & Leo, Father & Son | 2/2 red Mutant (Creature — Mutant) |
+
+Care about tokens but make none: Leonardo, the Balance.
 
 ## Xenagos (group hug)
 
@@ -404,34 +347,31 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTRK 26 | 12: Chaos Incarnate, FG (proxies), Jace planeswalkers, Land bank: Colorless utility, Land bank: Lorehold Spirit, Land bank: Red, Land bank: SA, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Sheoldred, Sisko (proxy sheet), Star Trek rares and mythics |
-| colorless Food (Artifact — Food) | TLTR 24 | 4: FG (proxies), Land bank: Green, Land bank: SA, Star Trek rares and mythics |
-| 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 4: Eternal Might, Grave Danger, Landing Party, Sell list cards |
-| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 3: Land bank: Colorless utility, Land bank: Lorehold Spirit, We Are the Borg |
-| 1/1 blue Fish (Creature — Fish) | TBLB 7 | 3: FG (proxies), Land bank: Colorless utility, Land bank: SA |
+| colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Sheoldred, Sisko (proxy sheet), TMNT |
+| 3/3 green Beast (Creature — Beast) | TM21 10 | 3: FG (proxies), Next batch: Xenagos, Xenagos (group hug) |
+| colorless Food (Artifact — Food) | SLD 2551 | 3: FG (proxies), Next batch: Mana artifacts, TMNT |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 3: FG (proxies), Next batch: Captain Benjamin Sisko, Sheoldred |
+| 2/2 black Zombie (Creature — Zombie) | TMIC 5 | 3: Eternal Might, Grave Danger, Sell list cards |
 | 4/4 white Angel (Creature — Angel, flying) | TDSC 2 | 2: First Flight, Silverquill Influence |
 | 4/4 white Angel (Creature — Angel, flying, vigilance) | TMH1 2 | 2: First Flight, Token Triumph |
-| 3/3 green Beast (Creature — Beast) | TMSC 27 | 2: FG (proxies), Xenagos (group hug) |
 | 2/2 colorless Cadet (Creature — Wizard Soldier) | TFRA 1 | 2: Jace planeswalkers, Multiverse Reforged |
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: FG (proxies), Multiverse Reforged |
-| 1/1 white Human (Creature — Human) | TTDC 5 | 2: Chaos Incarnate, Land bank: White |
-| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 2: Klingon Fury, Star Trek rares and mythics |
 | 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 2: Jace planeswalkers, Next batch: Captain Benjamin Sisko |
 | 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
-| 1/1 colorless Spirit (Creature — Spirit) | TNEO 2 | 2: Land bank: Lorehold Spirit, Land bank: Red |
 | 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: FG (proxies), Next batch: Captain Benjamin Sisko |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
 | 4/4 green Beast (Creature — Beast, trample) | TFRA 8 | 1: Jace planeswalkers |
 | 1/1 blue and white Bird (Creature — Bird, flying) | TGK2 1 | 1: First Flight |
 | 1/1 blue Bird (Creature — Bird, flying) | TOTJ 7 | 1: Next batch: Captain Benjamin Sisko |
-| 1/1 colorless Borg (Artifact Creature — Borg) | TTRK 20 | 1: Star Trek rares and mythics |
+| 1/1 red Boo (Legendary Creature — Hamster, haste, trample) | TCLB 9 | 1: Next batch: Xenagos |
 | 2/2 white Cat Beast (Creature — Cat Beast) | TFDN 28 | 1: Next batch: Captain Benjamin Sisko |
 | 1/1 green and white Citizen (Creature — Citizen) | TSNC 12 | 1: Token Triumph |
+| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 1: We Are the Borg |
+| */* green Dinosaur Beast (Creature — Dinosaur Beast, trample) | TLCC 11 | 1: Next batch: Xenagos |
 | 5/5 red Dragon (Creature — Dragon, flying) | TTDC 14 | 1: Draconic Destruction |
 | 6/6 red Dragon (Creature — Dragon, flying) | TRVR 7 | 1: Draconic Destruction |
 | 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn) | TCMM 3 | 1: Xenagos (group hug) |
@@ -439,31 +379,29 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | */* green Elemental (Creature — Elemental) | TOTJ 12 | 1: Next batch: Captain Benjamin Sisko |
 | 3/3 green Elephant (Creature — Elephant) | TC21 13 | 1: Xenagos (group hug) |
 | 1/1 green and white Elf Warrior (Creature — Elf Warrior) | T2XM 21 | 1: Token Triumph |
+| 1/1 blue Fish (Creature — Fish) | TBLB 7 | 1: FG (proxies) |
 | Garruk, Caller of Beasts emblem | NONE (write it on a blank card) | 1: Xenagos (group hug) |
 | 1/1 red Goblin (Creature — Goblin) | TFRC 9 | 1: Klingon Fury |
-| 0/1 white Human (Creature — Human) | TTRK 1 | 1: Star Trek rares and mythics |
+| 1/1 white Human (Creature — Human) | TMID 1 | 1: Chaos Incarnate |
 | 2/2 blue Illusion (Creature — Illusion) | TXLN 2 | 1: Jace planeswalkers |
-| 3/3 colorless Illusion (Artifact Creature — Illusion) | TTRK 24 | 1: Star Trek rares and mythics |
 | 2/1 white Insect (Creature — Insect, flying) | TFRC 2 | 1: Jace planeswalkers |
 | 1/1 green Insect (Creature — Insect) | TDSC 11 | 1: FG (proxies) |
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Jace, Vryn's Prodigy emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
+| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 1: Klingon Fury |
 | 0/1 red Kobolds of Kher Keep (Creature — Kobold) | TFRC 10 | 1: Jace planeswalkers |
 | 5/1 red Lightning Rager (Creature — Elemental, haste, trample) | TMKC 13 | 1: Xenagos (group hug) |
 | colorless Lotus (Artifact) | TFRA 12 | 1: Sell list cards |
 | colorless Map (Artifact — Map, explore) | TFRC 14 | 1: Jace planeswalkers |
 | colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry) | TWOE 15 | 1: Silverquill Influence |
-| 0/1 green Murf (Legendary Creature — Ooze Slug, indestructible) | TTRK 16 | 1: Star Trek rares and mythics |
-| colorless Neuroflux Heirloom (Artifact — Equipment, equip) | TTRK 25 | 1: Star Trek rares and mythics |
-| colorless New Planet (Land — Planet) | TTRK 27 | 1: Star Trek rares and mythics |
+| 2/2 red Mutant (Creature — Mutant) | TTMT 7 | 1: TMNT |
 | Ob Nixilis Reignited emblem | NONE (write it on a blank card) | 1: Sheoldred |
 | 0/0 black Orc Army (Creature — Orc Army) | TLTR 19 | 1: Sheoldred |
 | 1/1 black and green Pest (Creature — Pest) | TSOC 23 | 1: FG (proxies) |
 | 3/3 colorless Phyrexian Golem (Artifact Creature — Phyrexian Golem) | TMH3 32 | 1: Living Energy |
 | 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr) | TSOC 8 | 1: Living Energy |
-| 1/1 green Porthos (Legendary Creature — Dog) | TTRK 17 | 1: Star Trek rares and mythics |
-| 2/2 black Romulan (Creature — Romulan) | TTRK 2 | 1: Star Trek rares and mythics |
 | 1/1 green Saproling (Creature — Saproling) | TSOC 18 | 1: FG (proxies) |
+| 2/2 green and red Satyr (Creature — Satyr, haste) | TCLB 46 | 1: Next batch: Xenagos |
 | 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 1: Token Triumph |
 | 1/1 red and white Soldier (Creature — Soldier, haste) | TPIP 10 | 1: Next batch: Captain Benjamin Sisko |
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
