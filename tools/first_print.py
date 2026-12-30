@@ -48,6 +48,20 @@ SECOND = {'Next batch', 'Dandân', 'Twobert', 'Star Trek rares', 'Land bank', 'S
 TREK = {'Star Trek rares and mythics': True, 'Star Trek precon rares and mythics': False}  # each group's default
 
 
+def print_deck(group):
+    """The deck a group prints under: a deck's hand-added cards and its land bank are one deck."""
+    return re.sub(r'^(Next batch|Land bank): ', '', group)
+
+
+def deck_order(deck, banks):
+    """Our own decks, the precons, Dandân, Star Trek, the cubes, the spares, and SA at the bottom of the box.
+    banks: the decks with a land bank, which are the precons."""
+    tier = (6 if deck == 'SA' else 5 if deck in ('Mana artifacts', 'Staples') else 4 if 'Twobert' in deck
+            else 3 if deck.startswith('Star Trek') else 2 if 'Dandân' in deck
+            else 1 if deck in banks else 0)
+    return tier, '' if tier == 4 else deck  # the cubes keep their own order
+
+
 def section(deck):
     if deck.startswith('Next batch: '):  # added by hand for the next order; the deck it's for follows the colon
         return 'Next batch'
@@ -159,17 +173,22 @@ def main():
         print(n, s)
     # The first list went to the printer (Dec 10, 2026) and is kept as sent in archive/; only the second is rewritten.
     # The picker's tiles first: they carry each card's key on the picks table.
-    lines = OrderedDict()
+    decks = OrderedDict()  # deck -> {(name, set, number): copies}
     for t in art_picker.build(rows, out_keys):
         if (t['g'], t['o']) in out_keys:
             continue
         s, num = (BP.art_picks.choice(tab, t['k'], t['o'], 'p') or t['o']).split(' ', 1)
         for name, n in rows[(t['g'], t['o'])].items():
+            lines = decks.setdefault(print_deck(t['g']), OrderedDict())
             lines[(name, s, num)] = lines.get((name, s, num), 0) + n
-    out = sorted(lines.items(), key=lambda kv: -kv[1])
+    # Grouped by deck (the user, Dec 30, 2026), so the box comes back from the shop sorted: a "# deck: N cards" line, then
+    # its cards; a card in several decks has a line in each.
+    banks = {print_deck(g) for g, _ in rows if g.startswith('Land bank: ')}
+    out = sorted(decks.items(), key=lambda kv: deck_order(kv[0], banks))
     open(os.path.join(ROOT, 'second-print-list.txt'), 'w', encoding='utf-8', newline='\n').write(
-        ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in out))
-    print('second-print-list.txt', len(out), 'lines,', sum(lines.values()), 'copies')
+        '\n'.join(f'# {deck}: {sum(lines.values())} cards\n'
+                  + ''.join(f'{n} {name} ({s}) {num}\n' for (name, s, num), n in lines.items()) for deck, lines in out))
+    print('second-print-list.txt', sum(len(l) for _, l in out), 'lines,', sum(sum(l.values()) for _, l in out), 'copies,', len(out), 'groups')
 
 
 if __name__ == '__main__':
