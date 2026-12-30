@@ -1,6 +1,20 @@
+18 Mikokoro, Center of the Sea (DMC) 217
+13 Eiganjo, Seat of the Empire (NEO) 268
+13 Flagstones of Trokair (TSR) 278
+13 Kor Haven (NEM) 141
 10 Dandân (ARN) 12
+10 Takenuma, Abandoned Mire (NEO) 416
+10 Urborg, Tomb of Yawgmoth (TSR) 287
 8 Memory Lapse (HML) 32a
+8 Otawara, Soaring City (NEO) 271
+8 Three Tree City (BLB) 260
 7 Chromatic Lantern (MPS) 8
+7 Minas Tirith (LTR) 256
+7 Boseiju, Who Endures (NEO) 266
+7 Yavimaya Hollow (UDS) 143
+7 Yavimaya, Cradle of Growth (M3C) 409
+7 Eiganjo Castle (CHK) 275
+7 The Grey Havens (LTR) 255
 6 Patchwork Banner (SLD) 2466
 6 Lotus Petal (MPS) 15
 6 Sol Ring (SLD) 2330
@@ -23,7 +37,24 @@
 5 Island (2ED) 292
 5 Island (2ED) 293
 5 Island (ICE) 368
+5 Nykthos, Shrine to Nyx (THS) 223
+5 Shinka, the Bloodsoaked Keep (CHK) 282
+5 Shizo, Death's Storehouse (SDS) 30
 4 Accumulated Knowledge (NEM) 26
+4 Inventors' Fair (EOS) 156
+4 Thousand Moons Smithy (LCI) 39
+4 Barracks of the Thousand (LCI) 39
+4 Geier Reach Sanitarium (SLD) 1408
+4 Matzalantli, the Great Door (LCI) 256
+4 The Core (LCI) 256
+4 Phyrexian Tower (MH3) 355
+3 Abstergo Entertainment (ACR) 79
+3 Volrath's Stronghold (STH) 143
+3 Minamo, School at Water's Edge (CHK) 279
+3 Growing Rites of Itlimoc (LCI) 188
+3 Itlimoc, Cradle of the Sun (LCI) 188
+3 Okina, Temple to the Grandfathers (CHK) 280
+3 Pendelhaven (A25) 244
 2 Abrade (FDC) 136
 2 Prismari Command (SOC) 323
 2 Sheoldred's Edict (ONE) 108
@@ -86,6 +117,12 @@
 2 Watery Grave (EOE) 261
 2 Duress (FDN) 606
 2 Phyrexian Revoker (CLB) 868
+2 Mount Doom (LTR) 258
+2 Miren, the Moaning Well (SOK) 163
+2 The Shire (LTR) 260
+2 The Black Gate (LTC) 80
+2 Brass's Tunnel-Grinder (LCI) 135
+2 Tecutlan, the Searing Rift (LCI) 135
 1 Ashcoat of the Shadow Swarm (PZA) 6
 1 Casey & Raph, Hotheads (TMC) 114
 1 Donnie & April, Adorkable Duo (TMC) 111
@@ -479,3 +516,9 @@
 1 White Plume Adventurer (CLB) 49
 1 Windswept Heath (MH3) 235
 1 Wooded Foothills (MH3) 236
+1 Shivan Gorge (DSC) 297
+1 Hall of the Bandit Lord (CHK) 277
+1 Academy Ruins (TRC) 512
+1 Rath's Edge (NEM) 142
+1 Keldon Necropolis (INV) 325
+1 Hall of Heliod's Generosity (DSC) 283

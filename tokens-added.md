@@ -4,11 +4,12 @@ Built by `python tools/proxy_master.py`. Every card we add that makes a token, e
 
 ## We Are the Borg
 
-Tokens: Tezzeret, Cruel Captain emblem; 0/0 colorless Construct (Artifact Creature — Construct).
+Tokens: Tezzeret, Cruel Captain emblem; 0/0 colorless Construct (Artifact Creature — Construct); */* white Gnome Soldier (Artifact Creature — Gnome Soldier).
 
 | Card | Makes |
 | --- | --- |
 | Tezzeret, Cruel Captain | Tezzeret, Cruel Captain emblem |
+| Thousand Moons Smithy // Barracks of the Thousand | */* white Gnome Soldier (Artifact Creature — Gnome Soldier) |
 | Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 | Urza, Chief Artificer | 0/0 colorless Construct (Artifact Creature — Construct) |
 
@@ -90,7 +91,7 @@ Tokens: 5/5 red Dragon (Creature — Dragon, flying); 6/6 red Dragon (Creature �
 
 ## Token Triumph
 
-Tokens: 4/4 white Angel (Creature — Angel, flying, vigilance); 1/1 white Soldier (Creature — Soldier); 1/1 green and white Citizen (Creature — Citizen); 1/1 green and white Elf Warrior (Creature — Elf Warrior).
+Tokens: 4/4 white Angel (Creature — Angel, flying, vigilance); 1/1 white Soldier (Creature — Soldier); 1/1 green and white Citizen (Creature — Citizen); 1/1 green and white Elf Warrior (Creature — Elf Warrior); */* white Gnome Soldier (Artifact Creature — Gnome Soldier).
 
 | Card | Makes |
 | --- | --- |
@@ -103,6 +104,7 @@ Tokens: 4/4 white Angel (Creature — Angel, flying, vigilance); 1/1 white Soldi
 | Rhys the Redeemed | 1/1 green and white Elf Warrior (Creature — Elf Warrior); Copy |
 | Second Harvest | Copy |
 | Sundering Growth | Copy |
+| Thousand Moons Smithy // Barracks of the Thousand | */* white Gnome Soldier (Artifact Creature — Gnome Soldier) |
 
 Care about tokens but make none: Anointed Procession; Bennie Bracks, Zoologist; Intangible Virtue; Parallel Lives.
 
@@ -139,11 +141,12 @@ Tokens: 2/2 black Zombie (Creature — Zombie); 2/2 black and blue Zombie Rogue 
 
 ## Federation Fleet
 
-Tokens: 1/1 red Officer (Creature — Officer).
+Tokens: 1/1 red Officer (Creature — Officer); */* white Gnome Soldier (Artifact Creature — Gnome Soldier).
 
 | Card | Makes |
 | --- | --- |
 | Captain Jean-Luc Picard | 1/1 red Officer (Creature — Officer) |
+| Thousand Moons Smithy // Barracks of the Thousand | */* white Gnome Soldier (Artifact Creature — Gnome Soldier) |
 | U.S.S. Enterprise-A, Free Spirit | 1/1 red Officer (Creature — Officer) |
 
 ## Landing Party
@@ -294,6 +297,30 @@ Tokens: colorless Food (Artifact — Food); 2/2 red Mutant (Creature — Mutant)
 
 Care about tokens but make none: Leonardo, the Balance.
 
+## Land bank: Food and Fellowship
+
+Tokens: colorless Food (Artifact — Food).
+
+| Card | Makes |
+| --- | --- |
+| The Shire | colorless Food (Artifact — Food) |
+
+## Land bank: Limit Break
+
+Tokens: */* white Gnome Soldier (Artifact Creature — Gnome Soldier).
+
+| Card | Makes |
+| --- | --- |
+| Thousand Moons Smithy // Barracks of the Thousand | */* white Gnome Soldier (Artifact Creature — Gnome Soldier) |
+
+## Land bank: SA
+
+Tokens: colorless Food (Artifact — Food).
+
+| Card | Makes |
+| --- | --- |
+| The Shire | colorless Food (Artifact — Food) |
+
 ## Xenagos (group hug)
 
 Tokens: 3/3 green Elephant (Creature — Elephant); 0/1 green Plant (Creature — Plant); 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink); 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch); Garruk, Caller of Beasts emblem; 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn); 5/1 red Lightning Rager (Creature — Elemental, haste, trample); 3/3 green Beast (Creature — Beast).
@@ -347,9 +374,10 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Sheoldred, Sisko (proxy sheet), Next batch: TMNT |
+| colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Next batch: TMNT, Sheoldred, Sisko (proxy sheet) |
+| colorless Food (Artifact — Food) | TLTR 24 | 5: FG (proxies), Land bank: Food and Fellowship, Land bank: SA, Next batch: Mana artifacts, Next batch: TMNT |
+| */* white Gnome Soldier (Artifact Creature — Gnome Soldier) | TLCI 3 | 4: Federation Fleet, Land bank: Limit Break, Token Triumph, We Are the Borg |
 | 3/3 green Beast (Creature — Beast) | TM21 10 | 3: FG (proxies), Next batch: Xenagos, Xenagos (group hug) |
-| colorless Food (Artifact — Food) | SLD 2551 | 3: FG (proxies), Next batch: Mana artifacts, Next batch: TMNT |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 3: FG (proxies), Next batch: Captain Benjamin Sisko, Sheoldred |

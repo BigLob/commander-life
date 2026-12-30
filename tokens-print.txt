@@ -1,9 +1,10 @@
 9 Treasure (TTDM) 16 · colorless artifact
 5 Copy (TTDM) 1 · colorless token
+5 Food (TLTR) 24 · colorless artifact
 5 Plant (TECC) 5 · 0/1 green creature · custom card ×1 on tokens-custom.pdf (Landing Party): art Plant (TECC 5) by Daren Bader, tokens-art/tecc5.jpg, crop 50% 30%
+4 Gnome Soldier (TLCI) 3 · */* white artifact creature
 4 Lightning Rager (TMKC) 13 · 5/1 red creature, haste, trample
 3 Beast (TTRC) 11 · 3/3 green creature
-3 Food (SLD) 2551 · colorless artifact
 3 Illusion (TFRA) 4 · 1/1 blue creature
 3 Jace (TFRA) 5 · blue planeswalker, surveil
 3 Shapeshifter (TMSC) 18 · 3/2 colorless creature, changeling

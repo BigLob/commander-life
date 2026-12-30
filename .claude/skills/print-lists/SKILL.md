@@ -108,6 +108,12 @@ multi-page print layout must line up front to back:
 - **No answer = no print** (the user, Dec 29, 2026): when a review page's answers go to a print list, only a yes prints; a maybe, a no and a card with no answer all stay off.
 - **Star Trek rares: 7 print** (Dec 29, 2026): the yeses from an approval page, since deleted (v1.144 to v1.145 in git history); every other Trek card is out.
 - **Lands restarted** (the user, Dec 29, 2026): one pool, no shared piles, deck lands, shocks and duals kept apart, and every earlier land decision (duals, shocks, fetches, the Dec 2 cuts, 2 of each, 10 of each) is void. The user approves kinds of land first, on `lands/types.html` (see card-pages); how many of each comes after. "One copy for each deck that plays the pair" was suggested and rejected as not accurate, so ask how many before counting. **First answers in, same day**: 29 kinds, 207 lands, saved in `land-selections.md` (one per deck that can play each: 1,203 copies, 1,255 cards with the two-sided Pathways). The 429 old land lines in `buylist.txt` are marked cut, so the second list has no lands outside the cubes (635 cards) until the user settles how many of each.
+- **Land bank on the second list** (the user, Dec 30, 2026): the `lands/legendary.html` yeses, one copy for each of the 18 Commander precons
+  where the colors match and the land is on theme or useful in any deck of its colors, no Permanent Fast Mana: 204 copies, 39 lands,
+  217 cards to print (four are two-sided), deck "Land bank: <precon>" in `buylist.txt`; by deck in `land-selections.md`. The 29 kinds from
+  `lands/types.html` still wait for counts.
+- **Set `BUYLIST_PRINTS_CACHE`** to a scratchpad file before `buylist_print.py`, `proxy_master.py` and `first_print.py`: the first run with an
+  empty cache takes about 10 minutes, so run it in the background; later ones are quick. One at a time, or Scryfall refuses.
 - **Adding a card to the next print order** (the user, Dec 22, 2026): a `buylist.txt` line with deck "Next batch: <deck it's for>";
   `first_print.py` puts it on `second-print-list.txt`. First one: Black Market Connections for Sisko (a second copy: Sheoldred's is printed).
 - **Proxy batch** (**retired as a separate print, Dec 6, 2026**: the user isn't worried about proxies mixing with real cards any more, they'll print fine; the first ~500 now follow the art picker's order above. Below is the history.) (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in

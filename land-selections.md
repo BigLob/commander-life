@@ -38,3 +38,31 @@ is on the print list yet. The counts are one copy for every deck that can play t
 | Reliquary Tower | 1 | 20 | Reliquary Tower |
 
 No: Evolving Wilds and Terramorphic Expanse. No answer, so off: Surveil lands, Bounce lands, Scry lands, Gain lands, Guildgates, City of Brass and Mana Confluence, Reflecting Pool, Gemstone Caverns, Channel lands, Spell lands, Artifact lands, Castles, Hideaway lands, Cycling lands, Big mana lands, Phyrexian Tower, Fast colorless mana, Rogue's Passage, Card-draw lands, Graveyard hate, Land removal, Artifact helpers, Karn's Bastion, High Market, Command Beacon, Token lands, Myriad Landscape.
+
+# Legendary lands, Dec 30, 2026
+
+The 49 yeses on `lands/legendary.html`, one copy for each of the 18 Commander precons where the colors match and the land is on theme or useful in
+any deck of its colors. Permanent Fast Mana is out (the user's call: Gemstone Caverns, Gaea's Cradle, Serra's Sanctum). Copies already in a box
+(Academy Ruins in Borg and Living Energy, Kher Keep in Multiverse Reforged) aren't counted. **204 copies**, on the second print list as
+"Land bank: <deck>".
+
+| Precon | Copies | On theme | Useful in any deck |
+| --- | ---: | --- | --- |
+| We Are the Borg | 12 | Abstergo Entertainment; Inventors' Fair; Minas Tirith; Thousand Moons Smithy; Three Tree City | Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Otawara, Soaring City; Takenuma, Abandoned Mire; Urborg, Tomb of Yawgmoth |
+| Chaos Incarnate | 5 | Mount Doom; Shivan Gorge | Mikokoro, Center of the Sea; Takenuma, Abandoned Mire; Urborg, Tomb of Yawgmoth |
+| Draconic Destruction | 7 | Hall of the Bandit Lord; Nykthos, Shrine to Nyx; Three Tree City | Boseiju, Who Endures; Mikokoro, Center of the Sea; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Eternal Might | 12 | Geier Reach Sanitarium; Matzalantli, the Great Door; Minas Tirith; Takenuma, Abandoned Mire; Three Tree City; Volrath's Stronghold | Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Otawara, Soaring City; Urborg, Tomb of Yawgmoth |
+| Federation Fleet | 13 | Abstergo Entertainment; Academy Ruins; Eiganjo Castle; Eiganjo, Seat of the Empire; Inventors' Fair; Minamo, School at Water's Edge; Otawara, Soaring City; Shinka, the Bloodsoaked Keep; The Grey Havens; Thousand Moons Smithy | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea |
+| First Flight | 6 | Minas Tirith | Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Otawara, Soaring City |
+| Food and Fellowship | 19 | Boseiju, Who Endures; Eiganjo Castle; Eiganjo, Seat of the Empire; Growing Rites of Itlimoc; Miren, the Moaning Well; Okina, Temple to the Grandfathers; Pendelhaven; Phyrexian Tower; Shizo, Death's Storehouse; Takenuma, Abandoned Mire; The Grey Havens; The Shire; Three Tree City | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Urborg, Tomb of Yawgmoth; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Grave Danger | 10 | Geier Reach Sanitarium; Matzalantli, the Great Door; Nykthos, Shrine to Nyx; Phyrexian Tower; Takenuma, Abandoned Mire; Three Tree City; Volrath's Stronghold | Mikokoro, Center of the Sea; Otawara, Soaring City; Urborg, Tomb of Yawgmoth |
+| Klingon Fury | 14 | Eiganjo Castle; Eiganjo, Seat of the Empire; Minas Tirith; Mount Doom; Shinka, the Bloodsoaked Keep; Shizo, Death's Storehouse; Takenuma, Abandoned Mire; The Black Gate; The Grey Havens; Three Tree City | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Urborg, Tomb of Yawgmoth |
+| Landing Party | 13 | Boseiju, Who Endures; Eiganjo Castle; Eiganjo, Seat of the Empire; Minamo, School at Water's Edge; Okina, Temple to the Grandfathers; Otawara, Soaring City; Rath's Edge; The Grey Havens | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Limit Break | 15 | Abstergo Entertainment; Boseiju, Who Endures; Eiganjo Castle; Eiganjo, Seat of the Empire; Inventors' Fair; Minas Tirith; Okina, Temple to the Grandfathers; Shinka, the Bloodsoaked Keep; The Grey Havens; Thousand Moons Smithy | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Living Energy | 6 | Inventors' Fair | Boseiju, Who Endures; Mikokoro, Center of the Sea; Otawara, Soaring City; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Lorehold Spirit | 10 | Brass's Tunnel-Grinder; Geier Reach Sanitarium; Matzalantli, the Great Door; Minas Tirith; Nykthos, Shrine to Nyx; Three Tree City | Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea |
+| Multiverse Reforged | 12 | Eiganjo Castle; Eiganjo, Seat of the Empire; Minamo, School at Water's Edge; Otawara, Soaring City; Shinka, the Bloodsoaked Keep; Shizo, Death's Storehouse; Takenuma, Abandoned Mire; The Grey Havens | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Urborg, Tomb of Yawgmoth |
+| Revival Trance (Terra) | 16 | Brass's Tunnel-Grinder; Eiganjo Castle; Eiganjo, Seat of the Empire; Geier Reach Sanitarium; Keldon Necropolis; Matzalantli, the Great Door; Phyrexian Tower; Shinka, the Bloodsoaked Keep; Shizo, Death's Storehouse; Takenuma, Abandoned Mire; The Grey Havens; Volrath's Stronghold | Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Urborg, Tomb of Yawgmoth |
+| SA | 12 | Growing Rites of Itlimoc; Miren, the Moaning Well; Pendelhaven; Phyrexian Tower; The Shire; Three Tree City | Boseiju, Who Endures; Mikokoro, Center of the Sea; Takenuma, Abandoned Mire; Urborg, Tomb of Yawgmoth; Yavimaya Hollow; Yavimaya, Cradle of Growth |
+| Silverquill Influence | 10 | Hall of Heliod's Generosity; Nykthos, Shrine to Nyx; Shizo, Death's Storehouse; The Black Gate | Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Takenuma, Abandoned Mire; Urborg, Tomb of Yawgmoth |
+| Token Triumph | 12 | Growing Rites of Itlimoc; Minas Tirith; Nykthos, Shrine to Nyx; Pendelhaven; Thousand Moons Smithy | Boseiju, Who Endures; Eiganjo, Seat of the Empire; Flagstones of Trokair; Kor Haven; Mikokoro, Center of the Sea; Yavimaya Hollow; Yavimaya, Cradle of Growth |
