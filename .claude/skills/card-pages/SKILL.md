@@ -19,6 +19,10 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 - Built by `python tools/carousel/mono_black.py`. Style and gameplay line are hand-written in `SYN`; a rebuild stops if a new entrant has none. For another color, copy the script and change the EDHREC page, the color check and `SYN`.
 - Answers: `tables/t7q2xm4k-picks/commander-life_mono-black_html` (`pc-mono-black-favs`, `-marks`). Yeses go in `deckideas.txt` when the user asks.
 
+### `q-faeries.html`: a blue Faerie deck led by Q (Dec 30, 2026)
+- Live at https://biglob.github.io/commander-life/q-faeries.html. The user's ask: a carousel with Q as commander, blue Faerie deck (Q, Your Illustrious Host, TRC; not the red Q, Stacking the Deck). A recommended 100 by job (Bracket 3, one Game Changer, no two-card combos), every spell but Q blue or colorless, plus options tabs More blue and Other colors. Usual review format; opens on The 100, tab counts are copies.
+- Built by `python tools/carousel/q_faeries.py` (`DECK`, `MORE` by hand; it stops if the 100 isn't 100). Answers: `tables/t7q2xm4k-picks/commander-life_q-faeries_html` (`pc-q-faeries-favs`, `-marks`). Nothing is on `buylist.txt` until the user has answered.
+
 ### `tmnt.html`: every TMNT mythic and rare (Dec 30, 2026)
 - Live at https://biglob.github.io/commander-life/tmnt.html. The user's ask: a carousel of all TMNT mythics and rares, in that order. Usual review format; `tmt`, `tmc` and `pza`, reprints included, one tile per card, most played first inside each rarity; the rules text is in the zoom. A card's rarity is its regular printing's (some rares also have mythic showcases).
 - Built by `python tools/carousel/tmnt.py`. Answers: `tables/t7q2xm4k-picks/commander-life_tmnt_html` (`pc-tmnt-favs`, `-marks`). First answers (Dec 30, 2026: 24 yes) are in `buylist.txt` under deck "Next batch: TMNT", at the TMNT printings, 1 copy each, so they print in the next order (the user, same day).
