@@ -28,7 +28,7 @@ this list and stays live to it), so the two can't drift: rerun this after any ch
 Picks are per deck (art_picks.choice) and read live from the shared table.
 Since Dec 10, 2026 the first list has gone to the printer: it and first-print-groups.json are kept as sent in archive/,
 and this script only rewrites second-print-list.txt."""
-import json, os, re, sys, urllib.parse
+import json, os, random, re, sys, urllib.parse
 from collections import OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +46,85 @@ BATCH = {'Original Recipe Twobert': 'Twobert', 'Twobert maybeboard': 'Twobert', 
 
 SECOND = {'Next batch', 'Dandân', 'Twobert', 'Star Trek rares', 'Land bank', 'Shock lands', 'Original dual lands'}
 TREK = {'Star Trek rares and mythics': True, 'Star Trek precon rares and mythics': False}  # each group's default
+
+
+# Each deck's own sets (the user, Dec 30, 2026): a card earmarked for a deck defaults to a printing from them where one exists,
+# the main set and its Commander set before a bonus sheet. By the precon's product, or by name for decks not in decks.json.
+PRODUCT_SETS = {'Star Trek Commander': ('trk trc', ''), 'Aetherdrift Commander': ('dft drc', ''), 'Final Fantasy Commander': ('fin fic', 'fca'),
+                'Starter Commander Decks': ('scd', ''), 'Secrets of Strixhaven Commander': ('sos soc', 'soa'),
+                'Reality Fracture Commander': ('fra frc', ''), 'Bloomburrow Commander': ('blb blc', '')}
+NAME_SETS = {'Limit Break': ('fin fic', 'fca'), 'Food and Fellowship': ('ltr ltc', ''), 'TMNT': ('tmt tmc', 'pza'),
+             'Captain Benjamin Sisko': ('trk trc', ''), 'Xenagos': ('ths bng jou', '')}
+SPARES = {'Next batch: Mana artifacts', 'Next batch: Staples'}  # staples for any deck: each copy a random art
+
+
+def deck_sets():
+    """{deck: (its sets, its bonus sheets)}"""
+    out = dict(NAME_SETS)
+    decks = [(d['name'], d['product']) for d in json.load(open(os.path.join(ROOT, 'decks', 'decks.json'), encoding='utf-8')).values()]
+    cfg = re.search(r'CFG=(\{.*?\});', open(os.path.join(ROOT, 'decks', 'sa.html'), encoding='utf-8').read())
+    decks.append(('SA', json.loads(cfg.group(1))['set']))
+    for name, product in decks:
+        out[name] = PRODUCT_SETS[re.sub(r' \(\d+\)$', '', product)]
+    return {k: tuple(x.split() for x in v) for k, v in out.items()}
+
+
+def print_key(p):
+    return '%s %s' % (p['set'].upper(), p['collector_number'])
+
+
+def from_set(ps, sets, was):
+    """The printing from a deck's own sets, or None: the one it already had if that's one, else a plain version, newest."""
+    for codes in sets:
+        pool = [p for p in ps if p['set'] in codes]
+        if pool:
+            plain = [p for p in pool if not p.get('promo') and p['border_color'] == 'black' and not p.get('full_art')
+                     and p.get('finishes') != ['etched'] and not BP.ODD_FRAMES & set(p.get('frame_effects', []))]
+            return (next((p for p in pool if print_key(p) in was), None)
+                    or max(plain or pool, key=lambda p: (p.get('highres_image', False), p['released_at'])))
+
+
+def wordless(cards):
+    """The ids of these cards' printings with no rules text on them."""
+    out = set()
+    for i in range(0, len(cards), 15):  # Scryfall refuses a longer search
+        q = '(%s) is:textless' % ' or '.join('oracleid:' + c['oracle_id'] for c in cards[i:i + 15])
+        got = BP.get('https://api.scryfall.com/cards/search?' + urllib.parse.urlencode({'q': q, 'unique': 'prints'}))
+        out |= {p['id'] for p in (got or {'data': []})['data']}
+    return out
+
+
+def spread(name, ps, n, was, tab, no_text):
+    """[(printing, copies)] for n copies of a staple on random art: every different art once, then the same arts in other
+    frames, then repeats. was ({"SET number": copies}, the last build's) is kept, so a rebuild never reshuffles art the user has
+    looked at. A printing the older picks swapped or flagged stays out,
+    and so do stamped, serialized and foil-only printings (a letter or star in the number),
+    ones with no rules text (no_text) and ones with a second side."""
+    ps = [p for p in ps if p['name'] == name and p['id'] not in no_text and p.get('lang', 'en') == 'en' and p.get('highres_image') and not p.get('oversized')
+          and p['border_color'] in ('black', 'white', 'borderless') and p['set_type'] not in art_picker.SKIP_TYPES | {'funny'}
+          and p['set'] not in BP.ODD_SETS and p['collector_number'].isdigit() and p.get('finishes') != ['etched']]
+    by = {print_key(p): p for p in ps}
+    if sum(was.values()) == n and set(was) <= set(by) and (len(was) > 1 or len(by) == 1):
+        return [(by[k], c) for k, c in was.items()]
+    ps = [p for p in ps if not (tab.get(print_key(p), {}).get('p') or tab.get(print_key(p), {}).get('f'))] or ps
+    rnd = random.Random(name)
+    rnd.shuffle(ps)
+    liked = {v['p'] for v in tab.values() if v.get('p')}
+    # Of two alike, the one the user has picked before, then the one without a promo stamp.
+    ps.sort(key=lambda p: (print_key(p) not in liked, bool(p.get('promo'))))
+    arts, looks, first, rest = set(), set(), [], []
+    for p in ps:
+        art = p.get('illustration_id')
+        look = (art, p['border_color'], p.get('frame'), tuple(sorted(p.get('frame_effects', []))), p.get('full_art'))
+        if art not in arts:
+            first.append(p)
+        elif look not in looks:
+            rest.append(p)
+        arts.add(art)
+        looks.add(look)
+    rnd.shuffle(first)
+    use = (first + rest)[:n]
+    return [(p, n // len(use) + (i < n % len(use))) for i, p in enumerate(use)]
 
 
 def print_deck(group):
@@ -79,13 +158,16 @@ def section(deck):
 
 
 def previous():
-    """{(deck, card name): (set, number)}: the rule's printing each card had on the last build. It's kept, so a new
+    """{(deck, card name): {"SET number": copies}}: the rule's printing (a staple's printings) each card had on the last build. It's kept, so a new
     printing on Scryfall never swaps art the user has already looked at and left alone (delete the file to pick afresh)."""
     path = os.path.join(ROOT, art_picker.DATA)
     if not os.path.exists(path):
         return {}
     d = json.load(open(path, encoding='utf-8'))
-    return {(c['g'], c['n'].split(' // ')[0]): tuple(c['o'].split(' ', 1)) for c in d['cards']}
+    out = {}
+    for c in d['cards']:
+        out.setdefault((c['g'], c['n'].split(' // ')[0]), {})[c['o']] = c['c']
+    return out
 
 
 def main():
@@ -147,15 +229,22 @@ def main():
             cards[c['name'].lower()] = c
             cards[c['name'].split(' // ')[0].lower()] = c
     BP.warm(cards.values())
+    own = deck_sets()
+    no_text = wordless(list({cards[w[1].lower()]['oracle_id']: cards[w[1].lower()] for w in loose if w[5] in SPARES}.values()))
     for sec, name, n, _, trek, grp in loose:
         k = name.split(' // ')[0].lower()
         if k not in cards:  # a name that is also another card's back face: ask by exact name
             cards[k] = BP.get('https://api.scryfall.com/cards/named?exact=' + urllib.parse.quote(name.split(' // ')[0]))
-        was = kept.get((grp, cards[k]['name'].split(' // ')[0]))
-        c = next((p for p in BP.prints(cards[k]) if (p['set'].upper(), p['collector_number']) == was), None) \
-            or BP.pick(cards[k], trek)
-        for side in BP.sides(c):
-            add(sec, (side, c['set'].upper(), c['collector_number']), n, grp)
+        ps = BP.prints(cards[k])
+        was = kept.get((grp, cards[k]['name'].split(' // ')[0]), {})
+        if grp in SPARES:
+            use = spread(cards[k]['name'], ps, n, was, tab, no_text)
+        else:
+            deck = re.sub(r' \(.*\)$', '', print_deck(grp))
+            use = [(from_set(ps, own.get(deck, ()), was) or next((p for p in ps if print_key(p) in was), None) or BP.pick(cards[k], trek), n)]
+        for c, m in use:
+            for side in BP.sides(c):
+                add(sec, (side, c['set'].upper(), c['collector_number']), m, grp)
 
     # Twobert and Dandân as the batch lists them (sides already split, at the rule's printings).
     sec = grp = None

@@ -4,7 +4,7 @@
 1 Marath, Will of the Wild (C13) 198
 1 Riku of Many Paths (OTJ) 227
 1 Abiding Grace (MH2) 1
-1 Abrade (FDC) 136
+1 Abrade (TRC) 449
 1 Akroma's Will (M3C) 165
 1 Arid Mesa (MH2) 244
 1 Badlands (3ED) 282
@@ -15,10 +15,10 @@
 1 Bountiful Promenade (CLB) 348
 1 Chromatic Lantern (MPS) 8
 1 City of Brass (2X2) 321
-1 Command Tower (ECC) 59
+1 Command Tower (TRC) 521
 1 Cryptolith Rite (INR) 316
 1 Desperate Plea (TLE) 103
-1 Exotic Orchard (FRC) 70
+1 Exotic Orchard (TRC) 528
 1 Felidar Retreat (FDN) 574
 1 Flooded Strand (ZNE) 1
 1 Forbidden Orchard (2X2) 323
@@ -92,7 +92,7 @@
 1 Minsc & Boo, Timeless Heroes (CLB) 285
 1 Ojer Kaslem, Deepest Growth (LCI) 204
 1 Temple of Cultivation (LCI) 204
-1 Xenagos, the Reveler (CLB) 853
+1 Xenagos, the Reveler (THS) 209
 1 Birds of Paradise (SLD) 1148
 1 Bloodthirster (40K) 73★
 1 Elder Gargaroth (FDC) 200
@@ -169,7 +169,7 @@
 1 Flagstones of Trokair (TSR) 278
 1 Growing Rites of Itlimoc (LCI) 188
 1 Itlimoc, Cradle of the Sun (LCI) 188
-1 Kor Haven (NEM) 141
+1 Kor Haven (LTC) 398
 1 Mikokoro, Center of the Sea (DMC) 217
 1 Miren, the Moaning Well (SOK) 163
 1 Okina, Temple to the Grandfathers (CHK) 280
@@ -180,9 +180,9 @@
 1 The Grey Havens (LTR) 255
 1 The Shire (LTR) 260
 1 Three Tree City (BLB) 260
-1 Urborg, Tomb of Yawgmoth (TSR) 287
+1 Urborg, Tomb of Yawgmoth (LTC) 405
 1 Yavimaya Hollow (UDS) 143
-1 Yavimaya, Cradle of Growth (M3C) 409
+1 Yavimaya, Cradle of Growth (LTC) 407
 
 # Grave Danger: 11 cards
 1 Geier Reach Sanitarium (SLD) 1408
@@ -790,30 +790,92 @@
 1 Wooded Foothills (MH3) 236
 
 # Mana artifacts: 100 cards
-5 Chromatic Orrery (M21) 228
-5 Arcane Signet (SOC) 127
-5 Ashnod's Altar (CMM) 368
-5 Caged Sun (CM2) 178
-5 Chromatic Lantern (MPS) 8
-5 Commander's Sphere (FDC) 250
-5 Decanter of Endless Water (CLB) 309
-5 Fellwar Stone (SLD) 708
-5 Gilded Lotus (FDN) 725
-5 Lotus Petal (MPS) 15
-5 Mind Stone (FDC) 271
-5 Monument to Endurance (DFT) 237
-5 Nuka-Cola Vending Machine (PIP) 665
-5 Paradise Mantle (MMA) 211
-5 Patchwork Banner (SLD) 2466
-5 Sol Ring (SLD) 2330
-5 Solar Transformer (DRC) 137
-5 Staff of Compleation (ONE) 242
-5 Thought Vessel (FDC) 292
-5 Thran Dynamo (BLC) 290
+1 Chromatic Orrery (SLZ) 97
+1 Chromatic Orrery (M21) 382
+1 Chromatic Orrery (LCC) 107
+1 Chromatic Orrery (SLZ) 218
+1 Chromatic Orrery (SLZ) 339
+1 Arcane Signet (FIC) 335
+1 Arcane Signet (PIP) 884
+1 Arcane Signet (FIC) 332
+1 Arcane Signet (NCC) 360
+1 Arcane Signet (SLZ) 336
+1 Ashnod's Altar (EMA) 218
+1 Ashnod's Altar (SLD) 1679
+1 Ashnod's Altar (SLZ) 95
+1 Ashnod's Altar (BRR) 67
+1 Ashnod's Altar (SLD) 1442
+1 Caged Sun (BRR) 72
+1 Caged Sun (SLD) 2461
+1 Caged Sun (40K) 231
+1 Caged Sun (CM2) 178
+1 Caged Sun (BRR) 9
+1 Chromatic Lantern (J25) 151
+1 Chromatic Lantern (SLZ) 96
+1 Chromatic Lantern (MSC) 195
+1 Chromatic Lantern (SLZ) 217
+1 Chromatic Lantern (DRC) 53
+1 Commander's Sphere (WHO) 240
+1 Commander's Sphere (SLD) 315
+1 Commander's Sphere (CMM) 655
+1 Commander's Sphere (AFC) 203
+1 Commander's Sphere (40K) 233
+3 Decanter of Endless Water (CLB) 309
+2 Decanter of Endless Water (CLB) 444
+1 Fellwar Stone (CMM) 657
+1 Fellwar Stone (DRK) 102
+1 Fellwar Stone (MSC) 285
+1 Fellwar Stone (SLD) 708
+1 Fellwar Stone (SLD) 2557
+1 Gilded Lotus (SLD) 909
+1 Gilded Lotus (MRD) 175
+1 Gilded Lotus (SLD) 205
+1 Gilded Lotus (PW26) 3
+1 Gilded Lotus (40K) 239
+1 Lotus Petal (SLD) 7032
+1 Lotus Petal (TMP) 294
+1 Lotus Petal (SLD) 7036
+1 Lotus Petal (SLD) 7035
+1 Lotus Petal (SLD) 7033
+1 Mind Stone (40K) 244
+1 Mind Stone (DSC) 248
+1 Mind Stone (40K) 245
+1 Mind Stone (DCI) 11
+1 Mind Stone (PW21) 5
+3 Monument to Endurance (DFT) 394
+2 Monument to Endurance (DFT) 237
+2 Nuka-Cola Vending Machine (PIP) 665
+2 Nuka-Cola Vending Machine (PIP) 358
+1 Nuka-Cola Vending Machine (SLD) 2462
+2 Paradise Mantle (5DN) 142
+2 Paradise Mantle (SLD) 1236
+1 Paradise Mantle (SLD) 2825
+2 Patchwork Banner (SLD) 2466
+2 Patchwork Banner (BLB) 247
+1 Patchwork Banner (MSC) 207
+1 Sol Ring (CMM) 703
+1 Sol Ring (OTC) 267
+1 Sol Ring (40K) 250
+1 Sol Ring (SLD) 2560
+1 Sol Ring (SLD) 2417
+5 Solar Transformer (MH3) 519
+3 Staff of Compleation (ONE) 358
+2 Staff of Compleation (ONE) 242
+1 Thought Vessel (SLD) 2561
+1 Thought Vessel (SLD) 1665
+1 Thought Vessel (CLB) 879
+1 Thought Vessel (SLZ) 116
+1 Thought Vessel (LCC) 118
+1 Thran Dynamo (BRC) 168
+1 Thran Dynamo (MSC) 290
+1 Thran Dynamo (CMM) 658
+1 Thran Dynamo (SLD) 483
+1 Thran Dynamo (V13) 7
 
 # Staples: 23 cards
 3 Frog Butler (TMT) 114
-20 Urza's Saga (SLC) 48
+10 Urza's Saga (SLC) 48
+10 Urza's Saga (MH2) 380
 
 # SA: 13 cards
 1 Boseiju, Who Endures (NEO) 266
