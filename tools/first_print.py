@@ -22,7 +22,7 @@ Second list:
   from tables/t7q2xm4k-art, before art_picks.py writes them into buylist.txt). The precon rares stay out unless tapped in.
 - Land bank: every "Land bank: ..." line on buylist.txt (the shared color groups and each precon's own lands).
 - Shock lands and original dual lands (the user, Dec 6, 2026): buylist.txt's lines, 10 of each.
-Printings follow buylist_print.py's rules and the art picker's swaps. A two-sided card gets one line per side.
+Printings: best() (the deck's own set, then borderless), else buylist_print.py's rules, then the art picker's swaps. A two-sided card gets one line per side.
 The art picker (art-picker-rest.html) is built in the same run from the same rows (the user, Dec 28, 2026: it shows only
 this list and stays live to it), so the two can't drift: rerun this after any change to buylist.txt or proxy-batch.md.
 Picks are per deck (art_picks.choice) and read live from the shared table.
@@ -73,15 +73,37 @@ def print_key(p):
     return '%s %s' % (p['set'].upper(), p['collector_number'])
 
 
-def from_set(ps, sets, was):
-    """The printing from a deck's own sets, or None: the one it already had if that's one, else a plain version, newest."""
+def best(ps, sets, was, tab, no_text):
+    """A card's default printing (the user, Dec 30, 2026): from the deck's own sets where there is one, borderless before plain;
+    else a Secret Lair borderless, then any borderless. None: no such printing, so the card keeps the art it had.
+    The last build's printing (was) stays if it fits the same step. A printing the user picked by hand stays too, unless
+    the deck's own set has the card and the pick isn't from it."""
+    fam = [c for codes in sets for c in codes]
+    ours = [p for p in ps if p['set'] in fam]
+    by = {print_key(p): p for p in ps}
+    liked = {v['p'] for v in tab.values() if v.get('p')}
+    for k in was:
+        picked = tab.get(k, {}).get('p') or (k if k in liked else None)
+        if picked in by and k in by and (not ours or by[picked] in ours):
+            return by[k]  # its own key stays, so the pick still applies
+    # Stamped and serialized printings (a letter or star in the number), textless ones, ones with the card on both sides and
+    # ones flagged on the picker are never a default.
+    open_art = [p for p in ps if p['border_color'] == 'borderless' and p['collector_number'].isdigit() and p['id'] not in no_text
+                and p.get('lang', 'en') == 'en' and p.get('highres_image') and not p.get('oversized')
+                and p.get('layout') != 'reversible_card' and p['set'] not in BP.ODD_SETS
+                and p['set_type'] not in art_picker.SKIP_TYPES | {'funny'} and p.get('finishes') != ['etched']
+                and tab.get(print_key(p), {}).get('f') in (None, 'none')]
+    steps = [[p for p in open_art if p in ours]]
     for codes in sets:
         pool = [p for p in ps if p['set'] in codes]
-        if pool:
-            plain = [p for p in pool if not p.get('promo') and p['border_color'] == 'black' and not p.get('full_art')
-                     and p.get('finishes') != ['etched'] and not BP.ODD_FRAMES & set(p.get('frame_effects', []))]
+        steps.append([p for p in pool if not p.get('promo') and p['border_color'] == 'black' and not p.get('full_art')
+                      and p.get('finishes') != ['etched'] and not BP.ODD_FRAMES & set(p.get('frame_effects', []))] or pool)
+    if not ours:
+        steps += [[p for p in open_art if p['set_name'].startswith('Secret Lair')], open_art]
+    for pool in steps:
+        if pool:  # the card's own Magic art before a crossover's, then the newest
             return (next((p for p in pool if print_key(p) in was), None)
-                    or max(plain or pool, key=lambda p: (p.get('highres_image', False), p['released_at'])))
+                    or max(pool, key=lambda p: (p in ours or not BP.crossover(p), not p.get('promo'), p.get('highres_image', False), p['released_at'])))
 
 
 def wordless(cards):
@@ -209,6 +231,7 @@ def main():
         if k not in out_keys:
             count[sec] = count.get(sec, 0) + n
 
+    own = deck_sets()
     fixed = [w for w in want if w[3]]
     for i in range(0, len(fixed), 75):
         got = BP.get('https://api.scryfall.com/cards/collection',
@@ -216,8 +239,12 @@ def main():
         if got['not_found']:
             raise SystemExit('Not on Scryfall: %s' % got['not_found'])
         found = {(c['set'], c['collector_number']): c for c in got['data']}
+        BP.warm([found[w[3]] for w in fixed[i:i + 75] if w[0] == 'Next batch'])
         for sec, _, n, sn, _, grp in fixed[i:i + 75]:
             c = found[sn]
+            if sec == 'Next batch':  # the Star Trek rares stay as named: their in/out taps are keyed on that printing
+                was = kept.get((grp, c['name'].split(' // ')[0])) or {print_key(c): n}
+                c = best(BP.prints(c), own.get(print_deck(grp), ()), was, tab, wordless([c])) or c
             for side in BP.sides(c):
                 add(sec, (side, c['set'].upper(), c['collector_number']), n, grp)
     loose = [w for w in want if not w[3] and w[0] in SECOND]
@@ -229,8 +256,7 @@ def main():
             cards[c['name'].lower()] = c
             cards[c['name'].split(' // ')[0].lower()] = c
     BP.warm(cards.values())
-    own = deck_sets()
-    no_text = wordless(list({cards[w[1].lower()]['oracle_id']: cards[w[1].lower()] for w in loose if w[5] in SPARES}.values()))
+    no_text = wordless(list({cards[w[1].lower()]['oracle_id']: cards[w[1].lower()] for w in loose if w[1].lower() in cards}.values()))
     for sec, name, n, _, trek, grp in loose:
         k = name.split(' // ')[0].lower()
         if k not in cards:  # a name that is also another card's back face: ask by exact name
@@ -241,13 +267,16 @@ def main():
             use = spread(cards[k]['name'], ps, n, was, tab, no_text)
         else:
             deck = re.sub(r' \(.*\)$', '', print_deck(grp))
-            use = [(from_set(ps, own.get(deck, ()), was) or next((p for p in ps if print_key(p) in was), None) or BP.pick(cards[k], trek), n)]
+            old = next((p for p in ps if print_key(p) in was), None) or BP.pick(cards[k], trek)
+            use = [(best(ps, own.get(deck, ()), {print_key(old): n}, tab, no_text) or old, n)]
         for c, m in use:
             for side in BP.sides(c):
                 add(sec, (side, c['set'].upper(), c['collector_number']), m, grp)
 
-    # Twobert and Dandân as the batch lists them (sides already split, at the rule's printings).
+    # Twobert and Dandân as the batch lists them (sides already split, at the rule's printings). The cubes take the borderless
+    # default; Dandân keeps its old-school art (the user's ask).
     sec = grp = None
+    batch = []
     for line in open(os.path.join(ROOT, 'proxy-batch.md'), encoding='utf-8'):
         if line.startswith('## '):
             sec = next((v for k, v in BATCH.items() if line[3:].startswith(k)), None)
@@ -255,8 +284,25 @@ def main():
             continue
         m = re.match(r'- (\d+) (.+)$', line.strip())
         if m and sec:  # a two-sided card is "Front (SET) n + Back (SET) n": a line for each side
-            for name, s, num in re.findall(r'(.+?) \((\w+)\) (\S+?)(?: \+ |$)', m.group(2)):
-                add(sec, (name, s, num), int(m.group(1)), grp)
+            batch.append((sec, grp, int(m.group(1)), re.findall(r'(.+?) \((\w+)\) (\S+?)(?: \+ |$)', m.group(2))))
+    cube = {}
+    keys = list(OrderedDict.fromkeys((f[0][1].lower(), f[0][2]) for sec, _, _, f in batch if sec == 'Twobert'))
+    for i in range(0, len(keys), 75):
+        got = BP.get('https://api.scryfall.com/cards/collection',
+                     {'identifiers': [{'set': s, 'collector_number': n} for s, n in keys[i:i + 75]]})
+        cube.update({print_key(c): c for c in got['data']})
+    BP.warm(cube.values())
+    no_text = wordless(list({c['oracle_id']: c for c in cube.values() if c.get('oracle_id')}.values()))
+    for sec, grp, n, faces in batch:
+        s, num = faces[0][1:]
+        c = cube.get('%s %s' % (s.upper(), num))
+        if c and c.get('oracle_id'):
+            ps = BP.prints(c)
+            was = kept.get((grp, c['name'].split(' // ')[0])) or {print_key(c): n}
+            c = best(ps, (), was, tab, no_text) or next((p for p in ps if print_key(p) in was), c)
+            s, num = c['set'].upper(), c['collector_number']
+        for name, _, _ in faces:
+            add(sec, (name, s, num), n, grp)
 
     for s, n in count.items():
         print(n, s)

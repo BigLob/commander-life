@@ -55,7 +55,6 @@
 3 Okina, Temple to the Grandfathers (CHK) 280
 3 Pendelhaven (A25) 244
 2 Mr. Spock, Science Officer (TRK) 535
-2 Borg Cube (TRK) 227
 2 Enlightened Tutor (DMR) 412
 2 Kaya's Ghostform (WAR) 94
 2 Selfless Spirit (PRCQ) 2
@@ -132,7 +131,8 @@
 1 Excalbian Gamemaster (TRK) 16
 1 Georgiou, Terran Emperor (TRK) 110
 1 Captain James T. Kirk (TRK) 542
-1 Infinite Diversity (TRK) 153
+1 Infinite Diversity (TRK) 361
+1 Borg Cube (TRK) 555
 1 Starfleet Academy (TRK) 336
 1 Path to Exile (PZA) 1
 1 Rhythm of the Wild (PZA) 12
@@ -361,6 +361,7 @@
 1 Distant Melody (ECC) 45
 1 Kindred Dominance (CMM) 640
 1 Raise the Palisade (SLD) 1897
+1 Borg Cube (TRK) 227
 1 Borg Queen, Perfection Manifest (TRC) 197
 1 Crystalline Entity (TRK) 261
 1 Cyberman Patrol (WHO) 1141
