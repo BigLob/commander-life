@@ -22,6 +22,7 @@
 6 Mind Stone (FDC) 271
 6 Nykthos, Shrine to Nyx (THS) 223
 6 Fellwar Stone (SLD) 708
+6 Birds of Paradise (SLD) 1148
 5 Demonic Tutor (DVD) 49
 5 Geier Reach Sanitarium (SLD) 1408
 5 Commander's Sphere (FDC) 250
@@ -630,7 +631,6 @@
 1 Quartzwood Crasher (LCC) 281
 1 Elvish Mystic (FDC) 202
 1 Etali, Primal Storm (FDN) 194
-1 Birds of Paradise (SLD) 1148
 1 Fanatic of Rhonas (MH3) 152
 1 Ilharg, the Raze-Boar (RVR) 113
 1 Ojer Kaslem, Deepest Growth (LCI) 204

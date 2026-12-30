@@ -1,6 +1,7 @@
 STAPLES: the cards we want on hand for any deck (started Dec 28, 2026). Not a buy or print list: nothing reads it.
 
 # Creatures
+Birds of Paradise
 Frog Butler
 
 # Mana artifacts (the short list)

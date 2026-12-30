@@ -1864,6 +1864,7 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-30 | Yavimaya Hollow (Commander-legal) | any printing, about $79.50 | proxy | Land bank: Token Triumph | to get (land, yes)
 2026-12-30 | Yavimaya, Cradle of Growth (Commander-legal) | any printing, about $13.81 | proxy | Land bank: Token Triumph | to get (land, yes)
 # Staples for any deck (asked 2026-12-30): spares, on top of the copies a deck or cube already has; the mana artifacts are their own group above
+2026-12-30 | Birds of Paradise x5 (Commander-legal) | any printing, about $10.02 each | proxy | Next batch: Staples | to get (next batch, yes)
 2026-12-30 | Frog Butler x3 (Commander-legal) | any printing, about $0.20 each | proxy | Next batch: Staples | to get (next batch, yes)
 2026-12-30 | Urza's Saga x20 (Commander-legal) | any printing, about $40.97 each | proxy | Next batch: Staples | to get (next batch, yes)
 # Sisko's lands (asked 2026-12-30): the 28 to print from the plan on sisko/mana.html; the five Star Trek lands and the basics are owned

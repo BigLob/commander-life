@@ -115,7 +115,7 @@ multi-page print layout must line up front to back:
 - **Set `BUYLIST_PRINTS_CACHE`** to a scratchpad file before `buylist_print.py`, `proxy_master.py` and `first_print.py`: the first run with an
   empty cache takes about 10 minutes, so run it in the background; later ones are quick. One at a time, or Scryfall refuses.
 - **Spare staples on the second list** (the user, Dec 30, 2026): 3 Frog Butler and 20 Urza's Saga, deck "Next batch: Staples", on top of the
-  copies Xenagos and Powered Twobert have; "5 of each mana artifact" was read as 5 in total, so only Solar Transformer went up (1 to 5): 903 cards to print.
+  copies Xenagos and Powered Twobert have; "5 of each mana artifact" was read as 5 in total, so only Solar Transformer went up (1 to 5): 903 cards to print. 5 Birds of Paradise joined them the same day: 843 lines, 936 copies.
 - **Second list grouped by deck** (the user, Dec 30, 2026; "reflow print list" means this): `first_print.py` writes a "# deck: N cards" line, then
   that deck's cards (hand-added ones and its land bank together), a card in several decks once in each. Our own decks, the precons, Dandân, Star
   Trek, the cubes, the spares, SA last (`deck_order()`). Leave the # lines out when pasting into a deck site. 748 lines, 903 copies.

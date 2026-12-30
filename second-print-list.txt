@@ -872,7 +872,12 @@
 1 Thran Dynamo (SLD) 483
 1 Thran Dynamo (V13) 7
 
-# Staples: 23 cards
+# Staples: 28 cards
+1 Birds of Paradise (SLZ) 313
+1 Birds of Paradise (SLD) 1148
+1 Birds of Paradise (FIC) 483
+1 Birds of Paradise (7ED) 231
+1 Birds of Paradise (BLC) 81
 3 Frog Butler (TMT) 114
 10 Urza's Saga (SLC) 48
 10 Urza's Saga (MH2) 380
