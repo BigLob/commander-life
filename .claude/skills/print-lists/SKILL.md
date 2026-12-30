@@ -119,6 +119,8 @@ multi-page print layout must line up front to back:
 - **Second list grouped by deck** (the user, Dec 30, 2026; "reflow print list" means this): `first_print.py` writes a "# deck: N cards" line, then
   that deck's cards (hand-added ones and its land bank together), a card in several decks once in each. Our own decks, the precons, Dandân, Star
   Trek, the cubes, the spares, SA last (`deck_order()`). Leave the # lines out when pasting into a deck site. 748 lines, 903 copies.
+- **Sisko's lands on the second list** (the user, Dec 30, 2026): the 28 of the 37-land plan on `sisko/mana.html` that aren't owned (10 fetches, 10
+  original duals, 7 any-color lands, Bountiful Promenade), in Sisko's group: 776 lines, 931 copies. The user owns the five Star Trek lands and the basics.
 - **Adding a card to the next print order** (the user, Dec 22, 2026): a `buylist.txt` line with deck "Next batch: <deck it's for>";
   `first_print.py` puts it on `second-print-list.txt`. First one: Black Market Connections for Sisko (a second copy: Sheoldred's is printed).
 - **Proxy batch** (**retired as a separate print, Dec 6, 2026**: the user isn't worried about proxies mixing with real cards any more, they'll print fine; the first ~500 now follow the art picker's order above. Below is the history.) (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in

@@ -92,6 +92,9 @@
 2 Jace, the Mind Sculptor (SLD) 8001
 2 Sheoldred's Edict (ONE) 108
 2 Black Market Connections (LCC) 181
+2 Command Tower (ECC) 59
+2 Exotic Orchard (FRC) 70
+2 Reflecting Pool (FRC) 23
 2 Mount Doom (LTR) 258
 2 Miren, the Moaning Well (SOK) 163
 2 The Shire (LTR) 260
@@ -527,11 +530,9 @@
 1 Caves of Koilos (DMU) 378
 1 Clifftop Retreat (FRC) 67
 1 Comeuppance (MKC) 58
-1 Command Tower (ECC) 59
 1 Countersculpt (FRA) 25
 1 Deepglow Skate (EOC) 70
 1 Drowned Catacomb (FRC) 69
-1 Exotic Orchard (FRC) 70
 1 Fabled Passage (FRC) 71
 1 Fatehold Charm (FRA) 132
 1 Fetid Heath (FRC) 72
@@ -562,7 +563,6 @@
 1 Prairie Stream (FRC) 79
 1 Propaganda (SLD) 381
 1 Protege's Awakening (FRA) 37
-1 Reflecting Pool (FRC) 23
 1 Restless Anchorage (FRC) 81
 1 Rewrite Regrets (FRA) 62
 1 Ripples of Potential (EOC) 77
@@ -647,3 +647,28 @@
 1 Rath's Edge (NEM) 142
 1 Keldon Necropolis (INV) 325
 1 Hall of Heliod's Generosity (DSC) 283
+1 Windswept Heath (MH3) 235
+1 Flooded Strand (ZNE) 1
+1 Polluted Delta (MH3) 224
+1 Bloodstained Mire (MH3) 216
+1 Wooded Foothills (MH3) 236
+1 Marsh Flats (MH2) 248
+1 Scalding Tarn (MH2) 254
+1 Verdant Catacombs (MH2) 260
+1 Arid Mesa (MH2) 244
+1 Misty Rainforest (MH2) 250
+1 Tundra (3ED) 289
+1 Underground Sea (3ED) 290
+1 Badlands (3ED) 282
+1 Taiga (3ED) 287
+1 Savannah (3ED) 285
+1 Scrubland (3ED) 286
+1 Volcanic Island (3ED) 291
+1 Bayou (3ED) 283
+1 Plateau (3ED) 284
+1 Tropical Island (3ED) 288
+1 Bountiful Promenade (CLB) 348
+1 City of Brass (2X2) 321
+1 Mana Confluence (JOU) 163
+1 Starting Town (FIN) 289
+1 Forbidden Orchard (2X2) 323

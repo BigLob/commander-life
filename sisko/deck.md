@@ -105,3 +105,10 @@ Commander legality: every card found is legal in Commander (Scryfall, Nov 27, 20
 From `sisko/review.html`: 31 yes or maybe, logged in `later.txt` (not in the deck, not on the buy list).
 
 Said no, don't suggest again: Return of the Wildspeaker, Archdruid's Charm, Chatterfang, Squirrel General, Queen Allenal of Ruadach.
+
+## Land plan (Dec 30, 2026)
+
+The user took the 37-land plan from `sisko/mana.html`. **On the second print list (28)**: the 10 fetches, the 10 original duals, Command Tower,
+Exotic Orchard, City of Brass, Mana Confluence, Reflecting Pool, Starting Town, Forbidden Orchard, Bountiful Promenade.
+**Owned already (9)**: Federation Outpost, Ni'Var Science Academy, The Unicomplex, Quark's Bar, Q Continuum, and one each of Plains, Island, Swamp, Forest.
+The deck above still shows the lands sleeved now, until the prints arrive.

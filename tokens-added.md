@@ -249,13 +249,14 @@ Tokens: 1/1 red Officer (Creature — Officer).
 
 ## Next batch: Captain Benjamin Sisko
 
-Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling); 1/1 red and white Soldier (Creature — Soldier, haste); */* green Elemental (Creature — Elemental); 1/1 blue Bird (Creature — Bird, flying); 2/2 white Cat Beast (Creature — Cat Beast); 1/1 white Kor Ally (Creature — Kor Ally); 1/1 green Squirrel (Creature — Squirrel).
+Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling); 1/1 red and white Soldier (Creature — Soldier, haste); */* green Elemental (Creature — Elemental); 1/1 blue Bird (Creature — Bird, flying); 2/2 white Cat Beast (Creature — Cat Beast); 1/1 white Kor Ally (Creature — Kor Ally); 1/1 green Squirrel (Creature — Squirrel); 1/1 colorless Spirit (Creature — Spirit).
 
 | Card | Makes |
 | --- | --- |
 | Black Market Connections | colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) |
 | Caesar, Legion's Emperor | 1/1 red and white Soldier (Creature — Soldier, haste) |
 | Felidar Retreat | 2/2 white Cat Beast (Creature — Cat Beast) |
+| Forbidden Orchard | 1/1 colorless Spirit (Creature — Spirit) |
 | Marath, Will of the Wild | */* green Elemental (Creature — Elemental) |
 | Prismari Command | colorless Treasure (Artifact — Treasure) |
 | Retreat to Emeria | 1/1 white Kor Ally (Creature — Kor Ally) |
@@ -442,6 +443,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 red and white Soldier (Creature — Soldier, haste) | TPIP 10 | 1: Next batch: Captain Benjamin Sisko |
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
 | 1/1 white Spirit (Creature — Spirit, flying) | TCMR 3 | 1: First Flight |
+| 1/1 colorless Spirit (Creature — Spirit) | T2X2 2 | 1: Next batch: Captain Benjamin Sisko |
 | 1/1 red Survivor (Creature — Survivor) | TC18 12 | 1: Chaos Incarnate |
 | Teferi's Talent emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Tezzeret, Cruel Captain emblem | NONE (write it on a blank card) | 1: We Are the Borg |
