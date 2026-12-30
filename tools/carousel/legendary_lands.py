@@ -1,8 +1,8 @@
 """Build lands/legendary.html: every legendary land in Magic, to review (the user's ask, Dec 30, 2026: "just legendary lands. Like all of them").
 
 A card counts when any one of its faces is both legendary and a land, so cards that flip into a legendary land are in (Growing Rites of Itlimoc) and
-lands that flip into a legendary creature are not (Westvale Abbey). The user asked for all, so the banned, Un-set, playtest and promo ones are in too, chipped and
-in their own tab. Usual review format (review-template.html), most played first in each group. Group and line by hand in SYN, read from the card's text;
+lands that flip into a legendary creature are not (Westvale Abbey). Commander-legal only: the user had the 14 others (banned, Un-set, playtest,
+promo) taken off the same day. Usual review format (review-template.html), most played first in each group. Group and line by hand in SYN, read from the card's text;
 a new land with none stops the build. Run from the repo root:  python tools/carousel/legendary_lands.py
 """
 import json, os, sys, time, urllib.parse
@@ -10,8 +10,8 @@ import manacost
 from boros_picks import get, prices, rec, ROOT, HERE
 from land_bank import slow_land
 front = lambda n: n.split(' // ')[0]
-JOBS = ['Mana', 'Cards', 'Graveyard', 'Creatures', 'Removal and damage', 'Tokens', 'Flips into a land', 'Not legal']
-M, D, G, C, R, K, F, N = JOBS
+JOBS = ['Mana', 'Cards', 'Graveyard', 'Creatures', 'Removal and damage', 'Tokens', 'Flips into a land']
+M, D, G, C, R, K, F = JOBS
 SYN = {
  "Urborg, Tomb of Yawgmoth": (M, "Every land is also a Swamp, everyone's included. Makes black by being a Swamp itself."),
  "Yavimaya, Cradle of Growth": (M, "Every land is also a Forest, everyone's included. Makes green by being a Forest itself."),
@@ -92,20 +92,6 @@ SYN = {
  "Vance's Blasting Cannons": (F, "A card off the top to cast each turn. Cast three spells in a turn and it becomes a red land that deals 3 to anything."),
  "Profane Procession": (F, "Pay 5 to exile a creature. After three it becomes an any-color land that puts those creatures into play on your side."),
  "Path of Mettle": (F, "Pings creatures without haste, vigilance, first or double strike. Attack with two that have one and it becomes an any-color land that deals 2 to each opponent."),
- "Karakas": (N, "White, or tap to return any legendary creature to hand. Banned because it bounces commanders every turn."),
- "Tolarian Academy": (N, "One blue for each artifact you have. Banned for how fast it is."),
- "Chicago Loop": (N, "Event playtest card. Turns speed into mana, or pay 5 for a creature token."),
- "Fabled Path of Searo Point": (N, "Holiday promo. A Mountain that gives your creatures landwalk for one of each color."),
- "R&D's Secret Lair": (N, "Un-card. Cards are played exactly as printed, ignoring all rules updates."),
- "Rift": (N, "Playtest card. Start the game with it in play for one fewer card in hand."),
- "Southport Keep": (N, "Holiday promo. Makes both colors of a hybrid symbol you have, or becomes a 4/4 flying Dragon for 5."),
- "The Belligerent and Useless Island": (N, "Event playtest card. An Island that is also a Vehicle: crew 2, and it loots when it connects."),
- "The Bird Pool": (N, "Event playtest card. A flying Island Bird you pay 2 to play; with seven cards in hand it draws when tapped for mana."),
- "The Goblin Sparring Grounds": (N, "Event playtest card. Black or red; Goblin spells give experience, and it fights as a Goblin that size. Can be your commander."),
- "The Heron Moon": (N, "Playtest card. Exile opponents' cards; at thirteen it becomes a free copy of Emrakul, the Promised End."),
- "The Magical City, New": (N, "Event playtest card. White, blue or red; grows with legendary spells and can attack. Can be your commander."),
- "The Secret Lair": (N, "Holiday promo. Say the secret word for any color, scry 1 and 1 life."),
- "The Waffle Restaurant": (N, "Event playtest card. A commander for Food decks: give Foods away to draw cards and make Treasures."),
 }
 APPROVED = {"Urborg, Tomb of Yawgmoth", "Yavimaya, Cradle of Growth", "Three Tree City"}  # land-selections.md, Dec 29, 2026
 COLOR = dict(W='White', U='Blue', B='Black', R='Red', G='Green')
@@ -114,32 +100,29 @@ def main():
     url = 'https://api.scryfall.com/cards/search?q=' + urllib.parse.quote('t:legendary t:land include:extras') + '&order=edhrec'; L = []
     while url: d = get(url); L += d['data']; url = d.get('next_page'); time.sleep(.2)
     both = lambda c: any('Legendary' in f['type_line'] and 'Land' in f['type_line'] for f in c.get('card_faces') or [c])
-    print('left out:', [c['name'] for c in L if not both(c)]); L = [c for c in L if both(c)]
+    print('left out:', [c['name'] for c in L if not both(c)]); L = [c for c in L if both(c) and c['legalities']['commander'] == 'legal']
     miss = [c['name'] for c in L if front(c['name']) not in SYN]; gone = set(SYN) - {front(c['name']) for c in L}
     if miss or gone: sys.exit(f'Add a SYN line for: {miss}; not found: {gone}')
     prices([c['name'] for c in L])
     B = json.load(open(os.path.join(ROOT, 'brackets', 'lists.json'), encoding='utf-8')); GC = {front(n) for v in B['gameChangers'].values() for n in v}
     ALL = []
     for c in L:
-        n = c['name']; f = front(n); job, line = SYN[f]; leg = c['legalities']['commander']; r = rec(n, c, 1, [job]); r['y'] = line
-        assert (job == N) == (leg != 'legal'), (n, leg)
+        n = c['name']; f = front(n); job, line = SYN[f]; r = rec(n, c, 1, [job]); r['y'] = line
         r['id'] = ''.join(x for x in 'WUBRG' if x in c['color_identity']); rank = c.get('edhrec_rank')
         r['o'] = '<br>'.join(filter(None, [' and '.join(COLOR[x] for x in r['id']) if 0 < len(r['id']) < 5 else 'Five colors' if r['id'] else 'Fits any deck',
                                            f'#{rank:,} most-played card' if rank else '', 'Approved on the land types page' if f in APPROVED else '']))
-        r['note'] = ' · '.join(filter(None, ['Not Commander-legal: banned' if leg == 'banned' else 'Not Commander-legal' if leg != 'legal' else '',
-                                             'Game Changer' if f in GC else '', 'Enters tapped' if job != F and slow_land(c) else ''])); ALL.append(r)
+        r['note'] = ' · '.join(filter(None, ['Game Changer' if f in GC else '', 'Enters tapped' if job != F and slow_land(c) else ''])); ALL.append(r)
     ALL.sort(key=lambda r: JOBS.index(r['k'][0]))  # stable, so most played first inside a group
-    legal = sum(r['k'][0] != N for r in ALL)
     t = open(os.path.join(HERE, 'review-template.html'), encoding='utf-8').read()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')); title = 'Every legendary land'
     for a, b in [("/*SLUG*/''", js('legendary-lands')), ("/*BACK*/''", js('../links.html')), ('/*JOBS*/[]', js([[x, x] for x in JOBS])), ('/*ALL*/[]', js(manacost.fill(ALL))),
                  # second row of tabs: the colors a deck needs, in place of card types
                  ("...TYPES.map((t,i)=>[1,'t'+i,t[1],c=>typeOf(c)==i])", "...[['','Any deck'],['W','White'],['U','Blue'],['B','Black'],['R','Red'],['G','Green']].map(([k,l],i)=>[1,'t'+i,l,c=>c.id==k]).concat([[1,'t6','Two or more',c=>c.id.length>1]])"),
-                 ('  <h1>__TITLE__</h1>\n', f'  <h1>{title}</h1>\n  <p class="sub">All {len(ALL)}: {legal} you can play in Commander and {len(ALL) - legal} you can\'t, marked in red. Most played first in each group. Tap a card to zoom.</p>\n'),
+                 ('  <h1>__TITLE__</h1>\n', f'  <h1>{title}</h1>\n  <p class="sub">All {len(ALL)} you can play in Commander. Most played first in each group. Tap a card to zoom.</p>\n'),
                  ('.pair.all{margin-top:4px}\n', '.pair.all{margin-top:4px}\n/* Long names: price drops to its own line instead of breaking a word */\n.nl{flex-wrap:wrap}.nl .nm{overflow-wrap:break-word}.nl .rt{margin-left:auto}\n'),
                  ('__TITLE__', title)]:
         assert t.count(a) == 1, (t.count(a), a); t = t.replace(a, b)
     open(os.path.join(ROOT, 'lands', 'legendary.html'), 'w', encoding='utf-8', newline='\n').write(t)
-    print(len(ALL), 'lands,', legal, 'legal;', {j: sum(r['k'][0] == j for r in ALL) for j in JOBS}, '\nno price', [r['n'] for r in ALL if r['p'] is None], '\nnotes', [(r['n'], r['note']) for r in ALL if r['note']], '\ncosts', [(r['n'], r.get('mc')) for r in ALL if r.get('mc')])
+    print(len(ALL), 'lands;', {j: sum(r['k'][0] == j for r in ALL) for j in JOBS}, '\nno price', [r['n'] for r in ALL if r['p'] is None], '\nnotes', [(r['n'], r['note']) for r in ALL if r['note']], '\ncosts', [(r['n'], r.get('mc')) for r in ALL if r.get('mc')])
 
 if __name__ == '__main__': main()

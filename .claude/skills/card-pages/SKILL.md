@@ -28,7 +28,7 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 - Answers: `tables/t7q2xm4k-picks/commander-life_lands_types_html` (`pc-land-types-favs`, `-marks`, keyed by kind). Only a yes prints. First answers saved in `land-selections.md` (Dec 29, 2026: 29 yes); the user wants the page and its marks kept. Next step: settle how many of each, then add the lines to `buylist.txt` (see print-lists).
 
 ### `lands/legendary.html`: every legendary land (Dec 30, 2026)
-- Live at https://biglob.github.io/commander-life/lands/legendary.html. The user's ask: a carousel of just legendary lands, "like all of them", so the 14 not Commander-legal are in too (red chip, own tab). 93 cards: any face that is both legendary and a land, so cards that flip into one count and lands that flip into a legendary creature don't. Usual review format, tabs by job and by color, most played first.
+- Live at https://biglob.github.io/commander-life/lands/legendary.html. The user's ask: a carousel of just legendary lands, "like all of them"; then they had the 14 not Commander-legal taken off, so legal only. 79 cards: any face that is both legendary and a land, so cards that flip into one count and lands that flip into a legendary creature don't. Usual review format, tabs by job and by color, most played first.
 - Built by `python tools/carousel/legendary_lands.py` (group and line by hand in `SYN`; a new land with none stops the build). Answers: `tables/t7q2xm4k-picks/commander-life_lands_legendary_html` (`pc-legendary-lands-favs`, `-marks`). A yes goes nowhere until the user says where.
 
 ### `xenagos-walkers.html`: planeswalkers for Xenagos (Dec 29, 2026)
