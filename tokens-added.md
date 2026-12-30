@@ -321,6 +321,14 @@ Tokens: colorless Food (Artifact — Food).
 | --- | --- |
 | The Shire | colorless Food (Artifact — Food) |
 
+## Next batch: Staples
+
+Tokens: 0/0 colorless Construct (Artifact Creature — Construct).
+
+| Card | Makes |
+| --- | --- |
+| Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
+
 ## Xenagos (group hug)
 
 Tokens: 3/3 green Elephant (Creature — Elephant); 0/1 green Plant (Creature — Plant); 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink); 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch); Garruk, Caller of Beasts emblem; 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn); 5/1 red Lightning Rager (Creature — Elemental, haste, trample); 3/3 green Beast (Creature — Beast).
@@ -385,6 +393,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 4/4 white Angel (Creature — Angel, flying) | TDSC 2 | 2: First Flight, Silverquill Influence |
 | 4/4 white Angel (Creature — Angel, flying, vigilance) | TMH1 2 | 2: First Flight, Token Triumph |
 | 2/2 colorless Cadet (Creature — Wizard Soldier) | TFRA 1 | 2: Jace planeswalkers, Multiverse Reforged |
+| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 2: Next batch: Staples, We Are the Borg |
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: FG (proxies), Multiverse Reforged |
 | 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 2: Jace planeswalkers, Next batch: Captain Benjamin Sisko |
 | 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
@@ -398,7 +407,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 red Boo (Legendary Creature — Hamster, haste, trample) | TCLB 9 | 1: Next batch: Xenagos |
 | 2/2 white Cat Beast (Creature — Cat Beast) | TFDN 28 | 1: Next batch: Captain Benjamin Sisko |
 | 1/1 green and white Citizen (Creature — Citizen) | TSNC 12 | 1: Token Triumph |
-| 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 1: We Are the Borg |
 | */* green Dinosaur Beast (Creature — Dinosaur Beast, trample) | TLCC 11 | 1: Next batch: Xenagos |
 | 5/5 red Dragon (Creature — Dragon, flying) | TTDC 14 | 1: Draconic Destruction |
 | 6/6 red Dragon (Creature — Dragon, flying) | TRVR 7 | 1: Draconic Destruction |

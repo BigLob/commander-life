@@ -1,3 +1,4 @@
+21 Urza's Saga (SLC) 48
 18 Mikokoro, Center of the Sea (DMC) 217
 13 Eiganjo, Seat of the Empire (NEO) 268
 13 Flagstones of Trokair (TSR) 278
@@ -30,6 +31,7 @@
 5 Monument to Endurance (DFT) 237
 5 Nuka-Cola Vending Machine (PIP) 665
 5 Paradise Mantle (MMA) 211
+5 Solar Transformer (DRC) 137
 5 Staff of Compleation (ONE) 242
 5 Thought Vessel (FDC) 292
 5 Thran Dynamo (BLC) 290
@@ -40,6 +42,7 @@
 5 Nykthos, Shrine to Nyx (THS) 223
 5 Shinka, the Bloodsoaked Keep (CHK) 282
 5 Shizo, Death's Storehouse (SDS) 30
+4 Frog Butler (TMT) 114
 4 Accumulated Knowledge (NEM) 26
 4 Inventors' Fair (EOS) 156
 4 Thousand Moons Smithy (LCI) 39
@@ -171,7 +174,6 @@
 1 Verdant Command (MH2) 182
 1 You See a Guard Approach (AFR) 85
 1 Nanogene Conversion (WHO) 654
-1 Solar Transformer (DRC) 137
 1 Anzrag, the Quake-Mole (MKM) 186
 1 Etali, Primal Storm (FDN) 194
 1 Ghalta, Primal Hunger (J25) 77
@@ -184,7 +186,6 @@
 1 Bloodthirster (40K) 73★
 1 Elder Gargaroth (FDC) 200
 1 Fanatic of Rhonas (MH3) 152
-1 Frog Butler (TMT) 114
 1 Goblin Anarchomancer (MH2) 200
 1 Llanowar Elves (FDC) 213
 1 Moopsy (TRK) 207
@@ -507,7 +508,6 @@
 1 Underworld Breach (THB) 161
 1 Unholy Heat (OTC) 182
 1 Urza's Bauble (5ED) 406
-1 Urza's Saga (SLC) 48
 1 Vampiric Tutor (DMR) 108
 1 Verdant Catacombs (MH2) 260
 1 Volcanic Island (3ED) 291

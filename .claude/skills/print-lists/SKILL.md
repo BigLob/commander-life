@@ -114,6 +114,8 @@ multi-page print layout must line up front to back:
   `lands/types.html` still wait for counts.
 - **Set `BUYLIST_PRINTS_CACHE`** to a scratchpad file before `buylist_print.py`, `proxy_master.py` and `first_print.py`: the first run with an
   empty cache takes about 10 minutes, so run it in the background; later ones are quick. One at a time, or Scryfall refuses.
+- **Spare staples on the second list** (the user, Dec 30, 2026): 3 Frog Butler and 20 Urza's Saga, deck "Next batch: Staples", on top of the
+  copies Xenagos and Powered Twobert have; "5 of each mana artifact" was read as 5 in total, so only Solar Transformer went up (1 to 5): 903 cards to print.
 - **Adding a card to the next print order** (the user, Dec 22, 2026): a `buylist.txt` line with deck "Next batch: <deck it's for>";
   `first_print.py` puts it on `second-print-list.txt`. First one: Black Market Connections for Sisko (a second copy: Sheoldred's is printed).
 - **Proxy batch** (**retired as a separate print, Dec 6, 2026**: the user isn't worried about proxies mixing with real cards any more, they'll print fine; the first ~500 now follow the art picker's order above. Below is the history.) (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in

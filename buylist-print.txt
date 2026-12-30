@@ -1,3 +1,4 @@
+21 Urza's Saga (SLC) 48
 19 Mikokoro, Center of the Sea (DMC) 217
 17 Sol Ring (SLD) 2330
 13 Eiganjo, Seat of the Empire (NEO) 268
@@ -35,8 +36,10 @@
 5 Nuka-Cola Vending Machine (PIP) 665
 5 Staff of Compleation (ONE) 242
 5 Paradise Mantle (MMA) 211
+5 Solar Transformer (DRC) 137
 5 Shinka, the Bloodsoaked Keep (CHK) 282
 5 Shizo, Death's Storehouse (SDS) 30
+4 Frog Butler (TMT) 114
 4 Thousand Moons Smithy (LCI) 39
 4 Barracks of the Thousand (LCI) 39
 4 Matzalantli, the Great Door (LCI) 256
@@ -365,7 +368,6 @@
 1 Path to Exile (SLZ) 7
 1 Tezzeret, Cruel Captain (EOE) 2
 1 Tezzeret, Master of the Bridge (WAR) 275
-1 Urza's Saga (SLC) 48
 1 Urza, Chief Artificer (BRC) 2
 1 Captain Jean-Luc Picard (TRK) 497
 1 Darksteel Reactor (EOC) 134
@@ -618,7 +620,6 @@
 1 You See a Guard Approach (AFR) 85
 1 Hull Breach (C13) 193
 1 Nanogene Conversion (WHO) 654
-1 Solar Transformer (DRC) 137
 1 Desperate Plea (TLE) 103
 1 Goreclaw, Terror of Qal Sisma (FDC) 208
 1 Llanowar Elves (FDC) 213
@@ -637,7 +638,6 @@
 1 Somberwald Sage (INR) 215
 1 Elder Gargaroth (FDC) 200
 1 Pathbreaker Ibex (CMA) 132
-1 Frog Butler (TMT) 114
 1 Moopsy (TRK) 207
 1 Minsc & Boo, Timeless Heroes (CLB) 285
 1 Xenagos, the Reveler (CLB) 853

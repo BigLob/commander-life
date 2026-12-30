@@ -1607,7 +1607,7 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-28 | Nuka-Cola Vending Machine x5 (Commander-legal) | any printing, about $22.57 each | proxy | Next batch: Mana artifacts | to get (next batch, yes)
 2026-12-28 | Staff of Compleation x5 (Commander-legal) | any printing, about $4.89 each | proxy | Next batch: Mana artifacts | to get (next batch, yes)
 2026-12-28 | Paradise Mantle x5 (Commander-legal) | any printing, about $8.06 each | proxy | Next batch: Mana artifacts | to get (next batch, yes)
-2026-12-28 | Solar Transformer (Commander-legal) | any printing, about $0.27 | proxy | Next batch: Mana artifacts | to get (next batch, yes)
+2026-12-28 | Solar Transformer x5 (Commander-legal) | any printing, about $0.27 each | proxy | Next batch: Mana artifacts | to get (next batch, yes)
 2026-12-28 | Patchwork Banner (Commander-legal) | any printing, about $2.38 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
 2026-12-29 | Desperate Plea (Commander-legal) | any printing, about $0.25 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, yes)
 2026-12-29 | Goreclaw, Terror of Qal Sisma (Commander-legal) | any printing, about $2.00 | proxy | Next batch: Xenagos | to get (next batch, yes)
@@ -1863,3 +1863,6 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-30 | Mikokoro, Center of the Sea (Commander-legal) | any printing, about $4.54 | proxy | Land bank: Token Triumph | to get (land, yes)
 2026-12-30 | Yavimaya Hollow (Commander-legal) | any printing, about $79.50 | proxy | Land bank: Token Triumph | to get (land, yes)
 2026-12-30 | Yavimaya, Cradle of Growth (Commander-legal) | any printing, about $13.81 | proxy | Land bank: Token Triumph | to get (land, yes)
+# Staples for any deck (asked 2026-12-30): spares, on top of the copies a deck or cube already has; the mana artifacts are their own group above
+2026-12-30 | Frog Butler x3 (Commander-legal) | any printing, about $0.20 each | proxy | Next batch: Staples | to get (next batch, yes)
+2026-12-30 | Urza's Saga x20 (Commander-legal) | any printing, about $40.97 each | proxy | Next batch: Staples | to get (next batch, yes)
