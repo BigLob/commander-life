@@ -282,7 +282,7 @@ Tokens: */* green Dinosaur Beast (Creature — Dinosaur Beast, trample); 3/3 gre
 | Quartzwood Crasher | */* green Dinosaur Beast (Creature — Dinosaur Beast, trample) |
 | Xenagos, the Reveler | 2/2 green and red Satyr (Creature — Satyr, haste) |
 
-## TMNT
+## Next batch: TMNT
 
 Tokens: colorless Food (Artifact — Food); 2/2 red Mutant (Creature — Mutant); colorless Treasure (Artifact — Treasure).
 
@@ -347,9 +347,9 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 
 | Token | Printing | Decks |
 | --- | --- | --- |
-| colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Sheoldred, Sisko (proxy sheet), TMNT |
+| colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Sheoldred, Sisko (proxy sheet), Next batch: TMNT |
 | 3/3 green Beast (Creature — Beast) | TM21 10 | 3: FG (proxies), Next batch: Xenagos, Xenagos (group hug) |
-| colorless Food (Artifact — Food) | SLD 2551 | 3: FG (proxies), Next batch: Mana artifacts, TMNT |
+| colorless Food (Artifact — Food) | SLD 2551 | 3: FG (proxies), Next batch: Mana artifacts, Next batch: TMNT |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 3: FG (proxies), Next batch: Captain Benjamin Sisko, Sheoldred |
@@ -394,7 +394,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | colorless Lotus (Artifact) | TFRA 12 | 1: Sell list cards |
 | colorless Map (Artifact — Map, explore) | TFRC 14 | 1: Jace planeswalkers |
 | colorless Monster // Sorcerer (Enchantment — Aura Role // Enchantment — Aura Role, enchant, scry) | TWOE 15 | 1: Silverquill Influence |
-| 2/2 red Mutant (Creature — Mutant) | TTMT 7 | 1: TMNT |
+| 2/2 red Mutant (Creature — Mutant) | TTMT 7 | 1: Next batch: TMNT |
 | Ob Nixilis Reignited emblem | NONE (write it on a blank card) | 1: Sheoldred |
 | 0/0 black Orc Army (Creature — Orc Army) | TLTR 19 | 1: Sheoldred |
 | 1/1 black and green Pest (Creature — Pest) | TSOC 23 | 1: FG (proxies) |

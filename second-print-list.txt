@@ -86,6 +86,30 @@
 2 Watery Grave (EOE) 261
 2 Duress (FDN) 606
 2 Phyrexian Revoker (CLB) 868
+1 Ashcoat of the Shadow Swarm (PZA) 6
+1 Casey & Raph, Hotheads (TMC) 114
+1 Donnie & April, Adorkable Duo (TMC) 111
+1 Krang, Master Mind (TMT) 43
+1 Krang, Utrom Warlord (TMT) 175
+1 Leonardo, the Balance (TMC) 1
+1 Michelangelo, On the Scene (TMC) 124
+1 Mikey & Mona, Mutant Sitters (TMC) 125
+1 Raph & Mikey, Troublemakers (TMT) 167
+1 Shadowspear (PZA) 17
+1 Splinter & Leo, Father & Son (TMC) 103
+1 Super Shredder (TMT) 83
+1 Umezawa's Jitte (PZA) 19
+1 Commander's Plate (TMC) 135
+1 Conqueror's Flail (PZA) 15
+1 Metallic Mimic (PZA) 16
+1 Ninja Pizza (TMC) 32
+1 Path to Exile (PZA) 1
+1 Rhythm of the Wild (PZA) 12
+1 Special Move (TMC) 26
+1 Supreme Verdict (TMC) 134
+1 Trouble in Pairs (PZA) 3
+1 Undercity Sewers (PZA) 20
+1 Underworld Breach (PZA) 10
 1 Caesar, Legion's Emperor (PIP) 529
 1 Galadriel, Light of Valinor (HOC) 72
 1 Marath, Will of the Wild (C13) 198

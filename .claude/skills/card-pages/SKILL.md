@@ -21,7 +21,7 @@ description: "Notes for the card pages and their builders in tools/carousel: dec
 
 ### `tmnt.html`: every TMNT mythic and rare (Dec 30, 2026)
 - Live at https://biglob.github.io/commander-life/tmnt.html. The user's ask: a carousel of all TMNT mythics and rares, in that order. Usual review format; `tmt`, `tmc` and `pza`, reprints included, one tile per card, most played first inside each rarity; the rules text is in the zoom. A card's rarity is its regular printing's (some rares also have mythic showcases).
-- Built by `python tools/carousel/tmnt.py`. Answers: `tables/t7q2xm4k-picks/commander-life_tmnt_html` (`pc-tmnt-favs`, `-marks`). First answers (Dec 30, 2026: 24 yes) are in `buylist.txt` under deck "TMNT", at the TMNT printings, 1 copy each; not in the next print order (that needs "Next batch: ..." as the deck).
+- Built by `python tools/carousel/tmnt.py`. Answers: `tables/t7q2xm4k-picks/commander-life_tmnt_html` (`pc-tmnt-favs`, `-marks`). First answers (Dec 30, 2026: 24 yes) are in `buylist.txt` under deck "Next batch: TMNT", at the TMNT printings, 1 copy each, so they print in the next order (the user, same day).
 
 ### `lands/types.html`: land types to approve (Dec 29, 2026)
 - Live at https://biglob.github.io/commander-life/lands/types.html. The user's ask: each type of land in a carousel for approval, colors irrelevant where a type comes in several color pairs. Usual review format, 57 kinds, one tile each, tabs by job; nothing pre-marked. Built by `python tools/carousel/land_types.py` (kinds, members and lines by hand in `KINDS`; the "Enters or finds tapped" chip is worked out from the card text).
