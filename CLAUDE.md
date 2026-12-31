@@ -101,6 +101,7 @@ Never send the group an artifact link to play on.
 The details and reasons are in the skills below; these hold even when no skill is loaded.
 
 - **Board**: the turn button is always at the exact middle of the screen, in every layout; move the other thing.
+  The one exception is 3-player Tilt, where the user moved it into the bottom bar (v1.170).
   Player names are changeable everywhere. A new background needs a `FACES` entry, a new deck a `PICK_DECKS` row.
 - **Sounds**: no laughing clips, no slurs, no scripture over 3 s. Nothing in `sounds/life/` may contain words or music.
   Announcer lines are for Trent only, start with his name, never name a commander, and never hint at FG. Real-life
