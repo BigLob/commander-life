@@ -993,3 +993,6 @@ myinstants.com uploads named for each game: Half-Life, Mario (incl. Mario 64, Su
 
 ## sounds/slots/ (v1.166, the slot machine)
 Mixed from myinstants.com uploads. `floor`: slot-machine-med-payout, coins-input-and-spin-slot-machine and fnv-jackpot-large (Fallout: New Vegas) over generated crowd-like noise. `coins`: jackpot-sfx, cut to 3.4 s. Not CC0.
+
+### v1.168 additions (movies, TV, games and memes)
+104 clips from myinstants.com; each one's page is in `clips.json` and `tools/sounds/classics_clips.py`. Not CC0.
