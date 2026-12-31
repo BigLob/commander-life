@@ -999,3 +999,6 @@ Mixed from myinstants.com uploads. `floor`: slot-machine-med-payout, coins-input
 
 ### v1.173 additions (Trump quotes and Lenn's announcer lines)
 75 Donald Trump clips from myinstants.com uploads and YouTube compilations; each one's page is in `clips.json` and `tools/sounds/trump_clips.py`. Not CC0. The 25 `tts-lenn-mana-*` lines were made for this app with Kokoro text-to-speech.
+
+### v1.174 additions (Biden, Obama, the Clintons, Kerry, George W. Bush)
+116 clips from myinstants.com uploads and YouTube videos; each one's page is in `clips.json` and `tools/sounds/president_clips.py`. Not CC0.

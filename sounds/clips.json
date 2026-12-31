@@ -267,6 +267,50 @@
 "kind": "sound"
 },
 {
+"f": "biden-beat-medicare",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Look, if... we finally beat Medicare.",
+"who": "Joe Biden",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "biden-big-stick",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I promise you, the President has a big stick.",
+"who": "Joe Biden",
+"d": 3.9,
+"pool": "mid"
+},
+{
+"f": "biden-carry-your-own-bag",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm happy to play golf if you carry your own bag.",
+"who": "Joe Biden",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "biden-chocolate-chip",
+"src": "myinstants: biden-chocolate-chip-37140",
+"url": "https://www.myinstants.com/en/instant/biden-chocolate-chip-37140/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Chocolate chocolate chip.",
+"who": "Joe Biden",
+"d": 2.0,
+"pool": "short"
+},
+{
 "f": "biden-come-on-man",
 "src": "myinstants: snd_ Come On Maaaan! - Biden",
 "url": "https://www.myinstants.com/media/sounds/come-on-maaan.mp3",
@@ -276,6 +320,83 @@
 "quote": "Come on, man!",
 "kind": "talk",
 "who": "Joe Biden"
+},
+{
+"f": "biden-corn-pop-short",
+"src": "myinstants: biden-corn-pop-bad-dude-36184",
+"url": "https://www.myinstants.com/en/instant/biden-corn-pop-bad-dude-36184/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And Corn Pop was a bad dude.",
+"who": "Joe Biden",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "biden-damn-liar",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You're a damn liar, man. That's not true.",
+"who": "Joe Biden",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "biden-dont-remember",
+"src": "myinstants: biden-i-dont-remember-61027",
+"url": "https://www.myinstants.com/en/instant/biden-i-dont-remember-61027/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "The fact is that I don't remember.",
+"who": "Joe Biden",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "biden-double-barrel",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You want to protect yourself, get a double barrel shotgun.",
+"who": "Joe Biden",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "biden-end-of-quote",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "End of quote.",
+"who": "Joe Biden",
+"d": 0.6,
+"pool": "short"
+},
+{
+"f": "biden-get-a-life",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Get a life, man.",
+"who": "Joe Biden",
+"d": 0.8,
+"pool": "short"
+},
+{
+"f": "biden-getting-nervous",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You're getting nervous, man.",
+"who": "Joe Biden",
+"d": 1.3,
+"pool": "short"
 },
 {
 "f": "biden-gibberish",
@@ -289,6 +410,39 @@
 "who": "Joe Biden"
 },
 {
+"f": "biden-give-me-a-break",
+"src": "myinstants: biden-give-me-a-break-14005",
+"url": "https://www.myinstants.com/en/instant/biden-give-me-a-break-14005/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Come on, man. Give me a little break here.",
+"who": "Joe Biden",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "biden-heres-the-deal",
+"src": "myinstants: ice-cream-biden-78492",
+"url": "https://www.myinstants.com/en/instant/ice-cream-biden-78492/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Look, look, here's the deal.",
+"who": "Joe Biden",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "biden-i-can-taste-it",
+"src": "myinstants: i-can-taste-it-biden-17294",
+"url": "https://www.myinstants.com/en/instant/i-can-taste-it-biden-17294/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I can taste it.",
+"who": "Joe Biden",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "biden-kids-better-than-people",
 "src": "myinstants: Kids Better Than People - Biden",
 "url": "https://www.myinstants.com/media/sounds/kids-better-than-people-biden.mp3",
@@ -298,6 +452,28 @@
 "quote": "Everybody knows I like kids better than people.",
 "kind": "talk",
 "who": "Joe Biden"
+},
+{
+"f": "biden-lets-go-brandon",
+"src": "myinstants: lgb-biden-agrees-36968",
+"url": "https://www.myinstants.com/en/instant/lgb-biden-agrees-36968/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Let's go Brandon, I agree.",
+"who": "Joe Biden",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "biden-minnesota",
+"src": "myinstants: joe-biden-yelling-minnesota-63043",
+"url": "https://www.myinstants.com/en/instant/joe-biden-yelling-minnesota-63043/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Minnesota!",
+"who": "Joe Biden",
+"d": 2.2,
+"pool": "short"
 },
 {
 "f": "biden-never-been-poor",
@@ -320,6 +496,72 @@
 "quote": "I no more think of myself as being as old as I am than fly.",
 "kind": "talk",
 "who": "Joe Biden"
+},
+{
+"f": "biden-pony-soldier",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You're a lying, dog-faced pony soldier.",
+"who": "Joe Biden",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "biden-poor-kids",
+"src": "myinstants: joe-biden-poor-kids-82747",
+"url": "https://www.myinstants.com/en/instant/joe-biden-poor-kids-82747/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Poor kids are just as bright and just as talented as white kids.",
+"who": "Joe Biden",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "biden-punching-at-it",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Punching at it, and punching at it, and punching at it.",
+"who": "Joe Biden",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "biden-queen",
+"src": "myinstants: 1-biden-queen-20395",
+"url": "https://www.myinstants.com/en/instant/1-biden-queen-20395/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "God save the Queen, man.",
+"who": "Joe Biden",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "biden-roaches",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "So I learned about roaches.",
+"who": "Joe Biden",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "biden-sick-of-this-stuff",
+"src": "myinstants: biden-sick-of-this-stuff-92873",
+"url": "https://www.myinstants.com/en/instant/biden-sick-of-this-stuff-92873/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm sick of this stuff!",
+"who": "Joe Biden",
+"d": 1.1,
+"pool": "short"
 },
 {
 "f": "biden-single-word",
@@ -367,6 +609,17 @@
 "who": "Joe Biden"
 },
 {
+"f": "biden-trunalimunumaprzure",
+"src": "myinstants: biden-trunalimunumaprzure-22604",
+"url": "https://www.myinstants.com/en/instant/biden-trunalimunumaprzure-22604/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Trunalimunumaprzure.",
+"who": "Joe Biden",
+"d": 1.7,
+"pool": "short"
+},
+{
 "f": "biden-what-am-i-doing-here",
 "src": "myinstants: Biden What am I doing here",
 "url": "https://www.myinstants.com/media/sounds/biden-what-am-i-doing-here.mp3",
@@ -398,6 +651,28 @@
 "quote": "Who in the hell does he think he is? Who does he think he is?",
 "kind": "talk",
 "who": "Joe Biden"
+},
+{
+"f": "biden-why-why-why",
+"src": "youtu.be/qMbeWmSeZr0",
+"url": "https://youtu.be/qMbeWmSeZr0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Why, why, why, why, why, why?",
+"who": "Joe Biden",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "biden-why-your-wife-left",
+"src": "youtu.be/EV9Ynk7lipc",
+"url": "https://youtu.be/EV9Ynk7lipc",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm beginning to see why your wife left you.",
+"who": "Joe Biden",
+"d": 2.2,
+"pool": "short"
 },
 {
 "f": "biden-will-you-shut-up-man",
@@ -775,6 +1050,28 @@
 "off": 1
 },
 {
+"f": "bush-blame-somebody-else",
+"src": "youtu.be/limw9e-s35Q",
+"url": "https://youtu.be/limw9e-s35Q",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "If it feels good, do it. You got a problem, blame somebody else.",
+"who": "George W. Bush",
+"d": 4.1,
+"pool": "mid"
+},
+{
+"f": "bush-boon-to-english",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "The way I see it is, I am a boon to the English language.",
+"who": "George W. Bush",
+"d": 3.6,
+"pool": "mid"
+},
+{
 "f": "bush-bulgaria-achievements",
 "pool": "mid",
 "d": 5.0,
@@ -813,6 +1110,72 @@
 "who": "George W. Bush"
 },
 {
+"f": "bush-got-to-preserve",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You got to preserve.",
+"who": "George W. Bush",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "bush-has-been",
+"src": "youtu.be/iV4lJr6AhJA",
+"url": "https://youtu.be/iV4lJr6AhJA",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Forget it, you're a has-been.",
+"who": "George W. Bush",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "bush-heck-of-a-job",
+"src": "youtu.be/JhmdEq3JhoY",
+"url": "https://youtu.be/JhmdEq3JhoY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Brownie, you're doing a heck of a job.",
+"who": "George W. Bush",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "bush-here-yesterday",
+"src": "youtu.be/JhmdEq3JhoY",
+"url": "https://youtu.be/JhmdEq3JhoY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It just seems like I was here yesterday. I was.",
+"who": "George W. Bush",
+"d": 4.4,
+"pool": "mid"
+},
+{
+"f": "bush-horspitality",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Thank you for your horspitality.",
+"who": "George W. Bush",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "bush-imports-overseas",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "More and more of our imports come from overseas.",
+"who": "George W. Bush",
+"d": 3.8,
+"pool": "mid"
+},
+{
 "f": "bush-is-our-children-learning",
 "pool": "mid",
 "d": 4.0,
@@ -826,6 +1189,17 @@
 "who": "George W. Bush"
 },
 {
+"f": "bush-left-hand-right-hand",
+"src": "youtu.be/limw9e-s35Q",
+"url": "https://youtu.be/limw9e-s35Q",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "The left hand now knows what the right hand is doing.",
+"who": "George W. Bush",
+"d": 2.4,
+"pool": "short"
+},
+{
 "f": "bush-let-me-let-me",
 "pool": "mid",
 "d": 3.2,
@@ -836,6 +1210,28 @@
 "lic": "See note",
 "kind": "talk",
 "who": "George W. Bush"
+},
+{
+"f": "bush-life-goes-on",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Life goes on.",
+"who": "George W. Bush",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "bush-like-to-fish",
+"src": "youtu.be/limw9e-s35Q",
+"url": "https://youtu.be/limw9e-s35Q",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I like to fish.",
+"who": "George W. Bush",
+"d": 1.1,
+"pool": "short"
 },
 {
 "f": "bush-misunderestimated",
@@ -863,6 +1259,28 @@
 "who": "George W. Bush"
 },
 {
+"f": "bush-pie-higher",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We ought to make the pie higher.",
+"who": "George W. Bush",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "bush-practice-their-love",
+"src": "youtu.be/JhmdEq3JhoY",
+"url": "https://youtu.be/JhmdEq3JhoY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "OB-GYNs aren't able to practice their love with women all across this country.",
+"who": "George W. Bush",
+"d": 5.2,
+"pool": "long"
+},
+{
 "f": "bush-prime-minister-of-india",
 "pool": "mid",
 "d": 5.0,
@@ -873,6 +1291,83 @@
 "lic": "See note",
 "kind": "talk",
 "who": "George W. Bush"
+},
+{
+"f": "bush-rumors-internets",
+"src": "youtu.be/L-UJ4jdUlCk",
+"url": "https://youtu.be/L-UJ4jdUlCk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I hear there's rumors on the internets.",
+"who": "George W. Bush",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "bush-say-those-words",
+"src": "youtu.be/JhmdEq3JhoY",
+"url": "https://youtu.be/JhmdEq3JhoY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Did I say those words?",
+"who": "George W. Bush",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "bush-slightest-idea",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't have the slightest idea what I was saying.",
+"who": "George W. Bush",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "bush-small-business",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I understand small business growth. I was one.",
+"who": "George W. Bush",
+"d": 3.5,
+"pool": "mid"
+},
+{
+"f": "bush-stop-and-think",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Now that makes you stop and think.",
+"who": "George W. Bush",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "bush-taller-pie",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What this country needs is taller pie.",
+"who": "George W. Bush",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "bush-terriers-and-bariffs",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I said, terriers and bariffs.",
+"who": "George W. Bush",
+"d": 2.2,
+"pool": "short"
 },
 {
 "f": "bush-the-google",
@@ -886,6 +1381,17 @@
 "kind": "talk",
 "from": "CNBC interview, Oct 2006",
 "who": "George W. Bush"
+},
+{
+"f": "bush-vp-shot-someone",
+"src": "youtu.be/iV4lJr6AhJA",
+"url": "https://youtu.be/iV4lJr6AhJA",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And my Vice President has shot someone.",
+"who": "George W. Bush",
+"d": 3.2,
+"pool": "mid"
 },
 {
 "f": "bush-we-will-fail",
@@ -911,6 +1417,17 @@
 "kind": "talk",
 "from": "Campaign speech, La Crosse, Wisconsin, Oct 18, 2000",
 "who": "George W. Bush"
+},
+{
+"f": "bush-who-the-they-are",
+"src": "youtu.be/Cdd8QRi_OvI",
+"url": "https://youtu.be/Cdd8QRi_OvI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We're not so sure who the they are, but we know they're there.",
+"who": "George W. Bush",
+"d": 4.7,
+"pool": "mid"
 },
 {
 "f": "cartoon-anvil",
@@ -1234,6 +1751,138 @@
 "grp": "OpenGameArt",
 "lic": "CC0",
 "kind": "sound"
+},
+{
+"f": "clinton-anybody-home",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Anybody home?",
+"who": "Bill Clinton",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "clinton-didnt-inhale",
+"src": "youtu.be/CeXGnSpjgNM",
+"url": "https://youtu.be/CeXGnSpjgNM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I didn't like it, and didn't inhale.",
+"who": "Bill Clinton",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "clinton-forgot-your-lunch",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Wait! You forgot your lunch!",
+"who": "Bill Clinton",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "clinton-love-balloons",
+"src": "youtu.be/RVxDCfY6kVE",
+"url": "https://youtu.be/RVxDCfY6kVE",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And she said it was okay for me to love balloons.",
+"who": "Bill Clinton",
+"d": 3.9,
+"pool": "mid"
+},
+{
+"f": "clinton-meaning-of-is",
+"src": "youtu.be/j4XT-l-_3y0",
+"url": "https://youtu.be/j4XT-l-_3y0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It depends upon what the meaning of the word is is.",
+"who": "Bill Clinton",
+"d": 4.2,
+"pool": "mid"
+},
+{
+"f": "clinton-on-authority",
+"src": "youtu.be/RVxDCfY6kVE",
+"url": "https://youtu.be/RVxDCfY6kVE",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I have it on authority.",
+"who": "Bill Clinton",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "clinton-real-actor",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Ever since I was a little boy, I wanted to be a real actor.",
+"who": "Bill Clinton",
+"d": 4.5,
+"pool": "mid"
+},
+{
+"f": "clinton-smoked-ham",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I want to buy a smoked ham.",
+"who": "Bill Clinton",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "clinton-still-here",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Are you still here?",
+"who": "Bill Clinton",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "clinton-sunk-my-battleship",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You sunk my battleship!",
+"who": "Bill Clinton",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "clinton-thank-the-academy",
+"src": "youtu.be/PbbUYhyoWz8",
+"url": "https://youtu.be/PbbUYhyoWz8",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I want to thank the Academy for this tremendous honor.",
+"who": "Bill Clinton",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "clinton-too-old-for-balloons",
+"src": "youtu.be/RVxDCfY6kVE",
+"url": "https://youtu.be/RVxDCfY6kVE",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Do you think I'm too old to like balloons?",
+"who": "Bill Clinton",
+"d": 3.5,
+"pool": "mid"
 },
 {
 "f": "cod-be-advised",
@@ -4007,6 +4656,226 @@
 "from": "2002 press conference, then Jets head coach"
 },
 {
+"f": "hillary-allergic",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Every time I think about Trump, I get allergic.",
+"who": "Hillary Clinton",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "hillary-crush-on-me",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "The boys always had a crush on me.",
+"who": "Hillary Clinton",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "hillary-deplorables",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What I call the basket of deplorables.",
+"who": "Hillary Clinton",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "hillary-every-idiot",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Every idiot in the area is going to drive by honking now.",
+"who": "Hillary Clinton",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "hillary-force-be-with-you",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Good night, and may the Force be with you.",
+"who": "Hillary Clinton",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "hillary-golden-girls",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "2016 will be the return of the Golden Girls.",
+"who": "Hillary Clinton",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "hillary-hot-sauce",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Hot sauce.",
+"who": "Hillary Clinton",
+"d": 0.6,
+"pool": "short"
+},
+{
+"f": "hillary-i-am",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "My husband is not the Secretary of State. I am.",
+"who": "Hillary Clinton",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "hillary-is-it-working",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Is it working?",
+"who": "Hillary Clinton",
+"d": 0.8,
+"pool": "short"
+},
+{
+"f": "hillary-just-chilling",
+"src": "myinstants: hillary-clinton",
+"url": "https://www.myinstants.com/en/instant/hillary-clinton/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm just chilling in Cedar Rapids.",
+"who": "Hillary Clinton",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "hillary-lemonade",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I really believe in making lemonade out of lemons.",
+"who": "Hillary Clinton",
+"d": 3.8,
+"pool": "mid"
+},
+{
+"f": "hillary-not-funny-at-all",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't find it funny at all.",
+"who": "Hillary Clinton",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "hillary-pokemon-to-the-polls",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "How we get them to have Pokémon Go to the polls.",
+"who": "Hillary Clinton",
+"d": 4.0,
+"pool": "mid"
+},
+{
+"f": "hillary-stamina",
+"src": "youtu.be/dCH-DZooqao",
+"url": "https://youtu.be/dCH-DZooqao",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He can talk to me about stamina.",
+"who": "Hillary Clinton",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "hillary-stream-of-consciousness",
+"src": "youtu.be/QdshJxKdm2k",
+"url": "https://youtu.be/QdshJxKdm2k",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I could go more stream of consciousness.",
+"who": "Hillary Clinton",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "hillary-the-whole-night",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Well, yes, the whole night.",
+"who": "Hillary Clinton",
+"d": 1.0,
+"pool": "short"
+},
+{
+"f": "hillary-we-came-we-saw",
+"src": "myinstants: hillary-we-came-we-saw-he-died-73998",
+"url": "https://www.myinstants.com/en/instant/hillary-we-came-we-saw-he-died-73998/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We came, we saw, he died.",
+"who": "Hillary Clinton",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "hillary-what-they-offered",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Well, I don't know. That's what they offered.",
+"who": "Hillary Clinton",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "hillary-who-created-pokemon",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't know who created Pokémon Go.",
+"who": "Hillary Clinton",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "hillary-why-thats-funny",
+"src": "youtu.be/2Bt3Cp3-EfQ",
+"url": "https://youtu.be/2Bt3Cp3-EfQ",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Well, I don't know why that's funny.",
+"who": "Hillary Clinton",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "horn-1",
 "pool": "mid",
 "d": 5.0,
@@ -4386,6 +5255,149 @@
 "note": "Kawhi Leonard (NBA)",
 "d": 2.1,
 "pool": "short"
+},
+{
+"f": "kerry-blooper-reel",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It was a blooper reel.",
+"who": "John Kerry",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "kerry-debate-with-yourself",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You better finish the debate with yourself.",
+"who": "John Kerry",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "kerry-every-position",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He has every position.",
+"who": "John Kerry",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "kerry-factually-incorrect",
+"src": "youtu.be/yVtCxEzF69E",
+"url": "https://youtu.be/yVtCxEzF69E",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "That is just factually incorrect.",
+"who": "John Kerry",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "kerry-for-it-against-it",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Talk about being for it before you were against it.",
+"who": "John Kerry",
+"d": 4.0,
+"pool": "mid"
+},
+{
+"f": "kerry-into-the-camera",
+"src": "youtu.be/B4_0DR-OR5E",
+"url": "https://youtu.be/B4_0DR-OR5E",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Yes, right into the camera.",
+"who": "John Kerry",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "kerry-lost-jobs",
+"src": "youtu.be/B4_0DR-OR5E",
+"url": "https://youtu.be/B4_0DR-OR5E",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He's lost jobs.",
+"who": "John Kerry",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "kerry-mass-deception",
+"src": "youtu.be/B4_0DR-OR5E",
+"url": "https://youtu.be/B4_0DR-OR5E",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Campaign into a weapon of mass deception.",
+"who": "John Kerry",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "kerry-outsourcer",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "After all, he's the great outsourcer.",
+"who": "John Kerry",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "kerry-overseas-trip",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "An overseas trip is what you call it when you trip all over yourself overseas.",
+"who": "John Kerry",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "kerry-reporting-for-duty",
+"src": "youtu.be/VZAjyuHJe7c",
+"url": "https://youtu.be/VZAjyuHJe7c",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Reporting for duty.",
+"who": "John Kerry",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "kerry-rocky-four",
+"src": "youtu.be/tXmtFp6X_tM",
+"url": "https://youtu.be/tXmtFp6X_tM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He's only seen Russia by watching Rocky IV.",
+"who": "John Kerry",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "kerry-voted-for-it",
+"src": "youtu.be/esUTn6L0UDU",
+"url": "https://youtu.be/esUTn6L0UDU",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I actually did vote for the 87 billion dollars, before I voted against it.",
+"who": "John Kerry",
+"d": 4.3,
+"pool": "mid"
 },
 {
 "f": "lang-baguette",
@@ -6057,6 +7069,17 @@
 "who": "Barack Obama"
 },
 {
+"f": "obama-cold-turkey",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "No way I'm cutting this habit cold turkey.",
+"who": "Barack Obama",
+"d": 2.6,
+"pool": "short"
+},
+{
 "f": "obama-come-on-man",
 "src": "myinstants: Obama - Come on, man.",
 "url": "https://www.myinstants.com/media/sounds/obama_-_come_on_man.mp3",
@@ -6077,6 +7100,72 @@
 "quote": "Come on, people!",
 "kind": "talk",
 "who": "Barack Obama"
+},
+{
+"f": "obama-couldnt-believe-it",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Girl, I couldn't believe it.",
+"who": "Barack Obama",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "obama-crowd-sizes",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "This weird obsession with crowd sizes.",
+"who": "Barack Obama",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "obama-death-panel",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Just counting down the days till my death panel.",
+"who": "Barack Obama",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "obama-frank-learned-it",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Frank learned it from me.",
+"who": "Barack Obama",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "obama-god-bless-you",
+"src": "myinstants: obama-god-bless-you-17146",
+"url": "https://www.myinstants.com/en/instant/obama-god-bless-you-17146/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "God bless you.",
+"who": "Barack Obama",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "obama-gray-grizzled",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I am gray, grizzled.",
+"who": "Barack Obama",
+"d": 2.3,
+"pool": "short"
 },
 {
 "f": "obama-hello-everybody",
@@ -6101,6 +7190,28 @@
 "who": "Barack Obama"
 },
 {
+"f": "obama-in-my-underwear",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It's not cool, generally, wandering around in my underwear.",
+"who": "Barack Obama",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "obama-it-gets-worse",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It gets worse.",
+"who": "Barack Obama",
+"d": 1.1,
+"pool": "short"
+},
+{
 "f": "obama-let-me-be-clear",
 "pool": "short",
 "d": 1.7,
@@ -6113,6 +7224,138 @@
 "who": "Barack Obama"
 },
 {
+"f": "obama-look-at-me-now",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And look at me now.",
+"who": "Barack Obama",
+"d": 0.9,
+"pool": "short"
+},
+{
+"f": "obama-love-that-man",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I love that man.",
+"who": "Barack Obama",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "obama-middle-name",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I wish I could use my middle name.",
+"who": "Barack Obama",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "obama-no-good-punks",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "They were unrepentant, no-good punks.",
+"who": "Barack Obama",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "obama-not-frank-underwood",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "This is not Frank Underwood, this is Barack Obama.",
+"who": "Barack Obama",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "obama-not-funny",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You don't think that's funny?",
+"who": "Barack Obama",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "obama-not-that-bad",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It's not that bad now. Come on.",
+"who": "Barack Obama",
+"d": 3.6,
+"pool": "mid"
+},
+{
+"f": "obama-right-back-at-you",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "So right back at you, buddy.",
+"who": "Barack Obama",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "obama-serious-deadbeats",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "These guys were serious deadbeats.",
+"who": "Barack Obama",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "obama-sip-of-my-drink",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "No, man, you can't have a sip of my drink.",
+"who": "Barack Obama",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "obama-thanks-obama",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Thanks, Obama.",
+"who": "Barack Obama",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "obama-thats-a-legacy",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Now that's a legacy.",
+"who": "Barack Obama",
+"d": 0.9,
+"pool": "short"
+},
+{
 "f": "obama-the-math-is-the-math",
 "pool": "mid",
 "d": 4.7,
@@ -6123,6 +7366,39 @@
 "lic": "See note",
 "kind": "talk",
 "who": "Barack Obama"
+},
+{
+"f": "obama-this-is-a-disaster",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "She says, yes, please, this is a disaster.",
+"who": "Barack Obama",
+"d": 3.7,
+"pool": "mid"
+},
+{
+"f": "obama-werent-chicken",
+"src": "youtu.be/NajhG8PpC2A",
+"url": "https://youtu.be/NajhG8PpC2A",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And proved that they weren't chicken.",
+"who": "Barack Obama",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "obama-your-saliva",
+"src": "youtu.be/1Scu4HWyHxk",
+"url": "https://youtu.be/1Scu4HWyHxk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Your saliva would get in the drink.",
+"who": "Barack Obama",
+"d": 1.6,
+"pool": "short"
 },
 {
 "f": "office-how-dare-you",
