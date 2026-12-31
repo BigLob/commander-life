@@ -1204,7 +1204,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.166';
+  const VERSION = '1.167';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -4570,16 +4570,16 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     };
     requestAnimationFrame(tick);
   }
-  // v1.162: everyone gets their own kind of congratulations. They only have to be adjectives.
+  // v1.162: a funny kind of congratulations, since v1.167 only for whoever goes first. They only have to be adjectives.
   const CHEER_WORDS = ('Special Wonderful Magnificent Glorious Spectacular Majestic Heartfelt Thunderous Suspicious Reluctant Moist Crunchy Buttery Legendary Mythic ' +
     'Radiant Questionable Unnecessary Gigantic Microscopic Sparkly Slippery Velvety Volcanic Cosmic Interdimensional Aerodynamic Waterproof Gluten-free Organic ' +
     'Artisanal Handcrafted Refurbished Second-hand Tax-deductible Refundable Mandatory Unsolicited Accidental Premature Belated Awkward Dramatic Mysterious Forbidden ' +
     'Ancient Futuristic Medieval Presidential Ceremonial Unlicensed Experimental Radioactive Carbonated Deep-fried Lukewarm Extra-crispy Boneless Seasonal Fragrant ' +
     'Wobbly Squeaky Fluffy Bouncy Inflatable Rectangular Bewildering Baffling Preposterous Ridiculous Flamboyant Luxurious Tropical Turbulent Unstoppable').split(' ');
-  // One line per name, no word twice in the same spin.
+  // One line per name. The last name is whoever goes first; the others get a plain one.
   function cheers(names) {
-    const bag = CHEER_WORDS.slice();
-    return names.map(name => bag.splice(Math.floor(Math.random() * bag.length), 1)[0] + ' congratulations to ' + name + '!');
+    const word = CHEER_WORDS[Math.floor(Math.random() * CHEER_WORDS.length)];
+    return names.map((name, k) => k === names.length - 1 ? word + ' congratulations to ' + name + '!' : 'Congratulations, ' + name + '!');
   }
   // Says each line aloud, in order, in the device's own voice (names can be changed, so it can't be a recorded clip),
   // on the speaker phone when there is one. Silent when Sound is Off.
