@@ -3964,6 +3964,29 @@
 "pool": "short"
 },
 {
+"f": "game-blood-god",
+"src": "myinstants: bloodforthebloodgod-89034",
+"url": "https://www.myinstants.com/en/instant/bloodforthebloodgod-89034/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Warhammer 40,000",
+"quote": "Blood for the Blood God!",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "game-boomshakalaka",
+"src": "myinstants: boom-shaka-laka-39381",
+"url": "https://www.myinstants.com/en/instant/boom-shaka-laka-39381/",
+"grp": "Video games",
+"kind": "talk",
+"note": "NBA Jam",
+"quote": "Boomshakalaka!",
+"who": "Announcer",
+"d": 1.9,
+"pool": "short"
+},
+{
 "f": "game-crash-woah",
 "src": "myinstants: woah-crash-bandicoot-53169",
 "url": "https://www.myinstants.com/en/instant/woah-crash-bandicoot-53169/",
@@ -3973,6 +3996,164 @@
 "quote": "Woah!",
 "who": "Crash",
 "d": 0.4,
+"pool": "short"
+},
+{
+"f": "game-criminal-scum",
+"src": "myinstants: oblivion-guard-criminal-scum-54799",
+"url": "https://www.myinstants.com/en/instant/oblivion-guard-criminal-scum-54799/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Oblivion",
+"quote": "Stop right there, criminal scum!",
+"who": "Guard",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "game-cs-bomb",
+"src": "myinstants: counter-strike-bomb-has-been-planted-10030",
+"url": "https://www.myinstants.com/en/instant/counter-strike-bomb-has-been-planted-10030/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Counter-Strike",
+"quote": "The bomb has been planted.",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "game-cs-win",
+"src": "myinstants: counter-terrorist-win-60780",
+"url": "https://www.myinstants.com/en/instant/counter-terrorist-win-60780/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Counter-Strike",
+"quote": "Counter-terrorists win.",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "game-democracy",
+"src": "myinstants: say-hello-to-democracy-11327",
+"url": "https://www.myinstants.com/en/instant/say-hello-to-democracy-11327/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Helldivers 2",
+"quote": "Say hello to democracy!",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "game-die-monster",
+"src": "myinstants: die-monster",
+"url": "https://www.myinstants.com/en/instant/die-monster/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Castlevania: Symphony of the Night",
+"quote": "Die, monster!",
+"who": "Richter",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "game-for-the-emperor",
+"src": "myinstants: for-the-emperorr-60186",
+"url": "https://www.myinstants.com/en/instant/for-the-emperorr-60186/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Warhammer 40,000",
+"quote": "For the Emperor!",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "game-fresh-meat",
+"src": "myinstants: diablo-1-fresh-meat-36033",
+"url": "https://www.myinstants.com/en/instant/diablo-1-fresh-meat-36033/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Diablo",
+"quote": "Ah, fresh meat!",
+"who": "The Butcher",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "game-groovy",
+"src": "myinstants: earthworm-jim-groovy-25866",
+"url": "https://www.myinstants.com/en/instant/earthworm-jim-groovy-25866/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Earthworm Jim",
+"quote": "Groovy!",
+"who": "Earthworm Jim",
+"d": 0.7,
+"pool": "short"
+},
+{
+"f": "game-gta-mission-passed",
+"src": "myinstants: gta-sa-mission-passed",
+"url": "https://www.myinstants.com/en/instant/gta-sa-mission-passed/",
+"grp": "Video games",
+"kind": "sound",
+"note": "GTA: San Andreas",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "game-gta-wasted",
+"src": "myinstants: gta-v-wasted",
+"url": "https://www.myinstants.com/en/instant/gta-v-wasted/",
+"grp": "Video games",
+"kind": "sound",
+"note": "GTA V",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "game-heating-up",
+"src": "myinstants: hes-heating-up-nba-jam-42913",
+"url": "https://www.myinstants.com/en/instant/hes-heating-up-nba-jam-42913/",
+"grp": "Video games",
+"kind": "talk",
+"note": "NBA Jam",
+"quote": "He's heating up!",
+"who": "Announcer",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "game-here-we-go-again",
+"src": "myinstants: ah-shit-here-we-go-again-cj-28334",
+"url": "https://www.myinstants.com/en/instant/ah-shit-here-we-go-again-cj-28334/",
+"grp": "Video games",
+"kind": "talk",
+"note": "GTA: San Andreas",
+"quote": "Ah shit, here we go again.",
+"who": "CJ",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "game-heroes-never-die",
+"src": "myinstants: heros-never-die-66881",
+"url": "https://www.myinstants.com/en/instant/heros-never-die-66881/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Overwatch",
+"quote": "Heroes never die!",
+"who": "Mercy",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "game-holy-hand-grenade",
+"src": "myinstants: worms-holy-hand-grenade-54717",
+"url": "https://www.myinstants.com/en/instant/worms-holy-hand-grenade-54717/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Worms: Holy Hand Grenade",
+"d": 2.0,
 "pool": "short"
 },
 {
@@ -4008,6 +4189,28 @@
 "pool": "short"
 },
 {
+"f": "game-knockout",
+"src": "myinstants: cuphead-knockout-4574",
+"url": "https://www.myinstants.com/en/instant/cuphead-knockout-4574/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Cuphead",
+"quote": "A knockout!",
+"who": "Announcer",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "game-legendary-drop",
+"src": "myinstants: borderlands-lootdrop-legendary-62197",
+"url": "https://www.myinstants.com/en/instant/borderlands-lootdrop-legendary-62197/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Borderlands",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "game-lol-defeat",
 "src": "myinstants: lol-defeat-95029",
 "url": "https://www.myinstants.com/en/instant/lol-defeat-95029/",
@@ -4029,6 +4232,40 @@
 "quote": "An ally has been slain.",
 "who": "Announcer",
 "d": 2.3,
+"pool": "short"
+},
+{
+"f": "game-maidenless",
+"src": "myinstants: no-maidens-42447",
+"url": "https://www.myinstants.com/en/instant/no-maidens-42447/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Elden Ring",
+"quote": "You are maidenless.",
+"who": "Varré",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "game-minecraft-level",
+"src": "myinstants: minecraft-level-up-sound",
+"url": "https://www.myinstants.com/en/instant/minecraft-level-up-sound/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Minecraft",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "game-on-fire",
+"src": "myinstants: hes-on-fire-nba-jam-77998",
+"url": "https://www.myinstants.com/en/instant/hes-on-fire-nba-jam-77998/",
+"grp": "Video games",
+"kind": "talk",
+"note": "NBA Jam",
+"quote": "He's on fire!",
+"who": "Announcer",
+"d": 1.3,
 "pool": "short"
 },
 {
@@ -4106,6 +4343,61 @@
 "pool": "short"
 },
 {
+"f": "game-smash-challenger",
+"src": "myinstants: smash-bros-new-challenger-43191",
+"url": "https://www.myinstants.com/en/instant/smash-bros-new-challenger-43191/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Super Smash Bros.",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "game-smash-game",
+"src": "myinstants: ssb4-game",
+"url": "https://www.myinstants.com/en/instant/ssb4-game/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Super Smash Bros.",
+"quote": "Game!",
+"who": "Announcer",
+"d": 0.8,
+"pool": "short"
+},
+{
+"f": "game-sonic-ring",
+"src": "myinstants: sonic-ring",
+"url": "https://www.myinstants.com/en/instant/sonic-ring/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Sonic",
+"d": 0.7,
+"pool": "short"
+},
+{
+"f": "game-sweet-liberty",
+"src": "myinstants: sweet-liberty-my-leg-62365",
+"url": "https://www.myinstants.com/en/instant/sweet-liberty-my-leg-62365/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Helldivers 2",
+"quote": "For the love of liberty! My leg!",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "game-terrible-shot",
+"src": "myinstants: terrible-shot-nba-jam-2134",
+"url": "https://www.myinstants.com/en/instant/terrible-shot-nba-jam-2134/",
+"grp": "Video games",
+"kind": "talk",
+"note": "NBA Jam",
+"quote": "Terrible shot!",
+"who": "Announcer",
+"d": 0.8,
+"pool": "short"
+},
+{
 "f": "game-tf2-crit",
 "src": "myinstants: tf2-critical-hit-33843",
 "url": "https://www.myinstants.com/en/instant/tf2-critical-hit-33843/",
@@ -4123,6 +4415,62 @@
 "kind": "sound",
 "note": "Team Fortress 2",
 "d": 0.5,
+"pool": "short"
+},
+{
+"f": "game-tf2-this-is-bad",
+"src": "myinstants: heavy-oh-this-is-bad",
+"url": "https://www.myinstants.com/en/instant/heavy-oh-this-is-bad/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Team Fortress 2",
+"quote": "Oh, this is bad!",
+"who": "Heavy",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "game-too-slow",
+"src": "myinstants: sonic-youre-too-slow",
+"url": "https://www.myinstants.com/en/instant/sonic-youre-too-slow/",
+"grp": "Video games",
+"kind": "talk",
+"note": "Sonic",
+"quote": "You're too slow!",
+"who": "Sonic",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "game-undertale-hit",
+"src": "myinstants: undertale-damage-taken",
+"url": "https://www.myinstants.com/en/instant/undertale-damage-taken/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Undertale",
+"d": 0.5,
+"pool": "short"
+},
+{
+"f": "game-villager",
+"src": "myinstants: minecraft-villager-sound",
+"url": "https://www.myinstants.com/en/instant/minecraft-villager-sound/",
+"grp": "Video games",
+"kind": "sound",
+"note": "Minecraft villager",
+"d": 0.7,
+"pool": "short"
+},
+{
+"f": "game-would-you-kindly",
+"src": "myinstants: would-you-kindly-30138",
+"url": "https://www.myinstants.com/en/instant/would-you-kindly-30138/",
+"grp": "Video games",
+"kind": "talk",
+"note": "BioShock",
+"quote": "Would you kindly?",
+"who": "Atlas",
+"d": 1.9,
 "pool": "short"
 },
 {
@@ -5662,6 +6010,30 @@
 "pool": "short"
 },
 {
+"f": "lotr-my-precious",
+"src": "myinstants: gollum-my-precious",
+"url": "https://www.myinstants.com/en/instant/gollum-my-precious/",
+"grp": "Lord of the Rings",
+"kind": "talk",
+"note": "The Two Towers",
+"quote": "My precious.",
+"who": "Gollum",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "lotr-second-breakfast",
+"src": "myinstants: what-about-second-breakfast-60872",
+"url": "https://www.myinstants.com/en/instant/what-about-second-breakfast-60872/",
+"grp": "Lord of the Rings",
+"kind": "talk",
+"note": "The Fellowship of the Ring",
+"quote": "What about second breakfast?",
+"who": "Pippin",
+"d": 1.3,
+"pool": "short"
+},
+{
 "f": "lotr-you-shall-not-pass",
 "src": "myinstants: YOU SHALL NOT PASS!",
 "url": "https://www.myinstants.com/media/sounds/gandalf_shallnotpass.mp3",
@@ -6212,6 +6584,28 @@
 "pool": "short"
 },
 {
+"f": "meme-benny-hill",
+"src": "myinstants: benny-hill-chase-75648",
+"url": "https://www.myinstants.com/en/instant/benny-hill-chase-75648/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "Yakety Sax, The Benny Hill Show",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "meme-billy-mays",
+"src": "myinstants: hi-billy-mays-here",
+"url": "https://www.myinstants.com/en/instant/hi-billy-mays-here/",
+"grp": "Memes and old tech",
+"kind": "talk",
+"note": "Infomercials",
+"quote": "Hi, Billy Mays here!",
+"who": "Billy Mays",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "meme-bruh",
 "src": "myinstants: bruh",
 "url": "https://www.myinstants.com/en/instant/bruh/",
@@ -6219,6 +6613,25 @@
 "kind": "talk",
 "quote": "Bruh.",
 "d": 0.5,
+"pool": "short"
+},
+{
+"f": "meme-chipmunk",
+"src": "myinstants: dramatic-chipmunk",
+"url": "https://www.myinstants.com/en/instant/dramatic-chipmunk/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "Dramatic chipmunk",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "meme-crickets",
+"src": "myinstants: awkward-crickets-18144",
+"url": "https://www.myinstants.com/en/instant/awkward-crickets-18144/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"d": 3.0,
 "pool": "short"
 },
 {
@@ -6231,6 +6644,26 @@
 "pool": "short"
 },
 {
+"f": "meme-icq",
+"src": "myinstants: icq-uh-oh-46540",
+"url": "https://www.myinstants.com/en/instant/icq-uh-oh-46540/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "ICQ",
+"d": 0.4,
+"pool": "short"
+},
+{
+"f": "meme-inception-horn",
+"src": "myinstants: inception-horn-54878",
+"url": "https://www.myinstants.com/en/instant/inception-horn-54878/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "Inception",
+"d": 2.8,
+"pool": "short"
+},
+{
 "f": "meme-kool-aid",
 "src": "myinstants: oh-yeah-kool-aid-man-35548",
 "url": "https://www.myinstants.com/en/instant/oh-yeah-kool-aid-man-35548/",
@@ -6240,6 +6673,47 @@
 "quote": "Oh yeah!",
 "who": "Kool-Aid Man",
 "d": 2.8,
+"pool": "short"
+},
+{
+"f": "meme-nokia",
+"src": "myinstants: nokia-3310-ring-24761",
+"url": "https://www.myinstants.com/en/instant/nokia-3310-ring-24761/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "Nokia 3310",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "meme-oh-no",
+"src": "myinstants: infomercials-oh-no-47189",
+"url": "https://www.myinstants.com/en/instant/infomercials-oh-no-47189/",
+"grp": "Memes and old tech",
+"kind": "talk",
+"note": "Infomercials",
+"quote": "Oh no!",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "meme-run",
+"src": "myinstants: run-vine",
+"url": "https://www.myinstants.com/en/instant/run-vine/",
+"grp": "Memes and old tech",
+"kind": "talk",
+"note": "Vine",
+"quote": "Run!",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "meme-sad-violin",
+"src": "myinstants: meme-violin-sad-violin-1460",
+"url": "https://www.myinstants.com/en/instant/meme-violin-sad-violin-1460/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"d": 3.0,
 "pool": "short"
 },
 {
@@ -6259,6 +6733,26 @@
 "grp": "Memes and old tech",
 "kind": "sound",
 "d": 1.1,
+"pool": "short"
+},
+{
+"f": "meme-win95",
+"src": "myinstants: windows-95-startup-sound-again-70075",
+"url": "https://www.myinstants.com/en/instant/windows-95-startup-sound-again-70075/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "Windows 95",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "meme-x-files",
+"src": "myinstants: x-files-theme-short-49821",
+"url": "https://www.myinstants.com/en/instant/x-files-theme-short-49821/",
+"grp": "Memes and old tech",
+"kind": "sound",
+"note": "The X-Files",
+"d": 2.8,
 "pool": "short"
 },
 {
@@ -6292,6 +6786,17 @@
 "pool": "short"
 },
 {
+"f": "meme-yahoo",
+"src": "myinstants: yahoo-yodel",
+"url": "https://www.myinstants.com/en/instant/yahoo-yodel/",
+"grp": "Memes and old tech",
+"kind": "talk",
+"note": "Yahoo! ads",
+"quote": "Yahoo!",
+"d": 2.7,
+"pool": "short"
+},
+{
 "f": "mgs-alert",
 "src": "myinstants: Metal Gear Solid Alert",
 "url": "https://www.myinstants.com/media/sounds/tindeck_1.mp3",
@@ -6300,6 +6805,16 @@
 "lic": "Konami game audio",
 "note": "Alert! (the \"!\")",
 "d": 1.1,
+"pool": "short"
+},
+{
+"f": "mgs-item",
+"src": "myinstants: metal-gear-item-pickup-44026",
+"url": "https://www.myinstants.com/en/instant/metal-gear-item-pickup-44026/",
+"grp": "Metal Gear",
+"kind": "sound",
+"note": "Metal Gear Solid",
+"d": 0.4,
 "pool": "short"
 },
 {
@@ -6351,6 +6866,18 @@
 "pool": "short"
 },
 {
+"f": "movie-aggression",
+"src": "myinstants: aggression-will-not-stand-64492",
+"url": "https://www.myinstants.com/en/instant/aggression-will-not-stand-64492/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Big Lebowski",
+"quote": "This aggression will not stand, man.",
+"who": "The Dude",
+"d": 2.3,
+"pool": "short"
+},
+{
 "f": "movie-alrighty-then",
 "src": "myinstants: alrighty-then-ace-ventura-21008",
 "url": "https://www.myinstants.com/en/instant/alrighty-then-ace-ventura-21008/",
@@ -6360,6 +6887,18 @@
 "quote": "Alrighty then!",
 "who": "Ace Ventura",
 "d": 1.9,
+"pool": "short"
+},
+{
+"f": "movie-avengers-assemble",
+"src": "myinstants: avengers-assemble-by-cap",
+"url": "https://www.myinstants.com/en/instant/avengers-assemble-by-cap/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Avengers: Endgame",
+"quote": "Avengers, assemble!",
+"who": "Captain America",
+"d": 2.4,
 "pool": "short"
 },
 {
@@ -6375,6 +6914,30 @@
 "pool": "short"
 },
 {
+"f": "movie-beard-of-zeus",
+"src": "myinstants: beard-of-zeus-13970",
+"url": "https://www.myinstants.com/en/instant/beard-of-zeus-13970/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Anchorman",
+"quote": "By the beard of Zeus!",
+"who": "Ron Burgundy",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "movie-behind-the-curtain",
+"src": "myinstants: pay-no-attention-to-that-man-behind-the-curtain-29448",
+"url": "https://www.myinstants.com/en/instant/pay-no-attention-to-that-man-behind-the-curtain-29448/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Wizard of Oz",
+"quote": "Pay no attention to that man behind the curtain.",
+"who": "The Wizard",
+"d": 3.0,
+"pool": "short"
+},
+{
 "f": "movie-best-friends",
 "src": "myinstants: did-we-just-become-best-friends-65883",
 "url": "https://www.myinstants.com/en/instant/did-we-just-become-best-friends-65883/",
@@ -6383,6 +6946,17 @@
 "note": "Step Brothers",
 "quote": "Did we just become best friends? Yup!",
 "d": 1.9,
+"pool": "short"
+},
+{
+"f": "movie-case-of-mondays",
+"src": "myinstants: case-of-the-mondays-office-space-84621",
+"url": "https://www.myinstants.com/en/instant/case-of-the-mondays-office-space-84621/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Office Space",
+"quote": "Sounds like somebody's got a case of the Mondays.",
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -6395,6 +6969,78 @@
 "quote": "Get to the chopper!",
 "who": "Dutch",
 "d": 1.9,
+"pool": "short"
+},
+{
+"f": "movie-chosen-wisely",
+"src": "myinstants: you-choose-wisely",
+"url": "https://www.myinstants.com/en/instant/you-choose-wisely/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Indiana Jones and the Last Crusade",
+"quote": "You have chosen wisely.",
+"who": "The Grail Knight",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "movie-die-clown",
+"src": "myinstants: youre-gonna-die-clown-65033",
+"url": "https://www.myinstants.com/en/instant/youre-gonna-die-clown-65033/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Happy Gilmore",
+"quote": "You're gonna die, clown!",
+"who": "Happy",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "movie-do-it-myself",
+"src": "myinstants: thanos-fine-ill-do-it-myself-17493",
+"url": "https://www.myinstants.com/en/instant/thanos-fine-ill-do-it-myself-17493/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Avengers: Age of Ultron",
+"quote": "I'll do it myself.",
+"who": "Thanos",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "movie-doesnt-go-here",
+"src": "myinstants: she-doesnt-even-go-here-91113",
+"url": "https://www.myinstants.com/en/instant/she-doesnt-even-go-here-91113/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Mean Girls",
+"quote": "She doesn't even go here!",
+"who": "Damian",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "movie-double-dare",
+"src": "myinstants: i-double-dare-you-16898",
+"url": "https://www.myinstants.com/en/instant/i-double-dare-you-16898/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Pulp Fiction",
+"quote": "I dare you, I double dare you, motherfucker!",
+"who": "Jules",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "movie-ed-209",
+"src": "myinstants: ed-209-20-second-to-comply-83209",
+"url": "https://www.myinstants.com/en/instant/ed-209-20-second-to-comply-83209/",
+"grp": "Movies",
+"kind": "talk",
+"note": "RoboCop",
+"quote": "You have 20 seconds to comply.",
+"who": "ED-209",
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -6418,6 +7064,66 @@
 "note": "Home Alone 2",
 "quote": "Merry Christmas, ya filthy animal!",
 "d": 2.2,
+"pool": "short"
+},
+{
+"f": "movie-freedom",
+"src": "myinstants: freedom-braveheart",
+"url": "https://www.myinstants.com/en/instant/freedom-braveheart/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Braveheart",
+"quote": "Freedom!",
+"who": "William Wallace",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "movie-game-over-man",
+"src": "myinstants: aliens-game-over-97741",
+"url": "https://www.myinstants.com/en/instant/aliens-game-over-97741/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Aliens",
+"quote": "Game over, man! It's game over!",
+"who": "Hudson",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "movie-get-in-loser",
+"src": "myinstants: get-in-loser-were-going-shopping-10005",
+"url": "https://www.myinstants.com/en/instant/get-in-loser-were-going-shopping-10005/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Mean Girls",
+"quote": "Get in, loser, we're going shopping.",
+"who": "Regina George",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "movie-glass-case",
+"src": "myinstants: glass-case-of-emotion-61917",
+"url": "https://www.myinstants.com/en/instant/glass-case-of-emotion-61917/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Anchorman",
+"quote": "I'm in a glass case of emotion!",
+"who": "Ron Burgundy",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "movie-good-day-sir",
+"src": "myinstants: willy-wonka-you-lose-good-day-sir-7608",
+"url": "https://www.myinstants.com/en/instant/willy-wonka-you-lose-good-day-sir-7608/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Willy Wonka",
+"quote": "You lose! Good day, sir!",
+"who": "Willy Wonka",
+"d": 3.0,
 "pool": "short"
 },
 {
@@ -6469,6 +7175,42 @@
 "pool": "short"
 },
 {
+"f": "movie-inevitable",
+"src": "myinstants: i-am-inevitable-thanos-9349",
+"url": "https://www.myinstants.com/en/instant/i-am-inevitable-thanos-9349/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Avengers: Endgame",
+"quote": "I am inevitable.",
+"who": "Thanos",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "movie-its-alive",
+"src": "myinstants: its-alive-full-78263",
+"url": "https://www.myinstants.com/en/instant/its-alive-full-78263/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Young Frankenstein",
+"quote": "It's alive!",
+"who": "Dr. Frankenstein",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "movie-its-showtime",
+"src": "myinstants: beetlejuice-its-showtime-17520",
+"url": "https://www.myinstants.com/en/instant/beetlejuice-its-showtime-17520/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Beetlejuice",
+"quote": "It's showtime.",
+"who": "Beetlejuice",
+"d": 2.0,
+"pool": "short"
+},
+{
 "f": "movie-kronk",
 "src": "myinstants: pull-the-lever-kronk-84523",
 "url": "https://www.myinstants.com/en/instant/pull-the-lever-kronk-84523/",
@@ -6493,6 +7235,18 @@
 "pool": "short"
 },
 {
+"f": "movie-ludicrous-speed",
+"src": "myinstants: ludicrous-speed-97807",
+"url": "https://www.myinstants.com/en/instant/ludicrous-speed-97807/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Spaceballs",
+"quote": "Ludicrous speed, go!",
+"who": "Dark Helmet",
+"d": 3.0,
+"pool": "short"
+},
+{
 "f": "movie-marv-yell",
 "src": "myinstants: home-alone-marvs-yell-54227",
 "url": "https://www.myinstants.com/en/instant/home-alone-marvs-yell-54227/",
@@ -6500,6 +7254,30 @@
 "kind": "sound",
 "note": "Home Alone: Marv",
 "d": 2.1,
+"pool": "short"
+},
+{
+"f": "movie-merman",
+"src": "myinstants: merman-merman-89711",
+"url": "https://www.myinstants.com/en/instant/merman-merman-89711/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Zoolander",
+"quote": "Merman!",
+"who": "Derek",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "movie-mr-anderson",
+"src": "myinstants: the-matrix-mr-anderson-72274",
+"url": "https://www.myinstants.com/en/instant/the-matrix-mr-anderson-72274/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Matrix",
+"quote": "Mr. Anderson.",
+"who": "Agent Smith",
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -6539,6 +7317,17 @@
 "pool": "short"
 },
 {
+"f": "movie-need-for-speed",
+"src": "myinstants: the-need-for-speed-top-gun-329",
+"url": "https://www.myinstants.com/en/instant/the-need-for-speed-top-gun-329/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Top Gun",
+"quote": "The need for speed!",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "movie-no-roads",
 "src": "myinstants: we-dont-need-roads-20658",
 "url": "https://www.myinstants.com/en/instant/we-dont-need-roads-20658/",
@@ -6560,6 +7349,30 @@
 "quote": "Whoa! No touchy!",
 "who": "Kuzco",
 "d": 2.2,
+"pool": "short"
+},
+{
+"f": "movie-not-like-this",
+"src": "myinstants: matrix-not-like-this-29821",
+"url": "https://www.myinstants.com/en/instant/matrix-not-like-this-29821/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Matrix",
+"quote": "Not like this.",
+"who": "Switch",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "movie-over-the-line",
+"src": "myinstants: overtheline-43578",
+"url": "https://www.myinstants.com/en/instant/overtheline-43578/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Big Lebowski",
+"quote": "Over the line!",
+"who": "Walter",
+"d": 1.4,
 "pool": "short"
 },
 {
@@ -6586,6 +7399,42 @@
 "pool": "short"
 },
 {
+"f": "movie-price-is-wrong",
+"src": "myinstants: the-price-is-wrong-b-horn-18047",
+"url": "https://www.myinstants.com/en/instant/the-price-is-wrong-b-horn-18047/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Happy Gilmore",
+"quote": "The price is wrong, bitch!",
+"who": "Happy",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "movie-pull-me-back-in",
+"src": "myinstants: just-when-i-thought-i-was-out-they-pull-me-51848",
+"url": "https://www.myinstants.com/en/instant/just-when-i-thought-i-was-out-they-pull-me-51848/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Godfather Part III",
+"quote": "They pull me back in.",
+"who": "Michael Corleone",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "movie-ron-burgundy",
+"src": "myinstants: im-ron-burgundy-49335",
+"url": "https://www.myinstants.com/en/instant/im-ron-burgundy-49335/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Anchorman",
+"quote": "I'm Ron Burgundy?",
+"who": "Ron Burgundy",
+"d": 1.8,
+"pool": "short"
+},
+{
 "f": "movie-shikaka",
 "src": "myinstants: shikaka-ace-ventura-96239",
 "url": "https://www.myinstants.com/en/instant/shikaka-ace-ventura-96239/",
@@ -6594,6 +7443,66 @@
 "note": "Ace Ventura",
 "quote": "Shikaka!",
 "d": 2.6,
+"pool": "short"
+},
+{
+"f": "movie-shirley",
+"src": "myinstants: i-am-serious-and-dont-call-me-shirley-65196",
+"url": "https://www.myinstants.com/en/instant/i-am-serious-and-dont-call-me-shirley-65196/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Airplane!",
+"quote": "I am serious. And don't call me Shirley.",
+"who": "Dr. Rumack",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "movie-silence",
+"src": "myinstants: dumbledore-silence-26980",
+"url": "https://www.myinstants.com/en/instant/dumbledore-silence-26980/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Harry Potter",
+"quote": "Silence!",
+"who": "Dumbledore",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "movie-snake-in-my-boot",
+"src": "myinstants: theres-a-snake-in-my-boots-woody-toy-story-19745",
+"url": "https://www.myinstants.com/en/instant/theres-a-snake-in-my-boots-woody-toy-story-19745/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Toy Story",
+"quote": "There's a snake in my boot!",
+"who": "Woody",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "movie-sparta",
+"src": "myinstants: 300-this-is-sparta-66877",
+"url": "https://www.myinstants.com/en/instant/300-this-is-sparta-66877/",
+"grp": "Movies",
+"kind": "talk",
+"note": "300",
+"quote": "This is Sparta!",
+"who": "Leonidas",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "movie-stop-dont",
+"src": "myinstants: stop-dont-come-back",
+"url": "https://www.myinstants.com/en/instant/stop-dont-come-back/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Willy Wonka",
+"quote": "Stop. Don't. Come back.",
+"who": "Willy Wonka",
+"d": 1.4,
 "pool": "short"
 },
 {
@@ -6621,6 +7530,52 @@
 "pool": "short"
 },
 {
+"f": "movie-survive",
+"src": "myinstants: tropic-thunder-survive",
+"url": "https://www.myinstants.com/en/instant/tropic-thunder-survive/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Tropic Thunder",
+"quote": "Survive!",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "movie-swamp",
+"src": "myinstants: what-are-you-doing-in-my-swamp-shrek-70339",
+"url": "https://www.myinstants.com/en/instant/what-are-you-doing-in-my-swamp-shrek-70339/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Shrek",
+"quote": "What are you doing in my swamp?",
+"who": "Shrek",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "movie-take-it-easy-dude",
+"src": "myinstants: takeiteasydude-97533",
+"url": "https://www.myinstants.com/en/instant/takeiteasydude-97533/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Big Lebowski",
+"quote": "Take 'er easy, dude.",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "movie-the-claw",
+"src": "myinstants: the-claw-79203",
+"url": "https://www.myinstants.com/en/instant/the-claw-79203/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Toy Story",
+"quote": "The claw!",
+"who": "The aliens",
+"d": 2.6,
+"pool": "short"
+},
+{
 "f": "movie-tps",
 "src": "myinstants: tps-reports-32662",
 "url": "https://www.myinstants.com/en/instant/tps-reports-32662/",
@@ -6630,6 +7585,30 @@
 "quote": "That would be great.",
 "who": "Bill Lumbergh",
 "d": 1.6,
+"pool": "short"
+},
+{
+"f": "movie-troll-in-dungeon",
+"src": "myinstants: troll-in-the-dungeon",
+"url": "https://www.myinstants.com/en/instant/troll-in-the-dungeon/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Harry Potter",
+"quote": "Troll in the dungeon!",
+"who": "Quirrell",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "movie-we-got-one",
+"src": "myinstants: we-got-one-83212",
+"url": "https://www.myinstants.com/en/instant/we-got-one-83212/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Ghostbusters",
+"quote": "We got one!",
+"who": "Janine",
+"d": 3.0,
 "pool": "short"
 },
 {
@@ -6657,6 +7636,18 @@
 "pool": "short"
 },
 {
+"f": "movie-world-of-pain",
+"src": "myinstants: worldofpain-44333",
+"url": "https://www.myinstants.com/en/instant/worldofpain-44333/",
+"grp": "Movies",
+"kind": "talk",
+"note": "The Big Lebowski",
+"quote": "You're entering a world of pain.",
+"who": "Walter",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "movie-wrong-lever",
 "src": "myinstants: wrong-lever-57347",
 "url": "https://www.myinstants.com/en/instant/wrong-lever-57347/",
@@ -6681,6 +7672,40 @@
 "pool": "short"
 },
 {
+"f": "movie-yes-have-some",
+"src": "myinstants: yes-have-some-98883",
+"url": "https://www.myinstants.com/en/instant/yes-have-some-98883/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Ghostbusters",
+"quote": "Yes, have some.",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "movie-you-people",
+"src": "myinstants: what-do-you-mean-you-people",
+"url": "https://www.myinstants.com/en/instant/what-do-you-mean-you-people/",
+"grp": "Movies",
+"kind": "talk",
+"note": "Tropic Thunder",
+"quote": "What do you mean, you people?",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "movie-your-move-creep",
+"src": "myinstants: robocop-your-move-creep-34508",
+"url": "https://www.myinstants.com/en/instant/robocop-your-move-creep-34508/",
+"grp": "Movies",
+"kind": "talk",
+"note": "RoboCop",
+"quote": "Your move, creep.",
+"who": "RoboCop",
+"d": 1.8,
+"pool": "short"
+},
+{
 "f": "mp-completely-different",
 "src": "myinstants: Something completely different",
 "url": "https://www.myinstants.com/media/sounds/and_now_for_something_NoxEECM.mp3",
@@ -6702,6 +7727,17 @@
 "quote": "I got better.",
 "note": "Monty Python and the Holy Grail",
 "d": 0.8,
+"pool": "short"
+},
+{
+"f": "mp-much-rejoicing",
+"src": "myinstants: much-rejoicing-19022",
+"url": "https://www.myinstants.com/en/instant/much-rejoicing-19022/",
+"grp": "Monty Python",
+"kind": "talk",
+"note": "Monty Python and the Holy Grail",
+"quote": "And there was much rejoicing.",
+"d": 3.0,
 "pool": "short"
 },
 {
@@ -7553,6 +8589,16 @@
 "grp": "OpenGameArt",
 "lic": "CC0",
 "kind": "sound"
+},
+{
+"f": "pkmn-super-effective",
+"src": "myinstants: its-super-effective-gen3-72615",
+"url": "https://www.myinstants.com/en/instant/its-super-effective-gen3-72615/",
+"grp": "Pokémon",
+"kind": "sound",
+"note": "Pokémon",
+"d": 1.5,
+"pool": "short"
 },
 {
 "f": "plop-1",
@@ -8665,6 +9711,16 @@
 "kind": "sound"
 },
 {
+"f": "show-deal-or-no-deal",
+"src": "myinstants: deal-or-no-deal-uk-theme-9015",
+"url": "https://www.myinstants.com/en/instant/deal-or-no-deal-uk-theme-9015/",
+"grp": "Game shows",
+"kind": "sound",
+"note": "Deal or No Deal",
+"d": 3.0,
+"pool": "short"
+},
+{
 "f": "show-feud-buzzer",
 "src": "myinstants: family-feud-wrong-answer-buzzer-69882",
 "url": "https://www.myinstants.com/en/instant/family-feud-wrong-answer-buzzer-69882/",
@@ -8685,6 +9741,36 @@
 "pool": "short"
 },
 {
+"f": "show-millionaire-final",
+"src": "myinstants: final-millionaire-97279",
+"url": "https://www.myinstants.com/en/instant/final-millionaire-97279/",
+"grp": "Game shows",
+"kind": "sound",
+"note": "Who Wants to Be a Millionaire",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "show-millionaire-right",
+"src": "myinstants: correct-millionaire-82475",
+"url": "https://www.myinstants.com/en/instant/correct-millionaire-82475/",
+"grp": "Game shows",
+"kind": "sound",
+"note": "Who Wants to Be a Millionaire",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "show-millionaire-wrong",
+"src": "myinstants: wrong-millionaire-93692",
+"url": "https://www.myinstants.com/en/instant/wrong-millionaire-93692/",
+"grp": "Game shows",
+"kind": "sound",
+"note": "Who Wants to Be a Millionaire",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "show-price-ding",
 "src": "myinstants: price-is-right-ding-86634",
 "url": "https://www.myinstants.com/en/instant/price-is-right-ding-86634/",
@@ -8692,6 +9778,18 @@
 "kind": "sound",
 "note": "The Price Is Right",
 "d": 1.2,
+"pool": "short"
+},
+{
+"f": "show-weakest-link",
+"src": "myinstants: you-r-the-weakest-link-63646",
+"url": "https://www.myinstants.com/en/instant/you-r-the-weakest-link-63646/",
+"grp": "Game shows",
+"kind": "talk",
+"note": "The Weakest Link",
+"quote": "You are the weakest link. Goodbye.",
+"who": "Anne Robinson",
+"d": 1.7,
 "pool": "short"
 },
 {
@@ -8765,6 +9863,18 @@
 "pool": "short"
 },
 {
+"f": "skyrim-finally-awake",
+"src": "myinstants: skyrim-youre-finally-awake-14904",
+"url": "https://www.myinstants.com/en/instant/skyrim-youre-finally-awake-14904/",
+"grp": "Skyrim",
+"kind": "talk",
+"note": "Skyrim",
+"quote": "Hey, you. You're finally awake.",
+"who": "Ralof",
+"d": 3.0,
+"pool": "short"
+},
+{
 "f": "skyrim-fus-ro-dah",
 "src": "myinstants: Skyrim - Fus Ro Dah",
 "url": "https://www.myinstants.com/media/sounds/skyrim-fus-ro-dah.mp3",
@@ -8775,6 +9885,18 @@
 "who": "The Dragonborn",
 "note": "Skyrim",
 "d": 2.1,
+"pool": "short"
+},
+{
+"f": "skyrim-the-wind",
+"src": "myinstants: must-have-been-the-wind-18643",
+"url": "https://www.myinstants.com/en/instant/must-have-been-the-wind-18643/",
+"grp": "Skyrim",
+"kind": "talk",
+"note": "Skyrim",
+"quote": "Must have been the wind.",
+"who": "Guard",
+"d": 1.6,
 "pool": "short"
 },
 {
@@ -10230,6 +11352,16 @@
 "kind": "sound",
 "note": "Transformers",
 "d": 1.1,
+"pool": "short"
+},
+{
+"f": "toon-wryyy",
+"src": "myinstants: wryyy",
+"url": "https://www.myinstants.com/en/instant/wryyy/",
+"grp": "Cartoons and toys",
+"kind": "sound",
+"note": "JoJo's Bizarre Adventure: Dio",
+"d": 2.7,
 "pool": "short"
 },
 {
@@ -13927,6 +15059,54 @@
 "kind": "sound"
 },
 {
+"f": "tv-a-a-ron",
+"src": "myinstants: k-p-a-aron-77138",
+"url": "https://www.myinstants.com/en/instant/k-p-a-aron-77138/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Key & Peele",
+"quote": "You done messed up, A-A-Ron!",
+"who": "Mr. Garvey",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "tv-allons-y",
+"src": "myinstants: allons-y-doctor-who-32473",
+"url": "https://www.myinstants.com/en/instant/allons-y-doctor-who-32473/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Doctor Who",
+"quote": "Allons-y!",
+"who": "The Doctor",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "tv-better-call-saul",
+"src": "myinstants: better-call-saul-44969",
+"url": "https://www.myinstants.com/en/instant/better-call-saul-44969/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Breaking Bad",
+"quote": "Better call Saul!",
+"who": "Saul Goodman",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "tv-cornholio",
+"src": "myinstants: i-am-the-great-cornholio-82906",
+"url": "https://www.myinstants.com/en/instant/i-am-the-great-cornholio-82906/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Beavis and Butt-Head",
+"quote": "I am the great Cornholio!",
+"who": "Beavis",
+"d": 1.8,
+"pool": "short"
+},
+{
 "f": "tv-crikey",
 "src": "myinstants: crikey-steve-irwin-3328",
 "url": "https://www.myinstants.com/en/instant/crikey-steve-irwin-3328/",
@@ -13936,6 +15116,42 @@
 "quote": "Crikey!",
 "who": "Steve Irwin",
 "d": 1.3,
+"pool": "short"
+},
+{
+"f": "tv-danger-zone",
+"src": "myinstants: archer-danger-zone-69046",
+"url": "https://www.myinstants.com/en/instant/archer-danger-zone-69046/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Archer",
+"quote": "Danger zone!",
+"who": "Archer",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "tv-dozens-of-us",
+"src": "myinstants: dozens-of-us-76276",
+"url": "https://www.myinstants.com/en/instant/dozens-of-us-76276/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Arrested Development",
+"quote": "There are dozens of us! Dozens!",
+"who": "Tobias",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "tv-exterminate",
+"src": "myinstants: exterminate-dalek-4188",
+"url": "https://www.myinstants.com/en/instant/exterminate-dalek-4188/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Doctor Who",
+"quote": "Exterminate!",
+"who": "A Dalek",
+"d": 1.8,
 "pool": "short"
 },
 {
@@ -13974,6 +15190,54 @@
 "pool": "short"
 },
 {
+"f": "tv-go-away-fat-man",
+"src": "myinstants: stewie-go-away-fat-man-63205",
+"url": "https://www.myinstants.com/en/instant/stewie-go-away-fat-man-63205/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Family Guy",
+"quote": "Go away, fat man!",
+"who": "Stewie",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "tv-happy-accidents",
+"src": "myinstants: happyaccidents-87183",
+"url": "https://www.myinstants.com/en/instant/happyaccidents-87183/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "The Joy of Painting",
+"quote": "We have happy accidents.",
+"who": "Bob Ross",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "tv-how-you-doin",
+"src": "myinstants: joey-how-you-doin-41722",
+"url": "https://www.myinstants.com/en/instant/joey-how-you-doin-41722/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Friends",
+"quote": "How you doin'?",
+"who": "Joey",
+"d": 0.9,
+"pool": "short"
+},
+{
+"f": "tv-howdy-ho",
+"src": "myinstants: howdy-hooo",
+"url": "https://www.myinstants.com/en/instant/howdy-hooo/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "South Park",
+"quote": "Howdy ho!",
+"who": "Mr. Hankey",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "tv-huge-mistake",
 "src": "myinstants: ive-made-a-huge-mistake-iso-99267",
 "url": "https://www.myinstants.com/en/instant/ive-made-a-huge-mistake-iso-99267/",
@@ -13983,6 +15247,52 @@
 "quote": "I've made a huge mistake.",
 "who": "Gob Bluth",
 "d": 1.6,
+"pool": "short"
+},
+{
+"f": "tv-i-hate-you-guys",
+"src": "myinstants: i-hate-you-guys-eric-cartman-46469",
+"url": "https://www.myinstants.com/en/instant/i-hate-you-guys-eric-cartman-46469/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "South Park",
+"quote": "I hate you guys.",
+"who": "Cartman",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "tv-insubordinate",
+"src": "myinstants: k-p-insubordinate-4594",
+"url": "https://www.myinstants.com/en/instant/k-p-insubordinate-4594/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Key & Peele",
+"quote": "Insubordinate and churlish.",
+"who": "Mr. Garvey",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "tv-it-is-known",
+"src": "myinstants: it-is-known-56268",
+"url": "https://www.myinstants.com/en/instant/it-is-known-56268/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Game of Thrones",
+"quote": "It is known.",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tv-its-gone",
+"src": "myinstants: and-its-gone-south-park-89162",
+"url": "https://www.myinstants.com/en/instant/and-its-gone-south-park-89162/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "South Park",
+"quote": "And it's gone.",
+"d": 1.0,
 "pool": "short"
 },
 {
@@ -14007,6 +15317,29 @@
 "quote": "Well, that comes under the category of too bad.",
 "who": "Judge Judy",
 "d": 2.3,
+"pool": "short"
+},
+{
+"f": "tv-kobe",
+"src": "myinstants: kobe",
+"url": "https://www.myinstants.com/en/instant/kobe/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Chappelle's Show",
+"quote": "Kobe!",
+"d": 0.5,
+"pool": "short"
+},
+{
+"f": "tv-koth-bobby-no",
+"src": "myinstants: bobby-hill-noooooo-2705",
+"url": "https://www.myinstants.com/en/instant/bobby-hill-noooooo-2705/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "King of the Hill",
+"quote": "Nooooo!",
+"who": "Bobby Hill",
+"d": 1.5,
 "pool": "short"
 },
 {
@@ -14046,6 +15379,18 @@
 "pool": "short"
 },
 {
+"f": "tv-koth-tell-you-what",
+"src": "myinstants: i-tell-you-what-55190",
+"url": "https://www.myinstants.com/en/instant/i-tell-you-what-55190/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "King of the Hill",
+"quote": "I tell you what.",
+"who": "Hank Hill",
+"d": 1.2,
+"pool": "short"
+},
+{
 "f": "tv-la-dee-da",
 "src": "myinstants: well-la-dee-freaking-dah-31685",
 "url": "https://www.myinstants.com/en/instant/well-la-dee-freaking-dah-31685/",
@@ -14067,6 +15412,113 @@
 "quote": "Where's the lamb sauce?",
 "who": "Gordon Ramsay",
 "d": 2.1,
+"pool": "short"
+},
+{
+"f": "tv-literally",
+"src": "myinstants: literally-chris-traeger",
+"url": "https://www.myinstants.com/en/instant/literally-chris-traeger/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Parks and Recreation",
+"quote": "Literally.",
+"who": "Chris Traeger",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "tv-maury-lie",
+"src": "myinstants: lie-detector-determined-that-was-a-lie-84328",
+"url": "https://www.myinstants.com/en/instant/lie-detector-determined-that-was-a-lie-84328/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Maury",
+"quote": "The lie detector test determined that was a lie.",
+"who": "Maury",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "tv-more-cowbell",
+"src": "myinstants: gotta-have-more-cowbell-56858",
+"url": "https://www.myinstants.com/en/instant/gotta-have-more-cowbell-56858/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Saturday Night Live",
+"quote": "I gotta have more cowbell!",
+"who": "Christopher Walken",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "tv-my-manwich",
+"src": "myinstants: my-manwich-17702",
+"url": "https://www.myinstants.com/en/instant/my-manwich-17702/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Futurama",
+"quote": "My Manwich!",
+"who": "Hermes",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "tv-not-my-supervisor",
+"src": "myinstants: youre-not-my-supervisor",
+"url": "https://www.myinstants.com/en/instant/youre-not-my-supervisor/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Archer",
+"quote": "You're not my supervisor!",
+"who": "Cheryl",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "tv-not-today",
+"src": "myinstants: sirio-forel-not-today-s",
+"url": "https://www.myinstants.com/en/instant/sirio-forel-not-today-s/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Game of Thrones",
+"quote": "Not today.",
+"who": "Syrio Forel",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "tv-off-and-on-again",
+"src": "myinstants: have-you-tried-turning-it-off-and-on-again-88847",
+"url": "https://www.myinstants.com/en/instant/have-you-tried-turning-it-off-and-on-again-88847/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "The IT Crowd",
+"quote": "Have you tried turning it off and on again?",
+"who": "Roy",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "tv-phrasing",
+"src": "myinstants: hey-phrasing-21780",
+"url": "https://www.myinstants.com/en/instant/hey-phrasing-21780/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Archer",
+"quote": "Hey! Phrasing!",
+"who": "Archer",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "tv-pity-the-fool",
+"src": "myinstants: pity-the-fool-99186",
+"url": "https://www.myinstants.com/en/instant/pity-the-fool-99186/",
+"grp": "TV shows",
+"kind": "talk",
+"quote": "I pity the fool.",
+"who": "Mr. T",
+"d": 0.9,
 "pool": "short"
 },
 {
@@ -14105,6 +15557,30 @@
 "pool": "short"
 },
 {
+"f": "tv-say-my-name",
+"src": "myinstants: say-my-name-breaking-bad-74216",
+"url": "https://www.myinstants.com/en/instant/say-my-name-breaking-bad-74216/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Breaking Bad",
+"quote": "Say my name.",
+"who": "Walter White",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "tv-secret-tunnel",
+"src": "myinstants: secret-tunnel-22956",
+"url": "https://www.myinstants.com/en/instant/secret-tunnel-22956/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Avatar: The Last Airbender",
+"quote": "Secret tunnel!",
+"who": "Chong",
+"d": 2.7,
+"pool": "short"
+},
+{
 "f": "tv-seinfeld-riff-1",
 "src": "myinstants: seinfeld-sitcom-transition-bass-riff-67-35338",
 "url": "https://www.myinstants.com/en/instant/seinfeld-sitcom-transition-bass-riff-67-35338/",
@@ -14135,6 +15611,18 @@
 "pool": "short"
 },
 {
+"f": "tv-shame",
+"src": "myinstants: shame-shame-shame-tilintilin",
+"url": "https://www.myinstants.com/en/instant/shame-shame-shame-tilintilin/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Game of Thrones",
+"quote": "Shame.",
+"who": "Septa Unella",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "tv-spongebob-boowomp",
 "src": "myinstants: spongebob-boowomp-96031",
 "url": "https://www.myinstants.com/en/instant/spongebob-boowomp-96031/",
@@ -14152,6 +15640,125 @@
 "kind": "sound",
 "note": "SpongeBob SquarePants",
 "d": 3.0,
+"pool": "short"
+},
+{
+"f": "tv-stupid-dog",
+"src": "myinstants: stupid-dog-45913",
+"url": "https://www.myinstants.com/en/instant/stupid-dog-45913/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Courage the Cowardly Dog",
+"quote": "Stupid dog!",
+"who": "Eustace",
+"d": 1.1,
+"pool": "short"
+},
+{
+"f": "tv-sure-about-that",
+"src": "myinstants: tr-you-sure-about-that-28898",
+"url": "https://www.myinstants.com/en/instant/tr-you-sure-about-that-28898/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "I Think You Should Leave",
+"quote": "You sure about that?",
+"who": "Tim Robinson",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "tv-take-my-money",
+"src": "myinstants: take-my-money-futurama-49474",
+"url": "https://www.myinstants.com/en/instant/take-my-money-futurama-49474/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Futurama",
+"quote": "Shut up and take my money!",
+"who": "Fry",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "tv-thats-rough-buddy",
+"src": "myinstants: thats-rough-buddy-33688",
+"url": "https://www.myinstants.com/en/instant/thats-rough-buddy-33688/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Avatar: The Last Airbender",
+"quote": "That's rough, buddy.",
+"who": "Zuko",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "tv-timmy",
+"src": "myinstants: timmy-south-park-68899",
+"url": "https://www.myinstants.com/en/instant/timmy-south-park-68899/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "South Park",
+"quote": "Timmy!",
+"who": "Timmy",
+"d": 0.9,
+"pool": "short"
+},
+{
+"f": "tv-troll-toll",
+"src": "myinstants: troll-toll-28271",
+"url": "https://www.myinstants.com/en/instant/troll-toll-28271/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "It's Always Sunny in Philadelphia",
+"quote": "You gotta pay the troll toll.",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "tv-two-hours-later",
+"src": "myinstants: two-hours-later-87509",
+"url": "https://www.myinstants.com/en/instant/two-hours-later-87509/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "SpongeBob SquarePants",
+"quote": "Two hours later.",
+"who": "Narrator",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "tv-yabba-dabba-doo",
+"src": "myinstants: yabba-dabba-doo",
+"url": "https://www.myinstants.com/en/instant/yabba-dabba-doo/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "The Flintstones",
+"quote": "Yabba dabba doo!",
+"who": "Fred Flintstone",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "tv-you-donkey",
+"src": "myinstants: gordon-you-donkey-90239",
+"url": "https://www.myinstants.com/en/instant/gordon-you-donkey-90239/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "Hell's Kitchen",
+"quote": "You fucking donkey!",
+"who": "Gordon Ramsay",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "tv-you-get-a-car",
+"src": "myinstants: you-get-a-car-oprah-24741",
+"url": "https://www.myinstants.com/en/instant/you-get-a-car-oprah-24741/",
+"grp": "TV shows",
+"kind": "talk",
+"note": "The Oprah Winfrey Show",
+"quote": "You get a car! You get a car!",
+"who": "Oprah",
+"d": 2.6,
 "pool": "short"
 },
 {
@@ -14573,6 +16180,18 @@
 "lic": "Warner Bros. cartoon audio",
 "note": "Tom screaming",
 "d": 2.5,
+"pool": "short"
+},
+{
+"f": "wc-leeroy",
+"src": "myinstants: leeroy-jenkins",
+"url": "https://www.myinstants.com/en/instant/leeroy-jenkins/",
+"grp": "WarCraft",
+"kind": "talk",
+"note": "World of Warcraft",
+"quote": "Leeroy Jenkins!",
+"who": "Leeroy Jenkins",
+"d": 2.9,
 "pool": "short"
 },
 {
@@ -15178,6 +16797,41 @@
 "pool": "short"
 },
 {
+"f": "wwe-cena-sure",
+"src": "myinstants: john-cena-are-you-sure-about-that-36996",
+"url": "https://www.myinstants.com/en/instant/john-cena-are-you-sure-about-that-36996/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE",
+"quote": "Are you sure about that?",
+"who": "John Cena",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "wwe-flair-woo",
+"src": "myinstants: ric-flair-woo-82894",
+"url": "https://www.myinstants.com/en/instant/ric-flair-woo-82894/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE",
+"quote": "Woo!",
+"who": "Ric Flair",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "wwe-john-cena",
+"src": "myinstants: and-his-name-is-john-cena",
+"url": "https://www.myinstants.com/en/instant/and-his-name-is-john-cena/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE",
+"quote": "And his name is John Cena!",
+"d": 2.8,
+"pool": "short"
+},
+{
 "f": "wwe-macho-cream",
 "src": "myinstants: cream-of-the-crop-87348",
 "url": "https://www.myinstants.com/en/instant/cream-of-the-crop-87348/",
@@ -15199,6 +16853,51 @@
 "quote": "Oh yeah!",
 "who": "Randy Savage",
 "d": 1.3,
+"pool": "short"
+},
+{
+"f": "wwe-no-chance",
+"src": "myinstants: vince-mcmahon-no-chance-84207",
+"url": "https://www.myinstants.com/en/instant/vince-mcmahon-no-chance-84207/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE: Vince McMahon's theme",
+"quote": "You've got no chance.",
+"d": 2.9,
+"pool": "short"
+},
+{
+"f": "wwe-rock-cooking",
+"src": "myinstants: if-you-smell-what-the-rock-is-",
+"url": "https://www.myinstants.com/en/instant/if-you-smell-what-the-rock-is-/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE",
+"quote": "What the Rock is cooking!",
+"who": "The Rock",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "wwe-undertaker-bell",
+"src": "myinstants: the-undertaker-bell-30938",
+"url": "https://www.myinstants.com/en/instant/the-undertaker-bell-30938/",
+"grp": "Wrestling",
+"kind": "sound",
+"note": "The Undertaker's bell",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "wwe-youre-fired",
+"src": "myinstants: youre-fired-vkm-69206",
+"url": "https://www.myinstants.com/en/instant/youre-fired-vkm-69206/",
+"grp": "Wrestling",
+"kind": "talk",
+"note": "WWE",
+"quote": "You're fired!",
+"who": "Vince McMahon",
+"d": 2.5,
 "pool": "short"
 },
 {

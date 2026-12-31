@@ -38,6 +38,10 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `long/gow-theme` | Gears of War theme | Gears of War | 16.2 s | [Gears of War theme (myinstants, "XboxGears")](https://www.myinstants.com/en/instant/gears_theme/) |
 | `long/gow-locust-theme` | Locust Theme | Doctor Nowhere, Gears of War | 14.2 s | [Locust Theme - Doctor Nowhere (myinstants)](https://www.myinstants.com/en/instant/locust-theme-doctor-nowhere/) |
 | `long/jeopardy-think` | Final Jeopardy think music | Jeopardy! | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/jeopardy-final-jeopardy-thinking-music.mp3) |
+| `meme-benny-hill` | Yakety Sax | Boots Randolph, The Benny Hill Show | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/benny-hill-chase-75648/) |
+| `meme-x-files` | The X-Files theme | Mark Snow | 2.8 s | [myinstants](https://www.myinstants.com/en/instant/x-files-theme-short-49821/) |
+| `show-deal-or-no-deal` | Deal or No Deal theme (UK) | Deal or No Deal | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/deal-or-no-deal-uk-theme-9015/) |
+| `wwe-no-chance` | No Chance in Hell | WWE, Vince McMahon | 2.9 s | [myinstants](https://www.myinstants.com/en/instant/vince-mcmahon-no-chance-84207/) |
 | `long/megaman2-victory` | Mega Man 2 victory | Capcom | 5.5 s | [myinstants](https://www.myinstants.com/media/sounds/mm2-victory.mp3) |
 | `megaman3-stage-clear` | Mega Man 3 stage clear | Capcom | 3.7 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-3-stage-clear_SMkoYD7.mp3) |
 | `long/megaman3-proto-man-whistle` | Proto Man's Whistle | Capcom, Mega Man 3 | 10.0 s | [myinstants](https://www.myinstants.com/media/sounds/mega-man-3-proto-mans-whistle.mp3) |
