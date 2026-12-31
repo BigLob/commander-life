@@ -394,8 +394,8 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 #app .sfy-bar .menu-btn { top: auto; left: auto; right: 8px; bottom: 8px; width: 42px; height: 42px; margin: 0; transform: none; }
 #app .sfy-bar .menu-btn { width: var(--nx, 54px); height: var(--nx, 54px); }
 #app .sfy-bar .menu-btn img { height: calc(.58 * var(--nx, 54px)); }
-/* Three-player Tilt (v1.170, the user's ask): the song fills the left, then the turn button, filling
-   whatever the song leaves (at least as big as the four buttons together), then those four two by two at the right end (v1.171). placeTurn() sets --nw and --nh (one
+/* Three-player Tilt (v1.170, the user's ask): three equal parts (v1.172): the song, the turn
+   button, and the four buttons two by two. placeTurn() sets --nw and --nh (one
    button's width and height) and --tw (the turn button's width), and puts the menu button bottom right of the four. */
 .t3 > .sfy-bar .sfy-in { display: grid; gap: 10px; grid-template: "txt hole gap" auto "ctl hole gap" minmax(0, 1fr) / minmax(0, 1fr) var(--tw, 214px) calc(2 * var(--nw, 102px) + 10px); }
 .t3 > .sfy-bar .has-song { grid-template: "txt hole play next" minmax(0, 1fr) "txt hole like menu" minmax(0, 1fr) / minmax(0, 1fr) var(--tw, 214px) var(--nw, 102px) var(--nw, 102px); }
@@ -1221,7 +1221,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.171';
+  const VERSION = '1.172';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2853,38 +2853,23 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     put();
     return d;
   }
-  // Three-player Tilt (v1.170): the turn button is in the bottom bar, between the song and the
-  // four buttons (v1.171), at least as big as those together and as wide as the song leaves room for; the menu button is the bottom right one of the four.
+  // Three-player Tilt (v1.172, the user's ask): the bottom bar is three equal parts, the song, the turn
+  // button and the four buttons two by two; the menu button is the bottom right one of the four.
   // The same spots whatever Spotify shows. Without Spotify the turn button takes the whole bar but the menu button.
   function placeT3(board, tb, mb) {
     const bar = board.querySelector(':scope > .sfy-bar, :scope > .t3-bar'), song = bar.matches('.sfy-bar');
     let x = bar.clientLeft, y = bar.clientTop;
     for (let el = bar; el && el !== app; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
     const px = 12, py = 8, g = 10, W = bar.clientWidth, h = bar.clientHeight - 2 * py;
-    const four = Math.floor(Math.min(Math.max(h, 150), .28 * W)), nw = (four - g) / 2, nh = song ? (h - g) / 2 : h;
-    let tw = song ? four : W - 2 * px - g - nw;
+    const four = Math.floor((W - 2 * px - 2 * g) / 3), nw = (four - g) / 2, nh = song ? (h - g) / 2 : h;
+    const tw = song ? four : W - 2 * px - g - nw;
     const nx = Math.floor(Math.min(nw, nh));
     Object.entries({ '--nw': nw, '--nh': nh, '--tw': tw, '--nx': nx }).forEach(([k, v]) => { bar.style.setProperty(k, v + 'px'); mb.style.setProperty(k, v + 'px'); });
     mb.style.setProperty('--mbi', Math.round(.58 * nx) + 'px');
-    // The song is sized with the turn button at its smallest; then the button grows left to where the
-    // words (or the Connect and device buttons) really end, so there's no gap (the user's ask).
-    if (song) {
-      sfyFit();
-      const L = bar.getBoundingClientRect().left + bar.clientLeft, r = document.createRange();
-      let end = 0;
-      bar.querySelectorAll('.sfy-text > *, .sfy-pill').forEach(el => {
-        r.selectNodeContents(el);
-        const rects = el.matches('.sfy-pill') ? [el.getBoundingClientRect()] : Array.from(r.getClientRects());
-        // Text cut off by an ellipsis runs on past its box, so the box's edge is the most it can be.
-        const edge = el.getBoundingClientRect().right;
-        rects.forEach(q => { end = Math.max(end, Math.min(q.right, edge) - L); });
-      });
-      if (end) tw = Math.max(four, Math.floor(W - px - four - g - (end + g + 6)));
-      bar.style.setProperty('--tw', tw + 'px');
-    }
     Object.assign(tb.style, { left: x + W - px - (song ? four : nw) - g - tw / 2 + 'px', top: y + py + h / 2 + 'px', width: tw + 'px', height: h + 'px', margin: '0' });
     const mx = W - px - nw, my = py + h - nh;
     Object.assign(mb.style, { left: (song ? mx : x + mx) + 'px', top: (song ? my : y + my) + 'px', right: 'auto', bottom: 'auto', margin: '0' });
+    if (song) sfyFit();
   }
   function placeTurn() {
     const board = app.querySelector('.board'), tb = app.querySelector('.turn-big'), mb = app.querySelector('.menu-btn');
