@@ -104,7 +104,7 @@ The details and reasons are in the skills below; these hold even when no skill i
   The one exception is 3-player Tilt, where the user moved it into the bottom bar (v1.170).
   Player names are changeable everywhere. A new background needs a `FACES` entry, a new deck a `PICK_DECKS` row.
 - **Sounds**: no laughing clips, no slurs, no scripture over 3 s. Nothing in `sounds/life/` may contain words or music.
-  Announcer lines are for Trent only, start with his name, never name a commander, and never hint at FG. Real-life
+  Announcer lines are for Trent, plus Lenn about having no mana (the user's ask, Dec 31, 2026); they start with the player's name, never name a commander, and never hint at FG. Real-life
   jokes are allowed for Trent only.
 - **Gowpardy**: never copy a real game show's logo, font, look, music or clues. The user is a player: never mention the
   11/26 clues or answers in replies.

@@ -9730,6 +9730,28 @@
 "pool": "short"
 },
 {
+"f": "trump-50-yards",
+"src": "youtu.be/yZPSF1Co3ck",
+"url": "https://youtu.be/yZPSF1Co3ck",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He can't hit a ball 50 yards.",
+"who": "Donald Trump",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "trump-a-little-trolling",
+"src": "myinstants: trump-a-little-trolling-1144",
+"url": "https://www.myinstants.com/en/instant/trump-a-little-trolling-1144/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We do a little trolling. It's called, we do a little trolling.",
+"who": "Donald Trump",
+"d": 4.0,
+"pool": "mid"
+},
+{
 "f": "trump-a-talented-dog",
 "src": "myinstants: TRUMP - A BEAUTIFUL DOG",
 "url": "https://www.myinstants.com/media/sounds/sfx-trump-a-beautiful-dog-a-talented-dog.mp3",
@@ -9741,6 +9763,28 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-all-over-the-place",
+"src": "myinstants: trump-came-all-over-67197",
+"url": "https://www.myinstants.com/en/instant/trump-came-all-over-67197/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "They came all over the place.",
+"who": "Donald Trump",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "trump-always-blaming-me",
+"src": "myinstants: trump-everybodys-always-blaming-me-55539",
+"url": "https://www.myinstants.com/en/instant/trump-everybodys-always-blaming-me-55539/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Everybody's always blaming me for everything.",
+"who": "Donald Trump",
+"d": 2.3,
+"pool": "short"
+},
+{
 "f": "trump-and-we-say-bye-bye",
 "src": "myinstants: Donald Trump bye bye",
 "url": "https://www.myinstants.com/media/sounds/donald-trump-bye-bye.mp3",
@@ -9750,6 +9794,39 @@
 "quote": "And we say bye-bye!",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-bad-dudes",
+"src": "myinstants: trump-load-it-up-w-bad-dudes-39682",
+"url": "https://www.myinstants.com/en/instant/trump-load-it-up-w-bad-dudes-39682/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We're gonna load it up with some bad dudes.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "trump-big-massive-dumps",
+"src": "myinstants: big-massive-dumps-trump-19280",
+"url": "https://www.myinstants.com/en/instant/big-massive-dumps-trump-19280/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "They call them dumps. Big, massive dumps.",
+"who": "Donald Trump",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "trump-big-water",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Surrounded by water. Big water. Ocean water.",
+"who": "Donald Trump",
+"d": 4.7,
+"pool": "mid"
 },
 {
 "f": "trump-bigly",
@@ -9820,6 +9897,72 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-bomb-on-your-head",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What if a bomb drops on your head right now?",
+"who": "Donald Trump",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "trump-booby-trap",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I think it's a booby trap that was put there by Kamala.",
+"who": "Donald Trump",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "trump-build-the-wall",
+"src": "myinstants: trump-build-the-wall-53191",
+"url": "https://www.myinstants.com/en/instant/trump-build-the-wall-53191/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We're going to build the wall.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "trump-bye",
+"src": "myinstants: donaldtrump-bye-bing-10153",
+"url": "https://www.myinstants.com/en/instant/donaldtrump-bye-bing-10153/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Bye!",
+"who": "Donald Trump",
+"d": 0.9,
+"pool": "short"
+},
+{
+"f": "trump-cant-do-it-disgusting",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You can't do it. It's disgusting.",
+"who": "Donald Trump",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "trump-cant-understand-a-word",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "The only problem is, I can't understand a word you're saying.",
+"who": "Donald Trump",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "trump-china-once",
 "src": "myinstants: China Trump",
 "url": "https://www.myinstants.com/media/sounds/china_5KzLlOK.mp3",
@@ -9829,6 +9972,17 @@
 "quote": "China.",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-complicated-business",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Sorry to keep you waiting. Complicated business.",
+"who": "Donald Trump",
+"d": 2.9,
+"pool": "short"
 },
 {
 "f": "trump-concepts-of-a-plan",
@@ -9844,6 +9998,39 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-congratulations",
+"src": "myinstants: trump-congratulations-57072",
+"url": "https://www.myinstants.com/en/instant/trump-congratulations-57072/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Congratulations!",
+"who": "Donald Trump",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "trump-crappy-contractor",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What a crappy contractor this was.",
+"who": "Donald Trump",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "trump-cuckoo",
+"src": "myinstants: trump-cockoo-71307",
+"url": "https://www.myinstants.com/en/instant/trump-cockoo-71307/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "There's something wrong with them. They're cuckoo.",
+"who": "Donald Trump",
+"d": 2.2,
+"pool": "short"
+},
+{
 "f": "trump-died-like-a-dog",
 "src": "myinstants: donald trump - died like a dog",
 "url": "https://www.myinstants.com/media/sounds/donald-trump-died-like-a-dog.mp3",
@@ -9854,6 +10041,39 @@
 "kind": "talk",
 "from": "Announcing the death of Abu Bakr al-Baghdadi, Oct 27, 2019",
 "who": "Donald Trump"
+},
+{
+"f": "trump-dirty-rotten-traitor",
+"src": "myinstants: trump-dirty-rotten-traitor-802",
+"url": "https://www.myinstants.com/en/instant/trump-dirty-rotten-traitor-802/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Dirty, rotten traitor.",
+"who": "Donald Trump",
+"d": 2.1,
+"pool": "short"
+},
+{
+"f": "trump-do-you-understand",
+"src": "myinstants: trump-do-you-understand-92119",
+"url": "https://www.myinstants.com/en/instant/trump-do-you-understand-92119/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You understand what that means?",
+"who": "Donald Trump",
+"d": 1.4,
+"pool": "short"
+},
+{
+"f": "trump-doesnt-exist-folks",
+"src": "myinstants: trump-doesnt-exist-folks-76167",
+"url": "https://www.myinstants.com/en/instant/trump-doesnt-exist-folks-76167/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It doesn't exist, folks.",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
 },
 {
 "f": "trump-dont-be-rude",
@@ -9867,6 +10087,17 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-dont-give-a-damn",
+"src": "myinstants: trump-i-dont-give-a-damn-4741",
+"url": "https://www.myinstants.com/en/instant/trump-i-dont-give-a-damn-4741/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't give a damn.",
+"who": "Donald Trump",
+"d": 1.5,
+"pool": "short"
+},
+{
 "f": "trump-dont-know-what-theyre-doing",
 "src": "myinstants: WTF they are doing Trump",
 "url": "https://www.myinstants.com/media/sounds/wtf-they-are-doing-trump.mp3",
@@ -9876,6 +10107,17 @@
 "quote": "They don't know what the fuck they're doing.",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-dont-want-it",
+"src": "myinstants: trump-dont-want-it-13432",
+"url": "https://www.myinstants.com/en/instant/trump-dont-want-it-13432/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't want it!",
+"who": "Donald Trump",
+"d": 1.1,
+"pool": "short"
 },
 {
 "f": "trump-eh",
@@ -9900,6 +10142,83 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-father-of-fertilization",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm like the father. I consider myself to be the father of fertilization.",
+"who": "Donald Trump",
+"d": 4.3,
+"pool": "mid"
+},
+{
+"f": "trump-garbage-truck",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "How do you like my garbage truck?",
+"who": "Donald Trump",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "trump-get-the-hell-out",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Kamala, you're fired. Get the hell out of here!",
+"who": "Donald Trump",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "trump-go-down-as-a-president",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "At least I will go down as a president.",
+"who": "Donald Trump",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "trump-golden-showers",
+"src": "myinstants: trump-golden-showers-2572",
+"url": "https://www.myinstants.com/en/instant/trump-golden-showers-2572/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Golden showers.",
+"who": "Donald Trump",
+"d": 1.0,
+"pool": "short"
+},
+{
+"f": "trump-good-question",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I said, I think it's a good question.",
+"who": "Donald Trump",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "trump-good-stuff",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It's all good stuff. Great American food.",
+"who": "Donald Trump",
+"d": 3.4,
+"pool": "mid"
+},
+{
 "f": "trump-granite",
 "pool": "short",
 "d": 2.7,
@@ -9910,6 +10229,17 @@
 "lic": "See note",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-hard-time-tonight",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You're having a hard time tonight.",
+"who": "Donald Trump",
+"d": 1.2,
+"pool": "short"
 },
 {
 "f": "trump-have-i-done-a-good-job",
@@ -9957,6 +10287,17 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-i-know-what-it-means",
+"src": "youtu.be/wWGuS-TyLc0",
+"url": "https://youtu.be/wWGuS-TyLc0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Nobody knows what it means. I know what it means.",
+"who": "Donald Trump",
+"d": 3.5,
+"pool": "mid"
+},
+{
 "f": "trump-i-love-cows",
 "src": "myinstants: Donald Trump - I Love Cows",
 "url": "https://www.myinstants.com/media/sounds/donald-trump-i-love-cows.mp3",
@@ -9966,6 +10307,17 @@
 "quote": "I love cows.",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-i-love-it",
+"src": "myinstants: 5-trump-i-love-it-18831",
+"url": "https://www.myinstants.com/en/instant/5-trump-i-love-it-18831/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I love it! I love it!",
+"who": "Donald Trump",
+"d": 2.5,
+"pool": "short"
 },
 {
 "f": "trump-i-love-miners",
@@ -9988,6 +10340,17 @@
 "quote": "I love Tesla!",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-i-said-way",
+"src": "myinstants: i-said-way-trump-75906",
+"url": "https://www.myinstants.com/en/instant/i-said-way-trump-75906/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And he said, no way. And I said, way.",
+"who": "Donald Trump",
+"d": 2.9,
+"pool": "short"
 },
 {
 "f": "trump-it-comes-from-china",
@@ -10034,6 +10397,17 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-knows-what-he-said",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I don't think he knows what he said either.",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
+},
+{
 "f": "trump-little-rocket-man",
 "src": "myinstants: Little Rocket Man!",
 "url": "https://www.myinstants.com/media/sounds/little-rocket-man.mp3",
@@ -10054,6 +10428,28 @@
 "quote": "Look at this guy!",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-look-how-handsome",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Look at that guy, how handsome he is. I'll kiss him.",
+"who": "Donald Trump",
+"d": 3.2,
+"pool": "mid"
+},
+{
+"f": "trump-lot-of-stupid-questions",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You ask a lot of stupid questions.",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
 },
 {
 "f": "trump-made-in-china",
@@ -10078,6 +10474,39 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-mexico",
+"src": "myinstants: trump-mexico-84119",
+"url": "https://www.myinstants.com/en/instant/trump-mexico-84119/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Mexico.",
+"who": "Donald Trump",
+"d": 0.9,
+"pool": "short"
+},
+{
+"f": "trump-moon-everybody",
+"src": "youtu.be/_84UwGzbNPM",
+"url": "https://youtu.be/_84UwGzbNPM",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "He would take his pants off and moon everybody.",
+"who": "Donald Trump",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "trump-mr-kurd",
+"src": "myinstants: trump-mr-kurd-26029",
+"url": "https://www.myinstants.com/en/instant/trump-mr-kurd-26029/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Yes, please, Mr. Kurd.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
 "f": "trump-mr-tough-guy",
 "src": "myinstants: Trump - Mr. Toughguy",
 "url": "https://www.myinstants.com/media/sounds/trump-mr-toughguy.mp3",
@@ -10089,6 +10518,83 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-name-of-pennsylvania",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "They're going to change the name of Pennsylvania.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "trump-nasty-person",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It's very simple. You are a nasty person, I'll tell you.",
+"who": "Donald Trump",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "trump-no",
+"src": "myinstants: trump-saying-no-4834",
+"url": "https://www.myinstants.com/en/instant/trump-saying-no-4834/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "No.",
+"who": "Donald Trump",
+"d": 0.5,
+"pool": "short"
+},
+{
+"f": "trump-not-a-big-fan",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'm not a big fan of yours either.",
+"who": "Donald Trump",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "trump-not-sitting-in-that",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "So I'm not sitting in that sucker.",
+"who": "Donald Trump",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "trump-nothing-smart-about-you",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Because you know what? There's nothing smart about you, Joe.",
+"who": "Donald Trump",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "trump-nvidia",
+"src": "myinstants: trump-nvidia-97500",
+"url": "https://www.myinstants.com/en/instant/trump-nvidia-97500/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I said, what the hell is Nvidia? I've never heard of it before.",
+"who": "Donald Trump",
+"d": 2.9,
+"pool": "short"
+},
+{
 "f": "trump-obamna",
 "src": "myinstants: Donald Trump: \"Obamna\"",
 "url": "https://www.myinstants.com/media/sounds/obamna.mp3",
@@ -10098,6 +10604,83 @@
 "quote": "Obamna.",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-okay-too",
+"src": "myinstants: trump-ok-too-98706",
+"url": "https://www.myinstants.com/en/instant/trump-ok-too-98706/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Come back if you want. Don't come back, it's okay too.",
+"who": "Donald Trump",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "trump-only-good-happen",
+"src": "myinstants: trump-only-good-21054",
+"url": "https://www.myinstants.com/en/instant/trump-only-good-21054/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Nothing bad can happen. It can only good happen.",
+"who": "Donald Trump",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "trump-pearl-harbor",
+"src": "youtu.be/wWGuS-TyLc0",
+"url": "https://youtu.be/wWGuS-TyLc0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Why didn't you tell me about Pearl Harbor?",
+"who": "Donald Trump",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "trump-person-woman-man",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Person, woman, man, camera, TV.",
+"who": "Donald Trump",
+"d": 3.4,
+"pool": "mid"
+},
+{
+"f": "trump-place-is-falling-down",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "This is... the frickin' place is falling down.",
+"who": "Donald Trump",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "trump-political-bullshit",
+"src": "myinstants: trump-its-political-bullshit-2",
+"url": "https://www.myinstants.com/en/instant/trump-its-political-bullshit-2/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "It's political bullshit!",
+"who": "Donald Trump",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "trump-poorly-educated",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I love the poorly educated.",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
 },
 {
 "f": "trump-positively-toward-negative",
@@ -10112,6 +10695,28 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-put-down-the-mic",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "That's enough. Put down the mic.",
+"who": "Donald Trump",
+"d": 1.5,
+"pool": "short"
+},
+{
+"f": "trump-quiet-angry",
+"src": "myinstants: trump-quiet-angry-95274",
+"url": "https://www.myinstants.com/en/instant/trump-quiet-angry-95274/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Quiet!",
+"who": "Donald Trump",
+"d": 1.3,
+"pool": "short"
+},
+{
 "f": "trump-quiet-quiet",
 "src": "myinstants: Trump- Quiet, Quiet",
 "url": "https://www.myinstants.com/media/sounds/trump-quiet-quiet.mp3",
@@ -10121,6 +10726,28 @@
 "quote": "Quiet, quiet.",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-rude-terrible-person",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "You are a rude, terrible person.",
+"who": "Donald Trump",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "trump-run-the-country",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I think you should let me run the country, you run CNN.",
+"who": "Donald Trump",
+"d": 3.2,
+"pool": "mid"
 },
 {
 "f": "trump-sad",
@@ -10156,6 +10783,17 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-sorry-pocahontas",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "So to Pocahontas, I would like to apologize to you.",
+"who": "Donald Trump",
+"d": 3.1,
+"pool": "mid"
+},
+{
 "f": "trump-stable-genius",
 "pool": "short",
 "d": 2.5,
@@ -10168,6 +10806,17 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-surprise-japan",
+"src": "youtu.be/wWGuS-TyLc0",
+"url": "https://youtu.be/wWGuS-TyLc0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Who knows better about surprise than Japan?",
+"who": "Donald Trump",
+"d": 2.3,
+"pool": "short"
+},
+{
 "f": "trump-telephonically",
 "pool": "short",
 "d": 2.8,
@@ -10178,6 +10827,50 @@
 "lic": "See note",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-television-darling",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I'd like to watch television, darling.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "trump-terrible-reporter",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I say that you're a terrible reporter, that's what I say.",
+"who": "Donald Trump",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "trump-thank-you-fellas",
+"src": "myinstants: trump-thank-you-fellas-293",
+"url": "https://www.myinstants.com/en/instant/trump-thank-you-fellas-293/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Thank you, fellas.",
+"who": "Donald Trump",
+"d": 0.8,
+"pool": "short"
+},
+{
+"f": "trump-thank-you-very-much",
+"src": "myinstants: trump-thank-you-very-much-4296",
+"url": "https://www.myinstants.com/en/instant/trump-thank-you-very-much-4296/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Thank you very much.",
+"who": "Donald Trump",
+"d": 0.9,
+"pool": "short"
 },
 {
 "f": "trump-thats-not-nice",
@@ -10203,6 +10896,61 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-the-word-smart",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Don't ever use the word smart with me.",
+"who": "Donald Trump",
+"d": 1.8,
+"pool": "short"
+},
+{
+"f": "trump-tim-apple",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We appreciate it very much, Tim Apple.",
+"who": "Donald Trump",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "trump-tough-cookies",
+"src": "youtu.be/wWGuS-TyLc0",
+"url": "https://youtu.be/wWGuS-TyLc0",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Tough, tough cookies.",
+"who": "Donald Trump",
+"d": 1.3,
+"pool": "short"
+},
+{
+"f": "trump-whale-psychiatrist",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I want to be a whale psychiatrist.",
+"who": "Donald Trump",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "trump-what-a-stupid-question",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What a stupid question.",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
+},
+{
 "f": "trump-what-did-i-do",
 "src": "myinstants: Trump What Did I Do?",
 "url": "https://www.myinstants.com/media/sounds/trump-what-did-i-do.mp3",
@@ -10212,6 +10960,61 @@
 "quote": "What happened? What did I do?",
 "kind": "talk",
 "who": "Donald Trump"
+},
+{
+"f": "trump-whats-going-on",
+"src": "youtu.be/Bws2iIBjWSk",
+"url": "https://youtu.be/Bws2iIBjWSk",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "What's going on?",
+"who": "Donald Trump",
+"d": 1.2,
+"pool": "short"
+},
+{
+"f": "trump-wheres-mike",
+"src": "myinstants: trump-wheres-mike-72168",
+"url": "https://www.myinstants.com/en/instant/trump-wheres-mike-72168/",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Where's Mike? Mike?",
+"who": "Donald Trump",
+"d": 1.7,
+"pool": "short"
+},
+{
+"f": "trump-wheres-my-jacket",
+"src": "youtu.be/QpsyVQ_0yDY",
+"url": "https://youtu.be/QpsyVQ_0yDY",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "And I say, where's my jacket?",
+"who": "Donald Trump",
+"d": 1.6,
+"pool": "short"
+},
+{
+"f": "trump-who-put-this-stage-up",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "Who put this stage up?",
+"who": "Donald Trump",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "trump-win-more",
+"src": "youtu.be/mXL7qoooAUI",
+"url": "https://youtu.be/mXL7qoooAUI",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "We have to win more. We're gonna win more!",
+"who": "Donald Trump",
+"d": 2.3,
+"pool": "short"
 },
 {
 "f": "trump-win-washington-state",
@@ -10260,6 +11063,28 @@
 "who": "Donald Trump"
 },
 {
+"f": "trump-young-vibrant-man",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I am a young, vibrant man.",
+"who": "Donald Trump",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "trump-youngest-person",
+"src": "youtu.be/056BohXx6zg",
+"url": "https://youtu.be/056BohXx6zg",
+"grp": "Presidents",
+"kind": "talk",
+"quote": "I can't believe it. I'm the youngest person.",
+"who": "Donald Trump",
+"d": 2.2,
+"pool": "short"
+},
+{
 "f": "trump-youre-fired",
 "src": "myinstants: You're Fired (Trump)",
 "url": "https://www.myinstants.com/media/sounds/youre-fired-trump.mp3",
@@ -10280,6 +11105,332 @@
 "grp": "OpenGameArt",
 "lic": "CC0",
 "kind": "sound"
+},
+{
+"f": "tts-lenn-mana-alert-the-media",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn found a land! Alert the media.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-borrow",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, would you like to borrow a land?",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-cant-afford",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn can't afford that. Or anything.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-charity",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn's mana is now accepting donations.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-costs-mana",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, that costs mana. You have none.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-draw-sigh-pass",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn. Draw. Sigh. Pass.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.0,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-economy",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, mana? In this economy?",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-hand-size",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, discard to hand size. Again.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-have-you-tried",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, have you tried playing lands?",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-land-drop",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn missed another land drop. Stunning.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.8,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-lands-called",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, your lands called. They're not coming.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-never-learns",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn kept a two-lander. Lenn never learns.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 3.0,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-no-mana",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn has no mana. Again.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-not-a-plan",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, one land is not a plan.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.3,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-other-deck",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, your lands are in the other deck.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-play-a-land",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, play a land. Oh, wait.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-ramping",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn is ramping! Just kidding.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.2,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-rumor",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn's mana base is a rumor.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 1.9,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-seven-cards",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn has seven cards and zero mana.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-shuffle",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, did you shuffle, or just give up?",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.4,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-spectator",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, no lands? Enjoy spectating.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-tapped-out",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, tapped out? You never tapped in.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.5,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-thoughts",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, thoughts and prayers for your mana.",
+"who": "Announcer (at Lenn)",
+"voice": "af_bella",
+"d": 2.6,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-two-lands",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn, still on two lands? Adorable.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"d": 2.7,
+"pool": "short"
+},
+{
+"f": "tts-lenn-mana-usual",
+"src": "Made for this app: Kokoro text-to-speech",
+"url": "https://github.com/hexgrad/kokoro",
+"grp": "Announcer",
+"lic": "Made for this app",
+"kind": "talk",
+"quote": "Lenn is mana screwed. Business as usual.",
+"who": "Announcer (at Lenn)",
+"voice": "af_heart",
+"speed": 0.92,
+"d": 2.8,
+"pool": "short"
 },
 {
 "f": "tts-trent-alpha",

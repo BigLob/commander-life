@@ -33,10 +33,11 @@ for i, c in enumerate(sorted(clips, key=lambda c: c['f'])):
     name = c['f'].split('/')[-1]
     speed = c.get('speed') or (NONSENSE_SPEED if name.startswith('nonsense-') else LANG_SPEED if name.startswith('lang-') else SPEED)
     audio, sr = k.create(text, voice=voice, speed=speed, lang=c.get('lang', 'en-us'))
-    with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-        sf.write(w.name, audio, sr)
+    with tempfile.TemporaryDirectory() as td:  # a folder, since Windows won't let ffmpeg open a file Python holds open
+        wav = os.path.join(td, 'line.wav')
+        sf.write(wav, audio, sr)
         trim = 'silenceremove=start_periods=1:start_threshold=-50dB'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w.name, '-af',
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav, '-af',
                         f'{trim},areverse,{trim},areverse,highpass=f=80,apad=pad_dur=0.15,loudnorm=I=-16:TP=-1.5:LRA=11',
                         '-ar', '44100', '-ac', '1', '-b:a', '64k', os.path.join(ROOT, 'sounds', c['f'] + '.mp3')], check=True)
     print(voice, c['f'], '|', c['quote'])
