@@ -445,6 +445,8 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .badge.win-badge[hidden] { display: none; }
 .win-badge svg { width: 1.4em; height: auto; fill: #1a1208; }
 @keyframes winShine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+/* Over everything while the voice says congratulations (chant(), v1.165): the touch that quiets it changes nothing else. */
+.hush { position: fixed; inset: 0; z-index: 25; touch-action: none; }
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 15; pointer-events: none; }
 .win-flash {
   position: fixed; inset: 0; z-index: 14; pointer-events: none;
@@ -1202,7 +1204,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.164';
+  const VERSION = '1.165';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -3090,6 +3092,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   function setFate(i, f) {
     const { k, j } = players[i], p = playerOf(i);
     if (!asking(p)) return;
+    if (f === 'dead') warmVoice(); // this may be the last one out: chant() speaks once the tap is over
     const was = finished(k);
     p.fate = f;
     send({ [`games/${k}/${j}/fate`]: f });
@@ -3145,7 +3148,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     m.end = now ? Date.now() : null;
     send({ [`meta/${k}/end`]: m.end });
     save();
-    if (now) { record(k); play('win'); } else unlog(m.id);
+    if (now) { record(k); play('win'); chant(); } else unlog(m.id);
   }
   // ---- the winner's party (v1.24) ----
   // Watched from the board itself, so every phone celebrates, whichever one made the final change.
@@ -3168,7 +3171,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     let next = Infinity;
     players.forEach((x, i) => {
       const w = wins[x.k], won = !!(w && w.on && (winners(x.k) || []).includes(x.j));
-      const left = won ? w.at + CHEER_MS - Date.now() : 0;
+      // While the voice is going, the celebration stays up with it (v1.165).
+      const left = won ? (chanting && w.at ? 1e9 : w.at + CHEER_MS - Date.now()) : 0;
       if (left > 0) next = Math.min(next, left);
       (seats[i] || []).forEach(seat => {
         seat.classList.toggle('won', won);
@@ -3177,8 +3181,61 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       });
     });
     clearTimeout(cheerTimer);
-    if (next < Infinity) cheerTimer = setTimeout(paintWins, next + 20);
+    if (next < CHEER_MS * 2) cheerTimer = setTimeout(paintWins, next + 20);
   }
+  // ---- "Congratulations!" until someone touches the screen (v1.165, the user's ask) ----
+  // Once the last knockout is confirmed, the device's voice says it over and over, after the win clip.
+  // It runs on the phone that made the final change, or on the speaker phone (pings 'win' and 'cheer').
+  // Then both phones wait for a touch, and a touch on either quiets it (ping 'hush'). The touch lands on
+  // a clear sheet (.hush), so it can't change a total. It also stops if the win is undone or a new
+  // game starts, or if the page is hidden. Silent when Sound is Off.
+  let chanting = null;
+  function chant(here) {
+    if (state.sound === 'off') return;
+    const away = !here && remoteSpeaker();
+    if (away && state.sound !== 'all') ring('cheer'); // at All, play('win') has already sent 'win'
+    hush();
+    const sheet = document.createElement('div'), c = chanting = { sheet, shared: here || away, at: Date.now(), said: 0, seen: false };
+    sheet.className = 'hush';
+    sheet.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (chanting !== c || Date.now() - c.at < 700) return; // the tail of a double tap on Dead
+      if (c.shared) ring('hush');
+      hush(true);
+    });
+    document.body.appendChild(sheet);
+    const tick = () => {
+      const won = viewKeys().some(finished);
+      if (won) c.seen = true;
+      else if (c.seen) { hush(); return; } // undone, or a new game
+      if (away) return;
+      const now = Date.now();
+      if (!c.said && (now - c.at < 1500 || (current && now - c.at < 8000))) return; // the win clip first
+      try {
+        const busy = speechSynthesis.speaking || speechSynthesis.pending;
+        if (busy && now - c.said < 6000) return;
+        if (busy) speechSynthesis.cancel(); // a voice that never reports its end
+        c.u = new SpeechSynthesisUtterance('Congratulations!'); // kept, or Chrome can drop it midway
+        c.u.lang = 'en-US'; c.u.rate = .95;
+        c.said = now;
+        speechSynthesis.speak(c.u);
+      } catch (e) {}
+    };
+    c.timer = setInterval(tick, 300);
+    paintWins();
+  }
+  // `touched`: the sheet stays a moment longer to take the click that ends the touch.
+  function hush(touched) {
+    const c = chanting;
+    if (!c) return;
+    chanting = null;
+    clearInterval(c.timer);
+    if (touched) setTimeout(() => c.sheet.remove(), 400); else c.sheet.remove();
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (touched) { try { if (current) current.stop(); } catch (e) {} current = null; }
+    paintWins();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') hush(); });
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function party(k) {
     const won = winners(k) || [];
@@ -4470,6 +4527,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (state.sound === 'off' || remoteSpeaker()) return;
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   }
+  // The speaker phone speaks on pings, with no tap of its own, so its first tap readies the voice (v1.165).
+  document.addEventListener('click', warmVoice, { once: true });
   function pickFirst() {
     if (app.querySelector('.board.tilt:not(.n1)')) { slots(viewKeys()[0]); return; }
     viewKeys().forEach(key => {
@@ -4684,9 +4743,11 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (typeof n !== 'number' || pingSeen === null) return;
     if (n <= pingSeen) { pingSeen = n; return; }
     pingSeen = n;
+    if (k === 'hush' && getAt(mirror, 'ping/by') !== state.phone) { hush(true); return; }
     if (!amSpeaker() || getAt(mirror, 'ping/by') === state.phone) return;
     if (k === 'turn') turnSound(true);
-    else if (k === 'out' || k === 'win') play(k, true);
+    else if (k === 'out' || k === 'win') { play(k, true); if (k === 'win') chant(true); }
+    else if (k === 'cheer') chant(true);
     else if (typeof k === 'string' && k.startsWith('hi3:')) congratulate(k.slice(4, 304).split('\n').slice(0, 3), true);
     else if (typeof k === 'string' && k.startsWith('hi:')) congratulate(['Congratulations, ' + k.slice(3, 43) + '!'], true); // a phone still on v1.140
     else if (typeof k === 'string' && k.startsWith('sb:')) remotePlay(k.slice(3), n);
@@ -4716,7 +4777,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     }).map(c => c.f));
   }
   function remotePlay(spec, n) {
-    if (spec === 'stop') { try { if (current) current.stop(); } catch (e) {} current = null; return; }
+    if (spec === 'stop') { hush(true); try { if (current) current.stop(); } catch (e) {} current = null; return; }
     unlock();
     if (!audio) return;
     remoteList(spec).then(list => {
