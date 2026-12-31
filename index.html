@@ -227,7 +227,7 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 }
 .t3 > .seat > .face > .badge:not(.win-badge) { top: 81%; } /* clear of the turn and menu buttons */
 @keyframes congratsPop { from { scale: .2; } to { scale: 1; } }
-.turn-big.away { opacity: 0; visibility: hidden; pointer-events: none; } /* gone while the reels spin (slots(), v1.139) */
+.turn-big.away, .turn-big.won-away { opacity: 0; visibility: hidden; pointer-events: none; } /* gone while the reels spin (slots(), v1.139) */
 .slide-off { pointer-events: none; } /* the seat sliding off as turns pass (slideTilt()) */
 /* Spotify remote (v1.31, menu → Spotify, this phone only; every layout since v1.35). Where the
    seats face one way (Side by side, Couch, Spotlight, 1) the bar takes the top of the phone; where
@@ -1204,7 +1204,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.168';
+  const VERSION = '1.169';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -3191,6 +3191,10 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         seat.querySelector('.win-badge').hidden = !(left > 0);
       });
     });
+    // No turn button while the Winner banner is up (v1.169, the user's ask), unless another game on
+    // this board (the two 1v1s) is still going. Its own class, so the slot machine's .away can't clash.
+    const gone = next < Infinity && viewKeys().every(finished);
+    app.querySelectorAll('.turn-big').forEach(b => b.classList.toggle('won-away', gone));
     clearTimeout(cheerTimer);
     if (next < CHEER_MS * 2) cheerTimer = setTimeout(paintWins, next + 20);
   }
