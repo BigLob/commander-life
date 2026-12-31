@@ -990,3 +990,6 @@ myinstants.com uploads named for each game: Half-Life, Mario (incl. Mario 64, Su
 
 ### v1.125 additions (Blazing Saddles turn clips)
 `saddles-*` in sounds/ and sounds/long/ (105): Blazing Saddles (1974) lines and music from filmfunnies.co.uk, rosswalker.co.uk, myinstants.com, Apple's iTunes previews of the soundtrack, and archive.org's 1974 radio and TV spots; each clip's source and link is in `clips.json`. -16 LUFS mono 64 kbps. Warner Bros. film audio, not CC0.
+
+## sounds/slots/ (v1.166, the slot machine)
+Mixed from myinstants.com uploads. `floor`: slot-machine-med-payout, coins-input-and-spin-slot-machine and fnv-jackpot-large (Fallout: New Vegas) over generated crowd-like noise. `coins`: jackpot-sfx, cut to 3.4 s. Not CC0.

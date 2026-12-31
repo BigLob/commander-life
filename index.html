@@ -1204,7 +1204,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.165';
+  const VERSION = '1.166';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -1793,7 +1793,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // a touch, it's on at load.
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
   // One note: a pitch (Hz, gliding to `to`), when (s from now), how long (s), how loud, and its wave.
-  function note(f, at, len, vol, wave = 'sine', to = f) {
+  function note(f, at, len, vol, wave = 'sine', to = f, dest = out) {
     const t = audio.currentTime + at, o = audio.createOscillator(), g = audio.createGain();
     o.type = wave;
     o.frequency.setValueAtTime(f, t);
@@ -1801,7 +1801,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(g).connect(out);
+    o.connect(g).connect(dest);
     o.start(t); o.stop(t + len + 0.02);
   }
   const SOUNDS = {
@@ -2073,7 +2073,17 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   const AHEAD = { short: { sound: 2, talk: 1 }, mid: { sound: 1, talk: 1 }, long: { sound: 1, talk: 1 }, xlong: { sound: 1, talk: 1 } };
   const ahead = () => Object.keys(pools).flatMap(len => Object.keys(pools[len])
     .filter(kind => pools[len][kind].list.length).flatMap(kind => nextUp(pools[len][kind], AHEAD[len][kind] || 1)));
-  function prime() { if (audio) { primed = true; ahead().forEach(load); } }
+  function prime() { if (audio) { primed = true; ahead().forEach(load); loadSlots(); } }
+  // The slot machine's own two clips (v1.166), kept apart from `loaded`, which drops what isn't next up.
+  const slotBufs = {};
+  function loadSlots() {
+    ['floor', 'coins'].forEach(n => {
+      if (slotBufs[n]) return;
+      slotBufs[n] = fetch('sounds/slots/' + n + '.mp3').then(r => r.arrayBuffer())
+        .then(b => new Promise((ok, no) => audio.decodeAudioData(b, ok, no)))
+        .catch(() => { delete slotBufs[n]; return null; });
+    });
+  }
   // `here` plays on this phone whatever the speaker setting (the speaker phone itself, a ping it
   // heard, or the Sound setting's own preview).
   let tapCount = 0, ttsBag = [], tapNo = 0;
@@ -2199,7 +2209,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // Turns aren't tracked since v1.3, so the spotlight is this phone's player.
   const spotPlayer = () => mySeat();
   function build() {
-    slotRun = null; // a new board drops the reels with the old one
+    if (slotRun) slotHush(); // a new board drops the reels with the old one
+    slotRun = null;
     lockTilt(); pin();
     players = viewPlayers();
     const n = players.length, tilt = n > 1 && tilted();
@@ -4407,6 +4418,65 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // stops first, then the next, then whoever goes first, with fireworks and congratulations for each of them (cheers()).
   // Each reel holds a copy of every seat; the real seats wait underneath, already in their final
   // columns, so a reel that stops is simply taken away. The pick is only shared once it's over.
+  // When each reel stops (ms), and how long it takes to slow down; SPEED is seats per ms.
+  const SPIN = { 3: { stops: [2400, 4200, 6600], slow: [700, 900, 1700] }, 2: { stops: [2800, 5200], slow: [800, 1700] } }, SPEED = .0052;
+  // The slot machine's noise (v1.166, the user's ask: too quiet while it spun). A casino floor
+  // (sounds/slots/floor.mp3) runs under the whole spin. On top, made here so it lines up with the
+  // reels: a lever pull, a tick and a chime for every seat that passes on the reel that stops last
+  // (so they slow down with it), and a clunk and a bell as each reel stops, higher each time. Then
+  // a jackpot run and coins, fading under the voice. Plays wherever the voice does: the speaker phone
+  // gets it as ping 'spin:<reels>:<seats passed>'. Silent when Sound is Off.
+  let slotBus = null;
+  function slotHush() {
+    if (!slotBus) return;
+    const b = slotBus; slotBus = null;
+    try { b.gain.setTargetAtTime(0, audio.currentTime, .05); } catch (e) {}
+    setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 400);
+  }
+  function slotNoise(n, dist, here) {
+    if (state.sound === 'off' || !SPIN[n]) return;
+    if (!here && remoteSpeaker()) { ring('spin:' + n + ':' + dist); return; }
+    unlock();
+    if (!audio) return;
+    loadSlots();
+    slotHush();
+    try { if (current) current.stop(); } catch (e) {}
+    current = null;
+    try {
+      const bus = slotBus = audio.createGain(), t0 = audio.currentTime;
+      bus.connect(out);
+      const { stops, slow } = SPIN[n], T = stops[stops.length - 1], S = slow[slow.length - 1], end = T / 1000;
+      // A clip still loading joins in when it arrives, at the point it would have reached.
+      const clip = (name, at, vol, fade) => (slotBufs[name] || Promise.resolve()).then(buf => {
+        const late = Math.max(0, audio.currentTime - t0 - at);
+        if (!buf || slotBus !== bus || late > (fade || 1)) return;
+        const src = audio.createBufferSource(), g = audio.createGain();
+        src.buffer = buf;
+        g.gain.setValueAtTime(vol, t0 + at);
+        if (fade) { g.gain.setValueAtTime(vol, t0 + fade); g.gain.linearRampToValueAtTime(0.0001, t0 + fade + 1.2); }
+        src.connect(g).connect(bus);
+        src.start(t0 + at + late, late);
+      }).catch(() => {});
+      const ding = (f, at, len, vol, wave, to) => note(f, at, len, vol, wave, to, bus);
+      clip('floor', 0, .5, end);
+      ding(240, 0, .16, .3, 'triangle', 70); ding(90, .13, .14, .35, 'square', 50); // the lever
+      // Seat m passes when the reel has moved m seats: steady at v, then slowing evenly to a stop.
+      const v = dist / (T - S / 2), CHIME = [523, 659, 784, 1047, 784, 659];
+      for (let m = 1; m < dist; m++) {
+        const flat = v * (T - S);
+        const ms = m <= flat ? m / v : T - S + S * (1 - Math.sqrt(Math.max(0, 1 - 2 * (m - flat) / (v * S))));
+        ding(1900, ms / 1000, .03, .16, 'square', 700);
+        ding(CHIME[m % CHIME.length], ms / 1000, .16, .09, 'triangle');
+      }
+      stops.forEach((ms, k) => {
+        const at = ms / 1000, f = [784, 988, 1319][k + 3 - n];
+        ding(150, at, .2, .5, 'square', 45);
+        ding(f, at + .02, .7, .22, 'triangle'); ding(f * 2.76, at + .02, .35, .06);
+      });
+      [784, 1047, 1319, 1568, 2093].forEach((f, k) => ding(f, end + .1 + k * .07, k === 4 ? .7 : .14, .16, 'triangle'));
+      clip('coins', end + .1, .1); // low, so the voice is heard over it
+    } catch (e) {}
+  }
   function slots(key) {
     const board = app.querySelector('.board.tilt:not(.n1)'), n = players.length;
     const own = seats.map(s => s[0]), winner = Math.floor(Math.random() * n), t3 = n === 3;
@@ -4458,7 +4528,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       for (let k = 0; k < 22; k++) setTimeout(() => on() && rocket(innerWidth * (.08 + Math.random() * .84), innerHeight * (.12 + Math.random() * .38)), k * 240);
     };
     if (still()) { done(); return; }
-    const stops = t3 ? [2400, 4200, 6600] : [2800, 5200], slow = t3 ? [700, 900, 1700] : [800, 1700], SPEED = .0052; // seats per ms
+    const { stops, slow } = SPIN[n];
+    let passed = 0; // by the last reel
     const reels = order.map((i, k) => {
       const el = document.createElement('div');
       el.className = 'reel ' + spot(own[i]); el.setAttribute('aria-hidden', 'true');
@@ -4470,6 +4541,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       const at = (was.indexOf(spot(own[i])) - i + n) % n, T = stops[k], S = slow[k];
       const dist = Math.max(1, Math.round((SPEED * (T - S / 2) - at) / n)) * n + at;
       const v = dist / (T - S / 2);
+      passed = dist;
       const pos = t => {
         if (t < T - S) return v * t;
         if (t < T) { const u = t - (T - S); return v * (T - S) + v * u - v * u * u / (2 * S); }
@@ -4477,6 +4549,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       };
       return { el, tiles, at, T, pos, hit: false };
     });
+    slotNoise(n, passed);
     const me = slotRun = {};
     let t0 = 0;
     const tick = now => {
@@ -4748,6 +4821,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (k === 'turn') turnSound(true);
     else if (k === 'out' || k === 'win') { play(k, true); if (k === 'win') chant(true); }
     else if (k === 'cheer') chant(true);
+    else if (/^spin:[23]:\d{1,3}$/.test(k)) slotNoise(+k[5], +k.slice(7), true);
     else if (typeof k === 'string' && k.startsWith('hi3:')) congratulate(k.slice(4, 304).split('\n').slice(0, 3), true);
     else if (typeof k === 'string' && k.startsWith('hi:')) congratulate(['Congratulations, ' + k.slice(3, 43) + '!'], true); // a phone still on v1.140
     else if (typeof k === 'string' && k.startsWith('sb:')) remotePlay(k.slice(3), n);
