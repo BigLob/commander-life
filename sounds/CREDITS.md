@@ -1008,3 +1008,6 @@ Mixed from myinstants.com uploads. `floor`: slot-machine-med-payout, coins-input
 
 ### v1.177 additions (Furby, The Sims, Nickelodeon and the 90s)
 191 clips from myinstants.com; each one's page is in `clips.json` and `tools/sounds/nostalgia_clips.py`. Not CC0.
+
+### v1.178 additions (Alberta and Canada, late 80s to mid 90s)
+166 clips from YouTube uploads, Apple Music 30-second previews and myinstants.com; each one's page is in `clips.json` and its cut in `tools/sounds/canada_clips.py`. Not CC0.

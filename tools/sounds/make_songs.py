@@ -44,6 +44,8 @@ real = [('ff-chocobo-theme','Chocobo theme','Nobuo Uematsu, Final Fantasy'),('ff
  ('trek-opening-chime','Star Trek opening chime','Star Trek'),('long/trek-tos-chime','TOS opening chime','Star Trek')]
 # The Blazing Saddles soundtrack cuts (v1.125): the track's name is in each clip's source.
 real += [(x['f'], x['src'].split('preview: ')[-1], 'Blazing Saddles soundtrack (Mel Brooks, John Morris and others)') for x in c if x['f'].split('/')[-1].startswith('saddles-') and x.get('note', '').startswith('soundtrack')]
+# Canadian rock and country (v1.178), plus the kids' songs and themes in the same set that come from Apple previews.
+real += [(x['f'], x['note'], x.get('who', '')) for x in c if x['grp'] == 'Canada' and (x['f'].startswith('canrock-') or x['src'].startswith('Apple preview'))]
 for f, t, w in real:
     if f in by: out.append(row(f, t, w))
 music = re.compile(r'jingle|fanfare|theme|tune|music|song|win-|tuba|sad-ending|game-over|sega', re.I)

@@ -144,6 +144,61 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `long/saddles-tired-need-rest` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 7.6 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
 | `long/saddles-tired-rabbit` | I'm Tired, Madeline Kahn | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 5.9 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
 | `long/saddles-wagon-train` | Wagon Train Flashback | Blazing Saddles soundtrack (Mel Brooks, John Morris and others) | 6.0 s | [Apple iTunes preview](https://itunes.apple.com/search?term=blazing+saddles+frankie+laine&entity=song) |
+| `alta-olympics-winter-games` | Winter Games, theme of the 1988 Calgary Olympics | David Foster | 4.0 s | [Apple preview](https://music.apple.com/ca/album/winter-games-new-edit/40582276?i=40582292) |
+| `can-baby-beluga` | Baby Beluga | Raffi | 4.4 s | [Apple preview](https://music.apple.com/ca/album/baby-beluga/1440799107?i=1440799185) |
+| `can-cat-came-back` | The Cat Came Back | Fred Penner | 3.2 s | [Apple preview](https://music.apple.com/ca/album/the-cat-came-back/1704055617?i=1704055618) |
+| `can-skinnamarink` | Skinnamarink | Sharon, Lois & Bram | 3.0 s | [Apple preview](https://music.apple.com/ca/album/skinnamarink/1097263319?i=1097263929) |
+| `canrock-alberta-bound` | Alberta Bound | Gordon Lightfoot | 4.2 s | [Apple preview](https://music.apple.com/ca/album/alberta-bound/1110557735?i=1110558595) |
+| `canrock-american-woman` | American Woman | The Guess Who | 3.8 s | [Apple preview](https://music.apple.com/ca/album/american-woman/207168580?i=207168751) |
+| `canrock-big-league` | Big League, 1988 | Tom Cochrane & Red Rider | 3.7 s | [Apple preview](https://music.apple.com/ca/album/big-league/714813595?i=714813758) |
+| `canrock-black-velvet` | Black Velvet, 1989 | Alannah Myles | 4.0 s | [Apple preview](https://music.apple.com/ca/album/black-velvet/217502930?i=217503142) |
+| `canrock-blue-rodeo-myself-again` | Til I Am Myself Again, 1990 | Blue Rodeo | 3.7 s | [Apple preview](https://music.apple.com/ca/album/til-i-am-myself-again/567020308?i=567021209) |
+| `canrock-bud-the-spud` | Bud the Spud | Stompin' Tom Connors | 3.7 s | [Apple preview](https://music.apple.com/ca/album/bud-the-spud/1442210949?i=1442211343) |
+| `canrock-cemetery` | Cemetery, 1993 | Headstones | 3.5 s | [Apple preview](https://music.apple.com/ca/album/cemetery-remastered/1440297555?i=1440297826) |
+| `canrock-george-fox` | Clearly Canadian, 1993, Cochrane | George Fox | 2.7 s | [Apple preview](https://music.apple.com/ca/album/clearly-canadian/1565029282?i=1565029293) |
+| `canrock-girls-are-out-to-bingo` | Sudbury Saturday Night | Stompin' Tom Connors | 4.3 s | [Apple preview](https://music.apple.com/ca/album/sudbury-saturday-night/1442210949?i=1442212081) |
+| `canrock-go-for-soda` | Go for Soda | Kim Mitchell | 4.4 s | [Apple preview](https://music.apple.com/ca/album/go-for-soda/1440620490?i=1440620491) |
+| `canrock-good-time` | We're Here for a Good Time | Trooper | 2.9 s | [Apple preview](https://music.apple.com/ca/album/were-here-for-a-good-time-not-a-long-time/1443404909?i=1443405207) |
+| `canrock-hip-38-years-old` | 38 Years Old, 1989 | The Tragically Hip | 4.2 s | [Apple preview](https://music.apple.com/ca/album/38-years-old/1440842642?i=1440843312) |
+| `canrock-hip-courage` | Courage, 1992 | The Tragically Hip | 4.9 s | [Apple preview](https://music.apple.com/ca/album/courage-for-hugh-maclennan-remastered/1440817057?i=1440817613) |
+| `canrock-hip-hockey-card` | Fifty-Mission Cap, 1992 | The Tragically Hip | 4.1 s | [Apple preview](https://music.apple.com/ca/album/fifty-mission-cap/1422703267?i=1422704117) |
+| `canrock-hip-little-bones` | Little Bones, 1991 | The Tragically Hip | 3.5 s | [Apple preview](https://music.apple.com/ca/album/little-bones/1440817057?i=1440818083) |
+| `canrock-hip-new-orleans-riff` | New Orleans Is Sinking, 1989 | The Tragically Hip | 3.8 s | [Apple preview](https://music.apple.com/ca/album/new-orleans-is-sinking/1440842642?i=1440843126) |
+| `canrock-hip-wheat-kings` | Wheat Kings, 1992 | The Tragically Hip | 4.9 s | [Apple preview](https://music.apple.com/ca/album/wheat-kings/1422703267?i=1422704118) |
+| `canrock-hockey-song` | The Hockey Song | Stompin' Tom Connors | 4.9 s | [Apple preview](https://music.apple.com/ca/album/the-hockey-song/1442259990?i=1442260218) |
+| `canrock-home-for-a-rest` | Home for a Rest, 1990 | Spirit of the West | 5.0 s | [Apple preview](https://music.apple.com/ca/album/home-for-a-rest/1799167765?i=1799167787) |
+| `canrock-jr-gone-wild` | Poet's Highway, 1990, Edmonton | Jr. Gone Wild | 3.4 s | [Apple preview](https://music.apple.com/ca/album/poets-highway/1799260295?i=1799260473) |
+| `canrock-k-car` | If I Had $1000000, 1992 | Barenaked Ladies | 3.9 s | [Apple preview](https://music.apple.com/ca/album/if-i-had-%241-000-000/283789996?i=283790065) |
+| `canrock-kd-big-boned-gal` | Big Boned Gal, 1989, Consort | k.d. lang | 5.0 s | [Apple preview](https://music.apple.com/ca/album/big-boned-gal/302139887?i=302139909) |
+| `canrock-life-is-a-highway` | Life Is a Highway, 1991 | Tom Cochrane | 3.0 s | [Apple preview](https://music.apple.com/ca/album/life-is-a-highway/714666668?i=714666882) |
+| `canrock-lunatic-fringe` | Lunatic Fringe | Red Rider | 4.0 s | [Apple preview](https://music.apple.com/ca/album/lunatic-fringe/725282157?i=725282420) |
+| `canrock-million-dollars` | If I Had $1000000, 1992 | Barenaked Ladies | 3.1 s | [Apple preview](https://music.apple.com/ca/album/if-i-had-%241-000-000/283789996?i=283790065) |
+| `canrock-moist-push` | Push, 1994 | Moist | 3.3 s | [Apple preview](https://music.apple.com/ca/album/push/714874332?i=714874624) |
+| `canrock-new-girl-now` | New Girl Now | Honeymoon Suite | 2.6 s | [Apple preview](https://music.apple.com/ca/album/new-girl-now/299805469?i=299805475) |
+| `canrock-not-a-long-time` | We're Here for a Good Time | Trooper | 2.0 s | [Apple preview](https://music.apple.com/ca/album/were-here-for-a-good-time-not-a-long-time/1443404909?i=1443405207) |
+| `canrock-once-there-was` | Mmm Mmm Mmm Mmm, 1993 | Crash Test Dummies | 3.3 s | [Apple preview](https://music.apple.com/ca/album/mmm-mmm-mmm-mmm/309226405?i=309226521) |
+| `canrock-patio-lanterns` | Patio Lanterns, 1986 | Kim Mitchell | 3.0 s | [Apple preview](https://music.apple.com/ca/album/patio-lanterns/1459652821?i=1459652828) |
+| `canrock-paul-brandt` | My Heart Has a History, 1996, Calgary | Paul Brandt | 5.0 s | [Apple preview](https://music.apple.com/ca/album/my-heart-has-a-history/1799334645?i=1799334889) |
+| `canrock-pikes-jeans-and-mink` | She Ain't Pretty, 1990, Saskatoon | The Northern Pikes | 3.7 s | [Apple preview](https://music.apple.com/ca/album/she-aint-pretty/714410891?i=714411757) |
+| `canrock-pikes-teenland` | Teenland, 1987, Saskatoon | The Northern Pikes | 3.8 s | [Apple preview](https://music.apple.com/ca/album/teenland/712763766?i=712763794) |
+| `canrock-raise-a-little-hell` | Raise a Little Hell | Trooper | 3.1 s | [Apple preview](https://music.apple.com/ca/album/raise-a-little-hell/1443405317?i=1443405932) |
+| `canrock-ride-it-all-night-long` | Life Is a Highway, 1991 | Tom Cochrane | 4.3 s | [Apple preview](https://music.apple.com/ca/album/life-is-a-highway/714666668?i=714666882) |
+| `canrock-rolling-foothills` | Alberta Rose, 1992 | Stompin' Tom Connors | 4.9 s | [Apple preview](https://music.apple.com/ca/album/alberta-rose/1443636047?i=1443636762) |
+| `canrock-rush-open-road` | The Spirit of Radio | Rush | 3.4 s | [Apple preview](https://music.apple.com/ca/album/the-spirit-of-radio/1504991920?i=1504991925) |
+| `canrock-santa-maria` | Santa Maria | Trooper | 3.6 s | [Apple preview](https://music.apple.com/ca/album/santa-maria/1527157537?i=1527158028) |
+| `canrock-smalls-payload` | Payload, 1992, an Edmonton band from rural Alberta | The Smalls | 3.6 s | [Apple preview](https://music.apple.com/ca/album/payload/167993586?i=167993590) |
+| `canrock-snfu` | Painful Reminder, 1993, Edmonton | SNFU | 3.6 s | [Apple preview](https://music.apple.com/ca/album/painful-reminder/1485038637?i=1485038916) |
+| `canrock-something-to-live-for` | Something to Live For, 1988 | Barney Bentall | 4.0 s | [Apple preview](https://music.apple.com/ca/album/something-to-live-for/979299781?i=979299846) |
+| `canrock-songs-of-old-alberta` | Alberta Rose, 1992 | Stompin' Tom Connors | 3.4 s | [Apple preview](https://music.apple.com/ca/album/alberta-rose/1443636047?i=1443636762) |
+| `canrock-start-from-the-start` | Working for the Weekend, by a band formed in Calgary | Loverboy | 2.3 s | [Apple preview](https://music.apple.com/ca/album/working-for-the-weekend/1809209394?i=1809209397) |
+| `canrock-summer-of-69` | Summer of '69 | Bryan Adams | 3.7 s | [Apple preview](https://music.apple.com/ca/album/summer-of-69/1676125918?i=1676125928) |
+| `canrock-superman-no-money` | Superman's Song, 1991 | Crash Test Dummies | 4.4 s | [Apple preview](https://music.apple.com/ca/album/supermans-song/288534688?i=288534691) |
+| `canrock-takin-care-of-business` | Takin' Care of Business | Bachman-Turner Overdrive | 2.8 s | [Apple preview](https://music.apple.com/ca/album/takin-care-of-business/1434872125?i=1434872823) |
+| `canrock-turn-me-loose` | Turn Me Loose, by a band formed in Calgary | Loverboy | 1.8 s | [myinstants](https://www.myinstants.com/en/instant/turn-me-loose-by-loverboy-83265/) |
+| `canrock-tyson-coyote` | The Coyote and the Cowboy, 1986, Longview | Ian Tyson | 2.7 s | [Apple preview](https://music.apple.com/ca/album/the-coyote-and-the-cowboy/1799255507?i=1799256244) |
+| `canrock-tyson-navajo-rug` | Navajo Rug, 1986, Longview | Ian Tyson | 4.6 s | [Apple preview](https://music.apple.com/ca/album/navajo-rug/1799255507?i=1799255827) |
+| `canrock-tyson-out-to-alberta` | Four Strong Winds, 1989 | Ian Tyson | 4.7 s | [Apple preview](https://music.apple.com/ca/album/four-strong-winds/1799255725?i=1799256070) |
+| `canrock-tyson-weathers-good` | Four Strong Winds, 1989 | Ian Tyson | 4.0 s | [Apple preview](https://music.apple.com/ca/album/four-strong-winds/1799255725?i=1799256070) |
 
 ## CC0 jingles and fanfares (OpenGameArt)
 
