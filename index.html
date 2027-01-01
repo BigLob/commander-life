@@ -1221,7 +1221,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.175';
+  const VERSION = '1.176';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -4471,7 +4471,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
   // The winner then stays lit for 8 s with everyone else dimmed. A second pick cancels the first.
   const pickTimers = {};
   // Tilt and Couch (v1.137, the user's ask): the columns spin like a slot machine instead. Last to go
-  // stops first, then the next, then whoever goes first, with fireworks and congratulations for each of them (cheers()).
+  // stops first, then the next, then whoever goes first, with fireworks and congratulations for that one only (cheer()).
   // Each reel holds a copy of every seat; the real seats wait underneath, already in their final
   // columns, so a reel that stops is simply taken away. The pick is only shared once it's over.
   // When each reel stops (ms), and how long it takes to slow down; SPEED is seats per ms.
@@ -4560,21 +4560,19 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       if (key === 3 && state.mode === 3) { state.turns[3] = winner; save(); send({ 'turns/3': winner }); }
       own.forEach((s, i) => s.classList.add(i === winner ? 'first' : 'passed'));
       own[winner].querySelector('.badge').hidden = false;
-      // Last to go first, whoever goes first last: the order the reels stopped in.
-      const lines = cheers(order.map(i => state.names[edgeOf(i)].trim() || DEFAULT_NAMES[edgeOf(i)]));
+      const line = cheer(state.names[edgeOf(winner)].trim() || DEFAULT_NAMES[edgeOf(winner)]);
       const c = document.createElement('div');
-      c.className = 'congrats'; c.setAttribute('role', 'status'); c.textContent = lines[n - 1];
+      c.className = 'congrats'; c.setAttribute('role', 'status'); c.textContent = line;
       app.appendChild(c);
       try { navigator.vibrate && navigator.vibrate([120, 80, 120, 80, 300]); } catch (e) {}
-      congratulate(lines);
-      // Back after 5 s (longer when another phone does the talking, since this one can't hear it end), or
-      // once the voice stops if that's later; 15 s at most, in case a browser's voice never reports the end.
+      congratulate(line);
+      // Back after 5 s, or once the voice stops if that's later; 15 s at most, in case a browser's voice never reports the end.
       const over = Date.now(), back = () => {
         const talking = 'speechSynthesis' in window && speechSynthesis.speaking;
         if (talking && Date.now() - over < 15000) turnBack = setTimeout(back, 250);
         else tb.classList.remove('away');
       };
-      turnBack = setTimeout(back, state.sound !== 'off' && remoteSpeaker() ? Math.max(5000, 2800 * n) : 5000);
+      turnBack = setTimeout(back, 5000);
       pickTimers[key] = setTimeout(clear, 10000);
       if (still()) return;
       const on = () => c.isConnected; // a new pick or a new board stops the show
@@ -4626,29 +4624,25 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     };
     requestAnimationFrame(tick);
   }
-  // v1.162: a funny kind of congratulations, since v1.167 only for whoever goes first. They only have to be adjectives.
+  // v1.162: a funny kind of congratulations, and since v1.176 nobody but whoever goes first gets any. They only have to be adjectives.
   const CHEER_WORDS = ('Special Wonderful Magnificent Glorious Spectacular Majestic Heartfelt Thunderous Suspicious Reluctant Moist Crunchy Buttery Legendary Mythic ' +
     'Radiant Questionable Unnecessary Gigantic Microscopic Sparkly Slippery Velvety Volcanic Cosmic Interdimensional Aerodynamic Waterproof Gluten-free Organic ' +
     'Artisanal Handcrafted Refurbished Second-hand Tax-deductible Refundable Mandatory Unsolicited Accidental Premature Belated Awkward Dramatic Mysterious Forbidden ' +
     'Ancient Futuristic Medieval Presidential Ceremonial Unlicensed Experimental Radioactive Carbonated Deep-fried Lukewarm Extra-crispy Boneless Seasonal Fragrant ' +
     'Wobbly Squeaky Fluffy Bouncy Inflatable Rectangular Bewildering Baffling Preposterous Ridiculous Flamboyant Luxurious Tropical Turbulent Unstoppable').split(' ');
-  // One line per name. The last name is whoever goes first; the others get a plain one.
-  function cheers(names) {
-    const word = CHEER_WORDS[Math.floor(Math.random() * CHEER_WORDS.length)];
-    return names.map((name, k) => k === names.length - 1 ? word + ' congratulations to ' + name + '!' : 'Congratulations, ' + name + '!');
+  function cheer(name) {
+    return CHEER_WORDS[Math.floor(Math.random() * CHEER_WORDS.length)] + ' congratulations to ' + name + '!';
   }
-  // Says each line aloud, in order, in the device's own voice (names can be changed, so it can't be a recorded clip),
+  // Says the line aloud in the device's own voice (names can be changed, so it can't be a recorded clip),
   // on the speaker phone when there is one. Silent when Sound is Off.
-  function congratulate(lines, here) {
+  function congratulate(line, here) {
     if (state.sound === 'off') return;
-    if (!here && remoteSpeaker()) { ring('hi3:' + lines.join('\n')); return; }
+    if (!here && remoteSpeaker()) { ring('hi3:' + line); return; }
     try {
       speechSynthesis.cancel();
-      lines.forEach(line => {
-        const u = new SpeechSynthesisUtterance(line);
-        u.lang = 'en-US'; u.rate = .95;
-        speechSynthesis.speak(u);
-      });
+      const u = new SpeechSynthesisUtterance(line);
+      u.lang = 'en-US'; u.rate = .95;
+      speechSynthesis.speak(u);
     } catch (e) {}
   }
   // iPads only speak later on if the tap itself has already used the voice.
@@ -4878,8 +4872,8 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     else if (k === 'out' || k === 'win') { play(k, true); if (k === 'win') chant(true); }
     else if (k === 'cheer') chant(true);
     else if (/^spin:[23]:\d{1,3}$/.test(k)) slotNoise(+k[5], +k.slice(7), true);
-    else if (typeof k === 'string' && k.startsWith('hi3:')) congratulate(k.slice(4, 304).split('\n').slice(0, 3), true);
-    else if (typeof k === 'string' && k.startsWith('hi:')) congratulate(['Congratulations, ' + k.slice(3, 43) + '!'], true); // a phone still on v1.140
+    else if (typeof k === 'string' && k.startsWith('hi3:')) congratulate(k.slice(4, 304).split('\n').pop(), true); // a phone before v1.176 sends a line each, whoever goes first last
+    else if (typeof k === 'string' && k.startsWith('hi:')) congratulate('Congratulations, ' + k.slice(3, 43) + '!', true); // a phone still on v1.140
     else if (typeof k === 'string' && k.startsWith('sb:')) remotePlay(k.slice(3), n);
   }
   // v1.103: the remote soundboard (remote.html, the user's ask): a phone of buttons that makes the
