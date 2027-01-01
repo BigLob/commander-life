@@ -314,7 +314,9 @@
 1 The Black Gate (HOC) 87
 1 Urborg, Tomb of Yawgmoth (LTC) 405
 
-# Token Triumph: 14 cards
+# Token Triumph: 16 cards
+1 Branching Evolution (MH3) 285
+1 Innkeeper's Talent (SLP) 45
 1 Boseiju, Who Endures (NEO) 412
 1 Eiganjo, Seat of the Empire (NEO) 413
 1 Flagstones of Trokair (TSR) 278
@@ -881,6 +883,10 @@
 3 Frog Butler (TMT) 114
 10 Urza's Saga (SLC) 48
 10 Urza's Saga (MH2) 380
+
+# FG: 2 cards
+1 Branching Evolution (MH3) 285
+1 Innkeeper's Talent (BLB) 180
 
 # SA: 13 cards
 1 Boseiju, Who Endures (NEO) 412

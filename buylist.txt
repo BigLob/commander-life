@@ -1896,3 +1896,8 @@ Format: date | card | version wanted | how (proxy/real) | for deck | status
 2026-12-30 | Reflecting Pool (Commander-legal) | any printing, about $6.77 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, land, yes)
 2026-12-30 | Starting Town (Commander-legal) | any printing, about $15.49 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, land, yes)
 2026-12-30 | Forbidden Orchard (Commander-legal) | any printing, about $9.97 | proxy | Next batch: Captain Benjamin Sisko | to get (next batch, land, yes)
+# Counter doublers for two decks (asked 2027-01-01)
+2027-01-01 | Innkeeper's Talent (Commander-legal) | any printing, about $9.25 | proxy | Next batch: Token Triumph | to get (next batch, yes)
+2027-01-01 | Branching Evolution (Commander-legal) | any printing, about $7.70 | proxy | Next batch: Token Triumph | to get (next batch, yes)
+2027-01-01 | Innkeeper's Talent (Commander-legal) | any printing, about $9.25 | proxy | Next batch: FG | to get (next batch, yes)
+2027-01-01 | Branching Evolution (Commander-legal) | any printing, about $7.70 | proxy | Next batch: FG | to get (next batch, yes)

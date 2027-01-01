@@ -54,7 +54,7 @@ PRODUCT_SETS = {'Star Trek Commander': ('trk trc', ''), 'Aetherdrift Commander':
                 'Starter Commander Decks': ('scd', ''), 'Secrets of Strixhaven Commander': ('sos soc', 'soa'),
                 'Reality Fracture Commander': ('fra frc', ''), 'Bloomburrow Commander': ('blb blc', '')}
 NAME_SETS = {'Limit Break': ('fin fic', 'fca'), 'Food and Fellowship': ('ltr ltc', ''), 'TMNT': ('tmt tmc', 'pza'),
-             'Captain Benjamin Sisko': ('trk trc', ''), 'Xenagos': ('ths bng jou', '')}
+             'Captain Benjamin Sisko': ('trk trc', ''), 'Xenagos': ('ths bng jou', ''), 'FG': ('blb blc', '')}
 SPARES = {'Next batch: Mana artifacts', 'Next batch: Staples'}  # staples for any deck: each copy a random art
 
 
@@ -157,7 +157,7 @@ def print_deck(group):
 def deck_order(deck, banks):
     """Our own decks, the precons, Dandân, Star Trek, the cubes, the spares, and SA at the bottom of the box.
     banks: the decks with a land bank, which are the precons."""
-    tier = (6 if deck == 'SA' else 5 if deck in ('Mana artifacts', 'Staples') else 4 if 'Twobert' in deck
+    tier = (6 if deck in ('SA', 'FG') else 5 if deck in ('Mana artifacts', 'Staples') else 4 if 'Twobert' in deck
             else 3 if deck.startswith('Star Trek') else 2 if 'Dandân' in deck
             else 1 if deck in banks else 0)
     return tier, '' if tier == 4 else deck  # the cubes keep their own order

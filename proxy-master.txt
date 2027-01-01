@@ -101,6 +101,8 @@
 2 The Black Gate (LTC) 80
 2 Brass's Tunnel-Grinder (LCI) 135
 2 Tecutlan, the Searing Rift (LCI) 135
+2 Innkeeper's Talent (BLB) 180
+2 Branching Evolution (MH3) 285
 2 Deanna Troi, Psychic Counsel (TRK) 499
 2 Heroic Intervention (AFC) 161
 2 Parallel Lives (WOT) 58

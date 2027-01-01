@@ -101,6 +101,8 @@
 2 The Black Gate (LTC) 80
 2 Brass's Tunnel-Grinder (LCI) 135
 2 Tecutlan, the Searing Rift (LCI) 135
+2 Innkeeper's Talent (BLB) 180
+2 Branching Evolution (MH3) 285
 1 Captain Kirk, Boldly Going (TRC) 206
 1 Emrakul, the Exigent Doom (FRA) 423
 1 Seasoned Cryomancer (FRA) 324
