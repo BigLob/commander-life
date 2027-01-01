@@ -38,6 +38,27 @@ then CC0 jingle and fanfare packs from OpenGameArt. Composer credits are from ge
 | `long/gow-theme` | Gears of War theme | Gears of War | 16.2 s | [Gears of War theme (myinstants, "XboxGears")](https://www.myinstants.com/en/instant/gears_theme/) |
 | `long/gow-locust-theme` | Locust Theme | Doctor Nowhere, Gears of War | 14.2 s | [Locust Theme - Doctor Nowhere (myinstants)](https://www.myinstants.com/en/instant/locust-theme-doctor-nowhere/) |
 | `long/jeopardy-think` | Final Jeopardy think music | Jeopardy! | 8.0 s | [myinstants](https://www.myinstants.com/media/sounds/jeopardy-final-jeopardy-thinking-music.mp3) |
+| `mus-get-ready` | Get Ready for This | 2 Unlimited | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/2-unlimited-get-ready-for-this-48209/) |
+| `mus-dogs-out` | Who Let the Dogs Out | Baha Men | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/who-let-the-dogs-out/) |
+| `mus-barbie-girl` | Barbie Girl | Aqua | 1.9 s | [myinstants](https://www.myinstants.com/en/instant/barbie-girl/) |
+| `mus-macarena` | Macarena | Los del Río | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/macarena/) |
+| `mus-backstreet` | Everybody (Backstreet's Back) | Backstreet Boys | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/everybody-backstreet-boys-51236/) |
+| `mus-tell-me-why` | I Want It That Way | Backstreet Boys | 1.3 s | [myinstants](https://www.myinstants.com/en/instant/tell-me-why-backstreet-boys-64927/) |
+| `mus-all-star` | All Star | Smash Mouth | 2.5 s | [myinstants](https://www.myinstants.com/en/instant/all-star-smash-mouth-42873/) |
+| `mus-tubthumping` | Tubthumping | Chumbawamba | 2.5 s | [myinstants](https://www.myinstants.com/en/instant/chumbawamba-96437/) |
+| `mov-space-jam` | Space Jam | Quad City DJ's | 2.0 s | [myinstants](https://www.myinstants.com/en/instant/welcom-to-the-space-jam-8586/) |
+| `web-hamster-dance` | Hampster Dance | Hampton the Hampster | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/hamster-dance-71228/) |
+| `web-numa-numa` | Dragostea Din Tei | O-Zone | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/numa-numa/) |
+| `web-crazy-frog` | Axel F | Crazy Frog | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/crazy-frog-ding-di-di-di-ding-ding-59969/) |
+| `web-pbj` | Peanut Butter Jelly Time | Buckwheat Boyz | 2.9 s | [myinstants](https://www.myinstants.com/en/instant/peanut-butter-jelly-time/) |
+| `web-badger` | Badger Badger Badger | Jonti Picking | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/badger-badger-badger-badger/) |
+| `web-sea-shanty` | Sea Shanty 2 | RuneScape | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/sea-shanty-2-963/) |
+| `con-tetris` | Tetris theme (Korobeiniki) | Traditional, Nintendo | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/tetris-theme-83768/) |
+| `k-goosebumps` | Goosebumps theme | Goosebumps | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/goosebumps-theme-song-mp3-32559/) |
+| `k-x-men` | X-Men: The Animated Series theme | X-Men | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/xmen-theme-12861/) |
+| `k-fresh-prince` | The Fresh Prince of Bel-Air theme | Will Smith | 2.7 s | [myinstants](https://www.myinstants.com/en/instant/fresh-prince-of-bel-air/) |
+| `k-pinball-count` | Pinball Number Count | The Pointer Sisters, Sesame Street | 4.0 s | [myinstants](https://www.myinstants.com/en/instant/pinball-number-count-75429/) |
+| `nick-log` | The Log song | The Ren & Stimpy Show | 4.0 s | [myinstants](https://www.myinstants.com/en/instant/ren-and-stimpy-log-song-short-1991-90571/) |
 | `meme-benny-hill` | Yakety Sax | Boots Randolph, The Benny Hill Show | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/benny-hill-chase-75648/) |
 | `meme-x-files` | The X-Files theme | Mark Snow | 2.8 s | [myinstants](https://www.myinstants.com/en/instant/x-files-theme-short-49821/) |
 | `show-deal-or-no-deal` | Deal or No Deal theme (UK) | Deal or No Deal | 3.0 s | [myinstants](https://www.myinstants.com/en/instant/deal-or-no-deal-uk-theme-9015/) |

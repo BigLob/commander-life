@@ -1005,3 +1005,6 @@ Mixed from myinstants.com uploads. `floor`: slot-machine-med-payout, coins-input
 
 ### v1.175 additions (more movies, TV, games and memes)
 148 clips from myinstants.com; each one's page is in `clips.json` and `tools/sounds/classics2_clips.py`. Not CC0.
+
+### v1.177 additions (Furby, The Sims, Nickelodeon and the 90s)
+191 clips from myinstants.com; each one's page is in `clips.json` and `tools/sounds/nostalgia_clips.py`. Not CC0.
