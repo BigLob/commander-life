@@ -542,13 +542,12 @@ button:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .board.n3.hub:not(.sfy) .seat .name { top: 0; bottom: auto; left: 0; right: 0; margin-inline: auto; text-align: center; max-width: var(--nw, 80px); }
 .board.n3.hub:not(.sfy) .seat .tray { right: var(--tr, 8px); bottom: var(--tb, 8px); }
 /* v1.73: while a change shows, the total slides left by half the change's width so the pair stays centered and the total can be bigger. */
-.board.n3.hub:not(.sfy) .seat.chg .life, .board.tilt .seat.chg .life { left: -.33em; }
+.board.n3.hub:not(.sfy) .seat.chg .life { left: -.33em; }
 /* Tilt and Couch (v1.133, the user's ask): the total in the middle of its box, the name under it at the
-   bottom, and one scale for the type: the name is always .26 of the total, whatever the screen. While a
-   change shows, only a total with the turn button on its right moves over for it. */
-.board.tilt .d-cl.chg .life { left: -.66em; }
-.board.tilt .d-cr.chg .life { left: 0; }
-.board.tilt .above.chg .life { left: -.33em; } /* the total is above the button, so nothing's beside it */
+   bottom, and one scale for the type: the name is always .26 of the total, whatever the screen.
+   v1.180 (the user's ask): the change shows on its own line above the total, centered on it, and the
+   total never moves for it. */
+.board.tilt .delta { left: 50%; top: auto; bottom: 100%; margin: 0 0 .16em; transform: translateX(-50%); white-space: nowrap; }
 .board.tilt .life { font-size: min(calc(60 * var(--cqh, 1vh)), calc(60 * var(--cqw, 1vw))); }
 .board.tilt .name { top: auto; bottom: calc(4 * var(--cqh, 1vh)); left: 0; right: 0; margin-inline: auto; text-align: center; max-width: calc(88 * var(--cqw, 1vw)); font-size: calc(.26 * var(--life, 100px) * var(--fit, 1)); }
 /* v1.170 (the user's ask): the total sits on top of its name, at the bottom of the seat (hubFree() sets the padding). */
@@ -1221,7 +1220,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
 <script>
 (() => {
   // Bump on every release; it shows at the foot of the menu and in the shared file's name.
-  const VERSION = '1.178';
+  const VERSION = '1.180';
   const KEY = 'mtg-commander-life-v1';
   // Seats go clockwise from the phone's bottom edge: bottom, left, top, right. Greg (v1.115, the
   // user's ask) is the fifth person: index 4, seated at the five- and six-player tables. The sixth (v1.121) is
@@ -2697,7 +2696,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
         const S = { left: Math.max(S0.left, 0) + m, right: Math.min(S0.right, innerWidth) - m, top: Math.max(S0.top, 0) + m, bottom: Math.min(S0.bottom, innerHeight) - m };
         const l = Math.min(L.left, D.left), r = Math.max(L.right, D.right), t = Math.min(L.top, D.top), b = Math.max(L.bottom, D.bottom);
         // The total (and its change, in em) shrinks about the total's own middle.
-        const ax = (L.left + L.right) / 2, ay = (L.top + L.bottom) / 2;
+        const ax = (L.left + L.right) / 2, ay = seat.matches('.board.tilt .above') ? L.bottom : (L.top + L.bottom) / 2; // Tilt's stands on its name or the button
         const fit = (room, ext) => ext > 0 ? room / ext : 1;
         k = Math.min(k, fit(S.right - ax, r - ax), fit(ax - S.left, ax - l), fit(S.bottom - ay, b - ay), fit(ay - S.top, ay - t));
       });
@@ -2743,7 +2742,7 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
     if (seat.closest('.board.five, .board.six')) return fiveFree(seat);
     // Tilt and Couch (v1.133): the total at the exact middle of its box. Where the turn button is in the
     // way (the lone seat, two halves too narrow for it) it's centered in the room above
-    // the button instead. Sizes leave room for the change (1.76em with the total) and the name below.
+    // the button instead. Sizes leave room for the change's line above (v1.180) and the name below.
     const tilt = seat.closest('.board.tilt');
     // Three-player Tilt (v1.170, the user's ask): on top of the name, level across the seats (a name
     // with an "out" line under it lifts all three). The size leaves room for the name, .26 of the total.
@@ -2759,9 +2758,9 @@ div.mini { position: absolute; top: 6px; left: max(6px, env(safe-area-inset-left
       const y = app.clientHeight / 2 - half - 10 - (seat.offsetParent === app ? 0 : tilt.offsetTop) - seat.offsetTop;
       const mid = seat.matches('.d-cl, .d-cr'), blocked = tilt.matches('.n1');
       const pad = Bottom => ({ Top: 0, Right: 0, Bottom, Left: 0 });
-      const above = { pad: pad(H - y), cap: Math.min((W - 20) / 1.8, y / .95) };
+      const above = { pad: { ...pad(H - y), Top: 'calc(.3 * var(--life, 100px))' }, cap: Math.min((W - 20) / 1.8, (y - 10) / 1.14) }; // room for the change's line over it
       const box = { pad: pad(0), cap: Math.min(mid ? Math.min((W / 2 - half - 8) / .6, (W / 2 - 10) / 1.25) : (W - 20) / 1.8, .6 * H) };
-      const up = blocked || (mid && box.cap < .7 * above.cap);
+      const up = blocked || (mid && box.cap < .7 * Math.min((W - 20) / 1.8, y / .95));
       seat.classList.toggle('above', up);
       return { w: W, h: H, ...(up ? above : box) };
     }
