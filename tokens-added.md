@@ -249,18 +249,21 @@ Tokens: 1/1 red Officer (Creature — Officer).
 
 ## Next batch: Captain Benjamin Sisko
 
-Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling); 1/1 red and white Soldier (Creature — Soldier, haste); */* green Elemental (Creature — Elemental); 1/1 blue Bird (Creature — Bird, flying); 2/2 white Cat Beast (Creature — Cat Beast); 1/1 white Kor Ally (Creature — Kor Ally); 1/1 green Squirrel (Creature — Squirrel); 1/1 colorless Spirit (Creature — Spirit).
+Tokens: colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling); 1/1 red and white Soldier (Creature — Soldier, haste); */* green Elemental (Creature — Elemental); 1/1 blue Bird (Creature — Bird, flying); 2/2 white Cat Beast (Creature — Cat Beast); 1/1 white Kor Ally (Creature — Kor Ally); 1/1 green Squirrel (Creature — Squirrel); 1/1 colorless Spirit (Creature — Spirit); 3/3 green Beast (Creature — Beast); 2/1 black and white Inkling (Creature — Inkling, flying); 1/1 white Soldier (Creature — Soldier).
 
 | Card | Makes |
 | --- | --- |
 | Black Market Connections | colorless Treasure (Artifact — Treasure); 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) |
 | Caesar, Legion's Emperor | 1/1 red and white Soldier (Creature — Soldier, haste) |
+| Elder Gargaroth | 3/3 green Beast (Creature — Beast) |
 | Felidar Retreat | 2/2 white Cat Beast (Creature — Cat Beast) |
 | Forbidden Orchard | 1/1 colorless Spirit (Creature — Spirit) |
 | Marath, Will of the Wild | */* green Elemental (Creature — Elemental) |
 | Prismari Command | colorless Treasure (Artifact — Treasure) |
 | Retreat to Emeria | 1/1 white Kor Ally (Creature — Kor Ally) |
 | Riku of Many Paths | 1/1 blue Bird (Creature — Bird, flying) |
+| SOLDIER Military Program | 1/1 white Soldier (Creature — Soldier) |
+| Shadrix Silverquill | 2/1 black and white Inkling (Creature — Inkling, flying) |
 | Verdant Command | 1/1 green Squirrel (Creature — Squirrel) |
 
 Care about tokens but make none: Sheoldred's Edict.
@@ -395,8 +398,8 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | --- | --- | --- |
 | colorless Treasure (Artifact — Treasure) | TTDM 16 | 9: Chaos Incarnate, FG (proxies), Jace planeswalkers, Multiverse Reforged, Next batch: Captain Benjamin Sisko, Next batch: Mana artifacts, Next batch: TMNT, Sheoldred, Sisko (proxy sheet) |
 | colorless Food (Artifact — Food) | TLTR 24 | 5: FG (proxies), Land bank: Food and Fellowship, Land bank: SA, Next batch: Mana artifacts, Next batch: TMNT |
+| 3/3 green Beast (Creature — Beast) | TM21 10 | 4: FG (proxies), Next batch: Captain Benjamin Sisko, Next batch: Xenagos, Xenagos (group hug) |
 | */* white Gnome Soldier (Artifact Creature — Gnome Soldier) | TLCI 3 | 4: Federation Fleet, Land bank: Limit Break, Token Triumph, We Are the Borg |
-| 3/3 green Beast (Creature — Beast) | TM21 10 | 3: FG (proxies), Next batch: Xenagos, Xenagos (group hug) |
 | 1/1 blue Illusion (Creature — Illusion) | TFRA 4 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | blue Jace (Planeswalker — Jace, surveil) | TFRA 5 | 3: Jace planeswalkers, Multiverse Reforged, Sell list cards |
 | 3/2 colorless Shapeshifter (Creature — Shapeshifter, changeling) | TMSC 18 | 3: FG (proxies), Next batch: Captain Benjamin Sisko, Sheoldred |
@@ -409,6 +412,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 2: Jace planeswalkers, Next batch: Captain Benjamin Sisko |
 | 1/1 red Officer (Creature — Officer) | TTRK 35 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
+| 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 2: Next batch: Captain Benjamin Sisko, Token Triumph |
 | 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: FG (proxies), Next batch: Captain Benjamin Sisko |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
 | */* black Aetherborn (Creature — Aetherborn) | TM3C 9 | 1: Living Energy |
@@ -431,6 +435,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 red Goblin (Creature — Goblin) | TFRC 9 | 1: Klingon Fury |
 | 1/1 white Human (Creature — Human) | TMID 1 | 1: Chaos Incarnate |
 | 2/2 blue Illusion (Creature — Illusion) | TXLN 2 | 1: Jace planeswalkers |
+| 2/1 black and white Inkling (Creature — Inkling, flying) | TSOC 22 | 1: Next batch: Captain Benjamin Sisko |
 | 2/1 white Insect (Creature — Insect, flying) | TFRC 2 | 1: Jace planeswalkers |
 | 1/1 green Insect (Creature — Insect) | TDSC 11 | 1: FG (proxies) |
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
@@ -449,7 +454,6 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 2/1 blue Phyrexian Myr (Artifact Creature — Phyrexian Myr) | TSOC 8 | 1: Living Energy |
 | 1/1 green Saproling (Creature — Saproling) | TSOC 18 | 1: FG (proxies) |
 | 2/2 green and red Satyr (Creature — Satyr, haste) | TCLB 46 | 1: Next batch: Xenagos |
-| 1/1 white Soldier (Creature — Soldier) | TDMU 4 | 1: Token Triumph |
 | 1/1 red and white Soldier (Creature — Soldier, haste) | TPIP 10 | 1: Next batch: Captain Benjamin Sisko |
 | 1/2 green Spider (Creature — Spider, reach) | TDSC 16 | 1: FG (proxies) |
 | 1/1 white Spirit (Creature — Spirit, flying) | TCMR 3 | 1: First Flight |

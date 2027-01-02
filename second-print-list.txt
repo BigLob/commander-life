@@ -1,12 +1,15 @@
-# Captain Benjamin Sisko: 57 cards
+# Captain Benjamin Sisko: 72 cards
 1 Caesar, Legion's Emperor (PIP) 529
 1 Galadriel, Light of Valinor (HOC) 72
+1 Lobelia, Defender of Bag End (LTC) 27
 1 Marath, Will of the Wild (C13) 198
 1 Riku of Many Paths (SDS) 23
+1 Shadrix Silverquill (STX) 280
 1 Abiding Grace (MH2) 1
 1 Abrade (TRC) 449
 1 Akroma's Will (SOA) 1
 1 Arid Mesa (MH2) 244
+1 Austere Command (TRC) 418
 1 Badlands (3ED) 282
 1 Bayou (3ED) 283
 1 Black Market Connections (LCC) 181
@@ -15,11 +18,17 @@
 1 Bountiful Promenade (SLD) 2440
 1 Chromatic Lantern (MPS) 8
 1 City of Brass (2X2) 403
+1 Clan Defiance (CLU) 182
+1 Cleansing Nova (FDC) 20
+1 Cloud's Limit Break (FIC) 14
 1 Command Tower (TRC) 521
+1 Crush Contraband (SCD) 16
 1 Cryptolith Rite (INR) 316
 1 Desperate Plea (TLE) 103
+1 Elder Gargaroth (FDC) 200
 1 Exotic Orchard (TRC) 528
 1 Felidar Retreat (SLD) 2378
+1 Fiery Confluence (SLC) 107
 1 Flooded Strand (ZNE) 1
 1 Forbidden Orchard (2X2) 405
 1 Golgari Charm (UMA) 201
@@ -29,6 +38,7 @@
 1 Misty Rainforest (MH2) 250
 1 Mystic Confluence (MAR) 12
 1 Patchwork Banner (SLD) 2466
+1 Phoenix Down (FIN) 578
 1 Plateau (3ED) 284
 1 Polluted Delta (MH3) 356
 1 Prismari Command (SOC) 323
@@ -38,6 +48,9 @@
 1 Retreat to Coralhelm (SLD) 407
 1 Retreat to Emeria (ZNC) 20
 1 Retreat to Hagra (C18) 116
+1 Return to Nature (MOC) 309
+1 Rip Apart (SLD) 1922
+1 SOLDIER Military Program (FIC) 25
 1 Savannah (3ED) 285
 1 Scalding Tarn (MH2) 254
 1 Scrubland (3ED) 286
@@ -46,10 +59,12 @@
 1 Simic Charm (CMR) 451
 1 Starting Town (FIN) 289
 1 Taiga (3ED) 287
+1 Tectonic Giant (DSC) 168
 1 Tropical Island (3ED) 288
 1 Tundra (3ED) 289
 1 Underground Sea (3ED) 290
 1 Untimely Malfunction (DSK) 161
+1 Valorous Stance (TRC) 431
 1 Verdant Catacombs (MH2) 260
 1 Verdant Command (MH2) 182
 1 Volcanic Island (3ED) 291

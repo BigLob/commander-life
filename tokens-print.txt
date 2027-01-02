@@ -2,9 +2,9 @@
 5 Copy (TTDM) 1 · colorless token
 5 Food (TLTR) 24 · colorless artifact
 5 Plant (TECC) 5 · 0/1 green creature · custom card ×1 on tokens-custom.pdf (Landing Party): art Plant (TECC 5) by Daren Bader, tokens-art/tecc5.jpg, crop 50% 30%
+4 Beast (TTRC) 11 · 3/3 green creature
 4 Gnome Soldier (TLCI) 3 · */* white artifact creature
 4 Lightning Rager (TMKC) 13 · 5/1 red creature, haste, trample
-3 Beast (TTRC) 11 · 3/3 green creature
 3 Illusion (TFRA) 4 · 1/1 blue creature
 3 Jace (TFRA) 5 · blue planeswalker, surveil
 3 Shapeshifter (TMSC) 18 · 3/2 colorless creature, changeling
@@ -16,6 +16,7 @@
 2 Faerie Rogue (T2X2) 11 · 1/1 black creature, flying
 2 Kor Ally (TCMM) 64 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Jace planeswalkers): art Kor Ally (TCMM 64) by Jeremy Wilson, tokens-art/tcmm64.jpg, crop 50% 30%
 2 Officer (TTRK) 35 · 1/1 red creature
+2 Soldier (TDMU) 4 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Token Triumph): art Soldier (TDMU 4) by Justine Cruz, tokens-art/tdmu4.jpg, crop 50% 30%
 2 Squirrel (TMH2) 11 · 1/1 green creature · custom card ×2 on tokens-custom.pdf (SA, FG): art Squirrel (TMH2 11) by Daniel Ljunggren, tokens-art/tmh211.jpg, crop 50% 30%
 2 Zombie (TMID) 5 · 2/2 black creature, decayed · custom card ×2 on tokens-custom.pdf (Eternal Might, Grave Danger): art Zombie (TMID 5) by Sam White, tokens-art/tmid5.jpg, crop 50% 30%
 1 Aetherborn (TM3C) 9 · */* black creature · custom card ×1 on tokens-custom.pdf (Living Energy): art Aetherborn (TM3C 9) by Yeong-Hao Han, tokens-art/tm3c9.jpg, crop 50% 30%
@@ -37,6 +38,7 @@
 1 Goblin (TFRC) 9 · 1/1 red creature
 1 Human (TMID) 1 · 1/1 white creature
 1 Illusion (TXLN) 2 · 2/2 blue creature
+1 Inkling (TSOC) 22 · 2/1 black and white creature, flying
 1 Insect (TFRC) 2 · 2/1 white creature, flying · custom card ×1 on tokens-custom.pdf (Jace planeswalkers): art Insect (TFRC 2) by Michele Giorgi, tokens-art/tfrc2.jpg, crop 50% 30%
 1 Insect (TDSC) 11 · 1/1 green creature
 1 Klingon Warrior (TTRK) 30 · 2/1 red creature, haste
@@ -51,7 +53,6 @@
 1 Phyrexian Myr (TSOC) 8 · 2/1 blue artifact creature · custom card ×1 on tokens-custom.pdf (Living Energy): art Phyrexian Myr (TSOC 8) by Samuel Perin, tokens-art/tsoc8.jpg, crop 50% 30%
 1 Saproling (TSOC) 18 · 1/1 green creature · custom card ×1 on tokens-custom.pdf (FG): art Saproling (TSOC 18) by Joseph Meehan, tokens-art/tsoc18.jpg, crop 62% 30%
 1 Satyr (TCLB) 46 · 2/2 green and red creature, haste
-1 Soldier (TDMU) 4 · 1/1 white creature · custom card ×1 on tokens-custom.pdf (Token Triumph): art Soldier (TDMU 4) by Justine Cruz, tokens-art/tdmu4.jpg, crop 50% 30%
 1 Soldier (TPIP) 10 · 1/1 red and white creature, haste
 1 Spider (TDSC) 16 · 1/2 green creature, reach · custom card ×1 on tokens-custom.pdf (FG): art Spider (TDSC 16) by Slawomir Maniak, tokens-art/tdsc16.jpg, crop 50% 30%
 1 Spirit (TCMR) 3 · 1/1 white creature, flying · custom card ×1 on tokens-custom.pdf (First Flight): art Spirit (TCMR 3) by Jason A. Engle, tokens-art/tcmr3.jpg, crop 50% 30%

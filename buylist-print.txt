@@ -62,6 +62,7 @@
 2 Mr. Spock, Science Officer (TRK) 535
 2 Enlightened Tutor (DMR) 412
 2 Kaya's Ghostform (WAR) 94
+2 Austere Command (FDC) 18
 2 Selfless Spirit (PRCQ) 2
 2 Bladestitched Skaab (INR) 231
 2 Buried Alive (SLD) 1673
@@ -99,6 +100,7 @@
 2 Command Tower (ECC) 59
 2 Exotic Orchard (FRC) 70
 2 Reflecting Pool (FRC) 23
+2 Elder Gargaroth (FDC) 200
 2 Mount Doom (LTR) 258
 2 Miren, the Moaning Well (SOK) 163
 2 The Shire (LTR) 260
@@ -198,7 +200,6 @@
 1 Vampiric Link (PLST) PLC-92
 1 Angel of Destiny (ZNR) 2
 1 Archetype of Imagination (DSC) 111
-1 Austere Command (FDC) 18
 1 Azor, the Lawbringer (RIX) 154
 1 Consecrated Sphinx (2X2) 345
 1 Court of Grace (SLD) 2685
@@ -641,7 +642,6 @@
 1 Temple of Cultivation (LCI) 204
 1 Bloodthirster (40K) 73★
 1 Somberwald Sage (INR) 215
-1 Elder Gargaroth (FDC) 200
 1 Pathbreaker Ibex (CMA) 132
 1 Moopsy (TRK) 207
 1 Minsc & Boo, Timeless Heroes (CLB) 285
@@ -677,3 +677,16 @@
 1 Mana Confluence (JOU) 163
 1 Starting Town (FIN) 289
 1 Forbidden Orchard (2X2) 323
+1 Shadrix Silverquill (SOC) 330
+1 Tectonic Giant (DSC) 168
+1 SOLDIER Military Program (FIC) 25
+1 Lobelia, Defender of Bag End (LTC) 27
+1 Return to Nature (MOC) 309
+1 Cleansing Nova (FDC) 20
+1 Fiery Confluence (LCC) 226
+1 Valorous Stance (FDC) 55
+1 Rip Apart (SOC) 328
+1 Crush Contraband (SCD) 16
+1 Cloud's Limit Break (FIC) 14
+1 Phoenix Down (FIN) 578
+1 Clan Defiance (CLU) 182
