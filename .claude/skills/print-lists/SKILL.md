@@ -133,7 +133,9 @@ multi-page print layout must line up front to back:
   A printing the user picked by hand stays, unless the deck's own set has the card and the pick isn't from it. Not touched: the random spare staples and
   Dandân. The Star Trek rares follow the printing named in `buylist.txt` (Borg Cube and Infinite Diversity were pointed at their borderless ones).
 - **Innkeeper's Talent and Branching Evolution** (the user, Jan 1, 2027): one of each for Token Triumph and for FG on the second list. FG's group
-  prints last with SA's (`deck_order()`).
+  prints last with SA's (`deck_order()`). Same day: Primal Vigor (one each) and Conclave Mentor (Token Triumph only: green-white, outside FG's
+  colors) joined them, plus spares in "Next batch: Staples" for any white, black or green token deck (Food and Fellowship too): 4 of each of the
+  four cards in all. 857 lines, 952 copies.
 - **Adding a card to the next print order** (the user, Dec 22, 2026): a `buylist.txt` line with deck "Next batch: <deck it's for>";
   `first_print.py` puts it on `second-print-list.txt`. First one: Black Market Connections for Sisko (a second copy: Sheoldred's is printed).
 - **Proxy batch** (**retired as a separate print, Dec 6, 2026**: the user isn't worried about proxies mixing with real cards any more, they'll print fine; the first ~500 now follow the art picker's order above. Below is the history.) (Dec 3, 2026, the user's ask: a first print-shop order of about 500 cards that never mix with real cards, in

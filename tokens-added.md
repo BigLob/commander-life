@@ -330,6 +330,16 @@ Tokens: 0/0 colorless Construct (Artifact Creature — Construct).
 | --- | --- |
 | Urza's Saga | 0/0 colorless Construct (Artifact Creature — Construct) |
 
+Care about tokens but make none: Primal Vigor.
+
+## Next batch: Token Triumph
+
+Care about tokens but make none: Primal Vigor.
+
+## Next batch: FG
+
+Care about tokens but make none: Primal Vigor.
+
 ## Xenagos (group hug)
 
 Tokens: 3/3 green Elephant (Creature — Elephant); 0/1 green Plant (Creature — Plant); 3/3 colorless Wurm (Artifact Creature — Wurm, lifelink); 3/3 colorless Wurm (Artifact Creature — Wurm, deathtouch); Garruk, Caller of Beasts emblem; 0/1 colorless Eldrazi Spawn (Creature — Eldrazi Spawn); 5/1 red Lightning Rager (Creature — Elemental, haste, trample); 3/3 green Beast (Creature — Beast).
@@ -397,7 +407,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 0/0 colorless Construct (Artifact Creature — Construct) | TMH2 16 | 2: Next batch: Staples, We Are the Borg |
 | 1/1 black Faerie Rogue (Creature — Faerie Rogue, flying) | T2X2 11 | 2: FG (proxies), Multiverse Reforged |
 | 1/1 white Kor Ally (Creature — Kor Ally) | TCMM 64 | 2: Jace planeswalkers, Next batch: Captain Benjamin Sisko |
-| 1/1 red Officer (Creature — Officer) | TTRK 15 | 2: Federation Fleet, Star Trek rares and mythics |
+| 1/1 red Officer (Creature — Officer) | TTRK 35 | 2: Federation Fleet, Star Trek rares and mythics |
 | 0/1 green Plant (Creature — Plant) | TECC 5 | 2: Landing Party, Xenagos (group hug) |
 | 1/1 green Squirrel (Creature — Squirrel) | TMH2 11 | 2: FG (proxies), Next batch: Captain Benjamin Sisko |
 | 2/2 black Zombie (Creature — Zombie, decayed) | TMID 5 | 2: Eternal Might, Grave Danger |
@@ -425,7 +435,7 @@ Care about tokens but make none: Doubling Season; Jaheira, Friend of the Forest;
 | 1/1 green Insect (Creature — Insect) | TDSC 11 | 1: FG (proxies) |
 | Jace, Unraveler of Secrets emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
 | Jace, Vryn's Prodigy emblem | NONE (write it on a blank card) | 1: Jace planeswalkers |
-| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 5 | 1: Klingon Fury |
+| 2/1 red Klingon Warrior (Creature — Klingon Warrior, haste) | TTRK 30 | 1: Klingon Fury |
 | 0/1 red Kobolds of Kher Keep (Creature — Kobold) | TFRC 10 | 1: Jace planeswalkers |
 | 5/1 red Lightning Rager (Creature — Elemental, haste, trample) | TMKC 13 | 1: Xenagos (group hug) |
 | colorless Lotus (Artifact) | TFRA 12 | 1: Sell list cards |

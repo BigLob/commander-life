@@ -46,6 +46,10 @@
 4 Matzalantli, the Great Door (LCI) 256
 4 The Core (LCI) 256
 4 Phyrexian Tower (MH3) 355
+4 Innkeeper's Talent (BLB) 180
+4 Branching Evolution (MH3) 285
+4 Primal Vigor (C13) 162
+4 Conclave Mentor (MOC) 320
 3 The Theorist, Jace Beleren (FRA) 363
 3 Rhystic Study (WOT) 25
 3 Abstergo Entertainment (ACR) 79
@@ -101,8 +105,6 @@
 2 The Black Gate (LTC) 80
 2 Brass's Tunnel-Grinder (LCI) 135
 2 Tecutlan, the Searing Rift (LCI) 135
-2 Innkeeper's Talent (BLB) 180
-2 Branching Evolution (MH3) 285
 1 Captain Kirk, Boldly Going (TRC) 206
 1 Emrakul, the Exigent Doom (FRA) 423
 1 Seasoned Cryomancer (FRA) 324
