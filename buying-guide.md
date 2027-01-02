@@ -66,6 +66,19 @@ so 4 players use 12 packs. "Legal" is distinct cards in the set that are Command
 
 No new Un-set is announced.
 
+## Complete sets (one of each card, factory sealed)
+
+[Making Mythic](https://makingmythic.com/collections/factory-sealed-sets) is the site the user was looking for (confirmed
+Jan 2, 2027): 62 sealed sets, one copy of every card in the draftable part of a set, in a flat box. Special art versions
+usually aren't included. It says many of its sets are only open to Wizards employees; that's the seller's claim, and we
+haven't checked the store's reputation, so pay with buyer protection.
+
+Asking prices on Jan 2, 2027, regular (non-foil): Dragon's Maze $125, Born of the Gods $150, Kaladesh $300, Gatecrash $300,
+Magic 2013 $380, Magic 2014 $400, Magic 2015 $400. Foil sets seen: $350 to $1,200.
+
+Compare with [Card Kingdom's complete sets](https://www.cardkingdom.com/mtg/complete-sets) (about 195 listings, sealed boxes
+from Magic Online redemption) before buying.
+
 ## Commander decks (precons)
 
 | Product | MSRP | Good | OK | High |
