@@ -51,6 +51,21 @@ Our Nov 9, 2026 haul: 2 Collector Boosters at $25 and 2 Secret Lair Bundles at $
 
 For upgrading decks, buying single cards beats buying packs.
 
+## Joke draft boxes (Un-sets and playtest cards)
+
+Checked Jan 2, 2027 (TCGplayer market price, Card Kingdom for Unstable). Prices are before shipping. A draft is 3 packs each,
+so 4 players use 12 packs. "Legal" is distinct cards in the set that are Commander-legal, from Scryfall.
+
+| Box | Packs | Good | OK | High | Per pack | Legal | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Unstable** (2017): the pick | 36 | ≤ $180 | ≤ $200 | ≥ $225 | $5 | 6 of 249 | $179.99 at Card Kingdom, $183 market. Contraptions. Jokes are **not Commander-legal**, but the full-art basics are ($2 to $4 each). |
+| Unfinity Draft (2022) | 36 | ≤ $160 | ≤ $180 | ≥ $200 | $4.70 | 141 of 266 | $170 market. Attractions and stickers: fiddlier to play. Acorn cards are **not Commander-legal**. One foil shock land on top of the box ($17 to $33), about 1 in 24 packs has another. |
+| Mystery Booster 2 (2024) | 24 | ≤ $285 | ≤ $325 | ≥ $350 | $13 | 254 of 385 | $318 market, single packs about $16.60. One playtest card per pack (**none Commander-legal**), the rest mostly real reprints. |
+| Mystery Booster Convention Edition (2019, 2021) | 24 | n/a | n/a | n/a | $14 to $15 | playtest cards: none | $339 (2021), $362 (2019). The Retail Exclusive box ($415) has no playtest cards: not a joke box. |
+| Unhinged (2004), Unglued (1998) | n/a | n/a | n/a | n/a | n/a | 5 of 141, 5 of 88 | Collector prices: roughly $900 to $1,200 and $1,500 up. Skip. |
+
+No new Un-set is announced.
+
 ## Commander decks (precons)
 
 | Product | MSRP | Good | OK | High |
