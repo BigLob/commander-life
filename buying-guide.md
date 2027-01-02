@@ -66,6 +66,28 @@ so 4 players use 12 packs. "Legal" is distinct cards in the set that are Command
 
 No new Un-set is announced.
 
+### Collecting all of Unstable
+
+216 cards by collector number: 166 main set, 45 Contraptions, 5 full-art basics. Counting every version of the cards printed
+with different art or text, 268. Foils and tokens not included. Nearly all of it is **not Commander-legal** (see above).
+
+Opening boxes takes about 9 to get all 216 (6 with good luck, 13 or more with bad). Averages at $180 a box:
+
+| Boxes | Cost | Cards of 216 | Missing ones as singles |
+| --- | --- | --- | --- |
+| 1 | $180 | 172 | about $18 |
+| 2 | $360 | 198 | about $8 |
+| 3 | $540 | 207 | about $5 |
+| 4 | $720 | 211 | about $3 |
+| 9 | $1,620 | usually all | $0 |
+
+- **Best way with packs to open:** one box, then the 44 or so missing cards as singles: about $200 plus shipping.
+- **Just the cards:** all 216 as singles, about $70 before shipping (cheapest version of each).
+- CardTrader listed a complete set at $237.99 (stock not checked).
+
+Singles prices are Scryfall's from Jan 2, 2027. Box counts are from 1,000 simulated runs using PackSim's estimated pack odds
+(not official), ignoring foils.
+
 ## Complete sets (one of each card, factory sealed)
 
 [Making Mythic](https://makingmythic.com/collections/factory-sealed-sets) is the site the user was looking for (confirmed
